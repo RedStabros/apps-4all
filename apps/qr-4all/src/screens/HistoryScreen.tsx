@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import {
   View,
   Text,
@@ -7,6 +7,7 @@ import {
   Alert,
   Share,
   Modal,
+  Platform,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useColorScheme } from "nativewind";
@@ -14,13 +15,14 @@ import { useTranslation } from "react-i18next";
 import * as FileSystem from "expo-file-system/legacy";
 import * as Sharing from "expo-sharing";
 import * as DocumentPicker from "expo-document-picker";
+import * as MediaLibrary from "expo-media-library";
 import * as Clipboard from "expo-clipboard";
 import { useQRStore, QRRecord } from "../store/useQRStore";
 import { parseQrPayload } from "../utils/qrParser";
 import {
   ChevronLeft,
   Trash2,
-  Share as ShareIcon,
+  Share2,
   Link as LinkIcon,
   QrCode,
   Wifi,
@@ -36,7 +38,7 @@ import {
   Copy,
   ExternalLink,
 } from "lucide-react-native";
-import FramedQRCode from "../components/FramedQRCode";
+import FramedQRCode, { FramedQRCodeRef } from "../components/FramedQRCode";
 
 export default function HistoryScreen({
   navigation,
@@ -62,6 +64,84 @@ export default function HistoryScreen({
   const [activeTab, setActiveTab] = useState<"saved" | "scanned">("saved");
   const [previewQR, setPreviewQR] = useState<QRRecord | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const previewQrRef = useRef<FramedQRCodeRef>(null);
+
+  const exportPreviewPng = (): Promise<string> =>
+    new Promise((resolve, reject) => {
+      if (!previewQrRef.current) {
+        reject(new Error("QR ref not ready"));
+        return;
+      }
+      previewQrRef.current.toDataURL(async (data: string) => {
+        try {
+          const cleanBase64 = (data || "")
+            .replace(/^data:image\/png;base64,/, "")
+            .replace(/\s+/g, "");
+          if (!cleanBase64 || cleanBase64.length < 32) {
+            reject(new Error("Empty PNG data"));
+            return;
+          }
+          const path = `${FileSystem.cacheDirectory}qr4all_saved_${Date.now()}.png`;
+          await FileSystem.writeAsStringAsync(path, cleanBase64, {
+            encoding: FileSystem.EncodingType.Base64,
+          });
+          resolve(path);
+        } catch (err) {
+          reject(err);
+        }
+      });
+    });
+
+  const handleSavePreviewToGallery = async () => {
+    try {
+      const perm =
+        Platform.OS === "android"
+          ? await MediaLibrary.requestPermissionsAsync(false, ["photo"])
+          : await MediaLibrary.requestPermissionsAsync(true);
+      if (perm.status !== "granted") {
+        Alert.alert(
+          t("qr_perm_gallery_title", "Permiso de galería"),
+          t(
+            "qr_perm_gallery_desc",
+            "Autoriza el acceso a tus fotos para guardar el código QR como imagen.",
+          ),
+        );
+        return;
+      }
+      const path = await exportPreviewPng();
+      await MediaLibrary.saveToLibraryAsync(path);
+      Alert.alert(
+        t("zip_success", "¡Éxito!"),
+        t("qr_saved_gallery_success", "¡Código QR guardado en tu Galería!"),
+      );
+    } catch {
+      Alert.alert(
+        t("qr_err_save_title", "No se pudo guardar"),
+        t(
+          "qr_err_save_desc",
+          "Verifica el espacio disponible y los permisos de fotos en tu dispositivo.",
+        ),
+      );
+    }
+  };
+
+  const handleSharePreviewImage = async () => {
+    try {
+      const path = await exportPreviewPng();
+      if (await Sharing.isAvailableAsync()) {
+        await Sharing.shareAsync(path, {
+          mimeType: "image/png",
+          UTI: "public.png",
+          dialogTitle: t("qr_share", "Compartir código QR"),
+        });
+      }
+    } catch {
+      Alert.alert(
+        t("qr_err_save_title", "No se pudo compartir"),
+        t("qr_err_save_desc", "Tu dispositivo no soporta compartir archivos."),
+      );
+    }
+  };
 
   const confirmClear = () => {
     Alert.alert(
@@ -312,13 +392,19 @@ export default function HistoryScreen({
               </TouchableOpacity>
             )}
             <TouchableOpacity
-              onPress={() => handleShare(parsed.copyValue)}
+              onPress={() => {
+                if (activeTab === "saved") {
+                  setPreviewQR(record);
+                } else {
+                  handleShare(parsed.copyValue);
+                }
+              }}
               accessible={true}
               accessibilityRole="button"
               accessibilityLabel={t("qr_share", "Compartir")}
               className="p-2.5 bg-zinc-100 dark:bg-zinc-800 rounded-xl"
             >
-              <ShareIcon color={mutedHex} size={16} />
+              <Share2 color={mutedHex} size={16} />
             </TouchableOpacity>
             <TouchableOpacity
               onPress={() => {
@@ -495,6 +581,7 @@ export default function HistoryScreen({
             {previewQR && (
               <View className="bg-white p-4 rounded-2xl border border-zinc-100 mb-4 shadow-sm items-center justify-center">
                 <FramedQRCode
+                  ref={previewQrRef}
                   value={previewQR.data}
                   size={190}
                   styleConfig={
@@ -520,16 +607,27 @@ export default function HistoryScreen({
               {previewQR?.data}
             </Text>
 
-            <TouchableOpacity
-              onPress={() => {
-                if (previewQR) handleShare(previewQR.data);
-              }}
-              className="w-full py-3.5 rounded-2xl bg-teal-700 dark:bg-teal-600 items-center"
-            >
-              <Text className="text-white font-bold text-sm">
-                {t("qr_share_content", "Compartir Contenido")}
-              </Text>
-            </TouchableOpacity>
+            <View className="w-full flex-row gap-2.5">
+              <TouchableOpacity
+                onPress={handleSavePreviewToGallery}
+                className="flex-1 py-3.5 rounded-2xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 flex-row items-center justify-center"
+              >
+                <Download color={accentHex} size={16} />
+                <Text className="text-zinc-900 dark:text-white font-bold text-xs ml-1.5">
+                  {t("qr_save_gallery", "Guardar PNG")}
+                </Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                onPress={handleSharePreviewImage}
+                className="flex-1 py-3.5 rounded-2xl bg-teal-700 dark:bg-teal-600 flex-row items-center justify-center"
+              >
+                <Share2 color="#fff" size={16} />
+                <Text className="text-white font-bold text-xs ml-1.5">
+                  {t("qr_share", "Compartir PNG")}
+                </Text>
+              </TouchableOpacity>
+            </View>
           </View>
         </View>
       </Modal>

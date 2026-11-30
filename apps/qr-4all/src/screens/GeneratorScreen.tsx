@@ -1,5 +1,6 @@
 import React, { useState, useRef, useMemo, useEffect } from "react";
 import {
+  Platform,
   View,
   Text,
   TextInput,
@@ -7,7 +8,6 @@ import {
   ScrollView,
   Alert,
   KeyboardAvoidingView,
-  Platform,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useColorScheme } from "nativewind";
@@ -333,8 +333,11 @@ export default function GeneratorScreen({
     if (!qrSvgRef.current || !isValid) return;
 
     try {
-      const { status } = await MediaLibrary.requestPermissionsAsync(true);
-      if (status !== "granted") {
+      const perm =
+        Platform.OS === "android"
+          ? await MediaLibrary.requestPermissionsAsync(false, ["photo"])
+          : await MediaLibrary.requestPermissionsAsync(true);
+      if (perm.status !== "granted") {
         Alert.alert(
           t("qr_perm_gallery_title", "Permiso de galería"),
           t(
