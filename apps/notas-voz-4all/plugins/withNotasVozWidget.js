@@ -3,6 +3,7 @@ const path = require("path");
 const {
   withDangerousMod,
   withMainApplication,
+  withMainActivity,
   withAndroidManifest,
 } = require("@expo/config-plugins");
 
@@ -182,8 +183,9 @@ class NotasVozWidgetProvider : AppWidgetProvider() {
                 views.setOnClickPendingIntent(R.id.widget_voz_info, openPending)
 
                 val quickIntent = Intent(launchIntent).apply {
+                    action = "com.apps4all.notasvoz4all.ACTION_QUICK_RECORD"
                     putExtra(EXTRA_QUICK_RECORD, true)
-                    flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                    flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
                 }
                 val quickPending = PendingIntent.getActivity(
                     context, 4602, quickIntent,
@@ -313,6 +315,31 @@ module.exports = function withNotasVozWidget(config) {
         /PackageList\(this\)\.packages\.apply\s*\{/,
         `PackageList(this).packages.apply {\n              add(NotasVozWidgetPackage())`,
       );
+    }
+    config.modResults.contents = contents;
+    return config;
+  });
+
+  config = withMainActivity(config, (config) => {
+    let contents = config.modResults.contents;
+    if (!contents.includes("setIntent(intent)")) {
+      if (!contents.includes("import android.content.Intent")) {
+        contents = contents.replace(
+          /import android\.os\.Bundle/,
+          `import android.content.Intent\nimport android.os.Bundle`,
+        );
+      }
+      if (contents.includes("override fun onNewIntent(")) {
+        contents = contents.replace(
+          /super\.onNewIntent\(intent\)/,
+          `super.onNewIntent(intent)\n    setIntent(intent)`,
+        );
+      } else {
+        contents = contents.replace(
+          /override fun getMainComponentName\(\)/,
+          `override fun onNewIntent(intent: Intent) {\n    super.onNewIntent(intent)\n    setIntent(intent)\n  }\n\n  override fun getMainComponentName()`,
+        );
+      }
     }
     config.modResults.contents = contents;
     return config;

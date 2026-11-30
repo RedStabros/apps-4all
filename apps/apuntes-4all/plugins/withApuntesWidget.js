@@ -3,6 +3,7 @@ const path = require("path");
 const {
   withDangerousMod,
   withMainApplication,
+  withMainActivity,
   withAndroidManifest,
 } = require("@expo/config-plugins");
 
@@ -340,8 +341,9 @@ class ApuntesWidgetProvider : AppWidgetProvider() {
 
                 // Tap "+ Nota Rápida" -> launch directly into New Note Editor!
                 val quickIntent = Intent(launchIntent).apply {
+                    action = "com.apps4all.apuntes4all.ACTION_QUICK_NOTE"
                     putExtra(EXTRA_QUICK_NOTE, true)
-                    flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                    flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
                 }
                 val quickPending = PendingIntent.getActivity(
                     context, 4522, quickIntent,
@@ -410,8 +412,9 @@ class ApuntesPinnedWidgetProvider : AppWidgetProvider() {
                 views.setOnClickPendingIntent(R.id.widget_pinned_root, openPending)
 
                 val quickIntent = Intent(launchIntent).apply {
+                    action = "com.apps4all.apuntes4all.ACTION_QUICK_NOTE"
                     putExtra(ApuntesWidgetProvider.EXTRA_QUICK_NOTE, true)
-                    flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                    flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
                 }
                 val quickPending = PendingIntent.getActivity(
                     context, 4526, quickIntent,
@@ -559,6 +562,31 @@ module.exports = function withApuntesWidget(config) {
         /PackageList\(this\)\.packages\.apply\s*\{/,
         `PackageList(this).packages.apply {\n              add(ApuntesWidgetPackage())`,
       );
+    }
+    config.modResults.contents = contents;
+    return config;
+  });
+
+  config = withMainActivity(config, (config) => {
+    let contents = config.modResults.contents;
+    if (!contents.includes("setIntent(intent)")) {
+      if (!contents.includes("import android.content.Intent")) {
+        contents = contents.replace(
+          /import android\.os\.Bundle/,
+          `import android.content.Intent\nimport android.os.Bundle`,
+        );
+      }
+      if (contents.includes("override fun onNewIntent(")) {
+        contents = contents.replace(
+          /super\.onNewIntent\(intent\)/,
+          `super.onNewIntent(intent)\n    setIntent(intent)`,
+        );
+      } else {
+        contents = contents.replace(
+          /override fun getMainComponentName\(\)/,
+          `override fun onNewIntent(intent: Intent) {\n    super.onNewIntent(intent)\n    setIntent(intent)\n  }\n\n  override fun getMainComponentName()`,
+        );
+      }
     }
     config.modResults.contents = contents;
     return config;
