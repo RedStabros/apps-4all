@@ -345,7 +345,10 @@ export default function MainScreen() {
       </SafeAreaView>
 
       {/* Controls Overlay */}
-      <View className="absolute bottom-0 w-full bg-zinc-950/88 rounded-t-3xl px-6 pt-5 pb-9 border-t border-zinc-800 shadow-2xl">
+      <View
+        style={{ paddingBottom: Math.max(insets.bottom + 24, 44) }}
+        className="absolute bottom-0 w-full bg-zinc-950/88 rounded-t-3xl px-6 pt-5 border-t border-zinc-800 shadow-2xl"
+      >
         {/* One-Hand Quick Zoom Presets */}
         <View className="flex-row justify-between gap-2 mb-3">
           {ZOOM_PRESETS.map((preset) => {

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import {
   View,
   Text,
@@ -16,8 +16,10 @@ import {
   NativeModules,
   Dimensions,
   AppState,
+  PanResponder,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as DocumentPicker from "expo-document-picker";
 import * as FileSystem from "expo-file-system/legacy";
 import * as Sharing from "expo-sharing";
@@ -41,7 +43,21 @@ import {
   ArrowDown,
   Trash2,
   Minimize2,
+  History,
+  Pencil,
+  FolderDown,
+  Eye,
 } from "lucide-react-native";
+
+const PDF_HISTORY_KEY = "4all_pdf_history_v1";
+
+interface PdfHistoryItem {
+  id: string;
+  name: string;
+  uri: string;
+  meta?: string;
+  createdAt: number;
+}
 
 // PDF Lib for 100% Local Offline Processing
 import { PDFDocument, degrees, rgb, StandardFonts } from "pdf-lib";
@@ -82,13 +98,200 @@ export default function MainScreen() {
   const [viewerUri, setViewerUri] = useState<string | null>(null);
   const [viewerPages, setViewerPages] = useState<string[]>([]);
   const [viewerTotalPages, setViewerTotalPages] = useState(0);
-  const [viewerZoom, setViewerZoom] = useState<1 | 1.5>(1);
+  const [viewerZoom, setViewerZoom] = useState<number>(1);
+  const [pdfHistory, setPdfHistory] = useState<PdfHistoryItem[]>([]);
+  const [renameTarget, setRenameTarget] = useState<PdfHistoryItem | null>(null);
+  const [renameInput, setRenameInput] = useState("");
+  const lastRecordedUriRef = useRef<string | null>(null);
+  const viewerZoomRef = useRef<number>(1);
+  const pinchStartDistRef = useRef<number | null>(null);
+  const pinchStartZoomRef = useRef<number>(1);
   const screenWidth = Dimensions.get("window").width;
+
+  const updateViewerZoom = (next: number) => {
+    const clamped = Math.max(1, Math.min(3, Math.round(next * 20) / 20));
+    viewerZoomRef.current = clamped;
+    setViewerZoom(clamped);
+  };
+
+  const pdfPinchResponder = useRef(
+    PanResponder.create({
+      onStartShouldSetPanResponder: (evt) => evt.nativeEvent.touches.length >= 2,
+      onMoveShouldSetPanResponder: (evt) => evt.nativeEvent.touches.length >= 2,
+      onPanResponderGrant: (evt) => {
+        const touches = evt.nativeEvent.touches;
+        if (touches.length >= 2) {
+          pinchStartDistRef.current = Math.hypot(
+            touches[0].pageX - touches[1].pageX,
+            touches[0].pageY - touches[1].pageY,
+          );
+          pinchStartZoomRef.current = viewerZoomRef.current;
+        }
+      },
+      onPanResponderMove: (evt) => {
+        const touches = evt.nativeEvent.touches;
+        if (touches.length >= 2) {
+          const dist = Math.hypot(
+            touches[0].pageX - touches[1].pageX,
+            touches[0].pageY - touches[1].pageY,
+          );
+          if (pinchStartDistRef.current == null || pinchStartDistRef.current < 10) {
+            pinchStartDistRef.current = dist;
+            pinchStartZoomRef.current = viewerZoomRef.current;
+            return;
+          }
+          const ratio = dist / pinchStartDistRef.current;
+          updateViewerZoom(pinchStartZoomRef.current * ratio);
+        }
+      },
+      onPanResponderRelease: () => {
+        pinchStartDistRef.current = null;
+      },
+      onPanResponderTerminate: () => {
+        pinchStartDistRef.current = null;
+      },
+    }),
+  ).current;
 
   const formatKB = (bytes: number) =>
     bytes >= 1024 * 1024
       ? `${(bytes / (1024 * 1024)).toFixed(2)} MB`
       : `${Math.max(1, Math.round(bytes / 1024))} KB`;
+
+  // Load persistent PDF history on mount
+  useEffect(() => {
+    AsyncStorage.getItem(PDF_HISTORY_KEY)
+      .then((raw) => {
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) setPdfHistory(parsed);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const persistHistory = useCallback((next: PdfHistoryItem[]) => {
+    setPdfHistory(next);
+    AsyncStorage.setItem(PDF_HISTORY_KEY, JSON.stringify(next)).catch(() => {});
+  }, []);
+
+  // Automatically record every newly generated PDF into persistent history
+  useEffect(() => {
+    if (!outputFile || outputFile === lastRecordedUriRef.current) return;
+    lastRecordedUriRef.current = outputFile;
+    const rawName = outputFile.split("/").pop() || `documento_${Date.now()}.pdf`;
+    setPdfHistory((prev) => {
+      if (prev.some((x) => x.uri === outputFile)) return prev;
+      const item: PdfHistoryItem = {
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        name: rawName,
+        uri: outputFile,
+        meta: outputMeta || undefined,
+        createdAt: Date.now(),
+      };
+      const next = [item, ...prev].slice(0, 20);
+      AsyncStorage.setItem(PDF_HISTORY_KEY, JSON.stringify(next)).catch(() => {});
+      return next;
+    });
+  }, [outputFile, outputMeta]);
+
+  // Save PDF directly to a user-chosen visible device folder (Downloads/Documents via SAF)
+  const savePdfToDevice = async (uri: string, fileName: string) => {
+    try {
+      if (Platform.OS === "android") {
+        const perm =
+          await FileSystem.StorageAccessFramework.requestDirectoryPermissionsAsync();
+        if (!perm.granted) return;
+
+        const base64 = await FileSystem.readAsStringAsync(uri, {
+          encoding: FileSystem.EncodingType.Base64,
+        });
+        const cleanName = fileName.toLowerCase().endsWith(".pdf")
+          ? fileName
+          : `${fileName}.pdf`;
+        const destUri =
+          await FileSystem.StorageAccessFramework.createFileAsync(
+            perm.directoryUri,
+            cleanName,
+            "application/pdf",
+          );
+        await FileSystem.writeAsStringAsync(destUri, base64, {
+          encoding: FileSystem.EncodingType.Base64,
+        });
+        Alert.alert(
+          t("zip_success", "¡Éxito!"),
+          t(
+            "zip_saved_device_ok",
+            `Archivo guardado en la carpeta elegida de tu teléfono (${cleanName}).`,
+            { name: cleanName },
+          ),
+        );
+      } else if (await Sharing.isAvailableAsync()) {
+        await Sharing.shareAsync(uri);
+      }
+    } catch {
+      Alert.alert(
+        t("zip_err_save_title", "No se pudo guardar en carpeta"),
+        t(
+          "zip_err_save_desc",
+          "Intenta elegir la carpeta Descargas o Documentos, o usa Compartir.",
+        ),
+      );
+    }
+  };
+
+  // Rename a generated PDF both on disk and in history
+  const confirmRenamePdf = async () => {
+    if (!renameTarget) return;
+    const cleaned = renameInput
+      .trim()
+      .replace(/[\\/:*?"<>|]/g, "_")
+      .replace(/\.pdf$/i, "");
+    if (!cleaned) return;
+    const finalName = `${cleaned}.pdf`;
+
+    try {
+      const dir = renameTarget.uri.slice(0, renameTarget.uri.lastIndexOf("/") + 1);
+      const newUri = `${dir}${finalName}`;
+      if (newUri !== renameTarget.uri) {
+        const exists = await FileSystem.getInfoAsync(newUri);
+        const safeUri = exists.exists
+          ? `${dir}${cleaned}_${Date.now().toString().slice(-4)}.pdf`
+          : newUri;
+        await FileSystem.moveAsync({ from: renameTarget.uri, to: safeUri });
+        const finalFileName = safeUri.split("/").pop() || finalName;
+        if (outputFile === renameTarget.uri) {
+          lastRecordedUriRef.current = safeUri;
+          setOutputFile(safeUri);
+        }
+        persistHistory(
+          pdfHistory.map((it) =>
+            it.id === renameTarget.id
+              ? { ...it, name: finalFileName, uri: safeUri }
+              : it,
+          ),
+        );
+      }
+      setRenameTarget(null);
+      setRenameInput("");
+    } catch {
+      Alert.alert(
+        t("error", "Error"),
+        t("pdf_err_rename", "No se pudo renombrar el archivo."),
+      );
+    }
+  };
+
+  const deleteHistoryItem = async (item: PdfHistoryItem) => {
+    try {
+      await FileSystem.deleteAsync(item.uri, { idempotent: true });
+    } catch {}
+    if (outputFile === item.uri) {
+      setOutputFile(null);
+      setOutputMeta(null);
+    }
+    persistHistory(pdfHistory.filter((x) => x.id !== item.id));
+  };
 
   // 1. READ PDF IN-APP (Android native PdfRenderer — 0 KB external libs)
   const openPdfInApp = useCallback(async (uri: string, title: string) => {
@@ -102,8 +305,22 @@ export default function MainScreen() {
           setViewerUri(uri);
           setViewerPages(res.pages);
           setViewerTotalPages(res.pageCount || res.pages.length);
-          setViewerZoom(1);
+          updateViewerZoom(1);
           setViewerVisible(true);
+          // Also record opened PDF in persistent history (max 20)
+          setPdfHistory((prev) => {
+            const filtered = prev.filter((x) => x.uri !== uri);
+            const item: PdfHistoryItem = {
+              id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+              name: title,
+              uri,
+              meta: `${res.pageCount || res.pages.length} ${t("pdf_pages_label", "páginas")}`,
+              createdAt: Date.now(),
+            };
+            const next = [item, ...filtered].slice(0, 20);
+            AsyncStorage.setItem(PDF_HISTORY_KEY, JSON.stringify(next)).catch(() => {});
+            return next;
+          });
           return;
         }
       }
@@ -700,7 +917,7 @@ export default function MainScreen() {
 
       setOutputFile(targetPath);
       setOutputMeta(
-        `${formatKB(origSize)} ➔ ${formatKB(newSize)} (-${savedPct}%)`,
+        `${formatKB(origSize)} → ${formatKB(newSize)} (-${savedPct}%)`,
       );
       Alert.alert(t("pdf_done", "¡Listo! PDF optimizado."));
     } catch {
@@ -783,7 +1000,7 @@ export default function MainScreen() {
         {/* Header */}
         <View className="pt-3 pb-4 px-6 bg-white dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 shadow-sm flex-row items-center justify-between">
           <View className="flex-row items-center">
-            <BookOpen color={accentHex} size={24} className="mr-2" />
+            <BookOpen color={accentHex} size={24} style={{ marginRight: 8 }} />
             <Text className="text-2xl font-black text-zinc-900 dark:text-white">
               {t("pdf_title", "PDF 4All")}
             </Text>
@@ -839,12 +1056,35 @@ export default function MainScreen() {
 
           {/* Output PDF File Card */}
           {outputFile && !isProcessing && (
-            <View className="bg-white dark:bg-zinc-900 p-5 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-sm mb-8">
-              <View className="flex-row items-center mb-2">
-                <FileCheck color="#10b981" size={22} className="mr-2" />
-                <Text className="font-black text-zinc-900 dark:text-white text-base">
-                  {t("pdf_output_ready", "Documento Generado")}
-                </Text>
+            <View className="bg-white dark:bg-zinc-900 p-5 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-sm mb-6">
+              <View className="flex-row items-center justify-between mb-2">
+                <View className="flex-row items-center flex-1 mr-2">
+                  <FileCheck color="#10b981" size={22} style={{ marginRight: 8 }} />
+                  <Text className="font-black text-zinc-900 dark:text-white text-base">
+                    {t("pdf_output_ready", "Documento Generado")}
+                  </Text>
+                </View>
+                <TouchableOpacity
+                  onPress={() => {
+                    const currentItem = pdfHistory.find((x) => x.uri === outputFile);
+                    const fname = outputFile.split("/").pop() || "documento.pdf";
+                    if (currentItem) {
+                      setRenameTarget(currentItem);
+                      setRenameInput(currentItem.name.replace(/\.pdf$/i, ""));
+                    } else {
+                      setRenameTarget({
+                        id: "current",
+                        name: fname,
+                        uri: outputFile,
+                        createdAt: Date.now(),
+                      });
+                      setRenameInput(fname.replace(/\.pdf$/i, ""));
+                    }
+                  }}
+                  className="p-2 rounded-xl bg-zinc-100 dark:bg-zinc-800"
+                >
+                  <Pencil color={accentHex} size={16} />
+                </TouchableOpacity>
               </View>
 
               <Text
@@ -860,22 +1100,197 @@ export default function MainScreen() {
                 </Text>
               )}
 
-              <TouchableOpacity
-                onPress={shareFile}
-                className="w-full py-3.5 mt-2 bg-blue-600 rounded-2xl flex-row items-center justify-center shadow-sm"
-              >
-                <Share color="#fff" size={16} className="mr-2" />
-                <Text className="text-white font-bold text-sm">
-                  {t("pdf_share_save", "Compartir o Guardar")}
-                </Text>
-              </TouchableOpacity>
+              <View className="flex-row gap-2 mt-2">
+                <TouchableOpacity
+                  onPress={() =>
+                    openPdfInApp(
+                      outputFile,
+                      outputFile.split("/").pop() || "Documento.pdf",
+                    )
+                  }
+                  className="px-3.5 py-3 bg-zinc-100 dark:bg-zinc-800 rounded-2xl flex-row items-center justify-center border border-zinc-200 dark:border-zinc-700"
+                >
+                  <Eye color={accentHex} size={16} />
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  onPress={() =>
+                    savePdfToDevice(
+                      outputFile,
+                      outputFile.split("/").pop() || "documento.pdf",
+                    )
+                  }
+                  className="flex-1 py-3 bg-blue-600 rounded-2xl flex-row items-center justify-center shadow-sm"
+                >
+                  <FolderDown color="#fff" size={16} style={{ marginRight: 6 }} />
+                  <Text className="text-white font-bold text-xs">
+                    {t("save", "Guardar")}
+                  </Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  onPress={shareFile}
+                  className="flex-1 py-3 bg-zinc-900 dark:bg-zinc-100 rounded-2xl flex-row items-center justify-center"
+                >
+                  <Share
+                    color={isDark ? "#09090b" : "#ffffff"}
+                    size={16}
+                    style={{ marginRight: 6 }}
+                  />
+                  <Text className="text-white dark:text-zinc-950 font-bold text-xs">
+                    {t("share", "Compartir")}
+                  </Text>
+                </TouchableOpacity>
+              </View>
+            </View>
+          )}
+
+          {/* Persistent PDF History */}
+          {pdfHistory.length > 0 && (
+            <View className="mb-8">
+              <View className="flex-row items-center justify-between mb-3">
+                <View className="flex-row items-center">
+                  <History color="#71717a" size={16} style={{ marginRight: 6 }} />
+                  <Text className="text-xs font-bold uppercase tracking-wider text-zinc-500">
+                    {t("history", "Historial")} ({pdfHistory.length})
+                  </Text>
+                </View>
+                <TouchableOpacity
+                  onPress={() => persistHistory([])}
+                >
+                  <Text className="text-xs font-bold text-red-500">
+                    {t("clear", "Limpiar")}
+                  </Text>
+                </TouchableOpacity>
+              </View>
+
+              {pdfHistory.map((item) => (
+                <View
+                  key={item.id}
+                  className="bg-white dark:bg-zinc-900 p-3.5 rounded-2xl border border-zinc-200 dark:border-zinc-800 mb-2.5 shadow-sm"
+                >
+                  <TouchableOpacity
+                    onPress={() => openPdfInApp(item.uri, item.name)}
+                    className="mb-2.5"
+                  >
+                    <Text
+                      className="text-sm font-bold text-zinc-900 dark:text-white"
+                      numberOfLines={1}
+                    >
+                      {item.name}
+                    </Text>
+                    <Text className="text-[11px] text-zinc-500 mt-0.5">
+                      {new Date(item.createdAt).toLocaleString()}
+                      {item.meta ? ` • ${item.meta}` : ""}
+                    </Text>
+                  </TouchableOpacity>
+
+                  <View className="flex-row items-center gap-2">
+                    <TouchableOpacity
+                      onPress={() => openPdfInApp(item.uri, item.name)}
+                      className="flex-1 py-2 px-2.5 rounded-xl bg-blue-50 dark:bg-blue-950/40 flex-row items-center justify-center border border-blue-500/20"
+                    >
+                      <Eye color={accentHex} size={14} style={{ marginRight: 5 }} />
+                      <Text className="text-blue-600 dark:text-blue-400 font-bold text-[11px]">
+                        {t("pdf_read", "Ver")}
+                      </Text>
+                    </TouchableOpacity>
+
+                    <TouchableOpacity
+                      onPress={() => savePdfToDevice(item.uri, item.name)}
+                      className="flex-1 py-2 px-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 flex-row items-center justify-center"
+                    >
+                      <FolderDown color={accentHex} size={14} style={{ marginRight: 5 }} />
+                      <Text className="text-zinc-800 dark:text-zinc-200 font-bold text-[11px]">
+                        {t("save", "Guardar")}
+                      </Text>
+                    </TouchableOpacity>
+
+                    <TouchableOpacity
+                      onPress={() => {
+                        setRenameTarget(item);
+                        setRenameInput(item.name.replace(/\.pdf$/i, ""));
+                      }}
+                      className="p-2 rounded-xl bg-zinc-100 dark:bg-zinc-800"
+                    >
+                      <Pencil color="#71717a" size={14} />
+                    </TouchableOpacity>
+
+                    <TouchableOpacity
+                      onPress={() =>
+                        Sharing.shareAsync(item.uri).catch(() => {})
+                      }
+                      className="p-2 rounded-xl bg-zinc-100 dark:bg-zinc-800"
+                    >
+                      <Share color="#71717a" size={14} />
+                    </TouchableOpacity>
+
+                    <TouchableOpacity
+                      onPress={() => deleteHistoryItem(item)}
+                      className="p-2 rounded-xl bg-red-500/10"
+                    >
+                      <Trash2 color="#ef4444" size={14} />
+                    </TouchableOpacity>
+                  </View>
+                </View>
+              ))}
             </View>
           )}
           <View className="h-8" />
         </ScrollView>
 
+        {/* RENAME PDF MODAL */}
+        <Modal
+          visible={renameTarget !== null}
+          transparent={true}
+          animationType="fade"
+          onRequestClose={() => setRenameTarget(null)}
+        >
+          <KeyboardAvoidingView
+            behavior={Platform.OS === "ios" ? "padding" : "height"}
+            className="flex-1 bg-black/60 items-center justify-center p-6"
+          >
+            <View className="bg-white dark:bg-zinc-900 w-full p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-2xl">
+              <View className="flex-row justify-between items-center mb-4">
+                <Text className="text-lg font-black text-zinc-900 dark:text-white">
+                  {t("edit", "Renombrar PDF")}
+                </Text>
+                <TouchableOpacity
+                  onPress={() => setRenameTarget(null)}
+                  className="p-2"
+                >
+                  <X color="#71717a" size={20} />
+                </TouchableOpacity>
+              </View>
+
+              <TextInput
+                value={renameInput}
+                onChangeText={setRenameInput}
+                placeholder="nombre_documento"
+                placeholderTextColor="#a1a1aa"
+                className="bg-zinc-100 dark:bg-zinc-800 p-3.5 rounded-2xl text-zinc-900 dark:text-white font-bold mb-4"
+                autoFocus
+              />
+
+              <TouchableOpacity
+                onPress={confirmRenamePdf}
+                className="w-full py-3.5 rounded-2xl bg-blue-600 items-center justify-center shadow-sm"
+              >
+                <Text className="text-white font-bold text-sm">
+                  {t("save", "Guardar")}
+                </Text>
+              </TouchableOpacity>
+            </View>
+          </KeyboardAvoidingView>
+        </Modal>
+
         {/* SPLIT MODAL */}
-        <Modal visible={showSplitModal} transparent={true} animationType="fade">
+        <Modal
+          visible={showSplitModal}
+          transparent={true}
+          animationType="fade"
+          onRequestClose={() => setShowSplitModal(false)}
+        >
           <KeyboardAvoidingView
             behavior={Platform.OS === "ios" ? "padding" : "height"}
             className="flex-1 bg-black/60 items-center justify-center p-6"
@@ -923,6 +1338,7 @@ export default function MainScreen() {
           visible={showWatermarkModal}
           transparent={true}
           animationType="fade"
+          onRequestClose={() => setShowWatermarkModal(false)}
         >
           <KeyboardAvoidingView
             behavior={Platform.OS === "ios" ? "padding" : "height"}
@@ -971,6 +1387,7 @@ export default function MainScreen() {
           visible={showOrganizeModal}
           transparent={true}
           animationType="slide"
+          onRequestClose={() => setShowOrganizeModal(false)}
         >
           <View className="flex-1 bg-black/60 justify-end">
             <View className="bg-white dark:bg-zinc-900 rounded-t-3xl px-6 pt-6 pb-14 max-h-[80%] border-t border-zinc-200 dark:border-zinc-800">
@@ -1076,11 +1493,14 @@ export default function MainScreen() {
               </View>
               <View className="flex-row items-center gap-2">
                 <TouchableOpacity
-                  onPress={() => setViewerZoom(viewerZoom === 1 ? 1.5 : 1)}
+                  onPress={() => {
+                    const next = viewerZoom < 1.4 ? 1.5 : viewerZoom < 1.9 ? 2 : 1;
+                    updateViewerZoom(next);
+                  }}
                   className="px-3 py-1.5 rounded-xl bg-zinc-800 border border-zinc-700"
                 >
                   <Text className="text-white font-bold text-xs">
-                    {viewerZoom === 1 ? "1x" : "1.5x"}
+                    {viewerZoom.toFixed(1).replace(/\.0$/, "")}x
                   </Text>
                 </TouchableOpacity>
                 {viewerUri && (
@@ -1100,34 +1520,41 @@ export default function MainScreen() {
               </View>
             </View>
 
-            <FlatList
-              data={viewerPages}
-              keyExtractor={(uri, idx) => `${uri}-${idx}`}
-              contentContainerStyle={{ padding: 12, gap: 14, alignItems: "center" }}
-              renderItem={({ item, index }) => (
-                <View className="bg-white rounded-xl overflow-hidden shadow-md">
-                  <ScrollView
-                    horizontal={viewerZoom > 1}
-                    showsHorizontalScrollIndicator={false}
-                  >
-                    <Image
-                      source={{ uri: item }}
-                      style={{
-                        width: (screenWidth - 24) * viewerZoom,
-                        height: (screenWidth - 24) * 1.414 * viewerZoom,
-                        backgroundColor: "#ffffff",
-                      }}
-                      resizeMode="contain"
-                    />
-                  </ScrollView>
-                  <View className="bg-zinc-900/90 py-1 px-3 items-center">
-                    <Text className="text-zinc-300 text-[11px] font-bold">
-                      {index + 1} / {viewerTotalPages}
-                    </Text>
+            <View className="flex-1" {...pdfPinchResponder.panHandlers}>
+              <FlatList
+                data={viewerPages}
+                keyExtractor={(uri, idx) => `${uri}-${idx}`}
+                initialNumToRender={3}
+                maxToRenderPerBatch={3}
+                windowSize={5}
+                removeClippedSubviews={true}
+                contentContainerStyle={{ padding: 12, gap: 14, alignItems: "center" }}
+                renderItem={({ item, index }) => (
+                  <View className="bg-white rounded-xl overflow-hidden shadow-md">
+                    <ScrollView
+                      horizontal={viewerZoom > 1}
+                      showsHorizontalScrollIndicator={viewerZoom > 1}
+                    >
+                      <Image
+                        source={{ uri: item }}
+                        fadeDuration={0}
+                        style={{
+                          width: (screenWidth - 24) * viewerZoom,
+                          height: (screenWidth - 24) * 1.414 * viewerZoom,
+                          backgroundColor: "#ffffff",
+                        }}
+                        resizeMode="contain"
+                      />
+                    </ScrollView>
+                    <View className="bg-zinc-900/90 py-1 px-3 items-center">
+                      <Text className="text-zinc-300 text-[11px] font-bold">
+                        {index + 1} / {viewerTotalPages}
+                      </Text>
+                    </View>
                   </View>
-                </View>
-              )}
-            />
+                )}
+              />
+            </View>
           </SafeAreaView>
         </Modal>
 

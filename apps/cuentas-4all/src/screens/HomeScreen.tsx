@@ -207,8 +207,8 @@ export default function HomeScreen({
   const handleShare = async () => {
     let msg = "";
     const title = billName
-      ? `🍽️ ${billName}\n`
-      : `🧾 ${t("cuentas_title", "Cuentas 4All")}\n`;
+      ? `${billName}\n`
+      : `${t("cuentas_title", "Cuentas 4All")}\n`;
 
     if (splitMode === "simple") {
       if (rawFinalTotal === 0) return;
@@ -220,7 +220,7 @@ export default function HomeScreen({
       msg += `• ${t("cuentas_share_text_2", "Propina")} (${numTip}%): ${currency}${tipAmount.toFixed(2)}\n`;
       msg += `• ${t("cuentas_share_text_3", "Total Final")}: ${currency}${roundedFinalTotal.toFixed(0)}\n`;
       msg += `• ${t("cuentas_share_text_4", "Personas")}: ${numPeople}\n`;
-      msg += `👉 ${t("cuentas_share_text_5", "Cada uno paga")}: ${currency}${roundedEachPays.toFixed(0)}\n\n`;
+      msg += `${t("cuentas_share_text_5", "Cada uno paga")}: ${currency}${roundedEachPays.toFixed(0)}\n\n`;
     } else {
       if (itemizedSummary.finalTotal === 0) return;
       msg = `${title}---------------------\n`;

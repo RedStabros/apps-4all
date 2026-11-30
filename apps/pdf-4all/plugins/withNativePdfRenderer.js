@@ -80,7 +80,7 @@ class PdfRendererModule(reactContext: ReactApplicationContext) :
                 pfd = if (fileUri.startsWith("content://")) {
                     ctx.contentResolver.openFileDescriptor(Uri.parse(fileUri), "r")
                 } else {
-                    val cleanPath = fileUri.removePrefix("file://")
+                    val cleanPath = Uri.parse(fileUri).path ?: Uri.decode(fileUri.removePrefix("file://"))
                     ParcelFileDescriptor.open(File(cleanPath), ParcelFileDescriptor.MODE_READ_ONLY)
                 }
 
@@ -100,8 +100,8 @@ class PdfRendererModule(reactContext: ReactApplicationContext) :
                 for (i in 0 until limit) {
                     val page = renderer.openPage(i)
                     try {
-                        val scale = 2.0f
-                        val width = maxOf(1, minOf(1800, (page.width * scale).toInt()))
+                        val scale = 1.75f
+                        val width = maxOf(1, minOf(1240, (page.width * scale).toInt()))
                         val height = maxOf(1, (page.height * (width.toFloat() / page.width)).toInt())
                         val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
                         val canvas = Canvas(bitmap)
@@ -110,7 +110,7 @@ class PdfRendererModule(reactContext: ReactApplicationContext) :
 
                         val outFile = File(outDir, "page_\$i.jpg")
                         FileOutputStream(outFile).use { fos ->
-                            bitmap.compress(Bitmap.CompressFormat.JPEG, 88, fos)
+                            bitmap.compress(Bitmap.CompressFormat.JPEG, 85, fos)
                         }
                         bitmap.recycle()
                         pagesArray.pushString("file://" + outFile.absolutePath)

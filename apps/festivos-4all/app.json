@@ -2,7 +2,7 @@
   "expo": {
     "name": "Festivos 4All",
     "slug": "festivos-4all",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -23,13 +23,14 @@
         "backgroundColor": "#09090b",
         "foregroundImage": "./assets/android-icon-foreground.png"
       },
-      "versionCode": 3,
+      "versionCode": 4,
       "blockedPermissions": [
         "android.permission.INTERNET"
       ]
     },
     "plugins": [
       "expo-calendar",
+      "./plugins/withFestivosWidget.js",
       [
         "../../packages/ui-components/plugins/withLocalizedAppName.js",
         {

@@ -43,6 +43,8 @@ class AudioPlaybackService : MediaBrowserServiceCompat() {
         const val ACTION_PAUSE = "com.apps4all.audioengine.ACTION_PAUSE"
         const val ACTION_NEXT = "com.apps4all.audioengine.ACTION_NEXT"
         const val ACTION_PREV = "com.apps4all.audioengine.ACTION_PREV"
+        const val ACTION_SHUFFLE = "com.apps4all.audioengine.ACTION_SHUFFLE"
+        const val ACTION_REPEAT = "com.apps4all.audioengine.ACTION_REPEAT"
         const val ACTION_STOP = "com.apps4all.audioengine.ACTION_STOP"
 
         private const val ROOT_ID = "ROOT_4ALL"
@@ -93,6 +95,7 @@ class AudioPlaybackService : MediaBrowserServiceCompat() {
     private var audioManager: AudioManager? = null
     private var focusRequest: AudioFocusRequest? = null
     private var hasAudioFocus: Boolean = false
+    private var pausedByTransientFocusLoss: Boolean = false
     private var lastPositionMs: Long = 0L
     private var serviceIsPlaying: Boolean = false
     private var trackEndDispatched: Boolean = false
@@ -321,25 +324,51 @@ class AudioPlaybackService : MediaBrowserServiceCompat() {
 
             focusRequest = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
                 .setAudioAttributes(playbackAttributes)
-                .setAcceptsDelayedFocusGain(true)
+                .setAcceptsDelayedFocusGain(false)
                 .setOnAudioFocusChangeListener { focusChange ->
                     when (focusChange) {
-                        AudioManager.AUDIOFOCUS_LOSS,
-                        AudioManager.AUDIOFOCUS_LOSS_TRANSIENT -> {
+                        AudioManager.AUDIOFOCUS_LOSS -> {
                             hasAudioFocus = false
-                            AudioEngineModule.instance?.pause()
-                            AudioEngineModule.instance?.emitMediaButtonAction("PAUSE", null)
-                            updatePlaybackState(PlaybackStateCompat.STATE_PAUSED, lastPositionMs)
+                            pausedByTransientFocusLoss = false
+                            abandonAudioFocus()
+                            if (serviceIsPlaying) {
+                                AudioEngineModule.instance?.pause()
+                                AudioEngineModule.instance?.emitMediaButtonAction("PAUSE", null)
+                                updatePlaybackState(PlaybackStateCompat.STATE_PAUSED, lastPositionMs)
+                            }
+                        }
+                        AudioManager.AUDIOFOCUS_LOSS_TRANSIENT -> {
+                            val wasPlaying = serviceIsPlaying
+                            hasAudioFocus = false
+                            pausedByTransientFocusLoss = wasPlaying
+                            if (wasPlaying) {
+                                AudioEngineModule.instance?.pause()
+                                AudioEngineModule.instance?.emitMediaButtonAction("PAUSE", null)
+                                updatePlaybackState(PlaybackStateCompat.STATE_PAUSED, lastPositionMs)
+                            }
                         }
                         AudioManager.AUDIOFOCUS_GAIN -> {
                             hasAudioFocus = true
-                            AudioEngineModule.instance?.play()
-                            AudioEngineModule.instance?.emitMediaButtonAction("PLAY", null)
-                            updatePlaybackState(PlaybackStateCompat.STATE_PLAYING, lastPositionMs)
+                            if (pausedByTransientFocusLoss) {
+                                pausedByTransientFocusLoss = false
+                                AudioEngineModule.instance?.play()
+                                AudioEngineModule.instance?.emitMediaButtonAction("PLAY", null)
+                                updatePlaybackState(PlaybackStateCompat.STATE_PLAYING, lastPositionMs)
+                            }
                         }
                     }
                 }.build()
         }
+    }
+
+    fun abandonAudioFocus() {
+        if (audioManager == null) return
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && focusRequest != null) {
+                audioManager?.abandonAudioFocusRequest(focusRequest!!)
+            }
+        } catch (_: Throwable) {}
+        hasAudioFocus = false
     }
 
     fun requestAudioFocus(): Boolean {
@@ -369,12 +398,16 @@ class AudioPlaybackService : MediaBrowserServiceCompat() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         when (intent?.action) {
             ACTION_PLAY -> {
+                pausedByTransientFocusLoss = false
+                requestAudioFocus()
                 AudioEngineModule.instance?.play()
                 AudioEngineModule.instance?.emitMediaButtonAction("PLAY", null)
                 updatePlaybackState(PlaybackStateCompat.STATE_PLAYING, lastPositionMs)
                 return START_STICKY
             }
             ACTION_PAUSE -> {
+                pausedByTransientFocusLoss = false
+                abandonAudioFocus()
                 AudioEngineModule.instance?.pause()
                 AudioEngineModule.instance?.emitMediaButtonAction("PAUSE", null)
                 updatePlaybackState(PlaybackStateCompat.STATE_PAUSED, lastPositionMs)
@@ -386,6 +419,16 @@ class AudioPlaybackService : MediaBrowserServiceCompat() {
             }
             ACTION_PREV -> {
                 AudioEngineModule.instance?.emitMediaButtonAction("PREVIOUS", null)
+                return START_STICKY
+            }
+            ACTION_SHUFFLE -> {
+                ReproductorWidgetProvider.cycleShuffleState(this)
+                AudioEngineModule.instance?.emitMediaButtonAction("SHUFFLE", null)
+                return START_STICKY
+            }
+            ACTION_REPEAT -> {
+                ReproductorWidgetProvider.cycleRepeatState(this)
+                AudioEngineModule.instance?.emitMediaButtonAction("REPEAT", null)
                 return START_STICKY
             }
             ACTION_STOP -> {

@@ -2,6 +2,7 @@
 // [slug].astro — Ficha técnica y manual detallado de cada app del ecosistema 4All
 import Layout from '../../../layouts/Layout.astro';
 import { APPS_DATA, getLocalizedAppName, type AppData } from '../../../data/appsData';
+import { getWidgetsForApp } from '../../../data/widgetsData';
 import {
   DETAIL_PAGE_UI,
   EXTRA_APP_COPY,
@@ -86,9 +87,10 @@ const extraCopy =
     ? EXTRA_APP_COPY[app.slug]?.[priorityLang]
     : undefined;
 const versionEntry = (versionsData as any)?.apps?.[app.slug];
-const appVersion = versionEntry?.version ?? '1.0.1';
+const appVersion = versionEntry?.version ?? '1.0.3';
 const appSha256: string = versionEntry?.sha256 ?? '';
 const obtainiumUrl = getObtainiumAppUrl(app.slug);
+const appWidgets = getWidgetsForApp(app.slug);
 
 const categoryConfig = {
   productivity: {
@@ -409,6 +411,49 @@ const appJsonLd = [
             </figcaption>
           </figure>
         </div>
+
+        {appWidgets.length > 0 && (
+          <div class="mt-10 max-w-3xl mx-auto">
+            <div class="flex items-center justify-center gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-zinc-200/80 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200">
+                {isSpanish
+                  ? `${appWidgets.length === 1 ? 'Widget Nativo Android incluido' : `${appWidgets.length} Widgets Nativos Android incluidos`} (Kotlin · 0% batería)`
+                  : `${appWidgets.length === 1 ? 'Native Android Widget included' : `${appWidgets.length} Native Android Widgets included`} (Kotlin · 0% battery)`}
+              </span>
+            </div>
+            <div class:list={[
+              'grid gap-4',
+              appWidgets.length === 1 ? 'grid-cols-1 max-w-md mx-auto' : 'grid-cols-1 sm:grid-cols-2',
+            ]}>
+              {appWidgets.map((w) => (
+                <figure class="rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-4 shadow-md flex flex-col justify-between">
+                  <div class="rounded-2xl bg-zinc-900/5 dark:bg-black/40 p-3 flex items-center justify-center min-h-[112px]">
+                    <img
+                      src={w.image}
+                      alt={`${isSpanish ? w.name.es : w.name.en} (${w.size})`}
+                      loading="lazy"
+                      decoding="async"
+                      class="max-h-48 w-auto max-w-full object-contain rounded-xl shadow-lg"
+                    />
+                  </div>
+                  <figcaption class="mt-3 text-center">
+                    <div class="inline-flex items-center gap-2 mb-1">
+                      <span class="text-xs font-bold text-zinc-900 dark:text-white">
+                        {isSpanish ? w.name.es : w.name.en}
+                      </span>
+                      <span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-zinc-200/80 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">
+                        {w.size}
+                      </span>
+                    </div>
+                    <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+                      {isSpanish ? w.desc.es : w.desc.en}
+                    </p>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        )}
       </section>
 
       <!-- ═══════════════════════════════════════════ -->

@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import AppCard from '../../components/AppCard.astro';
 import { APPS_DATA, getLocalizedAppName } from '../../data/appsData';
+import { APP_WIDGETS } from '../../data/widgetsData';
 import { EXTRA_APP_COPY, isPriorityLocale } from '../../data/appTranslations8';
 
 export function getStaticPaths() {
@@ -1230,6 +1231,74 @@ const homeJsonLd = [
             />
           ))}
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--  SECTION 3.5: 12 NATIVE ANDROID WIDGETS     -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="widgets" class="py-20 bg-zinc-50 dark:bg-zinc-900/40 border-t border-zinc-200/60 dark:border-zinc-800/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12 reveal">
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-500/10 text-primary dark:text-primary-dark mb-3">
+          {isEs ? "12 Widgets Nativos · Kotlin · 0% Batería" : "12 Native Widgets · Kotlin · 0% Battery"}
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-zinc-900 dark:text-white mb-3">
+          {isEs ? "Tus herramientas directo en la pantalla de inicio" : "Your tools right on your home screen"}
+        </h2>
+        <p class="text-sm sm:text-base text-zinc-500 dark:text-zinc-400 max-w-2xl mx-auto">
+          {isEs
+            ? "8 apps del ecosistema incluyen 12 widgets nativos con modo claro/oscuro automático, 0 KB de librerías externas y acciones interactivas sin abrir la app."
+            : "8 ecosystem apps ship with 12 native widgets featuring automatic dark/light theming, 0 KB external libraries, and interactive controls right on your home screen."}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {APP_WIDGETS.map((w) => {
+          const appInfo = APPS_DATA.find((a) => a.slug === w.slug);
+          return (
+            <a
+              href={`/${lang}/apps/${w.slug}/`}
+              class="group p-4 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 hover:border-primary/40 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-3"
+            >
+              <div>
+                <div class="flex items-center gap-2.5 mb-3">
+                  {appInfo && (
+                    <img
+                      src={appInfo.iconUrl}
+                      alt={appInfo.name}
+                      width="32"
+                      height="32"
+                      loading="lazy"
+                      class="w-8 h-8 rounded-lg shrink-0"
+                    />
+                  )}
+                  <div class="min-w-0 flex-1 flex items-center justify-between gap-2">
+                    <span class="text-sm font-bold text-zinc-900 dark:text-white truncate group-hover:text-primary dark:group-hover:text-primary-dark transition-colors">
+                      {isEs ? w.name.es : w.name.en}
+                    </span>
+                    <span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-zinc-200/80 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 shrink-0">
+                      {w.size}
+                    </span>
+                  </div>
+                </div>
+                <div class="rounded-2xl bg-zinc-900/5 dark:bg-black/40 p-3 mb-2.5 flex items-center justify-center min-h-[104px]">
+                  <img
+                    src={w.image}
+                    alt={`${isEs ? w.name.es : w.name.en} (${w.size})`}
+                    loading="lazy"
+                    decoding="async"
+                    class="max-h-36 w-auto max-w-full object-contain rounded-xl shadow-md group-hover:scale-[1.02] transition-transform"
+                  />
+                </div>
+                <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                  {isEs ? w.desc.es : w.desc.en}
+                </p>
+              </div>
+            </a>
+          );
+        })}
       </div>
     </div>
   </section>

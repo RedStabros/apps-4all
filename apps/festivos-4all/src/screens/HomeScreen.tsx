@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   View,
   Text,
@@ -11,6 +11,7 @@ import {
   ActivityIndicator,
   KeyboardAvoidingView,
   Platform,
+  NativeModules,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useColorScheme } from "nativewind";
@@ -62,6 +63,8 @@ import {
   Sun,
   Search,
   CalendarDays,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react-native";
 
 const countryCodeToFlag = (code: string): string => {
@@ -294,6 +297,70 @@ export default function HomeScreen({
     };
   }, [allHolidays]);
 
+  // Sync Next Holiday + 5-year multi-country calendar data to Android Widgets (100% Offline)
+  useEffect(() => {
+    if (Platform.OS !== "android" || !nextHolidayInfo) return;
+    try {
+      const bridge = NativeModules.FestivosWidgetBridge;
+      if (!bridge?.updateWidget) return;
+      const h = nextHolidayInfo.holiday;
+      const days = nextHolidayInfo.daysLeft;
+      const badge =
+        days === 0
+          ? t("today", "Hoy")
+          : days === 1
+            ? t("tomorrow", "Mañana")
+            : String(
+                t("festivos_days_left", {
+                  days,
+                  count: days,
+                  defaultValue: `Faltan ${days} días`,
+                }),
+              ).replace("{{days}}", String(days));
+      const dateStr = h.date.split(" ")[0];
+      const flag = countryCodeToFlag(h.countryCode);
+      const rawLabel = (h.countryLabel || h.countryCode).trim();
+      const countryLabel = rawLabel.includes(flag) ? rawLabel : `${flag} ${rawLabel}`;
+
+      // Precompute 5 years of holidays (year-1 .. year+3) with country index for color coding
+      const baseYear = new Date().getFullYear();
+      const years = [baseYear - 1, baseYear, baseYear + 1, baseYear + 2, baseYear + 3];
+      const entries: string[] = [];
+      selectedCountries.forEach((code, idx) => {
+        try {
+          const hd = new Holidays(code);
+          for (const yr of years) {
+            const list = hd.getHolidays(yr) || [];
+            for (const item of list) {
+              const iso = item.date.split(" ")[0];
+              if (iso.length >= 10) {
+                const cleanName = (item.name || "").replace(/[|\n\r]/g, " ").slice(0, 48);
+                entries.push(`${iso}|${idx}|${code}|${cleanName}`);
+              }
+            }
+          }
+        } catch {
+          // Ignore unsupported country
+        }
+      });
+
+      const legend = selectedCountries
+        .map((code, idx) => `${idx}|${code}|${countryCodeToFlag(code)} ${code}`)
+        .join(",");
+
+      bridge.updateWidget(
+        t("festivos_next", "PRÓXIMO FESTIVO"),
+        h.name,
+        dateStr,
+        countryLabel,
+        badge,
+        `${legend}\n${entries.join("\n")}`,
+      );
+    } catch {
+      // Ignore if widget bridge unavailable
+    }
+  }, [nextHolidayInfo, selectedCountries, t]);
+
   // Business days calculation (100% offline, excluding weekends + active country holidays)
   const businessDaysResult = useMemo(() => {
     const startMatch = /^\d{4}-\d{2}-\d{2}$/.test(bizStartDate.trim());
@@ -422,7 +489,7 @@ export default function HomeScreen({
         const [year, month, day] = rawDate.split("-").map(Number);
         const startDate = new Date(year, month - 1, day, 0, 0, 0);
         const endDate = new Date(year, month - 1, day, 23, 59, 59);
-        const eventTitle = `🎉 ${h.name} (${h.countryCode})`;
+        const eventTitle = `${h.name} (${h.countryCode})`;
 
         const existingEvents = await ExpoCalendar.getEventsAsync(
           [targetCalendar.id],
@@ -596,34 +663,54 @@ export default function HomeScreen({
             showsHorizontalScrollIndicator={false}
             contentContainerStyle={{ paddingHorizontal: 20, gap: 10, paddingBottom: 6 }}
           >
-            {PRESET_COUNTRIES.map((country) => {
-              const isSelected = selectedCountries.includes(country.code);
+            {selectedCountries.map((code, idx) => {
+              const preset = PRESET_COUNTRIES.find((p) => p.code === code);
+              const found = allCountries.find((c) => c.code === code);
+              const name = preset?.name || found?.name || code;
+              const flag = preset?.flag || countryCodeToFlag(code);
+              const dotColor =
+                COUNTRY_COLORS[code] ||
+                ["#f43f5e", "#a855f7", "#14b8a6", "#f97316", "#84cc16"][idx % 5];
               return (
                 <TouchableOpacity
-                  key={country.code}
-                  onPress={() => toggleCountry(country.code)}
+                  key={code}
+                  onPress={() => toggleCountry(code)}
                   accessible={true}
                   accessibilityRole="button"
-                  accessibilityLabel={country.name}
-                  className={`flex-row items-center px-3.5 py-2.5 rounded-2xl border ${
-                    isSelected
-                      ? "bg-amber-700 dark:bg-amber-400 border-amber-700 dark:border-amber-400"
-                      : "bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800"
-                  }`}
+                  accessibilityLabel={name}
+                  className="flex-row items-center px-3.5 py-2.5 rounded-2xl border bg-amber-700 dark:bg-amber-400 border-amber-700 dark:border-amber-400"
                 >
-                  <Text className="text-base mr-1.5">{country.flag}</Text>
-                  <Text
-                    className={`font-bold text-xs ${
-                      isSelected
-                        ? "text-white dark:text-zinc-950"
-                        : "text-zinc-700 dark:text-zinc-300"
-                    }`}
-                  >
-                    {country.name}
+                  <View
+                    className="w-2.5 h-2.5 rounded-full mr-2 border border-white/40"
+                    style={{ backgroundColor: dotColor }}
+                  />
+                  <Text className="text-base mr-1.5">{flag}</Text>
+                  <Text className="font-bold text-xs text-white dark:text-zinc-950">
+                    {name}
                   </Text>
+                  {selectedCountries.length > 1 && (
+                    <X
+                      size={13}
+                      color={isDark ? "#09090b" : "#ffffff"}
+                      style={{ marginLeft: 6 }}
+                    />
+                  )}
                 </TouchableOpacity>
               );
             })}
+
+            <TouchableOpacity
+              onPress={() => navigation.navigate("Settings")}
+              accessible={true}
+              accessibilityRole="button"
+              accessibilityLabel={t("festivos_more_countries", "Más países")}
+              className="flex-row items-center px-3.5 py-2.5 rounded-2xl border bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800"
+            >
+              <Search size={14} color={accentHex} style={{ marginRight: 6 }} />
+              <Text className="font-bold text-xs text-zinc-700 dark:text-zinc-300">
+                {t("festivos_more_countries", "Más países")}
+              </Text>
+            </TouchableOpacity>
           </ScrollView>
         </View>
 
@@ -676,6 +763,13 @@ export default function HomeScreen({
           onDayPress={onDayPress}
           markingType={"multi-dot"}
           markedDates={markedDates}
+          renderArrow={(direction: "left" | "right") =>
+            direction === "left" ? (
+              <ChevronLeft color={accentHex} size={20} />
+            ) : (
+              <ChevronRight color={accentHex} size={20} />
+            )
+          }
           theme={{
             backgroundColor: "transparent",
             calendarBackground: "transparent",

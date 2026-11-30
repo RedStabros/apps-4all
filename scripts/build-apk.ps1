@@ -101,8 +101,20 @@ try {
         if ($LASTEXITCODE -ne 0) { throw "expo prebuild fallo para $AppSlug" }
     }
 
-    # 2. Ensure signingConfigs.release exists and buildTypes.release uses it in android/app/build.gradle
+    # 2. Ensure signingConfigs.release exists and sync versionCode/versionName from app.json
     $buildGradlePath = Join-Path $appDir "android\app\build.gradle"
+    $appJsonPath = Join-Path $appDir "app.json"
+    if ((Test-Path $buildGradlePath) -and (Test-Path $appJsonPath)) {
+        $appCfg = Get-Content -Raw -Encoding UTF8 $appJsonPath | ConvertFrom-Json
+        $targetVerName = $appCfg.expo.version
+        $targetVerCode = $appCfg.expo.android.versionCode
+        if ($targetVerName -and $targetVerCode) {
+            $gTxt = [System.IO.File]::ReadAllText($buildGradlePath, [System.Text.UTF8Encoding]::new($false))
+            $gTxt = [regex]::Replace($gTxt, 'versionCode\s+\d+', "versionCode $targetVerCode")
+            $gTxt = [regex]::Replace($gTxt, 'versionName\s+"[^"]+"', "versionName `"$targetVerName`"")
+            [System.IO.File]::WriteAllText($buildGradlePath, $gTxt, [System.Text.UTF8Encoding]::new($false))
+        }
+    }
     $gradleContent = Get-Content $buildGradlePath -Raw
     if ($gradleContent -notmatch "RELEASE_KEYSTORE_PATH") {
         Write-Host "-> Inyectando configuracion de firma release en build.gradle..." -ForegroundColor Yellow

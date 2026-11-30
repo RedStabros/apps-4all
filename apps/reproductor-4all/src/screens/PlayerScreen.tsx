@@ -27,6 +27,7 @@ import {
 import { AudioEngine } from "../../modules/audio-engine";
 import { WaveformVisualizer } from "../components/WaveformVisualizer";
 import { FileExplorerModal } from "../components/FileExplorerModal";
+import { LyricsModal } from "../components/LyricsModal";
 import { BluetoothProfilesModal } from "../components/BluetoothProfilesModal";
 import {
   Play,
@@ -47,7 +48,8 @@ import {
   Shuffle,
   Repeat,
   Repeat1,
-  Moon,
+  Timer,
+  AlignLeft,
   BarChart3,
   EyeOff,
   RotateCcw,
@@ -108,6 +110,7 @@ export default function PlayerScreen() {
   const [explorerModalVisible, setExplorerModalVisible] = useState(false);
   const [btModalVisible, setBtModalVisible] = useState(false);
   const [sleepModalVisible, setSleepModalVisible] = useState(false);
+  const [lyricsModalVisible, setLyricsModalVisible] = useState(false);
   const [displayMode, setDisplayMode] = useState<
     "waveform" | "spectrum" | "vinyl" | "off"
   >("spectrum");
@@ -115,29 +118,6 @@ export default function PlayerScreen() {
   const [sleepRemainingMin, setSleepRemainingMin] = useState<number | null>(
     null,
   );
-
-  const rotateAnim = useRef(new Animated.Value(0)).current;
-
-  // Vinyl rotation animation
-  useEffect(() => {
-    let animation: Animated.CompositeAnimation | null = null;
-    if (isPlaying) {
-      animation = Animated.loop(
-        Animated.timing(rotateAnim, {
-          toValue: 1,
-          duration: 8000,
-          easing: Easing.linear,
-          useNativeDriver: true,
-        }),
-      );
-      animation.start();
-    } else {
-      rotateAnim.stopAnimation();
-    }
-    return () => {
-      animation?.stop();
-    };
-  }, [isPlaying, rotateAnim]);
 
   // Sleep Timer watcher
   useEffect(() => {
@@ -186,6 +166,8 @@ export default function PlayerScreen() {
       else if (event.action === "PREVIOUS") previousTrack();
       else if (event.action === "PLAY") play();
       else if (event.action === "PAUSE") pause();
+      else if (event.action === "SHUFFLE") cycleShuffleMode();
+      else if (event.action === "REPEAT") cycleRepeatMode();
       else if (event.action === "PLAY_ID" && event.mediaId) {
         playByMediaId(event.mediaId);
       }
@@ -234,15 +216,12 @@ export default function PlayerScreen() {
     previousTrack,
     play,
     pause,
+    cycleShuffleMode,
+    cycleRepeatMode,
     playByMediaId,
     updatePosition,
     handleBluetoothDeviceConnected,
   ]);
-
-  const spin = rotateAnim.interpolate({
-    inputRange: [0, 1],
-    outputRange: ["0deg", "360deg"],
-  });
 
   const currentTrack = playlist[currentTrackIndex] || {
     title: t("reproductor_empty", "Sin pistas de audio en cola"),
@@ -289,6 +268,17 @@ export default function PlayerScreen() {
         </View>
 
         <View className="flex-row items-center gap-1">
+          {/* Lyrics (.lrc) Button */}
+          <TouchableOpacity
+            onPress={() => setLyricsModalVisible(true)}
+            accessible={true}
+            accessibilityRole="button"
+            accessibilityLabel={t("reproductor_lyrics", "Letras")}
+            className="p-2 bg-zinc-100 dark:bg-zinc-800/90 border border-zinc-200 dark:border-zinc-700/60 rounded-xl"
+          >
+            <AlignLeft color={mutedHex} size={16} />
+          </TouchableOpacity>
+
           {/* Sleep Timer Button */}
           <TouchableOpacity
             onPress={() => setSleepModalVisible(true)}
@@ -301,7 +291,7 @@ export default function PlayerScreen() {
                 : "bg-zinc-100 dark:bg-zinc-800/90 border-zinc-200 dark:border-zinc-700/60"
             }`}
           >
-            <Moon
+            <Timer
               color={sleepRemainingMin !== null ? accentHex : mutedHex}
               size={16}
             />
@@ -463,7 +453,9 @@ export default function PlayerScreen() {
 
       {/* Main Display */}
       <View className="flex-1 items-center justify-center px-5">
-        {displayMode === "waveform" || displayMode === "spectrum" ? (
+        {displayMode === "waveform" ||
+        displayMode === "spectrum" ||
+        displayMode === "vinyl" ? (
           <WaveformVisualizer
             mode={displayMode}
             isPlaying={isPlaying}
@@ -471,26 +463,6 @@ export default function PlayerScreen() {
             durationMs={durationMs}
             onSeek={seekTo}
           />
-        ) : displayMode === "vinyl" ? (
-          <View className="w-56 h-56 rounded-full bg-zinc-900 border-4 border-zinc-800 items-center justify-center shadow-2xl relative">
-            <View className="w-44 h-44 rounded-full border border-zinc-800/80 items-center justify-center">
-              <View className="w-32 h-32 rounded-full border border-zinc-800/60 items-center justify-center">
-                <Animated.View
-                  style={{ transform: [{ rotate: spin }] }}
-                  className="w-20 h-20 rounded-full bg-teal-500 items-center justify-center border-2 border-teal-300/40"
-                >
-                  <Disc color="#09090b" size={32} />
-                </Animated.View>
-              </View>
-            </View>
-
-            <View className="absolute bottom-2 px-3 py-1 bg-zinc-950/90 border border-teal-500/40 rounded-full">
-              <Text className="text-[10px] font-black tracking-widest text-teal-400 uppercase">
-                {currentTrack.format} •{" "}
-                {t("reproductor_bit_perfect", "OBOE DSP")}
-              </Text>
-            </View>
-          </View>
         ) : (
           <View className="w-24 h-24 rounded-3xl bg-zinc-200/70 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800 items-center justify-center">
             <Music color={accentHex} size={38} />
@@ -686,7 +658,7 @@ export default function PlayerScreen() {
           <View className="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 w-full max-w-sm">
             <View className="flex-row justify-between items-center mb-4">
               <View className="flex-row items-center">
-                <Moon color="#2DD4BF" size={20} />
+                <Timer color="#2DD4BF" size={20} />
                 <Text className="text-lg font-black text-white ml-2">
                   {t("reproductor_sleep_timer", "Temporizador de Apagado")}
                 </Text>
@@ -715,7 +687,7 @@ export default function PlayerScreen() {
                       : `${mins} min`}
                   </Text>
                   {mins === null && sleepTimerEndAt === null && (
-                    <Text className="text-teal-400 text-xs font-bold">●</Text>
+                    <View className="w-2.5 h-2.5 rounded-full bg-teal-400" />
                   )}
                 </TouchableOpacity>
               ))}
@@ -1105,6 +1077,16 @@ export default function PlayerScreen() {
       <BluetoothProfilesModal
         visible={btModalVisible}
         onClose={() => setBtModalVisible(false)}
+      />
+
+      <LyricsModal
+        visible={lyricsModalVisible}
+        onClose={() => setLyricsModalVisible(false)}
+        trackKey={(currentTrack as any).id || currentTrack.title}
+        trackTitle={currentTrack.title}
+        trackUri={(currentTrack as any).uri}
+        positionMs={positionMs}
+        onSeek={seekTo}
       />
 
       <SettingsModal4All

@@ -7,7 +7,7 @@ import {
   TextInput,
   useColorScheme,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
 import { useNotesStore, Note } from "../store/useNotesStore";
 import { isEncryptedPayload } from "../utils/privateVault";
@@ -23,6 +23,7 @@ import {
 } from "lucide-react-native";
 
 export default function NotesListScreen({ route, navigation }: any) {
+  const insets = useSafeAreaInsets();
   const { folderId, folderName } = route.params;
   const { t } = useTranslation();
   const { notes, folders } = useNotesStore();
@@ -86,9 +87,9 @@ export default function NotesListScreen({ route, navigation }: any) {
         </View>
         <View className="flex-row items-center">
           {note.type === "list" ? (
-            <CheckSquare color="#a1a1aa" size={14} className="mr-2" />
+            <CheckSquare color="#a1a1aa" size={14} style={{ marginRight: 8 }} />
           ) : (
-            <FileText color="#a1a1aa" size={14} className="mr-2" />
+            <FileText color="#a1a1aa" size={14} style={{ marginRight: 8 }} />
           )}
           <Text className="text-zinc-500 text-sm flex-1" numberOfLines={2}>
             {encrypted
@@ -152,7 +153,10 @@ export default function NotesListScreen({ route, navigation }: any) {
       />
 
       {/* Floating Action Buttons */}
-      <View className="absolute bottom-10 right-6 flex-row">
+      <View
+        style={{ bottom: Math.max(insets.bottom + 20, 36) }}
+        className="absolute right-6 flex-row"
+      >
         <TouchableOpacity
           onPress={() =>
             navigation.navigate("Editor", { folderId, type: "list" })

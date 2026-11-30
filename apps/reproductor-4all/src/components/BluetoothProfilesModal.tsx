@@ -143,7 +143,7 @@ export const BluetoothProfilesModal: React.FC<BluetoothProfilesModalProps> = ({
 
             {mappedDevices.length === 0 && (
               <View className="py-6 items-center justify-center">
-                <Radio color="#52525B" size={32} className="mb-2" />
+                <Radio color="#52525B" size={32} style={{ marginBottom: 8 }} />
                 <Text className="text-zinc-400 text-xs text-center px-4">
                   {t(
                     "reproductor_no_bt_profiles",
@@ -162,7 +162,7 @@ export const BluetoothProfilesModal: React.FC<BluetoothProfilesModalProps> = ({
                 >
                   <View className="flex-row justify-between items-center mb-2">
                     <View className="flex-row items-center flex-1 mr-2">
-                      <Bluetooth color="#2DD4BF" size={14} className="mr-2" />
+                      <Bluetooth color="#2DD4BF" size={14} style={{ marginRight: 8 }} />
                       <Text
                         className="text-white font-bold text-xs"
                         numberOfLines={1}
@@ -289,7 +289,7 @@ export const BluetoothProfilesModal: React.FC<BluetoothProfilesModalProps> = ({
                 }}
                 className="flex-row items-center justify-center p-3 bg-zinc-950 border border-dashed border-zinc-700 rounded-2xl mt-2 active:scale-95"
               >
-                <Plus color="#2DD4BF" size={16} className="mr-2" />
+                <Plus color="#2DD4BF" size={16} style={{ marginRight: 8 }} />
                 <Text className="text-teal-400 text-xs font-bold">
                   {activeBluetoothDevice && !bluetoothProfiles[activeBluetoothDevice]
                     ? `${t("reproductor_link_current", "Vincular")} "${activeBluetoothDevice}"`

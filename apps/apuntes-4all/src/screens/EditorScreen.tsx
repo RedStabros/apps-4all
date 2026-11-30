@@ -220,12 +220,12 @@ export default function EditorScreen({ route, navigation }: any) {
   };
 
   const handleShare = async () => {
-    let msg = title ? `📝 ${title}\n\n` : "";
+    let msg = title ? `${title}\n\n` : "";
     if (initialType === "text") {
       msg += textContent;
     } else {
       msg += listContent
-        .map((i) => `${i.checked ? "[✅]" : "[ ]"} ${i.text}`)
+        .map((i) => `${i.checked ? "[x]" : "[ ]"} ${i.text}`)
         .join("\n");
     }
 

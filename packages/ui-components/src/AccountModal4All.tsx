@@ -8,6 +8,7 @@ import {
   ActivityIndicator,
   Alert,
 } from "react-native";
+import { X, ShieldCheck } from "lucide-react-native";
 import {
   signInUser,
   signUpUser,
@@ -107,7 +108,7 @@ export function AccountModal4All({
   };
 
   return (
-    <Modal visible={visible} transparent={true} animationType="fade">
+    <Modal visible={visible} transparent={true} animationType="fade" onRequestClose={onClose}>
       <View className="flex-1 bg-black/75 items-center justify-center p-6">
         <View className="bg-white dark:bg-zinc-900 w-full max-w-md p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-2xl">
           {/* Header */}
@@ -124,17 +125,18 @@ export function AccountModal4All({
               onPress={onClose}
               className="w-8 h-8 rounded-full bg-zinc-100 dark:bg-zinc-800 items-center justify-center"
             >
-              <Text className="text-zinc-600 dark:text-zinc-300 font-bold text-base">
-                ✕
-              </Text>
+              <X size={16} color="#71717a" />
             </TouchableOpacity>
           </View>
 
           {/* Transparent Privacy Pledge Banner */}
           <View className="bg-blue-50 dark:bg-blue-950/40 p-3.5 rounded-2xl mb-4 border border-blue-500/20">
-            <Text className="text-blue-900 dark:text-blue-200 text-xs font-bold mb-1">
-              🛡️ Privacidad Garantizada
-            </Text>
+            <View className="flex-row items-center mb-1">
+              <ShieldCheck size={14} color="#2563EB" style={{ marginRight: 6 }} />
+              <Text className="text-blue-900 dark:text-blue-200 text-xs font-bold">
+                Privacidad Garantizada
+              </Text>
+            </View>
             <Text className="text-blue-800 dark:text-blue-300 text-[11px] leading-4">
               Por defecto, todas tus notas, archivos y configuraciones se quedan
               únicamente en este teléfono. Crear o usar una cuenta solo es

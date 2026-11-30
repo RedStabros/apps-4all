@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import {
   View,
   Text,
@@ -11,6 +11,7 @@ import {
   Platform,
   NativeModules,
   AppState,
+  PanResponder,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -69,6 +70,54 @@ export default function MainScreen() {
     null,
   );
   const [fontSize, setFontSize] = useState(15);
+  const fontSizeRef = useRef(15);
+  const pinchDistRef = useRef<number | null>(null);
+  const pinchFontRef = useRef(15);
+
+  const updateFontSize = (next: number) => {
+    const clamped = Math.max(10, Math.min(28, Math.round(next)));
+    fontSizeRef.current = clamped;
+    setFontSize(clamped);
+  };
+
+  const docPinchResponder = useRef(
+    PanResponder.create({
+      onStartShouldSetPanResponder: (evt) => evt.nativeEvent.touches.length >= 2,
+      onMoveShouldSetPanResponder: (evt) => evt.nativeEvent.touches.length >= 2,
+      onPanResponderGrant: (evt) => {
+        const touches = evt.nativeEvent.touches;
+        if (touches.length >= 2) {
+          pinchDistRef.current = Math.hypot(
+            touches[0].pageX - touches[1].pageX,
+            touches[0].pageY - touches[1].pageY,
+          );
+          pinchFontRef.current = fontSizeRef.current;
+        }
+      },
+      onPanResponderMove: (evt) => {
+        const touches = evt.nativeEvent.touches;
+        if (touches.length >= 2) {
+          const dist = Math.hypot(
+            touches[0].pageX - touches[1].pageX,
+            touches[0].pageY - touches[1].pageY,
+          );
+          if (pinchDistRef.current == null || pinchDistRef.current < 10) {
+            pinchDistRef.current = dist;
+            pinchFontRef.current = fontSizeRef.current;
+            return;
+          }
+          const ratio = dist / pinchDistRef.current;
+          updateFontSize(pinchFontRef.current * ratio);
+        }
+      },
+      onPanResponderRelease: () => {
+        pinchDistRef.current = null;
+      },
+      onPanResponderTerminate: () => {
+        pinchDistRef.current = null;
+      },
+    }),
+  ).current;
   const [recents, setRecents] = useState<RecentDoc[]>([]);
 
   // Search inside document
@@ -404,26 +453,28 @@ export default function MainScreen() {
     const query = searchKeyword.trim().toLowerCase();
 
     return (
-      <ScrollView className="flex-1 p-5">
-        {paragraphs.map((p, idx) => {
-          if (!p.trim()) return <View key={idx} className="h-2" />;
-          const matches = query && p.toLowerCase().includes(query);
+      <View className="flex-1" {...docPinchResponder.panHandlers}>
+        <ScrollView className="flex-1 p-5">
+          {paragraphs.map((p, idx) => {
+            if (!p.trim()) return <View key={idx} className="h-2" />;
+            const matches = query && p.toLowerCase().includes(query);
 
-          return (
-            <Text
-              key={idx}
-              style={{ fontSize, lineHeight: Math.round(fontSize * 1.6) }}
-              className={`mb-2.5 ${
-                matches
-                  ? "bg-amber-200 dark:bg-amber-900/60 text-zinc-900 dark:text-white font-bold px-1.5 py-0.5 rounded"
-                  : "text-zinc-800 dark:text-zinc-200"
-              }`}
-            >
-              {p}
-            </Text>
-          );
-        })}
-      </ScrollView>
+            return (
+              <Text
+                key={idx}
+                style={{ fontSize, lineHeight: Math.round(fontSize * 1.6) }}
+                className={`mb-2.5 ${
+                  matches
+                    ? "bg-amber-200 dark:bg-amber-900/60 text-zinc-900 dark:text-white font-bold px-1.5 py-0.5 rounded"
+                    : "text-zinc-800 dark:text-zinc-200"
+                }`}
+              >
+                {p}
+              </Text>
+            );
+          })}
+        </ScrollView>
+      </View>
     );
   };
 
@@ -441,8 +492,12 @@ export default function MainScreen() {
     const MAX_PREVIEW_ROWS = 150;
     const displayedRows = excelData.slice(0, MAX_PREVIEW_ROWS);
 
+    const cellScale = fontSize / 15;
+    const cellWidth = Math.round(128 * cellScale);
+    const cellFontSize = Math.max(10, Math.round(12 * cellScale));
+
     return (
-      <View className="flex-1">
+      <View className="flex-1" {...docPinchResponder.panHandlers}>
         <ScrollView horizontal className="flex-1">
           <ScrollView className="flex-1 p-2">
             {displayedRows.map((row, rIdx) => {
@@ -480,12 +535,14 @@ export default function MainScreen() {
                     return (
                       <View
                         key={cIdx}
-                        className={`w-32 p-2 border-r border-zinc-200 dark:border-zinc-800 justify-center ${
+                        style={{ width: cellWidth }}
+                        className={`p-2 border-r border-zinc-200 dark:border-zinc-800 justify-center ${
                           cellMatches ? "bg-amber-300 dark:bg-amber-600/60" : ""
                         }`}
                       >
                         <Text
-                          className={`text-xs font-mono ${
+                          style={{ fontSize: cellFontSize }}
+                          className={`font-mono ${
                             rIdx === 0
                               ? "font-black text-blue-600 dark:text-blue-400"
                               : "text-zinc-800 dark:text-zinc-200"
@@ -517,7 +574,7 @@ export default function MainScreen() {
 
         {sheetsList.length > 1 && (
           <View className="bg-white dark:bg-zinc-900 border-t border-zinc-200 dark:border-zinc-800 py-2.5 px-4 flex-row items-center">
-            <Layers color="#71717a" size={16} className="mr-2" />
+            <Layers color="#71717a" size={16} style={{ marginRight: 8 }} />
             <ScrollView horizontal showsHorizontalScrollIndicator={false}>
               {sheetsList.map((sheet, index) => (
                 <TouchableOpacity

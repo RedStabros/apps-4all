@@ -32,35 +32,35 @@ import { useSharedSettingsStore, ThemeOption } from "./useSharedSettingsStore";
 import { LegalModal4All } from "./LegalModal4All";
 import { ECOSYSTEM_CONFIG } from "./ecosystemConfig";
 
-// ─── Language catalogue (all 26) ─────────────────────────────────────────────
+// ─── Language catalogue (all 26, neutral ISO codes — no country flags) ───────
 const LANGUAGES = [
-  { code: "es", name: "Español", flag: "🇨🇴" },
-  { code: "en", name: "English", flag: "🇺🇸" },
-  { code: "pt", name: "Português", flag: "🇧🇷" },
-  { code: "it", name: "Italiano", flag: "🇮🇹" },
-  { code: "tr", name: "Türkçe", flag: "🇹🇷" },
-  { code: "pl", name: "Polski", flag: "🇵🇱" },
-  { code: "fr", name: "Français", flag: "🇫🇷" },
-  { code: "de", name: "Deutsch", flag: "🇩🇪" },
-  { code: "ru", name: "Русский", flag: "🇷🇺" },
-  { code: "hi", name: "हिन्दी", flag: "🇮🇳" },
-  { code: "id", name: "Indonesia", flag: "🇮🇩" },
-  { code: "zh-CN", name: "中文(简体)", flag: "🇨🇳" },
-  { code: "zh-TW", name: "中文(繁體)", flag: "🇹🇼" },
-  { code: "ko", name: "한국어", flag: "🇰🇷" },
-  { code: "ja", name: "日本語", flag: "🇯🇵" },
-  { code: "vi", name: "Tiếng Việt", flag: "🇻🇳" },
-  { code: "th", name: "ภาษาไทย", flag: "🇹🇭" },
+  { code: "es", badge: "ES", name: "Español" },
+  { code: "en", badge: "EN", name: "English" },
+  { code: "pt", badge: "PT", name: "Português" },
+  { code: "it", badge: "IT", name: "Italiano" },
+  { code: "tr", badge: "TR", name: "Türkçe" },
+  { code: "pl", badge: "PL", name: "Polski" },
+  { code: "fr", badge: "FR", name: "Français" },
+  { code: "de", badge: "DE", name: "Deutsch" },
+  { code: "ru", badge: "RU", name: "Русский" },
+  { code: "hi", badge: "HI", name: "हिन्दी" },
+  { code: "id", badge: "ID", name: "Indonesia" },
+  { code: "zh-CN", badge: "简", name: "中文(简体)" },
+  { code: "zh-TW", badge: "繁", name: "中文(繁體)" },
+  { code: "ko", badge: "KO", name: "한국어" },
+  { code: "ja", badge: "JA", name: "日本語" },
+  { code: "vi", badge: "VI", name: "Tiếng Việt" },
+  { code: "th", badge: "TH", name: "ภาษาไทย" },
   // Phase 2 LTR Languages
-  { code: "bn", name: "বাংলা", flag: "🇧🇩" },
-  { code: "fil", name: "Filipino", flag: "🇵🇭" },
-  { code: "sw", name: "Kiswahili", flag: "🇰🇪" },
-  { code: "ha", name: "Hausa", flag: "🇳🇬" },
-  { code: "ms", name: "Bahasa Melayu", flag: "🇲🇾" },
-  { code: "uk", name: "Українська", flag: "🇺🇦" },
-  { code: "ta", name: "தமிழ்", flag: "🇮🇳" },
-  { code: "te", name: "తెలుగు", flag: "🇮🇳" },
-  { code: "mr", name: "मराठी", flag: "🇮🇳" },
+  { code: "bn", badge: "BN", name: "বাংলা" },
+  { code: "fil", badge: "FIL", name: "Filipino" },
+  { code: "sw", badge: "SW", name: "Kiswahili" },
+  { code: "ha", badge: "HA", name: "Hausa" },
+  { code: "ms", badge: "MS", name: "Bahasa Melayu" },
+  { code: "uk", badge: "UK", name: "Українська" },
+  { code: "ta", badge: "TA", name: "தமிழ்" },
+  { code: "te", badge: "TE", name: "తెలుగు" },
+  { code: "mr", badge: "MR", name: "मराठी" },
 ];
 
 // ─── Props ───────────────────────────────────────────────────────────────────
@@ -215,6 +215,7 @@ export function SettingsModal4All({
         visible={visible}
         animationType="slide"
         presentationStyle="pageSheet"
+        onRequestClose={onClose}
       >
         <SafeAreaView
           edges={["top", "bottom"]}
@@ -313,7 +314,11 @@ export function SettingsModal4All({
                           : ""
                         }`}
                     >
-                      <Text className="text-lg mr-3">{lang.flag}</Text>
+                      <View className="w-8 h-6 rounded-md bg-zinc-100 dark:bg-zinc-800 items-center justify-center mr-3 border border-zinc-200 dark:border-zinc-700">
+                        <Text className="text-[10px] font-black text-zinc-600 dark:text-zinc-300">
+                          {lang.badge}
+                        </Text>
+                      </View>
                       <Text
                         className={`flex-1 text-sm ${language === lang.code
                             ? "font-bold text-zinc-900 dark:text-white"

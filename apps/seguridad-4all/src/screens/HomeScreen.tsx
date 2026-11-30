@@ -256,7 +256,7 @@ export default function HomeScreen({ navigation }: any) {
         {/* Header */}
         <View className="pt-3 pb-4 px-6 flex-row justify-between items-center bg-white dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 shadow-sm">
           <View className="flex-row items-center">
-            <Shield color={accentHex} size={24} className="mr-2" />
+            <Shield color={accentHex} size={24} style={{ marginRight: 8 }} />
             <Text className="text-2xl font-black text-zinc-900 dark:text-white">
               {t("seguridad_title", "Seguridad 4All")}
             </Text>
@@ -368,7 +368,7 @@ export default function HomeScreen({ navigation }: any) {
                 accessibilityLabel={t("seguridad_generate", "Generar")}
                 className="flex-1 py-3 bg-blue-600 rounded-xl items-center justify-center flex-row shadow-sm"
               >
-                <RefreshCw color="#fff" size={16} className="mr-1.5" />
+                <RefreshCw color="#fff" size={16} style={{ marginRight: 6 }} />
                 <Text className="text-white font-bold text-xs">
                   {t("seguridad_generate", "Generar")}
                 </Text>
@@ -496,7 +496,12 @@ export default function HomeScreen({ navigation }: any) {
         </ScrollView>
 
         {/* SAVE TO VAULT MODAL */}
-        <Modal visible={showSaveModal} transparent={true} animationType="fade">
+        <Modal
+          visible={showSaveModal}
+          transparent={true}
+          animationType="fade"
+          onRequestClose={() => setShowSaveModal(false)}
+        >
           <KeyboardAvoidingView
             behavior={Platform.OS === "ios" ? "padding" : "height"}
             className="flex-1 bg-black/60 items-center justify-center p-6"

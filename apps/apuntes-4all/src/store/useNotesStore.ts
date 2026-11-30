@@ -53,8 +53,8 @@ export const useNotesStore = create<NotesState>()(
     (set, get) => ({
       manualLanguage: null,
       folders: [
-        { id: "f-ideas", name: "Ideas", icon: "💡" },
-        { id: "f-work", name: "Trabajo", icon: "💼" },
+        { id: "f-ideas", name: "Ideas", icon: "lightbulb" },
+        { id: "f-work", name: "Trabajo", icon: "briefcase" },
       ],
       notes: [],
 

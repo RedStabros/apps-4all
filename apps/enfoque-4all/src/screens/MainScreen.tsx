@@ -12,6 +12,7 @@ import {
   KeyboardAvoidingView,
   Platform,
   Share,
+  NativeModules,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useColorScheme } from "nativewind";
@@ -293,6 +294,27 @@ export default function MainScreen() {
 
     return { last7Days: days, currentStreak: streak };
   }, [weeklyHistory]);
+
+  // Sync Pomodoro summary & focus duration to Android Home-Screen Widget
+  useEffect(() => {
+    if (Platform.OS !== "android") return;
+    try {
+      const bridge = NativeModules.EnfoqueWidgetBridge;
+      if (!bridge?.updateWidget) return;
+      const mins = String(focusMinutes).padStart(2, "0");
+      const streakLbl = t("enfoque_streak", "Racha").replace(/:\s*$/, "");
+      const todayLbl = t("enfoque_completed_today", "Hoy").replace(/:\s*$/, "");
+      const streakStr = `${streakLbl}: ${currentStreak}d • ${todayLbl}: ${effectiveTodayCount}`;
+      bridge.updateWidget(
+        t("enfoque_title", "ENFOQUE 4ALL"),
+        `${mins}:00`,
+        streakStr,
+        t("enfoque_start", "Iniciar"),
+      );
+    } catch {
+      // Ignore if widget bridge unavailable
+    }
+  }, [focusMinutes, currentStreak, effectiveTodayCount, t]);
 
   const formatTime = (seconds: number) => {
     const m = Math.floor(seconds / 60);

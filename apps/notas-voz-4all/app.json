@@ -2,7 +2,7 @@
   "expo": {
     "name": "Notas de Voz 4All",
     "slug": "notas-voz-4all",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -19,7 +19,7 @@
         "foregroundImage": "./assets/android-icon-foreground.png"
       },
       "package": "com.apps4all.notasvoz4all",
-      "versionCode": 3,
+      "versionCode": 4,
       "blockedPermissions": [
         "android.permission.INTERNET"
       ]
@@ -28,6 +28,7 @@
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
+      "./plugins/withNotasVozWidget.js",
       [
         "expo-audio",
         {

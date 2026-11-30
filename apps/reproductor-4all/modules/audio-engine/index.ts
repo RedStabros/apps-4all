@@ -35,7 +35,15 @@ export interface BluetoothDeviceEvent {
 }
 
 export interface MediaButtonEvent {
-  action: "NEXT" | "PREVIOUS" | "PLAY" | "PAUSE" | "PLAY_ID" | "TRACK_ENDED";
+  action:
+    | "NEXT"
+    | "PREVIOUS"
+    | "PLAY"
+    | "PAUSE"
+    | "PLAY_ID"
+    | "TRACK_ENDED"
+    | "SHUFFLE"
+    | "REPEAT";
   mediaId?: string;
 }
 

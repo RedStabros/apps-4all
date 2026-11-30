@@ -2,7 +2,7 @@
   "expo": {
     "name": "Apuntes 4All",
     "slug": "apuntes-4all",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -21,7 +21,7 @@
         "backgroundColor": "#09090b",
         "foregroundImage": "./assets/android-icon-foreground.png"
       },
-      "versionCode": 3,
+      "versionCode": 4,
       "blockedPermissions": [
         "android.permission.INTERNET"
       ]
@@ -35,6 +35,7 @@
       "backgroundColor": "#09090b"
     },
     "plugins": [
+      "./plugins/withApuntesWidget.js",
       [
         "../../packages/ui-components/plugins/withLocalizedAppName.js",
         {

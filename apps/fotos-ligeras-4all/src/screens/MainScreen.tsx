@@ -12,7 +12,8 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useColorScheme } from "nativewind";
 import * as ImagePicker from "expo-image-picker";
 import * as ImageManipulator from "expo-image-manipulator";
@@ -31,12 +32,26 @@ import {
   X,
   RotateCw,
   ShieldCheck,
+  History,
 } from "lucide-react-native";
 import Slider from "@react-native-community/slider";
+
+const FOTOS_HISTORY_KEY = "4all_fotos_history_v1";
+
+interface CompressionHistoryItem {
+  id: string;
+  count: number;
+  formatLabel: string;
+  origBytes: number;
+  compBytes: number;
+  savedPct: number;
+  createdAt: number;
+}
 
 type PresetType = "whatsapp" | "email" | "max" | "balanced";
 
 export default function MainScreen() {
+  const insets = useSafeAreaInsets();
   const { t } = useTranslation();
   const { colorScheme } = useColorScheme();
   const isDark = colorScheme === "dark";
@@ -47,6 +62,20 @@ export default function MainScreen() {
   >([]);
   const [isProcessing, setIsProcessing] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [compressionHistory, setCompressionHistory] = useState<
+    CompressionHistoryItem[]
+  >([]);
+
+  useEffect(() => {
+    AsyncStorage.getItem(FOTOS_HISTORY_KEY)
+      .then((raw) => {
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) setCompressionHistory(parsed);
+        }
+      })
+      .catch(() => {});
+  }, []);
   const [settingsVisible, setSettingsVisible] = useState(false);
 
   // Settings
@@ -206,13 +235,16 @@ export default function MainScreen() {
     setIsProcessing(true);
     setProgress(0);
 
-    const albumName = "Fotos Ligeras";
-
     try {
-      let album = await MediaLibrary.getAlbumAsync(albumName);
+      let totalOrigBytes = 0;
+      let totalCompBytes = 0;
 
       for (let i = 0; i < selectedImages.length; i++) {
         const img = selectedImages[i];
+        const origInfo = await FileSystem.getInfoAsync(img.uri).catch(() => null);
+        if (origInfo?.exists && "size" in origInfo && origInfo.size) {
+          totalOrigBytes += origInfo.size;
+        }
         const actions = buildActions(img.width);
 
         const manipResult = await ImageManipulator.manipulateAsync(
@@ -221,19 +253,44 @@ export default function MainScreen() {
           { compress: quality, format },
         );
 
-        const asset = await MediaLibrary.createAssetAsync(manipResult.uri);
-        if (album == null) {
-          album = await MediaLibrary.createAlbumAsync(albumName, asset, false);
-        } else {
-          await MediaLibrary.addAssetsToAlbumAsync([asset], album, false);
+        const compInfo = await FileSystem.getInfoAsync(manipResult.uri).catch(() => null);
+        if (compInfo?.exists && "size" in compInfo && compInfo.size) {
+          totalCompBytes += compInfo.size;
         }
+
+        await MediaLibrary.saveToLibraryAsync(manipResult.uri);
 
         setProgress(Math.round(((i + 1) / selectedImages.length) * 100));
       }
 
+      const savedPct =
+        totalOrigBytes > 0 && totalCompBytes > 0
+          ? Math.max(0, Math.round(((totalOrigBytes - totalCompBytes) / totalOrigBytes) * 100))
+          : 0;
+      const fmtLabel =
+        format === ImageManipulator.SaveFormat.PNG
+          ? "PNG"
+          : format === ImageManipulator.SaveFormat.WEBP
+            ? "WEBP"
+            : "JPG";
+      const entry: CompressionHistoryItem = {
+        id: `${Date.now()}`,
+        count: selectedImages.length,
+        formatLabel: fmtLabel,
+        origBytes: totalOrigBytes,
+        compBytes: totalCompBytes,
+        savedPct,
+        createdAt: Date.now(),
+      };
+      setCompressionHistory((prev) => {
+        const next = [entry, ...prev].slice(0, 20);
+        AsyncStorage.setItem(FOTOS_HISTORY_KEY, JSON.stringify(next)).catch(() => {});
+        return next;
+      });
+
       Alert.alert(
         t("zip_success", "¡Éxito!"),
-        t("fotos_done", "¡Listo! Guardado en Álbum: Fotos Ligeras"),
+        t("fotos_done", "¡Listo! Fotos comprimidas y guardadas en tu galería."),
       );
       setSelectedImages([]);
       setRotationDeg(0);
@@ -661,11 +718,63 @@ export default function MainScreen() {
               </View>
             </View>
           )}
+
+          {/* Compression History (max 20 lightweight entries) */}
+          {compressionHistory.length > 0 && (
+            <View className="mt-6 mb-4">
+              <View className="flex-row items-center justify-between mb-3">
+                <View className="flex-row items-center">
+                  <History color="#71717a" size={16} style={{ marginRight: 6 }} />
+                  <Text className="text-xs font-bold uppercase tracking-wider text-zinc-500">
+                    {t("history", "Historial")} ({compressionHistory.length})
+                  </Text>
+                </View>
+                <TouchableOpacity
+                  onPress={() => {
+                    setCompressionHistory([]);
+                    AsyncStorage.removeItem(FOTOS_HISTORY_KEY).catch(() => {});
+                  }}
+                >
+                  <Text className="text-xs font-bold text-red-500">
+                    {t("clear", "Limpiar")}
+                  </Text>
+                </TouchableOpacity>
+              </View>
+
+              {compressionHistory.map((item) => (
+                <View
+                  key={item.id}
+                  className="bg-white dark:bg-zinc-900 p-3.5 rounded-2xl border border-zinc-200 dark:border-zinc-800 mb-2 flex-row items-center justify-between"
+                >
+                  <View className="flex-1 mr-2">
+                    <Text className="text-xs font-bold text-zinc-900 dark:text-white">
+                      {item.count}{" "}
+                      {item.count === 1
+                        ? t("fotos_selected_one", "foto")
+                        : t("fotos_selected_many", "fotos")}{" "}
+                      • {item.formatLabel}
+                    </Text>
+                    <Text className="text-[11px] text-zinc-500 mt-0.5">
+                      {item.origBytes > 0
+                        ? `${formatBytes(item.origBytes)} → ${formatBytes(item.compBytes)} (-${item.savedPct}%)`
+                        : new Date(item.createdAt).toLocaleString()}
+                    </Text>
+                  </View>
+                  <Text className="text-[10px] font-mono text-zinc-400">
+                    {new Date(item.createdAt).toLocaleDateString()}
+                  </Text>
+                </View>
+              ))}
+            </View>
+          )}
         </ScrollView>
 
         {/* Compress Action Floating Bottom Bar */}
         {selectedImages.length > 0 && (
-          <View className="absolute bottom-0 w-full p-5 bg-white dark:bg-zinc-900 border-t border-zinc-200 dark:border-zinc-800 shadow-2xl">
+          <View
+            style={{ paddingBottom: Math.max(insets.bottom + 16, 28) }}
+            className="absolute bottom-0 w-full px-5 pt-4 bg-white dark:bg-zinc-900 border-t border-zinc-200 dark:border-zinc-800 shadow-2xl"
+          >
             <TouchableOpacity
               onPress={processImages}
               disabled={isProcessing}

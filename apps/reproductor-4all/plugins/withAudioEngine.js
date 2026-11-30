@@ -86,6 +86,40 @@ module.exports = function withAudioEngine(config) {
         });
       }
 
+      const hasMediumWidgetReceiver = mainApplication.receiver.some(
+        (r) =>
+          r.$?.["android:name"] ===
+          "com.apps4all.audioengine.ReproductorMediumWidgetProvider",
+      );
+      if (!hasMediumWidgetReceiver) {
+        mainApplication.receiver.push({
+          $: {
+            "android:name": "com.apps4all.audioengine.ReproductorMediumWidgetProvider",
+            "android:exported": "true",
+            "android:label": "Reproductor 4All (4x2)",
+          },
+          "intent-filter": [
+            {
+              action: [
+                {
+                  $: {
+                    "android:name": "android.appwidget.action.APPWIDGET_UPDATE",
+                  },
+                },
+              ],
+            },
+          ],
+          "meta-data": [
+            {
+              $: {
+                "android:name": "android.appwidget.provider",
+                "android:resource": "@xml/widget_reproductor_medium_info",
+              },
+            },
+          ],
+        });
+      }
+
       // Meta-data oficial para Android Auto (Media)
       if (!mainApplication["meta-data"]) {
         mainApplication["meta-data"] = [];

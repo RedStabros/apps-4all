@@ -60,7 +60,20 @@ const resources = {
   mr: { translation: mr }
 };
 
-const deviceLanguage = getLocales()[0]?.languageTag || 'en';
+const rawLocale = getLocales()[0];
+const rawTag = (rawLocale?.languageTag || 'en').replace('_', '-');
+const resolveSupportedLanguage = (tag) => {
+  if (resources[tag]) return tag;
+  const lower = tag.toLowerCase();
+  if (lower.startsWith('zh-hant') || lower === 'zh-tw' || lower === 'zh-hk' || lower === 'zh-mo') {
+    return 'zh-TW';
+  }
+  if (lower.startsWith('zh')) return 'zh-CN';
+  if (lower === 'in' || lower.startsWith('in-')) return 'id';
+  const base = lower.split('-')[0];
+  return resources[base] ? base : 'en';
+};
+const deviceLanguage = resolveSupportedLanguage(rawTag);
 
 i18n
   .use(initReactI18next)

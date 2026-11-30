@@ -18,7 +18,7 @@ import { useAzarStore } from "../store/useAzarStore";
 import { format } from "date-fns";
 import { Badge4All, SettingsModal4All, Button4All } from "@apps4all/ui-components";
 import * as Haptics from "expo-haptics";
-import { Sparkles, Settings, Disc3, Trophy } from "lucide-react-native";
+import { Sparkles, Settings, Disc3, Trophy, X } from "lucide-react-native";
 
 type Mode = "dice" | "coin" | "number" | "list" | "teams" | "wheel";
 
@@ -429,7 +429,7 @@ export default function HomeScreen() {
                     <Text className="text-zinc-800 dark:text-zinc-200 text-xs font-medium mr-1.5">
                       {item}
                     </Text>
-                    <Text className="text-zinc-400 font-bold text-xs">×</Text>
+                    <X color="#a1a1aa" size={13} />
                   </TouchableOpacity>
                 ))}
               </View>

@@ -7,6 +7,9 @@ import {
   Modal,
   Alert,
   Linking,
+  NativeModules,
+  Platform,
+  AppState,
 } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { useIsFocused } from "@react-navigation/native";
@@ -74,6 +77,26 @@ export default function ScannerScreen({ navigation }: { navigation: { navigate: 
     }
   }, [permission, requestPermission]);
 
+  // Handle "+ Crear QR" shortcut from native home-screen widget
+  useEffect(() => {
+    if (Platform.OS !== "android" || !NativeModules.QrWidgetBridge?.consumeQuickCreateIntent) return;
+    const checkQuickCreate = async () => {
+      try {
+        const shouldCreate = await NativeModules.QrWidgetBridge.consumeQuickCreateIntent();
+        if (shouldCreate) {
+          navigation.navigate("Generator");
+        }
+      } catch {
+        // ignore
+      }
+    };
+    checkQuickCreate();
+    const sub = AppState.addEventListener("change", (state) => {
+      if (state === "active") checkQuickCreate();
+    });
+    return () => sub.remove();
+  }, [navigation]);
+
   const handleBarcodeScanned = ({
     type,
     data,
@@ -103,23 +126,42 @@ export default function ScannerScreen({ navigation }: { navigation: { navigate: 
       if (!result.canceled && result.assets && result.assets.length > 0) {
         const imageUri = result.assets[0].uri;
 
-        let barcodes = await scanFromURLAsync(
-          imageUri,
-          includeBarcodes ? ALL_BARCODE_TYPES : QR_ONLY_TYPES,
-        );
-
-        // Retry explicitly with QR-only if multi-barcode scan returned empty
-        if ((!barcodes || barcodes.length === 0) && includeBarcodes) {
-          barcodes = await scanFromURLAsync(imageUri, QR_ONLY_TYPES);
+        // 1. Primary: 100% offline native ZXing decoder (works without internet/ML Kit)
+        if (Platform.OS === "android" && NativeModules.QrImageDecoder4All?.decodeImage) {
+          const decoded = await NativeModules.QrImageDecoder4All.decodeImage(
+            imageUri,
+            includeBarcodes,
+          );
+          if (decoded?.data) {
+            const fmt = (decoded.format || "QR").replace("_CODE", "").toUpperCase();
+            saveRecord({ type: "scan", data: decoded.data });
+            setScannedFormat(fmt);
+            setScannedData(decoded.data);
+            return;
+          }
         }
 
-        if (barcodes && barcodes.length > 0) {
-          const data = barcodes[0].data;
-          const fmt = (barcodes[0].type || "qr").toUpperCase();
-          saveRecord({ type: "scan", data });
-          setScannedFormat(fmt);
-          setScannedData(data);
-          return;
+        // 2. Fallback: expo-camera scanFromURLAsync (iOS / fallback)
+        try {
+          let barcodes = await scanFromURLAsync(
+            imageUri,
+            includeBarcodes ? ALL_BARCODE_TYPES : QR_ONLY_TYPES,
+          );
+
+          if ((!barcodes || barcodes.length === 0) && includeBarcodes) {
+            barcodes = await scanFromURLAsync(imageUri, QR_ONLY_TYPES);
+          }
+
+          if (barcodes && barcodes.length > 0) {
+            const data = barcodes[0].data;
+            const fmt = (barcodes[0].type || "qr").toUpperCase();
+            saveRecord({ type: "scan", data });
+            setScannedFormat(fmt);
+            setScannedData(data);
+            return;
+          }
+        } catch {
+          // Ignore fallback failure if native offline decoder already ran
         }
 
         Alert.alert(
@@ -238,13 +280,20 @@ export default function ScannerScreen({ navigation }: { navigation: { navigate: 
 
       {/* Overlay Container */}
       <View
-        style={StyleSheet.absoluteFillObject}
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          zIndex: 10,
+        }}
         pointerEvents="box-none"
       >
 
       {/* Top Controls: Brand + Barcode Toggle + Torch + Settings */}
-      <SafeAreaView edges={["top", "bottom"]} className="z-10">
-        <View className="pt-2 px-5 flex-row justify-between items-center">
+      <View style={{ paddingTop: Math.max(insets.top + 8, 16) }} className="z-10">
+        <View className="px-5 flex-row justify-between items-center">
           <Text className="text-white/90 font-black text-lg tracking-wider">
             {t("qr_title", "QR 4All")}
           </Text>
@@ -294,7 +343,7 @@ export default function ScannerScreen({ navigation }: { navigation: { navigate: 
             </TouchableOpacity>
           </View>
         </View>
-      </SafeAreaView>
+      </View>
 
       {/* Target Framing Overlay */}
       <View className="flex-1 items-center justify-center pointer-events-none">

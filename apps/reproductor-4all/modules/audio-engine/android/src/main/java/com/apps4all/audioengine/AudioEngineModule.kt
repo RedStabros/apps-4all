@@ -115,6 +115,22 @@ class AudioEngineModule(reactContext: ReactApplicationContext) : ReactContextBas
         }
     }
 
+    fun getVisualizerDataNative(): FloatArray? {
+        if (!nativeLoaded) return null
+        return try {
+            nativeGetVisualizerData()
+        } catch (_: Throwable) {
+            null
+        }
+    }
+
+    fun setVisualizerEnabledNative(enabled: Boolean) {
+        if (!nativeLoaded) return
+        try {
+            nativeSetVisualizerEnabled(enabled)
+        } catch (_: Throwable) {}
+    }
+
     private var bluetoothReceiver: BluetoothDeviceReceiver? = null
 
     private fun registerBluetoothReceiver() {

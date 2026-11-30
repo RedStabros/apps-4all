@@ -5,23 +5,23 @@
 #>
 param(
     [string[]]$Apps = @(
-        "reproductor-4all",
+        "festivos-4all",
         "apuntes-4all",
+        "enfoque-4all",
+        "lupa-4all",
+        "qr-4all",
+        "medidas-4all",
+        "azar-4all",
+        "reproductor-4all",
         "seguridad-4all",
         "pdf-4all",
         "docs-4all",
         "notas-voz-4all",
-        "qr-4all",
         "zip-4all",
         "fotos-ligeras-4all",
-        "lupa-4all",
-        "enfoque-4all",
-        "cuentas-4all",
-        "medidas-4all",
-        "azar-4all",
-        "festivos-4all"
+        "cuentas-4all"
     ),
-    [string]$Version = "1.0.2",
+    [string]$Version = "1.0.3",
     [string]$Architectures = "arm64-v8a,armeabi-v7a",
     [switch]$SkipExisting,
     [switch]$CleanIntermediates

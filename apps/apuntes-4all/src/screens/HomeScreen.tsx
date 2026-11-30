@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import {
   View,
   Text,
@@ -11,6 +11,7 @@ import {
   useColorScheme,
   KeyboardAvoidingView,
   Platform,
+  NativeModules,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
@@ -19,6 +20,18 @@ import { SettingsModal4All } from "@apps4all/ui-components";
 import { useNotesStore, Folder } from "../store/useNotesStore";
 import {
   FolderPlus,
+  Folder as FolderIcon,
+  Lightbulb,
+  Briefcase,
+  BookOpen,
+  Star,
+  Heart,
+  Home as HomeIcon,
+  Tag,
+  Code,
+  ShoppingBag,
+  Music,
+  Globe,
   ChevronRight,
   Search,
   Download,
@@ -29,6 +42,62 @@ import {
   Trash2,
   StickyNote,
 } from "lucide-react-native";
+
+type FolderIconKey =
+  | "folder"
+  | "lightbulb"
+  | "briefcase"
+  | "book"
+  | "star"
+  | "heart"
+  | "home"
+  | "tag"
+  | "code"
+  | "shopping"
+  | "music"
+  | "globe";
+
+const FOLDER_ICONS: {
+  key: FolderIconKey;
+  Icon: React.ComponentType<{ size?: number; color?: string }>;
+}[] = [
+  { key: "folder", Icon: FolderIcon },
+  { key: "lightbulb", Icon: Lightbulb },
+  { key: "briefcase", Icon: Briefcase },
+  { key: "book", Icon: BookOpen },
+  { key: "star", Icon: Star },
+  { key: "heart", Icon: Heart },
+  { key: "home", Icon: HomeIcon },
+  { key: "tag", Icon: Tag },
+  { key: "code", Icon: Code },
+  { key: "shopping", Icon: ShoppingBag },
+  { key: "music", Icon: Music },
+  { key: "globe", Icon: Globe },
+];
+
+const LEGACY_EMOJI_MAP: Record<string, FolderIconKey> = {
+  "💡": "lightbulb",
+  "💼": "briefcase",
+  "📁": "folder",
+  "📂": "folder",
+  "📚": "book",
+  "📖": "book",
+  "⭐": "star",
+  "❤️": "heart",
+  "🏠": "home",
+  "🏷️": "tag",
+  "💻": "code",
+  "🛒": "shopping",
+  "🎵": "music",
+  "🌍": "globe",
+};
+
+function renderFolderIcon(iconValue: string, color: string, size = 20) {
+  const normalized = LEGACY_EMOJI_MAP[iconValue] ?? iconValue;
+  const match = FOLDER_ICONS.find((item) => item.key === normalized);
+  const IconComp = match ? match.Icon : FolderIcon;
+  return <IconComp size={size} color={color} />;
+}
 import * as LocalAuthentication from "expo-local-authentication";
 import * as FileSystem from "expo-file-system/legacy";
 import * as DocumentPicker from "expo-document-picker";
@@ -44,7 +113,7 @@ export default function HomeScreen({ navigation }: any) {
   const [globalSearch, setGlobalSearch] = useState("");
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [newFolderName, setNewFolderName] = useState("");
-  const [newFolderIcon, setNewFolderIcon] = useState("📁");
+  const [newFolderIcon, setNewFolderIcon] = useState<FolderIconKey>("folder");
   const [isFolderPrivate, setIsFolderPrivate] = useState(false);
   const [settingsVisible, setSettingsVisible] = useState(false);
 
@@ -57,6 +126,74 @@ export default function HomeScreen({ navigation }: any) {
     () => notes.filter((n) => !n.folderId || !privateFolderIds.has(n.folderId)).length,
     [notes, privateFolderIds],
   );
+
+  // Handle Quick Note launch from Android Home-Screen Widget ("+ Nota Rápida")
+  useEffect(() => {
+    if (Platform.OS !== "android") return;
+    const bridge = NativeModules.ApuntesWidgetBridge;
+    if (!bridge?.consumeQuickNoteIntent) return;
+    bridge
+      .consumeQuickNoteIntent()
+      .then((shouldOpen: boolean) => {
+        if (shouldOpen) {
+          navigation.navigate("Editor", { folderId: null, initialType: "text" });
+        }
+      })
+      .catch(() => {});
+  }, [navigation]);
+
+  // Sync latest 2 PUBLIC pinned/recent notes to Android Home-Screen Widget
+  // PRIVACY: Encrypted notes and notes in private folders are NEVER exposed.
+  useEffect(() => {
+    if (Platform.OS !== "android") return;
+    try {
+      const bridge = NativeModules.ApuntesWidgetBridge;
+      if (!bridge?.updateWidget) return;
+
+      const publicNotes = notes.filter(
+        (n) => !n.isEncrypted && (!n.folderId || !privateFolderIds.has(n.folderId)),
+      );
+      const sorted = [...publicNotes].sort((a, b) => {
+        if (a.isPinned && !b.isPinned) return -1;
+        if (!a.isPinned && b.isPinned) return 1;
+        return (b.updatedAt || 0) - (a.updatedAt || 0);
+      });
+      const n1 = sorted[0];
+      const n2 = sorted[1];
+
+      const formatPreview = (n: typeof n1) => {
+        if (!n) return "";
+        if (n.type === "list") {
+          return `${n.listContent.filter((i) => i.checked).length}/${n.listContent.length} ${t("apuntes_items_label", "ítems")}`;
+        }
+        return (n.textContent || "").trim().slice(0, 90) || t("apuntes_untitled", "Sin contenido");
+      };
+
+      const cta = `+ ${t("apuntes_new_note", "Nota Rápida")}`;
+      if (!n1) {
+        bridge.updateWidget(
+          t("apuntes_title", "APUNTES 4ALL"),
+          t("apuntes_empty", "Sin notas públicas"),
+          t("apuntes_all", "Toca + Nota Rápida para escribir"),
+          "",
+          "",
+          cta,
+        );
+        return;
+      }
+
+      bridge.updateWidget(
+        t("apuntes_title", "APUNTES 4ALL"),
+        n1.title || t("apuntes_untitled", "Sin Título"),
+        formatPreview(n1),
+        n2 ? n2.title || t("apuntes_untitled", "Sin Título") : "",
+        n2 ? formatPreview(n2) : "",
+        cta,
+      );
+    } catch {
+      // Ignore if widget bridge unavailable
+    }
+  }, [notes, privateFolderIds, t]);
 
   // Global search results across all public notes (excludes private biometric folders)
   const searchResults = useMemo(() => {
@@ -74,7 +211,7 @@ export default function HomeScreen({ navigation }: any) {
     if (newFolderName.trim()) {
       addFolder(newFolderName.trim(), newFolderIcon, isFolderPrivate);
       setNewFolderName("");
-      setNewFolderIcon("📁");
+      setNewFolderIcon("folder");
       setIsFolderPrivate(false);
       setIsModalVisible(false);
     }
@@ -440,7 +577,9 @@ export default function HomeScreen({ navigation }: any) {
                     className="bg-white dark:bg-zinc-900 p-4 rounded-2xl mb-2.5 flex-row items-center justify-between border border-zinc-200 dark:border-zinc-800 shadow-sm"
                   >
                     <View className="flex-row items-center flex-1">
-                      <Text className="text-2xl mr-3">{folder.icon}</Text>
+                      <View className="bg-blue-50 dark:bg-blue-950/40 w-11 h-11 rounded-2xl items-center justify-center mr-3.5 border border-blue-500/20">
+                        {renderFolderIcon(folder.icon, accentHex, 20)}
+                      </View>
                       <View className="flex-1 mr-2">
                         <View className="flex-row items-center">
                           <Text className="text-base font-bold text-zinc-900 dark:text-white mr-1.5">
@@ -474,7 +613,12 @@ export default function HomeScreen({ navigation }: any) {
         </ScrollView>
 
         {/* New Folder Modal */}
-        <Modal visible={isModalVisible} animationType="fade" transparent={true}>
+        <Modal
+          visible={isModalVisible}
+          animationType="fade"
+          transparent={true}
+          onRequestClose={() => setIsModalVisible(false)}
+        >
           <KeyboardAvoidingView
             behavior={Platform.OS === "ios" ? "padding" : "height"}
             className="flex-1 bg-black/60 justify-center items-center p-6"
@@ -495,26 +639,44 @@ export default function HomeScreen({ navigation }: any) {
                 </TouchableOpacity>
               </View>
 
-              <View className="flex-row mb-4">
-                <TextInput
-                  value={newFolderIcon}
-                  onChangeText={setNewFolderIcon}
-                  className="bg-zinc-100 dark:bg-zinc-800 w-14 h-14 rounded-2xl text-center text-2xl mr-3 border border-zinc-200 dark:border-zinc-700"
-                  maxLength={2}
-                />
-                <TextInput
-                  value={newFolderName}
-                  onChangeText={setNewFolderName}
-                  placeholder={t("apuntes_new_folder", "Nombre")}
-                  placeholderTextColor="#a1a1aa"
-                  className="bg-zinc-100 dark:bg-zinc-800 flex-1 px-4 rounded-2xl text-zinc-900 dark:text-white font-bold text-base border border-zinc-200 dark:border-zinc-700"
-                />
+              <TextInput
+                value={newFolderName}
+                onChangeText={setNewFolderName}
+                placeholder={t("apuntes_new_folder", "Nombre")}
+                placeholderTextColor="#a1a1aa"
+                className="bg-zinc-100 dark:bg-zinc-800 w-full px-4 py-3.5 rounded-2xl text-zinc-900 dark:text-white font-bold text-base border border-zinc-200 dark:border-zinc-700 mb-4"
+              />
+
+              {/* Lucide Folder Icon Picker */}
+              <View className="flex-row flex-wrap gap-2 mb-4">
+                {FOLDER_ICONS.map(({ key, Icon }) => {
+                  const selected = newFolderIcon === key;
+                  return (
+                    <TouchableOpacity
+                      key={key}
+                      onPress={() => setNewFolderIcon(key)}
+                      accessible={true}
+                      accessibilityRole="button"
+                      accessibilityLabel={key}
+                      className={`w-11 h-11 rounded-2xl items-center justify-center border ${
+                        selected
+                          ? "bg-blue-600 border-blue-600"
+                          : "bg-zinc-100 dark:bg-zinc-800 border-zinc-200 dark:border-zinc-700"
+                      }`}
+                    >
+                      <Icon
+                        size={19}
+                        color={selected ? "#ffffff" : accentHex}
+                      />
+                    </TouchableOpacity>
+                  );
+                })}
               </View>
 
               {/* Biometric + Encryption Toggle */}
               <View className="flex-row items-center justify-between py-3 mb-6 border-t border-b border-zinc-100 dark:border-zinc-800">
                 <View className="flex-row items-center flex-1 mr-2">
-                  <Lock color={accentHex} size={18} className="mr-2" />
+                  <Lock color={accentHex} size={18} style={{ marginRight: 8 }} />
                   <View className="flex-1">
                     <Text className="font-bold text-zinc-800 dark:text-zinc-200 text-xs">
                       {t("apuntes_folder_private", "Carpeta Privada")}

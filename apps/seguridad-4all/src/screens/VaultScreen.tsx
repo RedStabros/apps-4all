@@ -303,9 +303,9 @@ export default function VaultScreen({ navigation }: any) {
               }`}
             >
               {expiry.isExpired ? (
-                <AlertTriangle color="#ef4444" size={11} className="mr-1" />
+                <AlertTriangle color="#ef4444" size={11} style={{ marginRight: 4 }} />
               ) : (
-                <Clock color="#d97706" size={11} className="mr-1" />
+                <Clock color="#d97706" size={11} style={{ marginRight: 4 }} />
               )}
               <Text
                 className={`text-[10px] font-bold ${expiry.isExpired ? "text-red-500" : "text-amber-600 dark:text-amber-400"}`}
@@ -348,7 +348,7 @@ export default function VaultScreen({ navigation }: any) {
           >
             {visiblePasswords[item.id]
               ? item.passwordEncrypted
-              : "⬢⬢⬢⬢⬢⬢⬢⬢⬢⬢⬢⬢⬢⬢⬢⬢"}
+              : "••••••••••••••••"}
           </Text>
           <View className="flex-row items-center gap-1.5">
             <TouchableOpacity
@@ -446,7 +446,7 @@ export default function VaultScreen({ navigation }: any) {
             contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 20, paddingBottom: 48 }}
             ListEmptyComponent={
               <View className="items-center justify-center py-20">
-                <Lock size={44} color="#a1a1aa" className="mb-3" />
+                <Lock size={44} color="#a1a1aa" style={{ marginBottom: 12 }} />
                 <Text className="text-zinc-500 text-center font-medium">
                   {t(
                     "seguridad_no_passwords",
@@ -458,7 +458,7 @@ export default function VaultScreen({ navigation }: any) {
           />
         ) : (
           <View className="flex-1 items-center justify-center px-6">
-            <Lock size={48} color={accentHex} className="mb-4" />
+            <Lock size={48} color={accentHex} style={{ marginBottom: 16 }} />
             <Text className="text-zinc-600 dark:text-zinc-400 text-center font-bold">
               {t("seguridad_auth_reason", "Autentícate para ver tus contraseñas")}
             </Text>
@@ -470,6 +470,7 @@ export default function VaultScreen({ navigation }: any) {
           visible={backupModalMode !== null}
           transparent={true}
           animationType="fade"
+          onRequestClose={() => setBackupModalMode(null)}
         >
           <KeyboardAvoidingView
             behavior={Platform.OS === "ios" ? "padding" : "height"}

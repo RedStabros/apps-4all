@@ -90,7 +90,7 @@ bool AudioEngine::openFile(const std::string& filePath) {
         }
         int fadeSec = mMixerFadeSeconds.load();
         if (fadeSec > 0) {
-            mFadeInTotalFrames = static_cast<int64_t>(mSampleRate) * fadeSec / 2;
+            mFadeInTotalFrames = static_cast<int64_t>(mSampleRate) * fadeSec;
             mFadeInFramesRemaining = mFadeInTotalFrames;
             mSkippingLeadingSilence = true;
             mLeadingSilenceFramesSkipped = 0;
@@ -121,7 +121,7 @@ bool AudioEngine::openFd(int fd, int64_t length) {
         }
         int fadeSec = mMixerFadeSeconds.load();
         if (fadeSec > 0) {
-            mFadeInTotalFrames = static_cast<int64_t>(mSampleRate) * fadeSec / 2;
+            mFadeInTotalFrames = static_cast<int64_t>(mSampleRate) * fadeSec;
             mFadeInFramesRemaining = mFadeInTotalFrames;
             mSkippingLeadingSilence = true;
             mLeadingSilenceFramesSkipped = 0;
@@ -347,7 +347,7 @@ oboe::DataCallbackResult AudioEngine::onAudioReady(oboe::AudioStream *oboeStream
             for (int32_t f = 0; f < numFrames; ++f) {
                 if (mFadeInFramesRemaining <= 0) break;
                 float progress = 1.0f - (static_cast<float>(mFadeInFramesRemaining) / static_cast<float>(mFadeInTotalFrames));
-                float gain = std::sin(progress * (M_PI * 0.5f));
+                float gain = progress * progress;
                 output[f * 2] *= gain;
                 output[f * 2 + 1] *= gain;
                 mFadeInFramesRemaining--;
@@ -358,7 +358,7 @@ oboe::DataCallbackResult AudioEngine::onAudioReady(oboe::AudioStream *oboeStream
         int64_t fadeOutMs = static_cast<int64_t>(fadeSec) * 1000;
         if (durMs > fadeOutMs + 2000 && posMs > durMs - fadeOutMs) {
             float rem = std::clamp(static_cast<float>(durMs - posMs) / static_cast<float>(fadeOutMs), 0.0f, 1.0f);
-            float gain = std::sin(rem * (M_PI * 0.5f));
+            float gain = rem * rem;
             for (size_t i = 0; i < samplesRead; ++i) {
                 output[i] *= gain;
             }

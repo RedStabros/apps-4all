@@ -7,7 +7,7 @@ import {
   TouchableOpacity,
   Linking,
 } from "react-native";
-import { X } from "lucide-react-native";
+import { X, ExternalLink } from "lucide-react-native";
 import { ECOSYSTEM_CONFIG } from "./ecosystemConfig";
 
 interface LegalModal4AllProps {
@@ -30,7 +30,7 @@ export function LegalModal4All({
   };
 
   return (
-    <Modal visible={visible} transparent={true} animationType="slide">
+    <Modal visible={visible} transparent={true} animationType="slide" onRequestClose={onClose}>
       <View className="flex-1 bg-black/75 justify-end">
         <View className="bg-white dark:bg-zinc-900 rounded-t-3xl px-6 pt-6 pb-14 max-h-[85%] border-t border-zinc-200 dark:border-zinc-800">
           {/* Header */}
@@ -103,11 +103,12 @@ export function LegalModal4All({
           <View className="flex-row gap-3 pt-2 border-t border-zinc-100 dark:border-zinc-800">
             <TouchableOpacity
               onPress={openWebTerms}
-              className="flex-1 py-3 rounded-2xl bg-zinc-100 dark:bg-zinc-800 items-center justify-center border border-zinc-200 dark:border-zinc-700"
+              className="flex-1 py-3 rounded-2xl bg-zinc-100 dark:bg-zinc-800 flex-row items-center justify-center border border-zinc-200 dark:border-zinc-700"
             >
-              <Text className="text-zinc-800 dark:text-zinc-200 font-bold text-xs">
-                Ver en Web Oficial ↗
+              <Text className="text-zinc-800 dark:text-zinc-200 font-bold text-xs mr-1.5">
+                Ver en Web Oficial
               </Text>
+              <ExternalLink size={13} color="#71717a" />
             </TouchableOpacity>
 
             <TouchableOpacity

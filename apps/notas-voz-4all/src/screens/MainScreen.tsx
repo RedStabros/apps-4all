@@ -10,6 +10,8 @@ import {
   Alert,
   KeyboardAvoidingView,
   Platform,
+  NativeModules,
+  AppState,
 } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { useColorScheme } from "nativewind";
@@ -99,6 +101,43 @@ export default function MainScreen() {
   const [settingsVisible, setSettingsVisible] = useState(false);
 
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const startRecordingRef = useRef<() => void>(() => {});
+
+  // Sync latest voice note to native home-screen widget
+  useEffect(() => {
+    if (Platform.OS !== "android" || !NativeModules.NotasVozWidgetBridge?.updateWidget) return;
+    const latest = recordings[0];
+    const lastTitle = latest ? latest.title : t("voz_title", "Notas de Voz 4All");
+    const countLabel =
+      recordings.length === 0
+        ? t("voz_empty", "Toca el micrófono para grabar")
+        : `${recordings.length} ${recordings.length === 1 ? "nota" : "notas"}`;
+    try {
+      NativeModules.NotasVozWidgetBridge.updateWidget(lastTitle, countLabel);
+    } catch {
+      // ignore
+    }
+  }, [recordings, t]);
+
+  // Handle direct "Grabar" quick action from home-screen widget
+  useEffect(() => {
+    if (Platform.OS !== "android" || !NativeModules.NotasVozWidgetBridge?.consumeQuickRecordIntent) return;
+    const checkQuickRecord = async () => {
+      try {
+        const shouldRecord = await NativeModules.NotasVozWidgetBridge.consumeQuickRecordIntent();
+        if (shouldRecord && !isRecording) {
+          startRecordingRef.current();
+        }
+      } catch {
+        // ignore
+      }
+    };
+    checkQuickRecord();
+    const sub = AppState.addEventListener("change", (state) => {
+      if (state === "active") checkQuickRecord();
+    });
+    return () => sub.remove();
+  }, [isRecording]);
 
   useEffect(() => {
     (async () => {
@@ -186,6 +225,7 @@ export default function MainScreen() {
       );
     }
   };
+  startRecordingRef.current = startRecording;
 
   const togglePauseRecording = async () => {
     if (!isRecording) return;
@@ -280,6 +320,7 @@ export default function MainScreen() {
           allowsRecording: false,
           playsInSilentMode: true,
           shouldPlayInBackground: true,
+          interruptionMode: "doNotMix",
         }).catch(() => {});
 
         const player = createAudioPlayer({ uri: rec.uri });
