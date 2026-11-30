@@ -2,7 +2,7 @@
   "expo": {
     "name": "Notas de Voz 4All",
     "slug": "notas-voz-4all",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -19,7 +19,10 @@
         "foregroundImage": "./assets/android-icon-foreground.png"
       },
       "package": "com.apps4all.notasvoz4all",
-      "versionCode": 2
+      "versionCode": 3,
+      "blockedPermissions": [
+        "android.permission.INTERNET"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -29,6 +32,17 @@
         "expo-audio",
         {
           "microphonePermission": "Allow Notas de Voz 4All to access your microphone."
+        }
+      ],
+      [
+        "../../packages/ui-components/plugins/withLocalizedAppName.js",
+        {
+          "es": "Notas de Voz 4All",
+          "pt": "Notas de Voz 4All",
+          "fr": "Notes Vocales 4All",
+          "de": "Sprachnotizen 4All",
+          "it": "Note Vocali 4All",
+          "id": "Catatan Suara 4All"
         }
       ]
     ],

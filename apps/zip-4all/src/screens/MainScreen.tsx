@@ -179,9 +179,21 @@ export default function MainScreen() {
       const tempFolder = `${FileSystem.cacheDirectory}zip_temp_${Date.now()}/`;
       await FileSystem.makeDirectoryAsync(tempFolder, { intermediates: true });
 
+      const usedNames = new Set<string>();
       for (let idx = 0; idx < result.assets.length; idx++) {
         const asset = result.assets[idx];
-        const safeName = asset.name || `file_${idx + 1}`;
+        const rawBase =
+          (asset.name || `file_${idx + 1}`).split(/[\\/]/).pop() ||
+          `file_${idx + 1}`;
+        let safeName =
+          rawBase
+            .replace(/\.\.+/g, "_")
+            .replace(/[^a-zA-Z0-9._\- ]/g, "_")
+            .trim() || `file_${idx + 1}`;
+        if (usedNames.has(safeName.toLowerCase())) {
+          safeName = `${idx + 1}_${safeName}`;
+        }
+        usedNames.add(safeName.toLowerCase());
         await FileSystem.copyAsync({
           from: asset.uri,
           to: `${tempFolder}${safeName}`,

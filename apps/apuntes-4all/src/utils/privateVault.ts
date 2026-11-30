@@ -1,8 +1,10 @@
 import * as SecureStore from "expo-secure-store";
 import * as Crypto from "expo-crypto";
+import { gcm } from "@noble/ciphers/aes.js";
 
 const MASTER_KEY_ALIAS = "4all_apuntes_private_master_key_v1";
-const ENC_PREFIX = "ENC_V1:";
+const ENC_V1_PREFIX = "ENC_V1:";
+const ENC_V2_PREFIX = "ENC_V2:";
 
 function bytesToHex(bytes: Uint8Array): string {
   return Array.from(bytes)
@@ -55,10 +57,10 @@ async function getMasterKeyHex(): Promise<string> {
 }
 
 /**
- * Generates a deterministic SHA-256 counter-mode keystream for arbitrary payload lengths
- * (avoids Android SecureStore 2KB per-key limit while keeping key in hardware Keystore).
+ * Legacy V1 keystream derivation (read-only backwards compatibility for notes
+ * saved prior to AES-256-GCM upgrade).
  */
-async function deriveKeystream(
+async function deriveLegacyKeystreamV1(
   keyHex: string,
   nonceHex: string,
   length: number,
@@ -81,34 +83,56 @@ async function deriveKeystream(
 }
 
 export function isEncryptedPayload(value: string): boolean {
-  return typeof value === "string" && value.startsWith(ENC_PREFIX);
+  return (
+    typeof value === "string" &&
+    (value.startsWith(ENC_V2_PREFIX) || value.startsWith(ENC_V1_PREFIX))
+  );
 }
 
+/**
+ * Encrypts private note text using authenticated AES-256-GCM (ENC_V2).
+ */
 export async function encryptPrivateText(plaintext: string): Promise<string> {
   if (!plaintext) return "";
   if (isEncryptedPayload(plaintext)) return plaintext;
-  const keyHex = await getMasterKeyHex();
-  const nonceHex = bytesToHex(Crypto.getRandomBytes(16));
+  const keyBytes = hexToBytes(await getMasterKeyHex());
+  const nonceBytes = Crypto.getRandomBytes(12);
   const plainBytes = utf8ToBytes(plaintext);
-  const keystream = await deriveKeystream(keyHex, nonceHex, plainBytes.length);
-  const cipherBytes = new Uint8Array(plainBytes.length);
-  for (let i = 0; i < plainBytes.length; i++) {
-    cipherBytes[i] = plainBytes[i] ^ keystream[i];
-  }
-  return `${ENC_PREFIX}${nonceHex}:${bytesToHex(cipherBytes)}`;
+  const cipherBytes = gcm(keyBytes, nonceBytes).encrypt(plainBytes);
+  return `${ENC_V2_PREFIX}${bytesToHex(nonceBytes)}:${bytesToHex(cipherBytes)}`;
 }
 
+/**
+ * Decrypts ENC_V2 (AES-256-GCM) and legacy ENC_V1 payloads.
+ */
 export async function decryptPrivateText(payload: string): Promise<string> {
   if (!payload || !isEncryptedPayload(payload)) return payload || "";
   try {
-    const body = payload.slice(ENC_PREFIX.length);
+    const keyHex = await getMasterKeyHex();
+
+    if (payload.startsWith(ENC_V2_PREFIX)) {
+      const body = payload.slice(ENC_V2_PREFIX.length);
+      const sep = body.indexOf(":");
+      if (sep === -1) return "";
+      const nonceBytes = hexToBytes(body.slice(0, sep));
+      const cipherBytes = hexToBytes(body.slice(sep + 1));
+      if (nonceBytes.length !== 12 || cipherBytes.length < 16) return "";
+      const plainBytes = gcm(hexToBytes(keyHex), nonceBytes).decrypt(cipherBytes);
+      return bytesToUtf8(plainBytes);
+    }
+
+    // Legacy ENC_V1 backwards compatibility
+    const body = payload.slice(ENC_V1_PREFIX.length);
     const sep = body.indexOf(":");
     if (sep === -1) return payload;
     const nonceHex = body.slice(0, sep);
     const cipherHex = body.slice(sep + 1);
-    const keyHex = await getMasterKeyHex();
     const cipherBytes = hexToBytes(cipherHex);
-    const keystream = await deriveKeystream(keyHex, nonceHex, cipherBytes.length);
+    const keystream = await deriveLegacyKeystreamV1(
+      keyHex,
+      nonceHex,
+      cipherBytes.length,
+    );
     const plainBytes = new Uint8Array(cipherBytes.length);
     for (let i = 0; i < cipherBytes.length; i++) {
       plainBytes[i] = cipherBytes[i] ^ keystream[i];
@@ -118,4 +142,3 @@ export async function decryptPrivateText(payload: string): Promise<string> {
     return "";
   }
 }
-

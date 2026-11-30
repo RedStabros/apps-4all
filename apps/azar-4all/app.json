@@ -2,7 +2,7 @@
   "expo": {
     "name": "Azar 4All",
     "slug": "azar-4all",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -16,7 +16,10 @@
         "backgroundColor": "#09090b",
         "foregroundImage": "./assets/android-icon-foreground.png"
       },
-      "versionCode": 2
+      "versionCode": 3,
+      "blockedPermissions": [
+        "android.permission.INTERNET"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -25,6 +28,19 @@
       "image": "./assets/icon.png",
       "resizeMode": "contain",
       "backgroundColor": "#09090b"
-    }
+    },
+    "plugins": [
+      [
+        "../../packages/ui-components/plugins/withLocalizedAppName.js",
+        {
+          "es": "Azar 4All",
+          "pt": "Sorteio 4All",
+          "fr": "Hasard 4All",
+          "de": "Zufall 4All",
+          "it": "Casuale 4All",
+          "id": "Acak 4All"
+        }
+      ]
+    ]
   }
 }

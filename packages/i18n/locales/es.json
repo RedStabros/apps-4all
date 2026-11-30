@@ -472,7 +472,7 @@
   "seguridad_auth_error": "No se pudo verificar tu identidad biométrica.",
   "seguridad_backup_error_desc": "Verifica el espacio disponible o selecciona un respaldo cifrado válido.",
   "seguridad_backup_error_title": "Error de respaldo",
-  "seguridad_backup_pass_short_desc": "Usa una clave maestra de al menos 4 caracteres.",
+  "seguridad_backup_pass_short_desc": "Usa una clave maestra de al menos 10 caracteres.",
   "seguridad_backup_pass_short_title": "Clave muy corta",
   "seguridad_clipboard_autoclear": "Copiada al portapapeles. Se borrará automáticamente en 30 segundos.",
   "seguridad_decrypt_fail_desc": "Verifica la clave maestra usada al exportar el respaldo.",

@@ -2,7 +2,7 @@
   "expo": {
     "name": "Reproductor 4All",
     "slug": "reproductor-4all",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -34,11 +34,25 @@
         "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
         "android.permission.BLUETOOTH_CONNECT"
       ],
-      "versionCode": 2
+      "versionCode": 3,
+      "blockedPermissions": [
+        "android.permission.INTERNET"
+      ]
     },
     "plugins": [
       "./plugins/withAudioEngine",
-      "./plugins/withReleaseSigning"
+      "./plugins/withReleaseSigning",
+      [
+        "../../packages/ui-components/plugins/withLocalizedAppName.js",
+        {
+          "es": "Reproductor 4All",
+          "pt": "Player 4All",
+          "fr": "Lecteur 4All",
+          "de": "Musikplayer 4All",
+          "it": "Lettore 4All",
+          "id": "Pemutar Musik 4All"
+        }
+      ]
     ]
   }
 }

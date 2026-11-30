@@ -46,7 +46,7 @@ export default function HomeScreen({ navigation }: any) {
 
   const [genMode, setGenMode] = useState<"password" | "passphrase">("password");
   const [wordCount, setWordCount] = useState(4);
-  const [currentPassword, setCurrentPassword] = useState("k9#mP8$vL2!xQ4@z");
+  const [currentPassword, setCurrentPassword] = useState("");
   const [copied, setCopied] = useState(false);
 
   // Save to Vault Modal
@@ -60,6 +60,7 @@ export default function HomeScreen({ navigation }: any) {
   const clipboardTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
+    generatePassword();
     return () => {
       if (clipboardTimerRef.current) clearTimeout(clipboardTimerRef.current);
     };
@@ -198,15 +199,17 @@ export default function HomeScreen({ navigation }: any) {
     if (!currentPassword || !vaultName.trim()) return;
 
     if (!isVaultUnlocked) {
-      const hasHardware = await LocalAuthentication.hasHardwareAsync();
-      const isEnrolled = await LocalAuthentication.isEnrolledAsync();
+      const enrolledLevel = await LocalAuthentication.getEnrolledLevelAsync();
+      const hasDeviceAuth =
+        enrolledLevel !== LocalAuthentication.SecurityLevel.NONE;
 
-      if (hasHardware && isEnrolled) {
+      if (hasDeviceAuth) {
         const auth = await LocalAuthentication.authenticateAsync({
           promptMessage: t(
             "seguridad_auth_reason",
             "Autentícate para acceder a tu bóveda",
           ),
+          disableDeviceFallback: false,
         });
         if (!auth.success) return;
       }
@@ -289,14 +292,12 @@ export default function HomeScreen({ navigation }: any) {
               onPress={() => {
                 setGenMode("password");
               }}
-              className={`flex-1 py-2.5 rounded-xl items-center ${
-                genMode === "password" ? "bg-blue-600" : "bg-transparent"
-              }`}
+              className={`flex-1 py-2.5 rounded-xl items-center ${genMode === "password" ? "bg-blue-600" : "bg-transparent"
+                }`}
             >
               <Text
-                className={`text-xs font-bold ${
-                  genMode === "password" ? "text-white" : "text-zinc-500"
-                }`}
+                className={`text-xs font-bold ${genMode === "password" ? "text-white" : "text-zinc-500"
+                  }`}
               >
                 {t("seguridad_mode_password", "Contraseña")}
               </Text>
@@ -306,14 +307,12 @@ export default function HomeScreen({ navigation }: any) {
                 setGenMode("passphrase");
                 setCurrentPassword(generateMemorablePassphrase(wordCount, true, "-"));
               }}
-              className={`flex-1 py-2.5 rounded-xl items-center ${
-                genMode === "passphrase" ? "bg-blue-600" : "bg-transparent"
-              }`}
+              className={`flex-1 py-2.5 rounded-xl items-center ${genMode === "passphrase" ? "bg-blue-600" : "bg-transparent"
+                }`}
             >
               <Text
-                className={`text-xs font-bold ${
-                  genMode === "passphrase" ? "text-white" : "text-zinc-500"
-                }`}
+                className={`text-xs font-bold ${genMode === "passphrase" ? "text-white" : "text-zinc-500"
+                  }`}
               >
                 {t("seguridad_mode_passphrase", "Frase de Paso")}
               </Text>
@@ -564,11 +563,10 @@ export default function HomeScreen({ navigation }: any) {
                   <TouchableOpacity
                     key={opt.days}
                     onPress={() => setExpiryDays(opt.days)}
-                    className={`flex-1 py-2 items-center rounded-xl border ${
-                      expiryDays === opt.days
+                    className={`flex-1 py-2 items-center rounded-xl border ${expiryDays === opt.days
                         ? "bg-blue-600 border-blue-600"
                         : "bg-zinc-100 dark:bg-zinc-800 border-zinc-200 dark:border-zinc-700"
-                    }`}
+                      }`}
                   >
                     <Text
                       className={`text-xs font-bold ${expiryDays === opt.days ? "text-white" : "text-zinc-600 dark:text-zinc-300"}`}

@@ -265,15 +265,17 @@ export default function PlayerScreen() {
       className="flex-1 bg-zinc-50 dark:bg-zinc-950"
     >
       {/* Header */}
-      <View className="py-3.5 px-5 flex-row justify-between items-center bg-white dark:bg-zinc-900/80 border-b border-zinc-200 dark:border-zinc-800/80">
+      <View className="py-3 px-4 flex-row justify-between items-center bg-white dark:bg-zinc-900/80 border-b border-zinc-200 dark:border-zinc-800/80">
         <View className="flex-row items-center flex-1 mr-2">
-          <View className="w-9 h-9 rounded-xl bg-teal-500/10 border border-teal-500/30 items-center justify-center mr-2.5">
-            <Volume2 color={accentHex} size={20} />
+          <View className="w-8 h-8 rounded-xl bg-teal-500/10 border border-teal-500/30 items-center justify-center mr-2">
+            <Volume2 color={accentHex} size={18} />
           </View>
           <View className="flex-1">
             <Text
-              className="text-lg font-black text-zinc-900 dark:text-white tracking-tight"
+              className="text-base font-black text-zinc-900 dark:text-white tracking-tight"
               numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.85}
             >
               {t("reproductor_title", "Reproductor 4All")}
             </Text>
@@ -281,19 +283,19 @@ export default function PlayerScreen() {
               className="text-[10px] text-teal-700 dark:text-teal-400 font-bold uppercase tracking-wider"
               numberOfLines={1}
             >
-              {t("reproductor_low_latency", "Google Oboe (Baja Latencia)")}
+              {t("reproductor_engine_tag", "Google Oboe C++")}
             </Text>
           </View>
         </View>
 
-        <View className="flex-row items-center gap-1.5">
+        <View className="flex-row items-center gap-1">
           {/* Sleep Timer Button */}
           <TouchableOpacity
             onPress={() => setSleepModalVisible(true)}
             accessible={true}
             accessibilityRole="button"
             accessibilityLabel={t("reproductor_sleep_timer", "Temporizador")}
-            className={`p-2.5 rounded-xl border flex-row items-center ${
+            className={`p-2 rounded-xl border flex-row items-center ${
               sleepRemainingMin !== null
                 ? "bg-teal-500/15 border-teal-500/40"
                 : "bg-zinc-100 dark:bg-zinc-800/90 border-zinc-200 dark:border-zinc-700/60"
@@ -301,7 +303,7 @@ export default function PlayerScreen() {
           >
             <Moon
               color={sleepRemainingMin !== null ? accentHex : mutedHex}
-              size={17}
+              size={16}
             />
             {sleepRemainingMin !== null && (
               <Text className="text-[10px] font-mono font-bold text-teal-600 dark:text-teal-400 ml-1">
@@ -316,11 +318,11 @@ export default function PlayerScreen() {
             accessible={true}
             accessibilityRole="button"
             accessibilityLabel={t("reproductor_bt_manager", "Gestor Bluetooth & EQ")}
-            className="p-2.5 bg-zinc-100 dark:bg-zinc-800/90 border border-zinc-200 dark:border-zinc-700/60 rounded-xl"
+            className="p-2 bg-zinc-100 dark:bg-zinc-800/90 border border-zinc-200 dark:border-zinc-700/60 rounded-xl"
           >
             <Bluetooth
               color={activeBluetoothDevice ? accentHex : mutedHex}
-              size={17}
+              size={16}
             />
           </TouchableOpacity>
 
@@ -330,9 +332,9 @@ export default function PlayerScreen() {
             accessible={true}
             accessibilityRole="button"
             accessibilityLabel={t("reproductor_eq", "Ecualizador Paramétrico")}
-            className="p-2.5 bg-zinc-100 dark:bg-zinc-800/90 border border-zinc-200 dark:border-zinc-700/60 rounded-xl"
+            className="p-2 bg-zinc-100 dark:bg-zinc-800/90 border border-zinc-200 dark:border-zinc-700/60 rounded-xl"
           >
-            <Sliders color={accentHex} size={17} />
+            <Sliders color={accentHex} size={16} />
           </TouchableOpacity>
 
           {/* Settings Button */}
@@ -341,7 +343,7 @@ export default function PlayerScreen() {
             accessible={true}
             accessibilityRole="button"
             accessibilityLabel={t("settings", "Configuración")}
-            className="p-2.5 bg-zinc-100 dark:bg-zinc-800/90 border border-zinc-200 dark:border-zinc-700/60 rounded-xl"
+            className="p-2 bg-zinc-100 dark:bg-zinc-800/90 border border-zinc-200 dark:border-zinc-700/60 rounded-xl"
           >
             <Settings color={mutedHex} size={17} />
           </TouchableOpacity>

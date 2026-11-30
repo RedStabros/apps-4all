@@ -4,12 +4,24 @@ Este documento maestro recopila ideas conceptuales, análisis de viabilidad téc
 
 ---
 
-## 1. Ciclo 4All (Seguimiento Menstrual y Salud Femenina)
-* **Categoría Sugerida:** 🛠️ Utilidades (Acento Turquesa).
-* **El Problema:** Riesgo de venta de datos íntimos en apps gratuitas.
-* **Solución y Arquitectura Técnica:** Calendario 100% offline. Implementación basada en `date-fns` para los cálculos predictivos. El almacenamiento del ciclo se realiza mediante `Zustand` con persistencia cifrada usando `expo-secure-store` para garantizar que ni siquiera un volcado del teléfono exponga los datos.
-* **Licenciamiento:** Desarrollo 100% propio (JavaScript puro). Cumple perfectamente con PolyForm. Cero dependencias externas complejas.
-* **Prompt para Icono (IA):** *"A minimalist, flat vector app icon on a pure dark background (#09090b). The central symbol should represent a subtle, abstract blooming flower inside a minimal calendar grid, drawn with clean lines using only Teal (#2DD4BF) and white. Corporate, modern mobile UI design, no text, no 3D effects, flat design."*
+## 1. Ciclo 4All / Cycle 4All (Seguimiento Menstrual Privado y Reporte Médico Offline)
+* **Categoría Sugerida:** 🛠️ Utilidades (Acento Turquesa) — estética minimalista Zinc + Turquesa (adulta, sobria, sin exceso de rosa ni diseño infantilizado).
+* **Nombre y Localización (Opción B):**
+  - **Slug técnico:** `ciclo-4all` (`com.apps4all.ciclo4all`).
+  - **Nombres visibles localizados:** `Ciclo 4All` (`es`, `pt`, `it`), `Cycle 4All` (`en`, `fr`), `Zyklus 4All` (`de`).
+  - **Por qué es el nombre adecuado:** Es corto, neutro, discreto en la pantalla del teléfono (no grita "periodo/menstruación" si alguien mira el celular), fácil de recordar, coherente con la familia `4All` y con alto valor SEO orgánico (*"Cycle 4All — Private Offline Period Tracker"* / *"Ciclo 4All — Calendario Menstrual Offline"*).
+* **El Hueco Real de Mercado (Investigación de Usuarias):**
+  - *Flo* y *Clue* tienen buena interfaz y "Reporte PDF para el médico", pero exigen cuentas en la nube, bloquean estadísticas básicas tras suscripciones caras y saturan la app con artículos, foros, chatbots y banners de embarazo.
+  - *Drip* y *Euki* ofrecen gran privacidad offline, pero **no generan reporte PDF médico**, tienen UX más manual y (en Euki) no ofrecen respaldo cifrado portátil al cambiar de celular.
+  - **Propuesta de valor única de `Ciclo 4All`:** Privacidad total 100% offline + cifrado **AES-256-GCM** + respaldo cifrado portátil, **con** registro de 1 toque, soporte real para ciclos irregulares y **Reporte PDF clínico para el ginecólogo 100% gratis y local (`expo-print`)**.
+* **Alcance MVP (4 Pantallas Simples — Sin Bloatware):**
+  1. **Hoy:** Estado del ciclo actual (día del ciclo + próxima fecha estimada o rango) + botón principal de **1 toque** (*"Hoy empezó"* / *"Hoy terminó"*) + intensidad de flujo (4 niveles) + chips rápidos de síntomas esenciales (Dolor, Ánimo, Energía/Sueño, Piel/Digestión y nota breve). Categorías ocultables al gusto.
+  2. **Calendario:** Vista mensual limpia con días históricos, proyección del próximo periodo y ventana fértil **opcional y ocultable** (nunca forzar contenido de embarazo/fertilidad).
+  3. **Historial y Médico:** Lista de ciclos con **soporte para ciclos irregulares** (rango real ej. 27–33 días y opción de **excluir un ciclo atípico** para no dañar el promedio) + botón **"Exportar Reporte PDF para Médico"** (últimos 6–12 ciclos en PDF limpio listo para consulta).
+  4. **Ajustes y Privacidad:** Bloqueo biométrico/PIN (`getEnrolledLevelAsync`), `android:allowBackup="false"`, `FLAG_SECURE` (opcional anti-capturas), **notificación local discreta** con texto neutro configurable (*"Recordatorio de calendario"*), **respaldo cifrado JSON** (PBKDF2 120k + AES-256-GCM reutilizando el motor de `seguridad-4all`) y **borrado total de emergencia** en 1 acción.
+* **Qué NO incluir nunca:** Cuestionarios largos obligatorios al abrir, cuentas, anuncios, artículos/horóscopos, foros, chatbots IA ni banners forzando modo embarazo.
+* **Licenciamiento e IP:** 100% código propio TypeScript + `@noble/ciphers` / `@noble/hashes` (MIT) + `expo-print` (MIT). Cumple 100% con **PolyForm Noncommercial 1.0.0**.
+* **Prompt para Icono (IA):** *"A minimalist, flat vector app icon on a pure dark background (#09090b). The central symbol should represent a subtle, abstract blooming lotus or crescent moon cycle inside a clean circular ring, drawn with clean lines using only Teal (#2DD4BF) and white. Modern, discreet mobile UI design, no text, no 3D effects, flat design."*
 
 ## 2. Hábitos 4All / Diario 4All (Rastreador y Diario)
 * **Categoría Sugerida:** 💼 Productividad (Acento Azul).
@@ -25,7 +37,7 @@ Este documento maestro recopila ideas conceptuales, análisis de viabilidad téc
 
 ## 4. Intervalos 4All (Temporizador HIIT y Rutinas)
 * **Categoría Sugerida:** ⏱️ Tiempo y Cálculo (Acento Ámbar).
-* **Solución y Arquitectura Técnica:** Uso de `expo-keep-awake` (obligatorio) para que la pantalla no se bloquee. Manejo de audio en segundo plano mediante `expo-av` con la opción `playsInSilentModeIOS` activada para garantizar pitidos incluso si el teléfono está en silencio.
+* **Solución y Arquitectura Técnica:** Uso de `expo-keep-awake` (obligatorio) para que la pantalla no se bloquee. Manejo de audio en segundo plano mediante `expo-audio` (nunca `expo-av`, incompatible con RN 0.86) para garantizar pitidos incluso si el teléfono está en silencio.
 * **Licenciamiento:** Seguro. No requiere motores de audio complejos, solo reproducción de `.wav` o `.mp3` cortos locales.
 * **Prompt para Icono (IA):** *"A minimalist, flat vector app icon on a pure dark background (#09090b). The central symbol should represent a stopwatch merged with a subtle flame or interval bars, drawn with clean lines using only Amber (#FBBF24) and white. Corporate, modern mobile UI design, no text, flat design."*
 
@@ -103,6 +115,68 @@ Este documento maestro recopila ideas conceptuales, análisis de viabilidad téc
 
 ### 16. Mejoras Existentes: Widgets de Pantalla de Inicio
 * **Solución y Arquitectura Técnica:** Los widgets no corren en React Native. Se debe escribir código Swift nativo para WidgetKit (iOS) y Kotlin para AppWidgets (Android). Luego, crear un *Expo Config Plugin* para inyectar este código al compilar y compartir almacenamiento con la app principal usando *App Groups* (iOS) o *Content Providers* (Android).
+
+---
+
+## Nuevas Propuestas de Alto Impacto (Segunda Tanda)
+
+### 17. Estudio 4All / Photo Studio 4All (Editor y Embellecedor de Fotos Profesional)
+* **Categoría Sugerida:** 🛠️ Utilidades (Acento Turquesa).
+* **El Problema:** Editores populares (VSCO, Lightroom, PicsArt, Remini) bloquean los mejores filtros con suscripciones mensuales, ponen marcas de agua o suben las fotos del usuario a servidores externos.
+* **Solución y Arquitectura Técnica:** Editor 100% offline en GPU (OpenGL ES / `ColorMatrix` nativo o `@shopify/react-native-skia`) con vista previa a 60 fps y exportación en resolución original sin marcas de agua:
+  - **60–80 filtros profesionales incluidos offline (< 50 KB en total):** Retrato/Belleza natural, Película Analógica 35mm (Portra, Fuji, CineStill, Polaroid), Cine/Atmósfera (Teal & Orange, Golden Hour, Moody Dark), Blanco y Negro (Leica, Ilford, Noir), Viajes y Comida. Cada filtro con **barra de intensidad (0%–100%)** y comparación *Antes/Después*.
+  - **Embellecedor natural offline (0 MB de IA):** Suavizado selectivo de piel mediante *Bilateral Filter* en GPU (mantiene nítidos ojos y labios), más ajustes finos (Exposición, Contraste, Luces, Sombras, Temperatura, Tinte, *Vibrance*, Nitidez, Viñeta, Grano, *Fade* mate, desenfoque radial/retrato).
+  - **Texto, Stickers y Privacidad:** 10–15 tipografías locales con estilos (pastilla tipo Stories, contorno, sombra, rotación/escala), stickers vectoriales **SVG propios**, emojis del sistema, pincel libre, **mosaico/pixelado de privacidad** para ocultar rostros/placas, recorte (1:1, 4:5, 9:16, 16:9) y marcos/collages rápidos.
+* **Licenciamiento e IP (100% Exclusiva):** Código y stickers SVG 100% propios; librerías MIT/Apache 2.0; fuentes únicamente **SIL OFL 1.1 / Apache 2.0** (Google Fonts). Cero dependencias GPL y cero activos con copyright ajeno.
+* **Prompt para Icono (IA):** *"A minimalist, flat vector app icon on a pure dark background (#09090b). The central symbol should represent a camera aperture merged with sparkling light sliders or a magic prism, drawn with clean lines using only Teal (#2DD4BF) and white. Corporate, modern mobile UI design, no text, flat design."*
+
+### 18. Video 4All (Editor de Video Ligero Sin Marca de Agua)
+* **Categoría Sugerida:** 🛠️ Utilidades (Acento Turquesa). *(Evolución natural de `Recortes 4All`, separada del editor de fotos para mantener cada app enfocada y rápida).*
+* **El Problema:** Editores como CapCut exigen suscripción Pro hasta para filtros básicos o exportar sin marca de agua.
+* **Solución y Arquitectura Técnica:** Recorte y unión de clips, velocidad, los mismos filtros GPU en video, capas de texto/stickers, música local y exportación HD por hardware.
+* **Licenciamiento e IP (CRÍTICO):** ⚠️ **PROHIBIDO FFmpeg con GPL/x264.** Usar exclusivamente **AndroidX Media3 Transformer (Apache 2.0)** + OpenGL ES shaders + `MediaCodec` por hardware (y `AVFoundation` en iOS). Mantiene la APK ligera y el 100% de la propiedad intelectual exclusiva.
+* **Prompt para Icono (IA):** *"A minimalist, flat vector app icon on a pure dark background (#09090b). The central symbol should represent a sleek play triangle merged with a film frame and sparkle filter line, drawn with clean lines using only Teal (#2DD4BF) and white. Corporate, modern mobile UI design, no text, flat design."*
+
+### 19. Radio 4All (Pendiente de Análisis Profundo)
+* **Categoría Sugerida:** 🛠️ Utilidades (Acento Turquesa).
+* **Nota de Viabilidad Técnica:** La radio FM 100% offline **no se puede emular por software**; depende de un chip FM físico y antena 3.5 mm, y Android no expone una API pública estándar (drivers cerrados por fabricante).
+* **Alternativa a evaluar:** App de **radio por streaming ligero sin anuncios ni rastreo** usando la base abierta **Radio Browser** (con favoritos locales, temporizador de apagado y grabación local), definiendo si encaja como excepción *Online-Required / Zero-Ads / Zero-Tracking* dentro del ecosistema.
+
+### 20. CV 4All / Resume 4All (Creador de Hoja de Vida ATS 100% Gratis y Offline)
+* **Categoría Sugerida:** 💼 Productividad (Acento Azul).
+* **Nombre y Localización (Opción B):** `CV 4All` (`es`, `fr`, `it`, `pt`), `Resume 4All` (`en`), `Lebenslauf 4All` (`de`). Slug: `cv-4all`.
+* **El Problema:** Casi todas las apps y webs de CV dejan llenar toda la información durante 40 minutos y al pulsar *Descargar PDF* bloquean con suscripciones de $15/mes o marcas de agua.
+* **Arquitectura ATS-First (Validada para Workday, Greenhouse, Lever y Taleo):**
+  - **PDF vectorial con texto 100% seleccionable y enlaces clickeables reales:** Generado localmente con `expo-print` (Chromium WebView PDF) usando HTML semántico puro (`<h1>`, `<h2>`, `<p>`, `<ul>`, `<a href="https://...">`, `mailto:`, `tel:`), con validación de anotaciones `/URI` en `pdf-lib` para garantizar clickeabilidad en cualquier lector PDF.
+  - **Reglas ATS estrictas en las plantillas "100% ATS Verificado":** Diseño estricto de **1 sola columna**, sin tablas invisibles ni cajas flotantes, sin barras de estrellas/porcentajes en habilidades, sin íconos gráficos junto al contacto (usa texto limpio `Email:`, `Tel:`, `LinkedIn:`), datos de contacto en el cuerpo (nunca en header/footer `@page`), fuentes estándar limpias, encabezados estándar (*Perfil Profesional / Summary*, *Experiencia / Experience*, *Educación / Education*, *Habilidades / Skills*, *Proyectos*, *Certificaciones*) y fechas consistentes (`MM/AAAA`).
+  - **6 Plantillas 100% Editables:** 3 plantillas **ATS-Puro** (Harvard Clásico, Tech Minimalista, Ejecutivo) + 3 plantillas **Visuales Modernas** (con color de acento editable y foto opcional para envíos directos por WhatsApp/correo, etiquetadas claramente).
+  - **Editor 100% flexible:** Reordenar secciones, renombrar títulos, múltiples versiones de CV (ej. uno en español y otro en inglés), respaldo JSON local y **"Vista Previa de Texto ATS"** (muestra el texto plano exacto tal como lo leerá el robot antes de exportar).
+* **Licenciamiento e IP:** 100% código propio + `expo-print` / `pdf-lib` (MIT). Cero servidores, cero paywalls.
+
+### 21. Dosis 4All / Meds 4All (Recordatorio de Medicamentos Familiar y Modo Adulto Mayor)
+* **Categoría Sugerida:** 🛠️ Utilidades (Acento Turquesa).
+* **Nombre y Localización (Opción B):** `Dosis 4All` (`es`), `Meds 4All` (`en`), `Doses 4All` (`pt`, `fr`), `Dosi 4All` (`it`), `Medikamente 4All` (`de`). Slug: `dosis-4all`.
+* **El Hueco Real (Investigación de Usuarios y Cuidadores):**
+  - *Medisafe* bloqueó su plan gratuito a solo 2 medicamentos y saturó la UI con menús complejos y letras pequeñas para adultos mayores.
+  - *MyTherapy* es pesada y recopila datos de salud con cuenta obligatoria.
+  - *MedTimer* es open-source y privada, pero con interfaz muy técnica y sin ficha PDF médica ni modo familiar sencillo.
+* **Alcance y Funciones Clave (100% Offline y Cifrado):**
+  - **Modo Adulto Mayor (Senior Mode):** Opción de letra extra grande, alto contraste y pantalla de alarma con solo **2 botones gigantes**: `TOMADA` y `POSPONER 15 MIN` (cero fricción).
+  - **Alarmas locales confiables en Android:** Programación con alarmas exactas locales (`AlarmManager` / notificaciones locales de alta prioridad) + guía clara en ajustes para evitar que el modo ahorro de batería (Doze Mode) silencie una toma.
+  - **Horarios flexibles reales:** Cada X horas (ej. antibiótico cada 8h), días específicos de la semana, días alternos y tomas **"Según necesidad" (PRN)**.
+  - **Multi-perfil familiar ilimitado y gratis:** Perfil propio + perfiles de padres, abuelos o hijos en un mismo teléfono.
+  - **Control de stock + Ficha PDF Médica (`expo-print`):** Aviso cuando quedan pocas pastillas y exportación en 1 toque de la lista completa de medicamentos, dosis, horarios y alergias en PDF para llevar a urgencias o consulta.
+  - **Privacidad:** Almacenamiento cifrado **AES-256-GCM** + `allowBackup: false` + respaldo cifrado portátil (PBKDF2 120k).
+* **Licenciamiento e IP:** 100% propio + MIT (`@noble/*`, `expo-notifications`, `expo-print`).
+
+### 22. Recetario 4All / Cookbook 4All (Creador de Libros de Recetas Familiares en PDF)
+* **Categoría Sugerida:** 💼 Productividad (Acento Azul).
+* **Nombre y Localización (Opción B):** `Recetario 4All` (`es`), `Cookbook 4All` (`en`), `Receitas 4All` (`pt`), `Recettes 4All` (`fr`), `Kochbuch 4All` (`de`), `Ricettario 4All` (`it`). Slug: `recetario-4all`.
+* **El Diferenciador Real (Por qué sí supera a EnRecipes / Broccoli):** No es solo un organizador en el teléfono, sino un **Creador Editorial de Libros de Recetas Familiares**:
+  - Guarda recetas personales/familiares offline con foto local, ingredientes, pasos, tiempo, dificultad y **escalador automático de porciones** (ej. de 2 a 6 personas en 1 toque) + **Modo Cocina** (pantalla siempre encendida `expo-keep-awake` y temporizadores integrados).
+  - **Exportar receta individual** bonita en PDF o compartir por WhatsApp.
+  - **Generador de Libro Completo en PDF (20, 50 o 100+ recetas):** Permite elegir qué recetas incluir, diseñar **portada personalizada** (título ej. *"Las Recetas de la Abuela"*, subtítulo, dedicatoria, foto de portada, paleta de colores y tipografía), generar **índice automático por categorías** (Entradas, Platos Fuertes, Postres, Bebidas) y exportar un PDF editorial listo para imprimir o regalar.
+* **Licenciamiento e IP:** 100% propio + `expo-print` (MIT) + fuentes SIL OFL.
 
 ---
 

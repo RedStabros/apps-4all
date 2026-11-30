@@ -2,7 +2,7 @@
   "expo": {
     "name": "Fotos Ligeras 4All",
     "slug": "fotos-ligeras-4all",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -20,7 +20,10 @@
         "backgroundColor": "#09090b",
         "foregroundImage": "./assets/android-icon-foreground.png"
       },
-      "versionCode": 2
+      "versionCode": 3,
+      "blockedPermissions": [
+        "android.permission.INTERNET"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -37,6 +40,17 @@
         {
           "photosPermission": "Allow Fotos Ligeras 4All to save photos to your gallery.",
           "savePhotosPermission": "Allow Fotos Ligeras 4All to save photos to your gallery."
+        }
+      ],
+      [
+        "../../packages/ui-components/plugins/withLocalizedAppName.js",
+        {
+          "es": "Fotos Ligeras 4All",
+          "pt": "Fotos Leves 4All",
+          "fr": "Photos Lite 4All",
+          "de": "Fotos Lite 4All",
+          "it": "Foto Lite 4All",
+          "id": "Foto Ringan 4All"
         }
       ]
     ],

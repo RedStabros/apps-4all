@@ -64,12 +64,24 @@ const categoryConfig = {
   },
 };
 
+const categoryLabels: Record<string, { productivity: string; utilities: string; 'time-math': string; manual: string; download: string; offline: string; offlineTitle: string }> = {
+  es: { productivity: 'Productividad', utilities: 'Utilidades', 'time-math': 'Tiempo y Cálculo', manual: 'Manual y Funciones', download: 'Descargar APK', offline: '100% Offline', offlineTitle: '100% Offline — Sin cuentas ni telemetría' },
+  pt: { productivity: 'Produtividade', utilities: 'Utilitários', 'time-math': 'Tempo e Cálculo', manual: 'Manual e Recursos', download: 'Baixar APK', offline: '100% Offline', offlineTitle: '100% Offline — Sem contas ou telemetria' },
+  fr: { productivity: 'Productivité', utilities: 'Utilitaires', 'time-math': 'Temps et Calcul', manual: 'Manuel et Fonctions', download: 'Télécharger APK', offline: '100% Hors Ligne', offlineTitle: '100% Hors Ligne — Sans compte ni suivi' },
+  de: { productivity: 'Produktivität', utilities: 'Werkzeuge', 'time-math': 'Zeit & Mathe', manual: 'Handbuch & Funktionen', download: 'APK herunterladen', offline: '100% Offline', offlineTitle: '100% Offline — Keine Konten, keine Telemetrie' },
+  it: { productivity: 'Produttività', utilities: 'Utilità', 'time-math': 'Tempo e Calcolo', manual: 'Manuale e Funzioni', download: 'Scarica APK', offline: '100% Offline', offlineTitle: '100% Offline — Nessun account o telemetria' },
+  hi: { productivity: 'उत्पादकता', utilities: 'उपयोगिताएँ', 'time-math': 'समय और गणित', manual: 'गाइड और फ़ीचर्स', download: 'APK डाउनलोड करें', offline: '100% ऑफ़लाइन', offlineTitle: '100% ऑफ़लाइन — कोई खाता या ट्रैकिंग नहीं' },
+  id: { productivity: 'Produktivitas', utilities: 'Utilitas', 'time-math': 'Waktu & Hitung', manual: 'Panduan & Fitur', download: 'Unduh APK', offline: '100% Offline', offlineTitle: '100% Offline — Tanpa akun, tanpa pelacakan' },
+  en: { productivity: 'Productivity', utilities: 'Utilities', 'time-math': 'Time & Math', manual: 'Manual & Features', download: 'Download APK', offline: '100% Offline', offlineTitle: '100% Offline — No accounts, no telemetry' },
+};
+const uiText = categoryLabels[lang] ?? categoryLabels.en;
+
 const cfg = categoryConfig[category];
+const categoryLabel = uiText[category];
 const delayClass = index < 5 ? `reveal-delay-${index + 1}` : '';
-const manualUrl = `/${lang}/apps/${slug}`;
-const isEs = lang === 'es';
-const manualLabel = isEs ? 'Manual y Funciones' : 'Manual & Features';
-const downloadLabel = isEs ? 'Descargar APK' : 'Download APK';
+const manualUrl = `/${lang}/apps/${slug}/`;
+const manualLabel = uiText.manual;
+const downloadLabel = uiText.download;
 ---
 
 <article
@@ -86,16 +98,16 @@ const downloadLabel = isEs ? 'Descargar APK' : 'Download APK';
   <!-- Category and Account badges -->
   <div class="flex items-center justify-between gap-1 mb-4">
     <span class:list={['text-[11px] font-semibold px-2.5 py-0.5 rounded-full', cfg.badge]}>
-      {cfg.label}
+      {categoryLabel}
     </span>
     <span
       class="inline-flex items-center gap-1 text-[10px] font-medium px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/50"
-      title={isEs ? '100% Offline — Sin cuentas ni telemetría' : '100% Offline — No accounts, no telemetry'}
+      title={uiText.offlineTitle}
     >
       <svg class="w-3 h-3 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
         <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
       </svg>
-      {isEs ? '100% Offline' : '100% Offline'}
+      {uiText.offline}
     </span>
   </div>
 
@@ -105,6 +117,9 @@ const downloadLabel = isEs ? 'Descargar APK' : 'Download APK';
       <img
         src={iconUrl}
         alt={name}
+        width="96"
+        height="96"
+        decoding="async"
         class="w-24 h-24 rounded-2xl object-contain drop-shadow-lg group-hover:scale-105 transition-transform duration-300"
         loading="lazy"
       />

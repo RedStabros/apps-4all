@@ -1,7 +1,13 @@
 import * as SecureStore from "expo-secure-store";
 import * as Crypto from "expo-crypto";
+import { gcm } from "@noble/ciphers/aes.js";
+import { pbkdf2Async } from "@noble/hashes/pbkdf2.js";
+import { sha256 } from "@noble/hashes/sha2.js";
 
 const MASTER_KEY_ALIAS = "4all_seguridad_master_key_v1";
+const BACKUP_PBKDF2_ITERATIONS = 120_000;
+const MIN_ALLOWED_ITERATIONS = 10_000;
+const MAX_ALLOWED_ITERATIONS = 2_000_000;
 
 // Compact 128-word curated list (zero external packages, ultra-lightweight)
 const PASSPHRASE_WORDS = [
@@ -59,6 +65,15 @@ function bytesToUtf8(bytes: Uint8Array): string {
   return decodeURIComponent(encoded);
 }
 
+function constantTimeEqual(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) {
+    diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
+  return diff === 0;
+}
+
 export function generateMemorablePassphrase(
   wordCount = 4,
   includeNumber = true,
@@ -87,7 +102,40 @@ async function getDeviceMasterKey(): Promise<string> {
   return keyHex;
 }
 
-async function deriveKeystream(
+// --- V2: Audited AES-256-GCM + PBKDF2-HMAC-SHA256 ---
+
+function encryptAesGcm(
+  plaintext: string,
+  keyBytes: Uint8Array,
+): { nonce: string; ciphertext: string } {
+  const nonceBytes = Crypto.getRandomBytes(12);
+  const plainBytes = utf8ToBytes(plaintext);
+  const cipherBytes = gcm(keyBytes, nonceBytes).encrypt(plainBytes);
+  return {
+    nonce: bytesToHex(nonceBytes),
+    ciphertext: bytesToHex(cipherBytes),
+  };
+}
+
+function decryptAesGcm(
+  nonceHex: string,
+  cipherHex: string,
+  keyBytes: Uint8Array,
+): string | null {
+  try {
+    const nonceBytes = hexToBytes(nonceHex);
+    const cipherBytes = hexToBytes(cipherHex);
+    if (nonceBytes.length !== 12 || cipherBytes.length < 16) return null;
+    const plainBytes = gcm(keyBytes, nonceBytes).decrypt(cipherBytes);
+    return bytesToUtf8(plainBytes);
+  } catch {
+    return null;
+  }
+}
+
+// --- Legacy V1 decryption (read-only backwards compatibility for v1.0.1 vaults/backups) ---
+
+async function deriveLegacyKeystreamV1(
   secretHex: string,
   nonceHex: string,
   length: number,
@@ -109,26 +157,7 @@ async function deriveKeystream(
   return stream;
 }
 
-export async function encryptWithKey(
-  plaintext: string,
-  secretHex: string,
-): Promise<{ nonce: string; ciphertext: string; mac: string }> {
-  const nonce = bytesToHex(Crypto.getRandomBytes(16));
-  const plainBytes = utf8ToBytes(plaintext);
-  const keystream = await deriveKeystream(secretHex, nonce, plainBytes.length);
-  const cipherBytes = new Uint8Array(plainBytes.length);
-  for (let i = 0; i < plainBytes.length; i++) {
-    cipherBytes[i] = plainBytes[i] ^ keystream[i];
-  }
-  const ciphertext = bytesToHex(cipherBytes);
-  const mac = await Crypto.digestStringAsync(
-    Crypto.CryptoDigestAlgorithm.SHA256,
-    `${secretHex}:MAC:${nonce}:${ciphertext}`,
-  );
-  return { nonce, ciphertext, mac };
-}
-
-export async function decryptWithKey(
+async function decryptLegacyV1(
   payload: { nonce: string; ciphertext: string; mac: string },
   secretHex: string,
 ): Promise<string | null> {
@@ -136,9 +165,9 @@ export async function decryptWithKey(
     Crypto.CryptoDigestAlgorithm.SHA256,
     `${secretHex}:MAC:${payload.nonce}:${payload.ciphertext}`,
   );
-  if (expectedMac !== payload.mac) return null;
+  if (!constantTimeEqual(expectedMac, payload.mac)) return null;
   const cipherBytes = hexToBytes(payload.ciphertext);
-  const keystream = await deriveKeystream(
+  const keystream = await deriveLegacyKeystreamV1(
     secretHex,
     payload.nonce,
     cipherBytes.length,
@@ -150,30 +179,10 @@ export async function decryptWithKey(
   return bytesToUtf8(plainBytes);
 }
 
-export async function encryptDeviceVault(jsonStr: string): Promise<string> {
-  const keyHex = await getDeviceMasterKey();
-  const enc = await encryptWithKey(jsonStr, keyHex);
-  return JSON.stringify({ v: 1, ...enc });
-}
-
-export async function decryptDeviceVault(raw: string): Promise<string | null> {
-  try {
-    const parsed = JSON.parse(raw);
-    if (parsed?.v === 1 && parsed.nonce && parsed.ciphertext && parsed.mac) {
-      const keyHex = await getDeviceMasterKey();
-      return await decryptWithKey(parsed, keyHex);
-    }
-    return null;
-  } catch {
-    return null;
-  }
-}
-
-async function stretchPassword(
+async function stretchPasswordLegacyV1(
   password: string,
   saltHex: string,
 ): Promise<string> {
-  // Lightweight key stretching (200 rounds SHA-256 — fast on low-end devices)
   let hash = await Crypto.digestStringAsync(
     Crypto.CryptoDigestAlgorithm.SHA256,
     `${saltHex}:${password}`,
@@ -187,19 +196,55 @@ async function stretchPassword(
   return hash;
 }
 
+// --- Public Vault API ---
+
+export async function encryptDeviceVault(jsonStr: string): Promise<string> {
+  const keyBytes = hexToBytes(await getDeviceMasterKey());
+  const enc = encryptAesGcm(jsonStr, keyBytes);
+  return JSON.stringify({ v: 2, alg: "AES-256-GCM", ...enc });
+}
+
+export async function decryptDeviceVault(raw: string): Promise<string | null> {
+  try {
+    const parsed = JSON.parse(raw);
+    const keyHex = await getDeviceMasterKey();
+    if (parsed?.v === 2 && parsed.nonce && parsed.ciphertext) {
+      return decryptAesGcm(parsed.nonce, parsed.ciphertext, hexToBytes(keyHex));
+    }
+    if (parsed?.v === 1 && parsed.nonce && parsed.ciphertext && parsed.mac) {
+      return await decryptLegacyV1(parsed, keyHex);
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
 export async function encryptBackupVault(
   jsonStr: string,
   backupPassword: string,
 ): Promise<string> {
-  const salt = bytesToHex(Crypto.getRandomBytes(16));
-  const derivedKey = await stretchPassword(backupPassword, salt);
-  const enc = await encryptWithKey(jsonStr, derivedKey);
+  const saltBytes = Crypto.getRandomBytes(16);
+  const derivedKey = await pbkdf2Async(
+    sha256,
+    utf8ToBytes(backupPassword),
+    saltBytes,
+    {
+      c: BACKUP_PBKDF2_ITERATIONS,
+      dkLen: 32,
+      asyncTick: 10,
+    },
+  );
+  const enc = encryptAesGcm(jsonStr, derivedKey);
   return JSON.stringify(
     {
       app: "seguridad-4all",
       encrypted: true,
-      v: 1,
-      salt,
+      v: 2,
+      alg: "AES-256-GCM",
+      kdf: "PBKDF2-HMAC-SHA256",
+      iterations: BACKUP_PBKDF2_ITERATIONS,
+      salt: bytesToHex(saltBytes),
       ...enc,
     },
     null,
@@ -213,20 +258,42 @@ export async function decryptBackupVault(
 ): Promise<string | null> {
   try {
     const parsed = JSON.parse(fileContent);
-    if (
-      parsed?.app !== "seguridad-4all" ||
-      !parsed?.encrypted ||
-      !parsed?.salt ||
-      !parsed?.nonce ||
-      !parsed?.ciphertext ||
-      !parsed?.mac
-    ) {
+    if (parsed?.app !== "seguridad-4all" || !parsed?.encrypted || !parsed?.salt) {
       return null;
     }
-    const derivedKey = await stretchPassword(backupPassword, parsed.salt);
-    return await decryptWithKey(parsed, derivedKey);
+
+    if (parsed.v === 2 && parsed.nonce && parsed.ciphertext) {
+      const iterations = Number(parsed.iterations ?? BACKUP_PBKDF2_ITERATIONS);
+      if (
+        !Number.isInteger(iterations) ||
+        iterations < MIN_ALLOWED_ITERATIONS ||
+        iterations > MAX_ALLOWED_ITERATIONS
+      ) {
+        return null;
+      }
+      const derivedKey = await pbkdf2Async(
+        sha256,
+        utf8ToBytes(backupPassword),
+        hexToBytes(parsed.salt),
+        {
+          c: iterations,
+          dkLen: 32,
+          asyncTick: 10,
+        },
+      );
+      return decryptAesGcm(parsed.nonce, parsed.ciphertext, derivedKey);
+    }
+
+    if (parsed.v === 1 && parsed.nonce && parsed.ciphertext && parsed.mac) {
+      const derivedKeyHex = await stretchPasswordLegacyV1(
+        backupPassword,
+        parsed.salt,
+      );
+      return await decryptLegacyV1(parsed, derivedKeyHex);
+    }
+
+    return null;
   } catch {
     return null;
   }
 }
-

@@ -2,7 +2,7 @@
   "expo": {
     "name": "QR 4All",
     "slug": "qr-4all",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -21,7 +21,10 @@
         "backgroundColor": "#09090b",
         "foregroundImage": "./assets/android-icon-foreground.png"
       },
-      "versionCode": 2
+      "versionCode": 3,
+      "blockedPermissions": [
+        "android.permission.INTERNET"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -44,6 +47,17 @@
         "expo-image-picker",
         {
           "photosPermission": "Allow QR 4All to choose photos to scan QR codes."
+        }
+      ],
+      [
+        "../../packages/ui-components/plugins/withLocalizedAppName.js",
+        {
+          "es": "QR 4All",
+          "pt": "QR 4All",
+          "fr": "QR 4All",
+          "de": "QR 4All",
+          "it": "QR 4All",
+          "id": "QR 4All"
         }
       ]
     ],

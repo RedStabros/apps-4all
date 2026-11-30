@@ -1,0 +1,147 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { APPS_DATA } from '../../data/appsData';
+
+export function getStaticPaths() {
+  const locales = [
+    'en', 'es', 'pt', 'it', 'tr', 'pl', 'hi', 'id', 'ru', 'fr', 'de',
+    'zh-CN', 'zh-TW', 'ko', 'ja', 'vi', 'th', 'bn', 'fil', 'sw', 'ha',
+    'ms', 'uk', 'ta', 'te', 'mr',
+  ];
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params;
+const isEs = lang === 'es';
+const canonicalLang = isEs ? 'es' : 'en';
+const SITE_URL = import.meta.env.PUBLIC_SITE_URL || 'https://apps-4all.pages.dev';
+
+const copy = isEs
+  ? {
+      title: 'Kit de Prensa — 4All Ecosystem',
+      desc: 'Ficha oficial, historia del proyecto, verificaciones técnicas y material editorial del ecosistema 4All (100% offline, sin anuncios y con 0 permisos de red).',
+      badge: 'Kit de Prensa & Media',
+      h1: '4All — Kit de Prensa Oficial',
+      subtitle: 'Todo lo necesario para periodistas, creadores de contenido y comunidades de privacidad y Android.',
+      pitchTitle: 'Resumen en 1 frase (Elevator Pitch)',
+      pitch: '4All es un ecosistema de 15 aplicaciones Android de utilidad diaria (en expansión a 20) 100% offline, gratuitas, sin anuncios, sin cuentas, sin rastreadores y con 0 permisos de internet, localizado en 26 idiomas.',
+      storyTitle: 'Historia del Proyecto',
+      story1: 'El proyecto 4All nació al observar cómo un teléfono móvil de gama media quedaba completamente trabado por publicidad intrusiva y solicitudes de registro al intentar realizar tareas tan sencillas como abrir una factura en PDF o consultar una nota.',
+      story2: 'Mauricio Saldarriaga García (@RedStabros) concibió 4All como una respuesta técnica de Privacidad por Diseño (Privacy-by-Design) y Local-First, construyendo herramientas cotidianas que operan al 100% en el dispositivo sin enviar un solo byte a servidores remotos.',
+      story3: 'Todo el ecosistema se distribuye bajo la licencia PolyForm Noncommercial 1.0.0, ofreciendo código público auditable y uso personal gratuito, garantizando por diseño que ninguna app incluirá anuncios ni monetización basada en datos de usuarios.',
+      factsTitle: 'Ficha Rápida (Fact Sheet)',
+      facts: [
+        ['Autor / Arquitecto', 'Mauricio Saldarriaga García (@RedStabros)'],
+        ['Catálogo Actual', `${APPS_DATA.length} aplicaciones Android firmadas (camino a 20)`],
+        ['Precio', '$0 — 100% gratuito para uso personal / no comercial'],
+        ['Licencia', 'PolyForm Noncommercial 1.0.0 (código público auditable)'],
+        ['Localización', '26 idiomas integrados'],
+        ['Privacidad técnica', '0 permisos de red (android.permission.INTERNET bloqueado)'],
+        ['Distribución oficial', 'APKs firmados RSA-4096 vía GitHub Releases + Obtainium + SHA-256'],
+      ],
+      editorialTitle: 'Cláusula de Uso Editorial',
+      editorialText: 'Se concede permiso abierto a periodistas, blogs, YouTubers y creadores de contenido para utilizar los logotipos, íconos y capturas reales publicadas en este portal en reseñas, artículos y videos sin necesidad de autorización previa.',
+      linksTitle: 'Recursos Verificables',
+      backHome: '← Volver al inicio',
+    }
+  : {
+      title: 'Press Kit — 4All Ecosystem',
+      desc: 'Official fact sheet, project story, technical privacy proofs, and editorial assets for the 4All Android ecosystem (100% offline, zero ads, zero network permissions).',
+      badge: 'Press & Media Kit',
+      h1: '4All — Official Press Kit',
+      subtitle: 'Everything journalists, YouTubers, and privacy/Android communities need to cover 4All.',
+      pitchTitle: 'Elevator Pitch',
+      pitch: '4All is an ecosystem of 15 everyday Android utility apps (expanding to 20) that are 100% offline, free, ad-free, account-free, tracker-free, and request zero internet permissions, localized in 26 languages.',
+      storyTitle: 'Project Story',
+      story1: 'The 4All project was born after watching a mid-range smartphone freeze under intrusive ads and mandatory account sign-ups just to view a PDF invoice or write a simple note.',
+      story2: 'Mauricio Saldarriaga Garcia (@RedStabros) engineered 4All under a strict Privacy-by-Design and Local-First philosophy, building high-performance everyday utilities that execute entirely on-device without sending a single byte over the network.',
+      story3: 'The ecosystem is published under the PolyForm Noncommercial 1.0.0 license, providing transparent source-available code and free personal use, ensuring by design that no app in the suite will ever contain ads, subscriptions, or data harvesting.',
+      factsTitle: 'Fact Sheet',
+      facts: [
+        ['Author / Architect', 'Mauricio Saldarriaga Garcia (@RedStabros)'],
+        ['Current Catalog', `${APPS_DATA.length} signed Android apps (expanding to 20)`],
+        ['Price', '$0 — 100% free for personal / noncommercial use'],
+        ['License', 'PolyForm Noncommercial 1.0.0 (source-available)'],
+        ['Localization', '26 built-in languages'],
+        ['Technical Privacy', '0 network permissions (android.permission.INTERNET blocked)'],
+        ['Official Distribution', 'RSA-4096 signed APKs via GitHub Releases + Obtainium + SHA-256'],
+      ],
+      editorialTitle: 'Editorial Usage Permission',
+      editorialText: 'Journalists, bloggers, YouTubers, and content creators are granted open permission to use all logos, app icons, and real screenshots published on this portal for reviews, articles, and videos without prior request.',
+      linksTitle: 'Verifiable Resources',
+      backHome: '← Back to Home',
+    };
+---
+
+<Layout
+  title={copy.title}
+  description={copy.desc}
+  lang={lang}
+  canonicalPath={`/${canonicalLang}/press/`}
+  alternateLangs={['en', 'es']}
+  alternatePathTemplate="/{lang}/press/"
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-10 md:py-16 text-zinc-900 dark:text-zinc-100">
+    <a href={`/${lang}/`} class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary dark:text-primary-dark hover:underline mb-8">
+      {copy.backHome}
+    </a>
+
+    <header class="mb-10">
+      <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-500/10 text-primary dark:text-primary-dark mb-4">
+        {copy.badge}
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-zinc-900 dark:text-white mb-4">
+        {copy.h1}
+      </h1>
+      <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed">
+        {copy.subtitle}
+      </p>
+    </header>
+
+    <section class="p-6 sm:p-8 rounded-3xl bg-blue-500/10 border border-blue-500/20 mb-8">
+      <h2 class="text-sm font-bold uppercase tracking-wider text-primary dark:text-primary-dark mb-2">
+        {copy.pitchTitle}
+      </h2>
+      <p class="text-base sm:text-lg font-semibold text-zinc-900 dark:text-white leading-relaxed">
+        "{copy.pitch}"
+      </p>
+    </section>
+
+    <section class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 mb-8 shadow-sm">
+      <h2 class="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white mb-5">{copy.factsTitle}</h2>
+      <dl class="divide-y divide-zinc-200/70 dark:divide-zinc-800">
+        {copy.facts.map(([k, v]) => (
+          <div class="py-3 flex flex-col sm:flex-row sm:justify-between gap-1 text-sm">
+            <dt class="font-semibold text-zinc-500 dark:text-zinc-400">{k}</dt>
+            <dd class="font-medium text-zinc-900 dark:text-zinc-100 sm:text-right">{v}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 mb-8 shadow-sm space-y-4">
+      <h2 class="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white">{copy.storyTitle}</h2>
+      <p class="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed">{copy.story1}</p>
+      <p class="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed">{copy.story2}</p>
+      <p class="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed">{copy.story3}</p>
+    </section>
+
+    <section class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 mb-8 shadow-sm">
+      <h2 class="text-xl font-bold text-zinc-900 dark:text-white mb-3">{copy.editorialTitle}</h2>
+      <p class="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed mb-6">{copy.editorialText}</p>
+      <h3 class="text-sm font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-3">{copy.linksTitle}</h3>
+      <div class="flex flex-wrap gap-3 text-sm font-semibold">
+        <a href="https://github.com/RedStabros/apps-4all" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors">
+          GitHub Monorepo
+        </a>
+        <a href="https://github.com/RedStabros/apps-4all/releases" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors">
+          GitHub Releases (APKs)
+        </a>
+        <a href={`${SITE_URL}/versions.json`} target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors">
+          SHA-256 Manifest (versions.json)
+        </a>
+      </div>
+    </section>
+  </div>
+</Layout>
+

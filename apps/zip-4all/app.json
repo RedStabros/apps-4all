@@ -2,7 +2,7 @@
   "expo": {
     "name": "ZIP 4All",
     "slug": "zip-4all",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -16,13 +16,27 @@
         "foregroundImage": "./assets/android-icon-foreground.png"
       },
       "package": "com.apps4all.zip4all",
-      "versionCode": 2
+      "versionCode": 3,
+      "blockedPermissions": [
+        "android.permission.INTERNET"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
-      "./plugins/withZipOpenWith"
+      "./plugins/withZipOpenWith",
+      [
+        "../../packages/ui-components/plugins/withLocalizedAppName.js",
+        {
+          "es": "ZIP 4All",
+          "pt": "ZIP 4All",
+          "fr": "ZIP 4All",
+          "de": "ZIP 4All",
+          "it": "ZIP 4All",
+          "id": "ZIP 4All"
+        }
+      ]
     ],
     "splash": {
       "image": "./assets/icon.png",

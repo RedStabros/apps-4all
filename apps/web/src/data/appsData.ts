@@ -1,4 +1,4 @@
-// appsData.ts — Fuente de verdad para las 15 aplicaciones del ecosistema 4All en la web (v1.0.1 — 100% Offline)
+// appsData.ts — Fuente de verdad para las 15 aplicaciones del ecosistema 4All en la web (v1.0.2 — 100% Offline)
 export interface AppFeature {
   title: string;
   description: string;
@@ -59,6 +59,30 @@ export interface AppData {
   technicalSpecs: AppTechnicalSpec[];
 }
 
+export const LOCALIZED_APP_NAMES: Record<string, Record<string, string>> = {
+  'apuntes-4all':      { es: 'Apuntes 4All',       en: 'Notes 4All',        pt: 'Notas 4All',        fr: 'Notes 4All',       de: 'Notizen 4All',     it: 'Note 4All' },
+  'seguridad-4all':    { es: 'Seguridad 4All',     en: 'Vault 4All',        pt: 'Cofre 4All',        fr: 'Coffre 4All',      de: 'Tresor 4All',      it: 'Vault 4All' },
+  'pdf-4all':          { es: 'PDF 4All',           en: 'PDF 4All',          pt: 'PDF 4All',          fr: 'PDF 4All',         de: 'PDF 4All',         it: 'PDF 4All' },
+  'docs-4all':         { es: 'Docs 4All',          en: 'Docs 4All',         pt: 'Docs 4All',         fr: 'Docs 4All',        de: 'Docs 4All',        it: 'Docs 4All' },
+  'notas-voz-4all':    { es: 'Notas de Voz 4All',  en: 'Voice Notes 4All',  pt: 'Notas de Voz 4All', fr: 'Notes Vocales 4All', de: 'Sprachnotizen 4All', it: 'Note Vocali 4All' },
+  'qr-4all':           { es: 'QR 4All',            en: 'QR 4All',           pt: 'QR 4All',           fr: 'QR 4All',          de: 'QR 4All',          it: 'QR 4All' },
+  'zip-4all':          { es: 'ZIP 4All',           en: 'ZIP 4All',          pt: 'ZIP 4All',          fr: 'ZIP 4All',         de: 'ZIP 4All',         it: 'ZIP 4All' },
+  'fotos-ligeras-4all':{ es: 'Fotos Ligeras 4All', en: 'Lite Photos 4All',  pt: 'Fotos Leves 4All',  fr: 'Photos Lite 4All', de: 'Fotos Lite 4All',  it: 'Foto Lite 4All' },
+  'lupa-4all':         { es: 'Lupa 4All',          en: 'Magnifier 4All',    pt: 'Lupa 4All',         fr: 'Loupe 4All',       de: 'Lupe 4All',        it: 'Lente 4All' },
+  'reproductor-4all':  { es: 'Reproductor 4All',   en: 'Music Player 4All', pt: 'Player 4All',       fr: 'Lecteur 4All',     de: 'Musikplayer 4All', it: 'Lettore 4All' },
+  'enfoque-4all':      { es: 'Enfoque 4All',       en: 'Focus 4All',        pt: 'Foco 4All',         fr: 'Focus 4All',       de: 'Fokus 4All',       it: 'Focus 4All' },
+  'cuentas-4all':      { es: 'Cuentas 4All',       en: 'Calc 4All',         pt: 'Contas 4All',       fr: 'Calculs 4All',     de: 'Rechner 4All',     it: 'Calcoli 4All' },
+  'medidas-4all':      { es: 'Medidas 4All',       en: 'Units 4All',        pt: 'Medidas 4All',      fr: 'Unités 4All',      de: 'Einheiten 4All',   it: 'Unità 4All' },
+  'azar-4all':         { es: 'Azar 4All',          en: 'Random 4All',       pt: 'Sorteio 4All',      fr: 'Hasard 4All',      de: 'Zufall 4All',      it: 'Casuale 4All' },
+  'festivos-4all':     { es: 'Festivos 4All',      en: 'Holidays 4All',     pt: 'Feriados 4All',     fr: 'Jours Fériés 4All',de: 'Feiertage 4All',   it: 'Festività 4All' },
+};
+
+export function getLocalizedAppName(app: Pick<AppData, 'slug' | 'name'>, lang: string): string {
+  const map = LOCALIZED_APP_NAMES[app.slug];
+  if (!map) return app.name;
+  return map[lang] ?? map.en ?? app.name;
+}
+
 export const APPS_DATA: AppData[] = [
   // ─────────────────────────────────────────────
   // PRODUCTIVIDAD (Acento Azul)
@@ -68,7 +92,7 @@ export const APPS_DATA: AppData[] = [
     name: 'Apuntes 4All',
     category: 'productivity',
     iconUrl: '/icons/apuntes-4all.png',
-    apkUrl: 'https://github.com/RedStabros/apps-4all/releases/download/v1.0.1/apuntes-4all-v1.0.1.apk',
+    apkUrl: 'https://github.com/RedStabros/apps-4all/releases/download/v1.0.2/apuntes-4all-v1.0.2.apk',
     hasAccountOption: false,
     tagline: {
       es: 'Bloc de notas ultrarrápido con bóveda privada cifrada, Markdown y listas interactivas.',
@@ -125,10 +149,10 @@ export const APPS_DATA: AppData[] = [
       ],
     },
     technicalSpecs: [
-      { label: 'Procesamiento', value: '100% Local en CPU' },
-      { label: 'Cifrado Privado', value: '256-bit local + SecureStore' },
+      { label: 'Procesamiento', value: '100% Local en CPU (0 permisos de red)' },
+      { label: 'Cifrado Privado', value: 'AES-256-GCM autenticado + Android KeyStore' },
       { label: 'Formato de Backup', value: 'JSON portable (Importar/Exportar)' },
-      { label: 'Cuentas / Nube', value: 'Ninguna (100% Offline)' },
+      { label: 'Cuentas / Nube', value: 'Ninguna (allowBackup desactivado)' },
     ],
   },
   {
@@ -136,7 +160,7 @@ export const APPS_DATA: AppData[] = [
     name: 'Seguridad 4All',
     category: 'productivity',
     iconUrl: '/icons/seguridad-4all.png',
-    apkUrl: 'https://github.com/RedStabros/apps-4all/releases/download/v1.0.1/seguridad-4all-v1.0.1.apk',
+    apkUrl: 'https://github.com/RedStabros/apps-4all/releases/download/v1.0.2/seguridad-4all-v1.0.2.apk',
     hasAccountOption: false,
     tagline: {
       es: 'Generador de contraseñas y frases seguras con bóveda criptográfica ilimitada.',
@@ -191,10 +215,10 @@ export const APPS_DATA: AppData[] = [
       ],
     },
     technicalSpecs: [
-      { label: 'Cálculo de Entropía', value: 'E = L * log2(N)' },
-      { label: 'Cifrado de Bóveda', value: 'Stream + MAC autenticado local' },
-      { label: 'Protección', value: 'Android KeyStore / iOS Keychain' },
-      { label: 'Cuentas / Nube', value: 'Ninguna (100% Offline)' },
+      { label: 'Cálculo de Entropía', value: 'E = L * log2(N) + CSPRNG nativo' },
+      { label: 'Cifrado de Bóveda', value: 'AES-256-GCM + PBKDF2-HMAC-SHA256 (120k)' },
+      { label: 'Protección', value: 'Android KeyStore + allowBackup=false' },
+      { label: 'Permisos de Red', value: '0 (INTERNET bloqueado en manifiesto)' },
     ],
   },
   {
@@ -202,7 +226,7 @@ export const APPS_DATA: AppData[] = [
     name: 'PDF 4All',
     category: 'productivity',
     iconUrl: '/icons/pdf-4all.png',
-    apkUrl: 'https://github.com/RedStabros/apps-4all/releases/download/v1.0.1/pdf-4all-v1.0.1.apk',
+    apkUrl: 'https://github.com/RedStabros/apps-4all/releases/download/v1.0.2/pdf-4all-v1.0.2.apk',
     hasAccountOption: false,
     tagline: {
       es: 'Suite de 8 herramientas PDF en tu dispositivo sin subir archivos a internet.',
@@ -259,10 +283,10 @@ export const APPS_DATA: AppData[] = [
       ],
     },
     technicalSpecs: [
-      { label: 'Motor PDF', value: 'pdf-lib (Vectorial Local)' },
+      { label: 'Motor PDF', value: 'Android PdfRenderer nativo + pdf-lib' },
+      { label: 'Integración OS', value: 'Abrir con PDF 4All (WhatsApp / Archivos)' },
       { label: 'Herramientas', value: '8 utilidades PDF offline' },
-      { label: 'Subida a Servidores', value: '0% (Cero servidores remotos)' },
-      { label: 'Cuentas / Nube', value: 'Ninguna (100% Offline)' },
+      { label: 'Permisos de Red', value: '0 (INTERNET bloqueado en manifiesto)' },
     ],
   },
   {
@@ -270,7 +294,7 @@ export const APPS_DATA: AppData[] = [
     name: 'Docs 4All',
     category: 'productivity',
     iconUrl: '/icons/docs-4all.png',
-    apkUrl: 'https://github.com/RedStabros/apps-4all/releases/download/v1.0.1/docs-4all-v1.0.1.apk',
+    apkUrl: 'https://github.com/RedStabros/apps-4all/releases/download/v1.0.2/docs-4all-v1.0.2.apk',
     hasAccountOption: false,
     tagline: {
       es: 'Visor ultraligero y seguro para Word, Excel, CSV, Markdown y texto plano.',
@@ -324,9 +348,9 @@ export const APPS_DATA: AppData[] = [
     },
     technicalSpecs: [
       { label: 'Formatos Soportados', value: '.docx, .xlsx, .csv, .txt, .md' },
-      { label: 'Zoom de Lectura', value: '12px a 24px + historial reciente' },
-      { label: 'Exportación', value: 'expo-print (PDF nativo)' },
-      { label: 'Cuentas / Nube', value: 'Ninguna (100% Offline)' },
+      { label: 'Integración OS', value: 'Abrir con Docs 4All (WhatsApp / Archivos)' },
+      { label: 'Exportación', value: 'expo-print (PDF nativo) + SheetJS 0.20.3' },
+      { label: 'Permisos de Red', value: '0 (INTERNET bloqueado en manifiesto)' },
     ],
   },
   {
@@ -334,7 +358,7 @@ export const APPS_DATA: AppData[] = [
     name: 'Notas de Voz 4All',
     category: 'productivity',
     iconUrl: '/icons/notas-voz-4all.png',
-    apkUrl: 'https://github.com/RedStabros/apps-4all/releases/download/v1.0.1/notas-voz-4all-v1.0.1.apk',
+    apkUrl: 'https://github.com/RedStabros/apps-4all/releases/download/v1.0.2/notas-voz-4all-v1.0.2.apk',
     hasAccountOption: false,
     tagline: {
       es: 'Grabadora de alta fidelidad con pausa/reanudar, categorías y recorte no destructivo.',
@@ -404,7 +428,7 @@ export const APPS_DATA: AppData[] = [
     name: 'QR 4All',
     category: 'utilities',
     iconUrl: '/icons/qr-4all.png',
-    apkUrl: 'https://github.com/RedStabros/apps-4all/releases/download/v1.0.1/qr-4all-v1.0.1.apk',
+    apkUrl: 'https://github.com/RedStabros/apps-4all/releases/download/v1.0.2/qr-4all-v1.0.2.apk',
     hasAccountOption: false,
     tagline: {
       es: 'Generador y escáner QR con estilos, logos persistentes y respaldo JSON local.',
@@ -472,7 +496,7 @@ export const APPS_DATA: AppData[] = [
     name: 'ZIP 4All',
     category: 'utilities',
     iconUrl: '/icons/zip-4all.png',
-    apkUrl: 'https://github.com/RedStabros/apps-4all/releases/download/v1.0.1/zip-4all-v1.0.1.apk',
+    apkUrl: 'https://github.com/RedStabros/apps-4all/releases/download/v1.0.2/zip-4all-v1.0.2.apk',
     hasAccountOption: false,
     tagline: {
       es: 'Compresor y extractor ZIP con cifrado AES-256 y extracción selectiva de archivos.',
@@ -527,8 +551,8 @@ export const APPS_DATA: AppData[] = [
     technicalSpecs: [
       { label: 'Motor Nativo', value: 'zip4j (Apache 2.0) / SSZipArchive (MIT)' },
       { label: 'Seguridad', value: 'AES-256 Bit Encryption' },
-      { label: 'Extracción', value: 'Completa o selectiva por archivo' },
-      { label: 'Cuentas / Nube', value: 'Ninguna (100% Offline)' },
+      { label: 'Integración OS', value: 'Abrir con ZIP 4All + Guardar en Descargas (SAF)' },
+      { label: 'Permisos de Red', value: '0 (INTERNET bloqueado en manifiesto)' },
     ],
   },
   {
@@ -536,7 +560,7 @@ export const APPS_DATA: AppData[] = [
     name: 'Fotos Ligeras 4All',
     category: 'utilities',
     iconUrl: '/icons/fotos-ligeras-4all.png',
-    apkUrl: 'https://github.com/RedStabros/apps-4all/releases/download/v1.0.1/fotos-ligeras-4all-v1.0.1.apk',
+    apkUrl: 'https://github.com/RedStabros/apps-4all/releases/download/v1.0.2/fotos-ligeras-4all-v1.0.2.apk',
     hasAccountOption: false,
     tagline: {
       es: 'Compresor masivo de fotos con escudo de privacidad EXIF y rotación 90°.',
@@ -600,7 +624,7 @@ export const APPS_DATA: AppData[] = [
     name: 'Lupa y Linterna 4All',
     category: 'utilities',
     iconUrl: '/icons/lupa-4all.png',
-    apkUrl: 'https://github.com/RedStabros/apps-4all/releases/download/v1.0.1/lupa-4all-v1.0.1.apk',
+    apkUrl: 'https://github.com/RedStabros/apps-4all/releases/download/v1.0.2/lupa-4all-v1.0.2.apk',
     hasAccountOption: false,
     tagline: {
       es: 'Magnificador digital con presets 1x–4x, congelación nítida y filtros médicos.',
@@ -666,7 +690,7 @@ export const APPS_DATA: AppData[] = [
     name: 'Reproductor 4All',
     category: 'utilities',
     iconUrl: '/icons/reproductor-4all.png',
-    apkUrl: 'https://github.com/RedStabros/apps-4all/releases/download/v1.0.1/reproductor-4all-v1.0.1.apk',
+    apkUrl: 'https://github.com/RedStabros/apps-4all/releases/download/v1.0.2/reproductor-4all-v1.0.2.apk',
     hasAccountOption: false,
     tagline: {
       es: 'Reproductor audiófilo offline con motor C++ Oboe, Android Auto y EQ de 5 bandas.',
@@ -686,16 +710,16 @@ export const APPS_DATA: AppData[] = [
     },
     features: {
       es: [
-        { title: 'Android Auto Nativo (MediaBrowserService)', description: 'Explora tu biblioteca y controla tu música directamente desde la pantalla del vehículo.', icon: '🚗' },
-        { title: 'Motor C++ Google Oboe + EQ 5 Bandas', description: 'Filtros Biquad IIR en tiempo real con 8 presets (Parlante, Audífonos, Auto, Rock, Jazz y más) y espectro.', icon: '🎚️' },
-        { title: '2 Modos Aleatorio (Sin Repetir y Azar)', description: 'Ciclo Fisher-Yates que no repite canciones en tu sesión, o modo totalmente aleatorio + Sleep Timer.', icon: '🔀' },
-        { title: 'Explorador Inteligente Anti-WhatsApp', description: 'Navega por Carpetas, Canciones o Playlists filtrando automáticamente audios cortos (<30s) y notas de WhatsApp.', icon: '📁' },
+        { title: 'Android Auto Nativo + Widget 4×1', description: 'Explora tu cola y carpetas desde la pantalla del vehículo y controla tu música desde un widget nativo en pantalla de inicio.', icon: '🚗' },
+        { title: 'Motor C++ Google Oboe + EQ 5 Bandas', description: 'Audio de bajo consumo y cero cortes con filtros Biquad IIR, limitador suave, 8 presets y visualizador PCM FFT.', icon: '🎚️' },
+        { title: 'Normalizador (-14 dBFS) y Mixer Fade', description: 'Nivela el volumen entre canciones automáticamente y activa transiciones suaves (3s/5s) con salto de silencios iniciales.', icon: '✨' },
+        { title: 'Explorador SAF Recursivo Anti-WhatsApp', description: 'Escanea carpetas y subcarpetas por SAF o MediaStore filtrando notas de voz de WhatsApp + 2 modos Shuffle y Sleep Timer.', icon: '📁' },
       ],
       en: [
-        { title: 'Native Android Auto (MediaBrowserService)', description: 'Browse your library and control playback directly from your car head unit.', icon: '🚗' },
-        { title: 'C++ Google Oboe + 5-Band EQ', description: 'Real-time Biquad IIR filters with 8 presets (Speaker, Headphones, Car, Rock, Jazz, etc.) and spectrum.', icon: '🎚️' },
-        { title: '2 Shuffle Modes (No-Repeat & Full Random)', description: 'Fisher-Yates no-repeat session cycle or full random playback, plus Repeat and Sleep Timer.', icon: '🔀' },
-        { title: 'Smart Anti-WhatsApp Folder Explorer', description: 'Browse Folders, Songs, or Playlists while filtering out short clips (<30s) and WhatsApp voice notes.', icon: '📁' },
+        { title: 'Native Android Auto + 4×1 Home Widget', description: 'Browse queue and folders from your car head unit and control playback from a native 4×1 home-screen widget.', icon: '🚗' },
+        { title: 'C++ Google Oboe + 5-Band EQ', description: 'Power-saving stutter-free C++ audio with Biquad IIR filters, soft limiter, 8 presets, and live PCM FFT visualizer.', icon: '🎚️' },
+        { title: 'Loudness Normalizer (-14 dBFS) & Mixer Fade', description: 'Level volume across tracks automatically and enable smooth 3s/5s fades with leading silence skip.', icon: '✨' },
+        { title: 'Recursive SAF Anti-WhatsApp Explorer', description: 'Scan folders & subfolders via SAF or MediaStore filtering WhatsApp voice notes, plus 2 Shuffle modes and Sleep Timer.', icon: '📁' },
       ],
     },
     manualSteps: {
@@ -738,7 +762,7 @@ export const APPS_DATA: AppData[] = [
     name: 'Enfoque 4All',
     category: 'time-math',
     iconUrl: '/icons/enfoque-4all.png',
-    apkUrl: 'https://github.com/RedStabros/apps-4all/releases/download/v1.0.1/enfoque-4all-v1.0.1.apk',
+    apkUrl: 'https://github.com/RedStabros/apps-4all/releases/download/v1.0.2/enfoque-4all-v1.0.2.apk',
     hasAccountOption: false,
     tagline: {
       es: 'Temporizador Pomodoro antidesfase con etiquetas de tarea, ambientes sonoros y rachas.',
@@ -802,7 +826,7 @@ export const APPS_DATA: AppData[] = [
     name: 'Cuentas 4All',
     category: 'time-math',
     iconUrl: '/icons/cuentas-4all.png',
-    apkUrl: 'https://github.com/RedStabros/apps-4all/releases/download/v1.0.1/cuentas-4all-v1.0.1.apk',
+    apkUrl: 'https://github.com/RedStabros/apps-4all/releases/download/v1.0.2/cuentas-4all-v1.0.2.apk',
     hasAccountOption: false,
     tagline: {
       es: 'Calculadora de propinas, comensales guardados y platos compartidos para restaurantes.',
@@ -866,7 +890,7 @@ export const APPS_DATA: AppData[] = [
     name: 'Medidas 4All',
     category: 'time-math',
     iconUrl: '/icons/medidas-4all.png',
-    apkUrl: 'https://github.com/RedStabros/apps-4all/releases/download/v1.0.1/medidas-4all-v1.0.1.apk',
+    apkUrl: 'https://github.com/RedStabros/apps-4all/releases/download/v1.0.2/medidas-4all-v1.0.2.apk',
     hasAccountOption: false,
     tagline: {
       es: 'Conversor universal con 10 categorías físicas/digitales, favoritos y buscador.',
@@ -930,7 +954,7 @@ export const APPS_DATA: AppData[] = [
     name: 'Azar 4All',
     category: 'time-math',
     iconUrl: '/icons/azar-4all.png',
-    apkUrl: 'https://github.com/RedStabros/apps-4all/releases/download/v1.0.1/azar-4all-v1.0.1.apk',
+    apkUrl: 'https://github.com/RedStabros/apps-4all/releases/download/v1.0.2/azar-4all-v1.0.2.apk',
     hasAccountOption: false,
     tagline: {
       es: 'Ruleta 360° con opciones guardadas, dados, monedas y equipos Fisher-Yates.',
@@ -994,7 +1018,7 @@ export const APPS_DATA: AppData[] = [
     name: 'Festivos 4All',
     category: 'time-math',
     iconUrl: '/icons/festivos-4all.png',
-    apkUrl: 'https://github.com/RedStabros/apps-4all/releases/download/v1.0.1/festivos-4all-v1.0.1.apk',
+    apkUrl: 'https://github.com/RedStabros/apps-4all/releases/download/v1.0.2/festivos-4all-v1.0.2.apk',
     hasAccountOption: false,
     tagline: {
       es: 'Calendario perpetuo de festivos multipaís con filtro "Solo Puentes" y calculadora de días hábiles.',

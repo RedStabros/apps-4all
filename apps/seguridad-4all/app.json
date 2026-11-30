@@ -2,7 +2,7 @@
   "expo": {
     "name": "Seguridad 4All",
     "slug": "seguridad-4all",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -15,11 +15,15 @@
     },
     "android": {
       "package": "com.apps4all.seguridad4all",
+      "allowBackup": false,
       "adaptiveIcon": {
         "backgroundColor": "#09090b",
         "foregroundImage": "./assets/android-icon-foreground.png"
       },
-      "versionCode": 2
+      "versionCode": 3,
+      "blockedPermissions": [
+        "android.permission.INTERNET"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -28,6 +32,19 @@
       "image": "./assets/icon.png",
       "resizeMode": "contain",
       "backgroundColor": "#09090b"
-    }
+    },
+    "plugins": [
+      [
+        "../../packages/ui-components/plugins/withLocalizedAppName.js",
+        {
+          "es": "Seguridad 4All",
+          "pt": "Cofre 4All",
+          "fr": "Coffre 4All",
+          "de": "Tresor 4All",
+          "it": "Vault 4All",
+          "id": "Brankas 4All"
+        }
+      ]
+    ]
   }
 }

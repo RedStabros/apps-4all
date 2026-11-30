@@ -2,7 +2,7 @@
   "expo": {
     "name": "Festivos 4All",
     "slug": "festivos-4all",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -23,10 +23,24 @@
         "backgroundColor": "#09090b",
         "foregroundImage": "./assets/android-icon-foreground.png"
       },
-      "versionCode": 2
+      "versionCode": 3,
+      "blockedPermissions": [
+        "android.permission.INTERNET"
+      ]
     },
     "plugins": [
-      "expo-calendar"
+      "expo-calendar",
+      [
+        "../../packages/ui-components/plugins/withLocalizedAppName.js",
+        {
+          "es": "Festivos 4All",
+          "pt": "Feriados 4All",
+          "fr": "Jours Fériés 4All",
+          "de": "Feiertage 4All",
+          "it": "Festività 4All",
+          "id": "Hari Libur 4All"
+        }
+      ]
     ],
     "web": {
       "favicon": "./assets/favicon.png"

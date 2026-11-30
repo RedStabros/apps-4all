@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://apps-4all.pages.dev/sitemap.xml
+

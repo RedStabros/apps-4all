@@ -2,7 +2,7 @@
   "expo": {
     "name": "Enfoque 4All",
     "slug": "enfoque-4all",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -16,7 +16,10 @@
         "backgroundColor": "#09090b",
         "foregroundImage": "./assets/android-icon-foreground.png"
       },
-      "versionCode": 2
+      "versionCode": 3,
+      "blockedPermissions": [
+        "android.permission.INTERNET"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -25,6 +28,19 @@
       "image": "./assets/icon.png",
       "resizeMode": "contain",
       "backgroundColor": "#09090b"
-    }
+    },
+    "plugins": [
+      [
+        "../../packages/ui-components/plugins/withLocalizedAppName.js",
+        {
+          "es": "Enfoque 4All",
+          "pt": "Foco 4All",
+          "fr": "Focus 4All",
+          "de": "Fokus 4All",
+          "it": "Focus 4All",
+          "id": "Fokus 4All"
+        }
+      ]
+    ]
   }
 }

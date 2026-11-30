@@ -5,6 +5,8 @@
   "dependencies": {
     "@apps4all/i18n": "workspace:*",
     "@apps4all/ui-components": "workspace:*",
+    "@noble/ciphers": "^2.4.0",
+    "@noble/hashes": "^2.4.0",
     "@react-native-async-storage/async-storage": "^3.1.1",
     "@react-native-community/slider": "^5.2.1",
     "@react-navigation/native": "^7.3.16",

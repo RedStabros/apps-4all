@@ -7,7 +7,6 @@
   type="button"
   aria-label="Toggle dark mode"
   aria-pressed="false"
-  onclick="window.__toggleTheme && window.__toggleTheme()"
   class="relative w-10 h-10 flex items-center justify-center rounded-xl text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary/50 cursor-pointer pointer-events-auto"
 >
   <!-- Sun icon (shown in dark mode: clicking switches to light) -->
@@ -49,12 +48,12 @@
   (function() {
     var btn = document.getElementById('theme-toggle');
     if (btn) {
-      btn.onclick = function(e) {
-        if (e) e.preventDefault();
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
         if (typeof window.__toggleTheme === 'function') {
           window.__toggleTheme();
         }
-      };
+      });
       var isDark = document.documentElement.classList.contains('dark');
       btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
     }

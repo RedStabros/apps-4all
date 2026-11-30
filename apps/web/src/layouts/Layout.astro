@@ -6,24 +6,173 @@ interface Props {
   title: string;
   description?: string;
   lang?: string;
+  canonicalPath?: string;
+  ogImage?: string;
+  alternateLangs?: string[];
+  alternatePathTemplate?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
-const { title, description = 'A collection of 100% offline, privacy-first utility apps accessible to everyone.', lang = 'en' } = Astro.props;
+const SITE_URL = import.meta.env.PUBLIC_SITE_URL || 'https://apps-4all.pages.dev';
+const HREFLANG_MAP: Record<string, string> = {
+  'zh-CN': 'zh-Hans',
+  'zh-TW': 'zh-Hant',
+};
+const toHreflang = (code: string) => HREFLANG_MAP[code] ?? code;
+const {
+  title,
+  description = 'A collection of 100% offline, privacy-first utility apps accessible to everyone.',
+  lang = 'en',
+  canonicalPath,
+  ogImage = '/icons/apuntes-4all.png',
+  alternateLangs = [],
+  alternatePathTemplate,
+  jsonLd,
+} = Astro.props;
+
+const footerUi: Record<string, {
+  stats: string;
+  zeroTel: string;
+  terms: string;
+  privacy: string;
+  license: string;
+  press: string;
+  madeBy: string;
+  noncommercial: string;
+}> = {
+  es: {
+    stats: '15 Apps · 26 Idiomas · 100% Sin Conexión',
+    zeroTel: 'Cero Telemetría · 100% Offline',
+    terms: 'Términos',
+    privacy: 'Privacidad',
+    license: 'Licencia',
+    press: 'Prensa',
+    madeBy: 'Hecho con amor por ',
+    noncommercial: 'Software no comercial que respeta tu privacidad.',
+  },
+  pt: {
+    stats: '15 Apps · 26 Idiomas · 100% Offline',
+    zeroTel: 'Zero Telemetria · 100% Offline',
+    terms: 'Termos',
+    privacy: 'Privacidade',
+    license: 'Licença',
+    press: 'Imprensa',
+    madeBy: 'Feito com carinho por ',
+    noncommercial: 'Software não comercial que respeita sua privacidade.',
+  },
+  fr: {
+    stats: '15 Apps · 26 Langues · 100% Hors Ligne',
+    zeroTel: 'Zéro Télémétrie · 100% Hors Ligne',
+    terms: 'Conditions',
+    privacy: 'Confidentialité',
+    license: 'Licence',
+    press: 'Presse',
+    madeBy: 'Créé avec soin par ',
+    noncommercial: 'Logiciel non commercial respectueux de votre vie privée.',
+  },
+  de: {
+    stats: '15 Apps · 26 Sprachen · 100% Offline',
+    zeroTel: 'Keine Telemetrie · 100% Offline',
+    terms: 'Bedingungen',
+    privacy: 'Datenschutz',
+    license: 'Lizenz',
+    press: 'Presse',
+    madeBy: 'Erstellt mit Leidenschaft von ',
+    noncommercial: 'Nicht-kommerzielle, datenschutzfreundliche Software.',
+  },
+  it: {
+    stats: '15 App · 26 Lingue · 100% Offline',
+    zeroTel: 'Zero Telemetria · 100% Offline',
+    terms: 'Termini',
+    privacy: 'Privacy',
+    license: 'Licenza',
+    press: 'Stampa',
+    madeBy: 'Creato con cura da ',
+    noncommercial: 'Software non commerciale che rispetta la tua privacy.',
+  },
+  hi: {
+    stats: '15 ऐप्स · 26 भाषाएँ · 100% ऑफ़लाइन',
+    zeroTel: 'शून्य टेलीमेट्री · 100% ऑफ़लाइन',
+    terms: 'शर्तें',
+    privacy: 'गोपनीयता',
+    license: 'लाइसेंस',
+    press: 'प्रेस',
+    madeBy: 'प्रेम से निर्मित: ',
+    noncommercial: 'गैर-व्यावसायिक, गोपनीयता-सम्मानजनक सॉफ़्टवेयर।',
+  },
+  id: {
+    stats: '15 Aplikasi · 26 Bahasa · 100% Offline',
+    zeroTel: 'Nol Telemetri · 100% Offline',
+    terms: 'Ketentuan',
+    privacy: 'Privasi',
+    license: 'Lisensi',
+    press: 'Pers',
+    madeBy: 'Dibuat dengan penuh perhatian oleh ',
+    noncommercial: 'Perangkat lunak nonkomersial yang menghormati privasi Anda.',
+  },
+  en: {
+    stats: '15 Apps · 26 Languages · 100% Offline',
+    zeroTel: 'Zero Telemetry · 100% Offline',
+    terms: 'Terms',
+    privacy: 'Privacy',
+    license: 'License',
+    press: 'Press',
+    madeBy: 'Made with love by ',
+    noncommercial: 'Noncommercial, privacy-respecting software.',
+  },
+};
+const f = footerUi[lang] ?? footerUi.en;
+
+const canonicalUrl = new URL(canonicalPath ?? Astro.url.pathname, SITE_URL).toString();
+const ogImageUrl = new URL(ogImage, SITE_URL).toString();
+const buildAlternateUrl = (code: string) => {
+  const path = alternatePathTemplate
+    ? alternatePathTemplate.replace('{lang}', code)
+    : `/${code}/`;
+  return new URL(path, SITE_URL).toString();
+};
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={toHreflang(lang)}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    {alternateLangs.length > 0 && alternateLangs.map((code) => (
+      <link rel="alternate" hreflang={toHreflang(code)} href={buildAlternateUrl(code)} />
+    ))}
+    {alternateLangs.length > 0 && (
+      <link rel="alternate" hreflang="x-default" href={buildAlternateUrl('en')} />
+    )}
 
     <!-- Open Graph / Social -->
     <meta property="og:type"        content="website" />
+    <meta property="og:site_name"   content={lang === 'es' ? '4All · Para Todos' : '4All Ecosystem'} />
+    <meta property="og:url"         content={canonicalUrl} />
     <meta property="og:title"       content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:image"       content={ogImageUrl} />
     <meta property="og:locale"      content={lang} />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card"        content="summary" />
+    <meta name="twitter:title"       content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image"       content={ogImageUrl} />
+
+    {jsonLd && (
+      Array.isArray(jsonLd) ? (
+        jsonLd.map((schema) => (
+          <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+        ))
+      ) : (
+        <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+      )
+    )}
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -81,6 +230,12 @@ const { title, description = 'A collection of 100% offline, privacy-first utilit
   </head>
 
   <body class="bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-50 font-sans min-h-screen flex flex-col antialiased selection:bg-primary selection:text-white">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-xl focus:bg-primary focus:text-white focus:font-semibold"
+    >
+      {lang === 'es' ? 'Ir al contenido principal' : 'Skip to main content'}
+    </a>
 
     <!-- ===== NAVBAR ===== -->
     <header id="site-navbar" class="fixed top-0 left-0 right-0 z-40 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-xl border-b border-zinc-200/50 dark:border-zinc-800/50 shadow-sm transition-colors duration-300">
@@ -108,7 +263,7 @@ const { title, description = 'A collection of 100% offline, privacy-first utilit
     </header>
 
     <!-- Page content -->
-    <main class="flex-grow pt-16">
+    <main id="main-content" class="flex-grow pt-16">
       <slot />
     </main>
 
@@ -126,7 +281,7 @@ const { title, description = 'A collection of 100% offline, privacy-first utilit
               </div>
               <span class="font-bold text-zinc-900 dark:text-white text-sm">4All Ecosystem</span>
             </a>
-            <p class="text-xs text-zinc-500 dark:text-zinc-500">15 Apps · 26 Languages · 100% Offline</p>
+            <p class="text-xs text-zinc-500 dark:text-zinc-500">{f.stats}</p>
           </div>
 
           <!-- Stats badges -->
@@ -137,22 +292,23 @@ const { title, description = 'A collection of 100% offline, privacy-first utilit
             </span>
             <span class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-teal-50 dark:bg-teal-950/50 text-teal-700 dark:text-teal-400 text-xs font-medium rounded-full">
               <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
-              Zero Telemetry · 100% Offline
+              {f.zeroTel}
             </span>
           </div>
 
-          <!-- Legal links -->
+          <!-- Legal & Press links -->
           <div class="flex items-center gap-4 text-xs text-zinc-500 dark:text-zinc-500">
-            <a href={`/${lang}/legal/terms`}    class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Terms</a>
-            <a href={`/${lang}/legal/privacy`}  class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Privacy</a>
-            <a href={`/${lang}/legal/license`}  class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">License</a>
+            <a href={`/${lang}/press/`}         class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">{f.press}</a>
+            <a href={`/${lang}/legal/terms/`}   class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">{f.terms}</a>
+            <a href={`/${lang}/legal/privacy/`} class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">{f.privacy}</a>
+            <a href={`/${lang}/legal/license/`} class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">{f.license}</a>
           </div>
         </div>
 
         <div class="mt-8 pt-8 border-t border-zinc-100 dark:border-zinc-800/60 text-center text-xs text-zinc-400 dark:text-zinc-500 space-y-1">
-          <p>© 2026 Mauricio Saldarriaga · Para Todos (4All). Noncommercial, privacy-respecting software.</p>
+          <p>© 2026 Mauricio Saldarriaga · 4All. {f.noncommercial}</p>
           <p>
-            {lang === 'es' ? 'Hecho con amor por ' : 'Made with love by '}
+            {f.madeBy}
             <a
               href="https://mauricio-portfolio-z11.pages.dev/"
               target="_blank"
@@ -252,6 +408,12 @@ const { title, description = 'A collection of 100% offline, privacy-first utilit
       .dark .dot-pattern {
         background-image: radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px);
         background-size: 28px 28px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .aurora-bg, :root.dark .aurora-bg, .dark .aurora-bg { animation: none; }
+        .reveal { opacity: 1; transform: none; transition: none; }
       }
     </style>
   </body>

@@ -2,7 +2,7 @@
   "expo": {
     "name": "Docs 4All",
     "slug": "docs-4all",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -16,13 +16,27 @@
         "foregroundImage": "./assets/android-icon-foreground.png"
       },
       "package": "com.apps4all.docs4all",
-      "versionCode": 2
+      "versionCode": 3,
+      "blockedPermissions": [
+        "android.permission.INTERNET"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
-      "./plugins/withDocsOpenWith"
+      "./plugins/withDocsOpenWith",
+      [
+        "../../packages/ui-components/plugins/withLocalizedAppName.js",
+        {
+          "es": "Docs 4All",
+          "pt": "Docs 4All",
+          "fr": "Docs 4All",
+          "de": "Docs 4All",
+          "it": "Docs 4All",
+          "id": "Docs 4All"
+        }
+      ]
     ],
     "splash": {
       "image": "./assets/icon.png",

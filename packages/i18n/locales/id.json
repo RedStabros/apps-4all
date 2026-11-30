@@ -491,7 +491,7 @@
   "seguridad_auth_error": "Could not verify your biometric identity.",
   "seguridad_backup_error_desc": "Check storage space and select a valid encrypted backup.",
   "seguridad_backup_error_title": "Backup error",
-  "seguridad_backup_pass_short_desc": "Use a master password of at least 4 characters.",
+  "seguridad_backup_pass_short_desc": "Use a master password of at least 10 characters.",
   "seguridad_backup_pass_short_title": "Password too short",
   "seguridad_clipboard_autoclear": "Copied to clipboard. It will auto-clear in 30 seconds.",
   "seguridad_decrypt_fail_desc": "Check the master password used when exporting this backup.",

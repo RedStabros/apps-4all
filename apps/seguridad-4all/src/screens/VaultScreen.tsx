@@ -7,6 +7,7 @@ import {
   Alert,
   Modal,
   TextInput,
+  ActivityIndicator,
   useColorScheme,
   KeyboardAvoidingView,
   Platform,
@@ -58,6 +59,7 @@ export default function VaultScreen({ navigation }: any) {
   const [backupModalMode, setBackupModalMode] = useState<
     "export" | "import" | null
   >(null);
+  const [isProcessingBackup, setIsProcessingBackup] = useState(false);
   const [backupPassword, setBackupPassword] = useState("");
   const [pendingImportContent, setPendingImportContent] = useState<
     string | null
@@ -78,10 +80,12 @@ export default function VaultScreen({ navigation }: any) {
     const authenticate = async () => {
       if (!isVaultUnlocked) {
         try {
-          const hasHardware = await LocalAuthentication.hasHardwareAsync();
-          const isEnrolled = await LocalAuthentication.isEnrolledAsync();
+          const enrolledLevel =
+            await LocalAuthentication.getEnrolledLevelAsync();
+          const hasDeviceAuth =
+            enrolledLevel !== LocalAuthentication.SecurityLevel.NONE;
 
-          if (hasHardware && isEnrolled) {
+          if (hasDeviceAuth) {
             const auth = await LocalAuthentication.authenticateAsync({
               promptMessage: t(
                 "seguridad_auth_reason",
@@ -165,31 +169,42 @@ export default function VaultScreen({ navigation }: any) {
   };
 
   const handleConfirmBackupAction = async () => {
-    if (backupPassword.trim().length < 4) {
+    if (isProcessingBackup) return;
+    const minLen = backupModalMode === "export" ? 10 : 4;
+    if (backupPassword.trim().length < minLen) {
       Alert.alert(
         t("seguridad_backup_pass_short_title", "Clave muy corta"),
         t(
           "seguridad_backup_pass_short_desc",
-          "Usa una clave maestra de al menos 4 caracteres para cifrar tu respaldo.",
+          "Usa una clave maestra de al menos 10 caracteres para cifrar tu respaldo.",
         ),
       );
       return;
     }
 
+    setIsProcessingBackup(true);
+    await new Promise((r) => setTimeout(r, 30));
+
     if (backupModalMode === "export") {
+      let tempSharePath: string | null = null;
       try {
         const encryptedJson = await encryptBackupVault(
           JSON.stringify(vault),
           backupPassword.trim(),
         );
         const filename = `seguridad_boveda_${Date.now()}.json`;
-        const filePath = `${FileSystem.documentDirectory}${filename}`;
+        const canShare = await Sharing.isAvailableAsync();
+        const baseDir = canShare
+          ? FileSystem.cacheDirectory || FileSystem.documentDirectory
+          : FileSystem.documentDirectory;
+        const filePath = `${baseDir}${filename}`;
         await FileSystem.writeAsStringAsync(filePath, encryptedJson, {
           encoding: FileSystem.EncodingType.UTF8,
         });
         setBackupModalMode(null);
         setBackupPassword("");
-        if (await Sharing.isAvailableAsync()) {
+        if (canShare) {
+          tempSharePath = filePath;
           await Sharing.shareAsync(filePath);
         } else {
           Alert.alert(
@@ -205,35 +220,48 @@ export default function VaultScreen({ navigation }: any) {
             "Verifica el espacio disponible e intenta de nuevo.",
           ),
         );
+      } finally {
+        if (tempSharePath) {
+          FileSystem.deleteAsync(tempSharePath, { idempotent: true }).catch(
+            () => {},
+          );
+        }
+        setIsProcessingBackup(false);
       }
     } else if (backupModalMode === "import" && pendingImportContent) {
-      const decrypted = await decryptBackupVault(
-        pendingImportContent,
-        backupPassword.trim(),
-      );
-      if (!decrypted) {
+      try {
+        const decrypted = await decryptBackupVault(
+          pendingImportContent,
+          backupPassword.trim(),
+        );
+        if (!decrypted) {
+          Alert.alert(
+            t("seguridad_decrypt_fail_title", "Clave incorrecta o archivo inválido"),
+            t(
+              "seguridad_decrypt_fail_desc",
+              "Verifica la clave maestra usada al exportar el respaldo.",
+            ),
+          );
+          return;
+        }
+        const parsed: VaultItem[] = JSON.parse(decrypted);
+        const added = await importVaultItems(parsed);
+        setBackupModalMode(null);
+        setBackupPassword("");
+        setPendingImportContent(null);
         Alert.alert(
-          t("seguridad_decrypt_fail_title", "Clave incorrecta o archivo inválido"),
+          t("seguridad_import_ok_title", "Bóveda restaurada"),
           t(
-            "seguridad_decrypt_fail_desc",
-            "Verifica la clave maestra usada al exportar el respaldo.",
+            "seguridad_import_ok_desc",
+            `Se importaron ${added} contraseñas nuevas.`,
+            { count: added },
           ),
         );
-        return;
+      } finally {
+        setIsProcessingBackup(false);
       }
-      const parsed: VaultItem[] = JSON.parse(decrypted);
-      const added = await importVaultItems(parsed);
-      setBackupModalMode(null);
-      setBackupPassword("");
-      setPendingImportContent(null);
-      Alert.alert(
-        t("seguridad_import_ok_title", "Bóveda restaurada"),
-        t(
-          "seguridad_import_ok_desc",
-          `Se importaron ${added} contraseñas nuevas.`,
-          { count: added },
-        ),
-      );
+    } else {
+      setIsProcessingBackup(false);
     }
   };
 
@@ -486,13 +514,20 @@ export default function VaultScreen({ navigation }: any) {
 
               <TouchableOpacity
                 onPress={handleConfirmBackupAction}
-                className="w-full py-3.5 rounded-2xl bg-blue-600 items-center justify-center"
+                disabled={isProcessingBackup}
+                className={`w-full py-3.5 rounded-2xl bg-blue-600 items-center justify-center ${
+                  isProcessingBackup ? "opacity-60" : ""
+                }`}
               >
-                <Text className="text-white font-bold text-base">
-                  {backupModalMode === "export"
-                    ? t("seguridad_export_btn", "Cifrar y Exportar")
-                    : t("seguridad_import_btn", "Descifrar e Importar")}
-                </Text>
+                {isProcessingBackup ? (
+                  <ActivityIndicator color="#ffffff" />
+                ) : (
+                  <Text className="text-white font-bold text-base">
+                    {backupModalMode === "export"
+                      ? t("seguridad_export_btn", "Cifrar y Exportar")
+                      : t("seguridad_import_btn", "Descifrar e Importar")}
+                  </Text>
+                )}
               </TouchableOpacity>
             </View>
           </KeyboardAvoidingView>

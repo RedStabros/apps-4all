@@ -2,7 +2,7 @@
   "expo": {
     "name": "Lupa y Linterna 4All",
     "slug": "lupa-4all",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -20,7 +20,10 @@
         "backgroundColor": "#09090b",
         "foregroundImage": "./assets/android-icon-foreground.png"
       },
-      "versionCode": 2
+      "versionCode": 3,
+      "blockedPermissions": [
+        "android.permission.INTERNET"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -37,6 +40,17 @@
         {
           "photosPermission": "Allow Lupa 4All to save magnified captures to your photos.",
           "savePhotosPermission": "Allow Lupa 4All to save magnified captures to your photos."
+        }
+      ],
+      [
+        "../../packages/ui-components/plugins/withLocalizedAppName.js",
+        {
+          "es": "Lupa 4All",
+          "pt": "Lupa 4All",
+          "fr": "Loupe 4All",
+          "de": "Lupe 4All",
+          "it": "Lente 4All",
+          "id": "Kaca Pembesar 4All"
         }
       ]
     ],

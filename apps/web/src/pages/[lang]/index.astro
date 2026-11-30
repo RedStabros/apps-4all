@@ -1,7 +1,8 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import AppCard from '../../components/AppCard.astro';
-import { APPS_DATA } from '../../data/appsData';
+import { APPS_DATA, getLocalizedAppName } from '../../data/appsData';
+import { EXTRA_APP_COPY, isPriorityLocale } from '../../data/appTranslations8';
 
 export function getStaticPaths() {
   const locales = ["en", "es", "pt", "it", "tr", "pl", "hi", "id", "ru", "fr", "de", "zh-CN", "zh-TW", "ko", "ja", "vi", "th", "bn", "fil", "sw", "ha", "ms", "uk", "ta", "te", "mr"];
@@ -108,14 +109,14 @@ const translations = {
     footer_tagline:     "Apps para todos, em todo lugar.",
   },
   it: {
-    meta_desc:          "Para Todos (4All) — 15 app di utilità 100% offline in 17 lingue. Gratuite. Senza tracciamento.",
+    meta_desc:          "Para Todos (4All) — 15 app di utilità 100% offline in 26 lingue. Gratuite. Senza tracciamento.",
     hero_title_1:       "App per",
     hero_title_2:       "Tutti.",
     hero_subtitle:      "Un ecosistema di app di utilità 100% offline, incentrate sulla privacy. Account opzionali. Nessuna pubblicità. Nessun tracciamento.",
     hero_cta:           "Esplora le App",
     hero_cta2:          "Scopri di più",
     badge_offline:      "100% Offline",
-    badge_languages:    "17 Lingue",
+    badge_languages:    "26 Lingue",
     badge_free:         "Sempre Gratuito",
     why_title:          "Costruito su tre pilastri",
     why_privacy_title:  "Privacy by Design",
@@ -123,7 +124,7 @@ const translations = {
     why_offline_title:  "Funziona Offline",
     why_offline_desc:   "Funzionalità completa senza internet. Tutta l'elaborazione avviene localmente sulla CPU del dispositivo.",
     why_global_title:   "Per Tutti",
-    why_global_desc:    "Completamente localizzato in 17 lingue per essere accessibile e utile a persone in tutto il mondo.",
+    why_global_desc:    "Completamente localizzato in 26 lingue per essere accessibile e utile a persone in tutto il mondo.",
     cat_section_title:  "Il Nostro Ecosistema di App",
     cat_section_sub:    "15 app organizzate in tre categorie mirate",
     cat_productivity:   "Produttività",
@@ -134,7 +135,7 @@ const translations = {
     cat_time_math_d:    "Calcolatrici, timer, convertitori e generatori casuali.",
     download_apk:       "Scarica APK",
     stats_apps:         "15 App",
-    stats_languages:    "17 Lingue",
+    stats_languages:    "26 Lingue",
     stats_offline:      "100% Offline",
     footer_tagline:     "App per tutti, ovunque.",
   },
@@ -146,7 +147,7 @@ const translations = {
     hero_cta:           "Uygulamaları Keşfet",
     hero_cta2:          "Daha Fazla Bilgi",
     badge_offline:      "%100 Çevrimdışı",
-    badge_languages:    "17 Dil",
+    badge_languages:    "26 Dil",
     badge_free:         "Her Zaman Ücretsiz",
     why_title:          "Üç temel ilke üzerine inşa edildi",
     why_privacy_title:  "Tasarım Gereği Gizlilik",
@@ -165,12 +166,12 @@ const translations = {
     cat_time_math_d:    "Hesap makineleri, zamanlayıcılar, dönüştürücüler ve rastgele oluşturucular.",
     download_apk:       "APK İndir",
     stats_apps:         "15 Uygulama",
-    stats_languages:    "17 Dil",
+    stats_languages:    "26 Dil",
     stats_offline:      "%100 Çevrimdışı",
     footer_tagline:     "Her yerde, herkes için uygulamalar.",
   },
   pl: {
-    meta_desc:          "Para Todos (4All) — 15 aplikacji narzędziowych 100% offline w 17 językach. Bezpłatne. Bez śledzenia.",
+    meta_desc:          "Para Todos (4All) — 15 aplikacji narzędziowych 100% offline w 26 językach. Bezpłatne. Bez śledzenia.",
     hero_title_1:       "Aplikacje dla",
     hero_title_2:       "Wszystkich.",
     hero_subtitle:      "Ekosystem aplikacji narzędziowych w 100% offline, stawiających na prywatność. Opcjonalne konta. Bez reklam. Bez śledzenia.",
@@ -185,7 +186,7 @@ const translations = {
     why_offline_title:  "Działa offline",
     why_offline_desc:   "Pełna funkcjonalność bez internetu. Całe przetwarzanie odbywa się lokalnie na procesorze urządzenia.",
     why_global_title:   "Dla Wszystkich",
-    why_global_desc:    "W pełni zlokalizowane w 17 językach, zaprojektowane tak, aby były dostępne i przydatne na całym świecie.",
+    why_global_desc:    "W pełni zlokalizowane w 26 językach, zaprojektowane tak, aby były dostępne i przydatne na całym świecie.",
     cat_section_title:  "Nasz ekosystem aplikacji",
     cat_section_sub:    "15 aplikacji zorganizowanych w trzech kategoriach",
     cat_productivity:   "Produktywność",
@@ -201,7 +202,7 @@ const translations = {
     footer_tagline:     "Aplikacje dla każdego, wszędzie.",
   },
   hi: {
-    meta_desc:          "Para Todos (4All) — 17 भाषाओं में 15 ऑफ़लाइन यूटिलिटी ऐप्स। मुफ़्त। बिना ट्रैकिंग के।",
+    meta_desc:          "Para Todos (4All) — 26 भाषाओं में 15 ऑफ़लाइन यूटिलिटी ऐप्स। मुफ़्त। बिना ट्रैकिंग के।",
     hero_title_1:       "सबके लिए",
     hero_title_2:       "ऐप्स।",
     hero_subtitle:      "100% ऑफ़लाइन, गोपनीयता-केंद्रित उपयोगिता ऐप्स का एक पारिस्थितिकी तंत्र। वैकल्पिक खाते। कोई विज्ञापन नहीं। कोई ट्रैकिंग नहीं।",
@@ -216,7 +217,7 @@ const translations = {
     why_offline_title:  "ऑफ़लाइन काम करता है",
     why_offline_desc:   "इंटरनेट के बिना पूर्ण कार्यक्षमता। सभी प्रसंस्करण स्थानीय रूप से आपके CPU पर होता है।",
     why_global_title:   "सभी के लिए",
-    why_global_desc:    "17 भाषाओं में पूरी तरह से स्थानीयकृत, दुनिया भर के लोगों के लिए सुलभ।",
+    why_global_desc:    "26 भाषाओं में पूरी तरह से स्थानीयकृत, दुनिया भर के लोगों के लिए सुलभ।",
     cat_section_title:  "हमारा ऐप पारिस्थितिकी तंत्र",
     cat_section_sub:    "तीन श्रेणियों में 15 ऐप्स",
     cat_productivity:   "उत्पादकता",
@@ -232,7 +233,7 @@ const translations = {
     footer_tagline:     "हर जगह, सबके लिए ऐप्स।",
   },
   id: {
-    meta_desc:          "Para Todos (4All) — 15 aplikasi utilitas 100% offline dalam 17 bahasa. Gratis. Tanpa pelacakan.",
+    meta_desc:          "Para Todos (4All) — 15 aplikasi utilitas 100% offline dalam 26 bahasa. Gratis. Tanpa pelacakan.",
     hero_title_1:       "Aplikasi untuk",
     hero_title_2:       "Semua.",
     hero_subtitle:      "Ekosistem aplikasi utilitas 100% offline yang berfokus pada privasi. Akun opsional. Tanpa iklan. Tanpa pelacakan.",
@@ -247,7 +248,7 @@ const translations = {
     why_offline_title:  "Bekerja Offline",
     why_offline_desc:   "Fungsionalitas penuh tanpa internet. Semua pemrosesan dilakukan secara lokal di CPU perangkat Anda.",
     why_global_title:   "Untuk Semua",
-    why_global_desc:    "Sepenuhnya dilokalisasi dalam 17 bahasa untuk dapat diakses oleh orang-orang di seluruh dunia.",
+    why_global_desc:    "Sepenuhnya dilokalisasi dalam 26 bahasa untuk dapat diakses oleh orang-orang di seluruh dunia.",
     cat_section_title:  "Ekosistem Aplikasi Kami",
     cat_section_sub:    "15 aplikasi dalam tiga kategori",
     cat_productivity:   "Produktivitas",
@@ -263,7 +264,7 @@ const translations = {
     footer_tagline:     "Aplikasi untuk semua orang, di mana saja.",
   },
   ru: {
-    meta_desc:          "Para Todos (4All) — 15 офлайн-приложений на 17 языках. Бесплатно. Без слежки.",
+    meta_desc:          "Para Todos (4All) — 15 офлайн-приложений на 26 языках. Бесплатно. Без слежки.",
     hero_title_1:       "Приложения для",
     hero_title_2:       "всех.",
     hero_subtitle:      "Экосистема офлайн-утилит с акцентом на конфиденциальность. Аккаунт по желанию. Без рекламы. Без слежки.",
@@ -294,7 +295,7 @@ const translations = {
     footer_tagline:     "Приложения для всех, везде.",
   },
   fr: {
-    meta_desc:          "Para Todos (4All) — 15 applications utilitaires 100% hors ligne en 17 langues. Gratuites. Sans pistage.",
+    meta_desc:          "Para Todos (4All) — 15 applications utilitaires 100% hors ligne en 26 langues. Gratuites. Sans pistage.",
     hero_title_1:       "Des apps pour",
     hero_title_2:       "tous.",
     hero_subtitle:      "Un écosystème d'applications 100% hors ligne axées sur la confidentialité. Compte optionnel. Sans publicité. Sans pistage.",
@@ -309,7 +310,7 @@ const translations = {
     why_offline_title:  "Fonctionne hors ligne",
     why_offline_desc:   "Fonctionnalité complète sans internet. Tout le traitement s'effectue localement sur votre CPU.",
     why_global_title:   "Pour tous",
-    why_global_desc:    "Entièrement localisé en 17 langues pour être accessible à tous dans le monde entier.",
+    why_global_desc:    "Entièrement localisé en 26 langues pour être accessible à tous dans le monde entier.",
     cat_section_title:  "Notre écosystème d'applications",
     cat_section_sub:    "15 applications organisées en trois catégories",
     cat_productivity:   "Productivité",
@@ -387,14 +388,14 @@ const translations = {
     footer_tagline:     "随时随地，为所有人服务的应用。",
   },
   "zh-TW": {
-    meta_desc:          "Para Todos (4All) — 15款100%離線實用工具應用，支援17種語言。免費。無追蹤。",
+    meta_desc:          "Para Todos (4All) — 15款100%離線實用工具應用，支援26種語言。免費。無追蹤。",
     hero_title_1:       "為所有人",
     hero_title_2:       "打造的應用。",
     hero_subtitle:      "一套100%離線、注重隱私的實用工具應用生態系統。帳戶完全自選。無廣告。無追蹤。",
     hero_cta:           "瀏覽應用",
     hero_cta2:          "了解更多",
     badge_offline:      "100% 離線",
-    badge_languages:    "17種語言",
+    badge_languages:    "26種語言",
     badge_free:         "永久免費",
     why_title:          "建立在三大支柱之上",
     why_privacy_title:  "隱私優先設計",
@@ -402,7 +403,7 @@ const translations = {
     why_offline_title:  "離線可用",
     why_offline_desc:   "無需網路，全功能使用。所有處理都在您的裝置CPU上本地完成。",
     why_global_title:   "為所有人",
-    why_global_desc:    "完整支援17種語言，讓全球用戶都能方便使用。",
+    why_global_desc:    "完整支援26種語言，讓全球用戶都能方便使用。",
     cat_section_title:  "我們的應用生態系統",
     cat_section_sub:    "15款應用，分為三大類別",
     cat_productivity:   "生產力",
@@ -413,7 +414,7 @@ const translations = {
     cat_time_math_d:    "計算機、計時器、轉換器和隨機生成器。",
     download_apk:       "下載 APK",
     stats_apps:         "15款應用",
-    stats_languages:    "17種語言",
+    stats_languages:    "26種語言",
     stats_offline:      "100%離線",
     footer_tagline:     "隨時隨地，為所有人服務的應用。",
   },
@@ -444,7 +445,7 @@ const translations = {
     cat_time_math_d:    "계산기, 타이머, 변환기 및 랜덤 생성기.",
     download_apk:       "APK 다운로드",
     stats_apps:         "앱 15개",
-    stats_languages:    "언어 17개",
+    stats_languages:    "언어 26개",
     stats_offline:      "100% 오프라인",
     footer_tagline:     "어디서나, 모두를 위한 앱.",
   },
@@ -480,7 +481,7 @@ const translations = {
     footer_tagline:     "どこでも、すべての人へのアプリ。",
   },
   vi: {
-    meta_desc:          "Para Todos (4All) — 15 ứng dụng tiện ích 100% ngoại tuyến trong 17 ngôn ngữ. Miễn phí. Không theo dõi.",
+    meta_desc:          "Para Todos (4All) — 15 ứng dụng tiện ích 100% ngoại tuyến trong 26 ngôn ngữ. Miễn phí. Không theo dõi.",
     hero_title_1:       "Ứng dụng cho",
     hero_title_2:       "mọi người.",
     hero_subtitle:      "Hệ sinh thái ứng dụng tiện ích 100% ngoại tuyến, ưu tiên quyền riêng tư. Tài khoản tùy chọn. Không quảng cáo. Không theo dõi.",
@@ -495,7 +496,7 @@ const translations = {
     why_offline_title:  "Hoạt động ngoại tuyến",
     why_offline_desc:   "Đầy đủ chức năng không cần internet. Mọi xử lý đều diễn ra cục bộ trên CPU thiết bị của bạn.",
     why_global_title:   "Cho mọi người",
-    why_global_desc:    "Được bản địa hóa hoàn toàn bằng 17 ngôn ngữ để mọi người trên thế giới có thể tiếp cận.",
+    why_global_desc:    "Được bản địa hóa hoàn toàn bằng 26 ngôn ngữ để mọi người trên thế giới có thể tiếp cận.",
     cat_section_title:  "Hệ sinh thái ứng dụng",
     cat_section_sub:    "15 ứng dụng trong ba danh mục",
     cat_productivity:   "Năng suất",
@@ -842,10 +843,12 @@ const productivityApps = [
   const data = appsMap.get(item.slug)!;
   return {
     ...item,
-    name: data.name,
+    name: EXTRA_APP_COPY[data.slug]?.[lang as keyof (typeof EXTRA_APP_COPY)[string]]?.name ?? getLocalizedAppName(data, lang),
     iconUrl: data.iconUrl,
     apkUrl: data.apkUrl,
-    desc: isEs ? data.summary.es : data.summary.en,
+    desc: isEs
+      ? data.summary.es
+      : (EXTRA_APP_COPY[data.slug]?.[lang as keyof (typeof EXTRA_APP_COPY)[string]]?.summary ?? data.summary.en),
     hasAccountOption: data.hasAccountOption,
     accountBadge: isEs ? data.accountBadge.es : data.accountBadge.en,
   };
@@ -861,10 +864,12 @@ const utilitiesApps = [
   const data = appsMap.get(item.slug)!;
   return {
     ...item,
-    name: data.name,
+    name: EXTRA_APP_COPY[data.slug]?.[lang as keyof (typeof EXTRA_APP_COPY)[string]]?.name ?? getLocalizedAppName(data, lang),
     iconUrl: data.iconUrl,
     apkUrl: data.apkUrl,
-    desc: isEs ? data.summary.es : data.summary.en,
+    desc: isEs
+      ? data.summary.es
+      : (EXTRA_APP_COPY[data.slug]?.[lang as keyof (typeof EXTRA_APP_COPY)[string]]?.summary ?? data.summary.en),
     hasAccountOption: data.hasAccountOption,
     accountBadge: isEs ? data.accountBadge.es : data.accountBadge.en,
   };
@@ -880,19 +885,115 @@ const timeMathApps = [
   const data = appsMap.get(item.slug)!;
   return {
     ...item,
-    name: data.name,
+    name: EXTRA_APP_COPY[data.slug]?.[lang as keyof (typeof EXTRA_APP_COPY)[string]]?.name ?? getLocalizedAppName(data, lang),
     iconUrl: data.iconUrl,
     apkUrl: data.apkUrl,
-    desc: isEs ? data.summary.es : data.summary.en,
+    desc: isEs
+      ? data.summary.es
+      : (EXTRA_APP_COPY[data.slug]?.[lang as keyof (typeof EXTRA_APP_COPY)[string]]?.summary ?? data.summary.en),
     hasAccountOption: data.hasAccountOption,
     accountBadge: isEs ? data.accountBadge.es : data.accountBadge.en,
   };
 });
 
 const apkBase = "https://github.com/RedStabros/apps-4all/releases/latest";
+const allLocales = [
+  "en", "es", "pt", "it", "tr", "pl", "hi", "id", "ru", "fr", "de",
+  "zh-CN", "zh-TW", "ko", "ja", "vi", "th", "bn", "fil", "sw", "ha",
+  "ms", "uk", "ta", "te", "mr",
+];
+const faqItems = isEs
+  ? [
+      {
+        q: "¿Las 15 apps de Para Todos (4All) funcionan 100% sin internet?",
+        a: "Sí. Todas las aplicaciones operan completamente en tu dispositivo sin requerir conexión a internet, cuentas de usuario ni servidores externos.",
+      },
+      {
+        q: "¿Son gratis y sin anuncios ni rastreadores?",
+        a: "Sí. Son 100% gratuitas para uso personal bajo licencia PolyForm Noncommercial, sin anuncios, sin telemetría oculta y sin SDKs de analítica.",
+      },
+      {
+        q: "¿Cómo instalo un APK oficial de 4All en Android?",
+        a: "Descarga el archivo APK desde la ficha de cada app (alojado en GitHub Releases), ábrelo en tu teléfono Android y autoriza la instalación desde tu navegador o gestor de archivos.",
+      },
+      {
+        q: "¿Dónde se guardan mis notas, contraseñas o archivos?",
+        a: "Exclusivamente en el almacenamiento interno de tu teléfono. En Seguridad 4All y Apuntes 4All tus datos privados se cifran localmente con AES-256-GCM y clave en Android Keystore.",
+      },
+    ]
+  : [
+      {
+        q: "Do all 15 Para Todos (4All) apps work 100% offline?",
+        a: "Yes. Every app runs completely locally on your device CPU without internet access, user accounts, or external cloud servers.",
+      },
+      {
+        q: "Are they free, ad-free, and tracker-free?",
+        a: "Yes. All apps are free for personal use under the PolyForm Noncommercial license, with zero ads, zero hidden telemetry, and zero third-party analytics SDKs.",
+      },
+      {
+        q: "How do I install an official 4All APK on Android?",
+        a: "Download the signed APK from any app page (hosted on GitHub Releases), tap the downloaded file on your Android device, and allow installation from your browser or file manager.",
+      },
+      {
+        q: "Where are my notes, passwords, and files stored?",
+        a: "Exclusively on your device's local storage. In Seguridad 4All and Apuntes 4All, private vaults are encrypted locally using AES-256-GCM backed by Android Keystore.",
+      },
+    ];
+
+const homeJsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: isEs ? "4All · Para Todos" : "4All Ecosystem",
+    url: `https://apps-4all.pages.dev/${lang}/`,
+    description: t.meta_desc,
+    inLanguage: lang,
+    publisher: {
+      "@type": "Person",
+      name: "Mauricio Saldarriaga",
+      url: "https://mauricio-portfolio-z11.pages.dev/",
+      sameAs: [
+        "https://github.com/RedStabros/apps-4all",
+        "https://mauricio-portfolio-z11.pages.dev/",
+      ],
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: isEs ? "Ecosistema de 15 Apps Offline 4All" : "4All Ecosystem — 15 Offline Android Apps",
+    numberOfItems: APPS_DATA.length,
+    itemListElement: APPS_DATA.map((app, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: getLocalizedAppName(app, lang),
+      url: `https://apps-4all.pages.dev/${isEs ? "es" : "en"}/apps/${app.slug}/`,
+    })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqItems.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.a,
+      },
+    })),
+  },
+];
 ---
 
-<Layout title={`${t.hero_title_1} ${t.hero_title_2} — 4All`} description={t.meta_desc} lang={lang}>
+<Layout
+  title={`${t.hero_title_1} ${t.hero_title_2} — 4All`}
+  description={t.meta_desc}
+  lang={lang}
+  canonicalPath={`/${lang}/`}
+  alternateLangs={allLocales}
+  alternatePathTemplate="/{lang}/"
+  jsonLd={homeJsonLd}
+>
 
   <!-- ═══════════════════════════════════════════ -->
   <!--  SECTION 1: HERO                            -->
@@ -1129,6 +1230,40 @@ const apkBase = "https://github.com/RedStabros/apps-4all/releases/latest";
             />
           ))}
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--  SECTION 4: FREQUENTLY ASKED QUESTIONS      -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="faq" class="py-20 bg-white dark:bg-zinc-950 border-t border-zinc-200/60 dark:border-zinc-800/60">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12 reveal">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-zinc-900 dark:text-white mb-3">
+          {isEs ? "Preguntas Frecuentes" : "Frequently Asked Questions"}
+        </h2>
+        <p class="text-sm sm:text-base text-zinc-500 dark:text-zinc-400">
+          {isEs
+            ? "Todo sobre privacidad, uso sin conexión e instalación de las 15 apps 4All."
+            : "Everything about privacy, offline functionality, and installing the 15 4All apps."}
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        {faqItems.map((item) => (
+          <details class="group rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 p-5 open:border-primary/40 transition-colors">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-sm sm:text-base text-zinc-900 dark:text-white">
+              <span>{item.q}</span>
+              <svg class="w-4 h-4 flex-shrink-0 text-zinc-500 transition-transform duration-200 group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </summary>
+            <p class="mt-3 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              {item.a}
+            </p>
+          </details>
+        ))}
       </div>
     </div>
   </section>
