@@ -198,79 +198,145 @@ export default function HistoryScreen({
 
   const currentList = activeTab === "saved" ? savedQRs : history;
 
-  const renderRecordItem = ({ item: record }: { item: QRRecord }) => (
-    <View className="bg-white dark:bg-zinc-900 p-4 rounded-3xl mb-3 border border-zinc-200 dark:border-zinc-800 shadow-sm">
-      <View className="flex-row items-center mb-2">
-        {renderTypeIcon(record.type)}
-        <Text
-          className="text-teal-700 dark:text-teal-400 text-xs font-bold uppercase tracking-wider ml-2 flex-1 mr-2"
-          numberOfLines={1}
-        >
-          {record.title || record.type}
-        </Text>
-        <Text className="text-zinc-400 text-xs font-mono">
-          {new Date(record.timestamp).toLocaleDateString()}
-        </Text>
-      </View>
+  const renderRecordItem = ({ item: record }: { item: QRRecord }) => {
+    const parsed = parseQrPayload(record.data);
+    const iconKey =
+      parsed.kind === "contact"
+        ? "vcard"
+        : parsed.kind !== "text"
+          ? parsed.kind
+          : record.type;
+    const headerLabel =
+      record.title || (parsed.kind !== "text" ? parsed.badgeLabel : record.type);
 
-      <Text
-        className="text-zinc-900 dark:text-white font-medium text-base mb-3 font-mono"
-        numberOfLines={2}
-      >
-        {record.data}
-      </Text>
-
-      <View className="flex-row justify-between items-center border-t border-zinc-100 dark:border-zinc-800 pt-3">
-        {/* View QR Code Button */}
-        <TouchableOpacity
-          onPress={() => setPreviewQR(record)}
-          className="bg-teal-50 dark:bg-teal-950/40 px-3.5 py-2 rounded-xl flex-row items-center border border-teal-500/20"
-        >
-          <QrCode color={accentHex} size={14} />
-          <Text className="text-teal-800 dark:text-teal-400 font-bold text-xs ml-1.5">
-            {t("qr_view_qr", "Ver QR")}
+    return (
+      <View className="bg-white dark:bg-zinc-900 p-4 rounded-3xl mb-3 border border-zinc-200 dark:border-zinc-800 shadow-sm">
+        <View className="flex-row items-center mb-2">
+          {renderTypeIcon(iconKey)}
+          <Text
+            className="text-teal-700 dark:text-teal-400 text-xs font-bold uppercase tracking-wider ml-2 flex-1 mr-2"
+            numberOfLines={1}
+          >
+            {headerLabel}
           </Text>
-        </TouchableOpacity>
+          <Text className="text-zinc-400 text-xs font-mono">
+            {new Date(record.timestamp).toLocaleDateString()}
+          </Text>
+        </View>
 
-        <View className="flex-row items-center gap-2">
-          {activeTab === "saved" && (
+        <View className="mb-3 gap-1.5">
+          {parsed.fields.map((field, idx) => (
+            <View key={`${field.label}-${idx}`}>
+              {parsed.fields.length > 1 || parsed.kind !== "text" ? (
+                <Text className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                  {field.label}
+                </Text>
+              ) : null}
+              {parsed.kind === "url" ? (
+                <TouchableOpacity
+                  onPress={() => parsed.onPrimaryAction?.()}
+                  activeOpacity={0.7}
+                >
+                  <Text
+                    className="text-teal-700 dark:text-teal-400 font-semibold text-sm underline"
+                    numberOfLines={2}
+                  >
+                    {field.value}
+                  </Text>
+                </TouchableOpacity>
+              ) : (
+                <Text
+                  selectable
+                  className="text-zinc-900 dark:text-white font-semibold text-sm"
+                  numberOfLines={2}
+                >
+                  {field.value}
+                </Text>
+              )}
+            </View>
+          ))}
+        </View>
+
+        <View className="flex-row flex-wrap justify-between items-center gap-2 border-t border-zinc-100 dark:border-zinc-800 pt-3">
+          <View className="flex-row items-center gap-1.5">
+            {/* View QR Code Button */}
             <TouchableOpacity
-              onPress={() =>
-                navigation.navigate("Generator", { editRecord: record })
-              }
+              onPress={() => setPreviewQR(record)}
+              className="bg-teal-50 dark:bg-teal-950/40 px-3 py-2 rounded-xl flex-row items-center border border-teal-500/20"
+            >
+              <QrCode color={accentHex} size={14} />
+              <Text className="text-teal-800 dark:text-teal-400 font-bold text-xs ml-1.5">
+                {t("qr_view_qr", "Ver QR")}
+              </Text>
+            </TouchableOpacity>
+
+            {/* Contextual primary action (Open Wi-Fi / Open Link / Call / Mail / Maps) */}
+            {parsed.primaryActionLabel && parsed.onPrimaryAction && (
+              <TouchableOpacity
+                onPress={() => parsed.onPrimaryAction?.()}
+                className="bg-teal-700 px-3 py-2 rounded-xl flex-row items-center"
+              >
+                <ExternalLink color="#fff" size={13} />
+                <Text className="text-white font-bold text-xs ml-1.5">
+                  {parsed.primaryActionLabel}
+                </Text>
+              </TouchableOpacity>
+            )}
+          </View>
+
+          <View className="flex-row items-center gap-1.5">
+            <TouchableOpacity
+              onPress={async () => {
+                await Clipboard.setStringAsync(parsed.copyValue);
+                setCopiedId(record.id);
+                setTimeout(() => setCopiedId(null), 1800);
+              }}
               accessible={true}
               accessibilityRole="button"
-              accessibilityLabel={t("edit", "Editar")}
+              accessibilityLabel={parsed.copyLabel}
               className="p-2.5 bg-zinc-100 dark:bg-zinc-800 rounded-xl"
             >
-              <Pencil color={accentHex} size={17} />
+              <Copy color={copiedId === record.id ? accentHex : mutedHex} size={16} />
             </TouchableOpacity>
-          )}
-          <TouchableOpacity
-            onPress={() => handleShare(record.data)}
-            accessible={true}
-            accessibilityRole="button"
-            accessibilityLabel={t("qr_share", "Compartir")}
-            className="p-2.5 bg-zinc-100 dark:bg-zinc-800 rounded-xl"
-          >
-            <ShareIcon color={mutedHex} size={17} />
-          </TouchableOpacity>
-          <TouchableOpacity
-            onPress={() => {
-              if (activeTab === "saved") deleteCreatedQR(record.id);
-              else deleteRecord(record.id);
-            }}
-            accessible={true}
-            accessibilityRole="button"
-            accessibilityLabel={t("delete", "Eliminar")}
-            className="p-2.5 bg-zinc-100 dark:bg-zinc-800 rounded-xl"
-          >
-            <Trash2 color="#ef4444" size={17} />
-          </TouchableOpacity>
+            {activeTab === "saved" && (
+              <TouchableOpacity
+                onPress={() =>
+                  navigation.navigate("Generator", { editRecord: record })
+                }
+                accessible={true}
+                accessibilityRole="button"
+                accessibilityLabel={t("edit", "Editar")}
+                className="p-2.5 bg-zinc-100 dark:bg-zinc-800 rounded-xl"
+              >
+                <Pencil color={accentHex} size={16} />
+              </TouchableOpacity>
+            )}
+            <TouchableOpacity
+              onPress={() => handleShare(parsed.copyValue)}
+              accessible={true}
+              accessibilityRole="button"
+              accessibilityLabel={t("qr_share", "Compartir")}
+              className="p-2.5 bg-zinc-100 dark:bg-zinc-800 rounded-xl"
+            >
+              <ShareIcon color={mutedHex} size={16} />
+            </TouchableOpacity>
+            <TouchableOpacity
+              onPress={() => {
+                if (activeTab === "saved") deleteCreatedQR(record.id);
+                else deleteRecord(record.id);
+              }}
+              accessible={true}
+              accessibilityRole="button"
+              accessibilityLabel={t("delete", "Eliminar")}
+              className="p-2.5 bg-zinc-100 dark:bg-zinc-800 rounded-xl"
+            >
+              <Trash2 color="#ef4444" size={16} />
+            </TouchableOpacity>
+          </View>
         </View>
       </View>
-    </View>
-  );
+    );
+  };
 
   return (
     <SafeAreaView
