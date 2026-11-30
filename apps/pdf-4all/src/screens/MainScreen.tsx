@@ -301,31 +301,77 @@ export default function MainScreen() {
     persistHistory(pdfHistory.filter((x) => x.id !== item.id));
   };
 
+  // Ensure opened PDFs (content:// or cacheDirectory) are copied to persistent documentDirectory
+  const ensurePersistentPdfUri = useCallback(async (uri: string, title: string): Promise<string> => {
+    const docDir = FileSystem.documentDirectory;
+    if (!docDir || uri.startsWith(docDir)) return uri;
+    try {
+      const histDir = `${docDir}pdf_history/`;
+      await FileSystem.makeDirectoryAsync(histDir, { intermediates: true });
+      const safeName = title
+        .replace(/[\\/:*?"<>|\s]+/g, "_")
+        .replace(/\.pdf$/i, "")
+        .slice(0, 48) || "documento";
+      const destUri = `${histDir}${Date.now()}_${safeName}.pdf`;
+      await FileSystem.copyAsync({ from: uri, to: destUri });
+      const info = await FileSystem.getInfoAsync(destUri);
+      if (info.exists) return destUri;
+    } catch {
+      // Fallback to original URI if copy fails
+    }
+    return uri;
+  }, []);
+
   // 1. READ PDF IN-APP (Android native PdfRenderer — 0 KB external libs)
   const openPdfInApp = useCallback(async (uri: string, title: string) => {
     setIsProcessing(true);
     try {
+      // If it's a local file:// path, verify it still exists before rendering
+      if (uri.startsWith("file://")) {
+        const info = await FileSystem.getInfoAsync(uri);
+        if (!info.exists) {
+          setPdfHistory((prev) => {
+            const next = prev.filter((x) => x.uri !== uri);
+            AsyncStorage.setItem(PDF_HISTORY_KEY, JSON.stringify(next)).catch(() => {});
+            return next;
+          });
+          Alert.alert(
+            t("pdf_err_open_title", "No se pudo abrir el PDF"),
+            t("pdf_err_open_desc", "El archivo ya no está disponible en el dispositivo y se retiró del historial."),
+          );
+          return;
+        }
+      }
+
+      const persistentUri = await ensurePersistentPdfUri(uri, title);
       const nativeRenderer = NativeModules.PdfRenderer4All;
       if (Platform.OS === "android" && nativeRenderer?.renderPdfPages) {
-        const res = await nativeRenderer.renderPdfPages(uri, 40);
+        const res = await nativeRenderer.renderPdfPages(persistentUri, 40);
         if (res?.pages && res.pages.length > 0) {
           setViewerTitle(title);
-          setViewerUri(uri);
+          setViewerUri(persistentUri);
           setViewerPages(res.pages);
           setViewerTotalPages(res.pageCount || res.pages.length);
           updateViewerZoom(1);
           setViewerVisible(true);
           // Also record opened PDF in persistent history (max 20)
           setPdfHistory((prev) => {
-            const filtered = prev.filter((x) => x.uri !== uri);
+            const filtered = prev.filter((x) => x.uri !== persistentUri && x.uri !== uri);
             const item: PdfHistoryItem = {
               id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
               name: title,
-              uri,
+              uri: persistentUri,
               meta: `${res.pageCount || res.pages.length} ${t("pdf_pages_label", "páginas")}`,
               createdAt: Date.now(),
             };
-            const next = [item, ...filtered].slice(0, 20);
+            const combined = [item, ...filtered];
+            const next = combined.slice(0, 20);
+            const evicted = combined.slice(20);
+            evicted.forEach((ev) => {
+              if (ev.uri.includes("/pdf_history/")) {
+                FileSystem.deleteAsync(ev.uri, { idempotent: true }).catch(() => {});
+              }
+            });
             AsyncStorage.setItem(PDF_HISTORY_KEY, JSON.stringify(next)).catch(() => {});
             return next;
           });
@@ -333,19 +379,32 @@ export default function MainScreen() {
         }
       }
       if (Platform.OS === "android") {
-        const contentUri = await FileSystem.getContentUriAsync(uri);
+        const contentUri = await FileSystem.getContentUriAsync(persistentUri);
         await IntentLauncher.startActivityAsync("android.intent.action.VIEW", {
           data: contentUri,
           flags: 1,
           type: "application/pdf",
         });
       } else {
-        await Sharing.shareAsync(uri);
+        await Sharing.shareAsync(persistentUri);
       }
+    } catch {
+      // Remove stale content:// URI whose temporary Android grant expired
+      if (uri.startsWith("content://")) {
+        setPdfHistory((prev) => {
+          const next = prev.filter((x) => x.uri !== uri);
+          AsyncStorage.setItem(PDF_HISTORY_KEY, JSON.stringify(next)).catch(() => {});
+          return next;
+        });
+      }
+      Alert.alert(
+        t("pdf_err_open_title", "No se pudo abrir el PDF"),
+        t("pdf_err_open_desc", "El archivo podría estar dañado, protegido o haber sido movido."),
+      );
     } finally {
       setIsProcessing(false);
     }
-  }, []);
+  }, [ensurePersistentPdfUri, t]);
 
   // Auto-open incoming PDF when user taps a .pdf in WhatsApp/Files and chooses "PDF 4All"
   useEffect(() => {
