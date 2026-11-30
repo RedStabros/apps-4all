@@ -220,8 +220,11 @@ export default function MainScreen() {
   const processImages = async () => {
     if (selectedImages.length === 0) return;
 
-    const { status } = await MediaLibrary.requestPermissionsAsync(true);
-    if (status !== "granted") {
+    const perm =
+      Platform.OS === "android"
+        ? await MediaLibrary.requestPermissionsAsync(false, ["photo"])
+        : await MediaLibrary.requestPermissionsAsync(true);
+    if (perm.status !== "granted") {
       Alert.alert(
         t("fotos_perm_title", "Permiso de galería"),
         t(
@@ -294,13 +297,14 @@ export default function MainScreen() {
       );
       setSelectedImages([]);
       setRotationDeg(0);
-    } catch {
+    } catch (err: any) {
+      const detail = err?.message ? `\n(${String(err.message).slice(0, 120)})` : "";
       Alert.alert(
         t("fotos_err_compress_title", "No se pudieron comprimir las fotos"),
-        t(
+        `${t(
           "fotos_err_compress_desc",
           "Verifica el espacio disponible en tu galería e intenta con menos fotos a la vez.",
-        ),
+        )}${detail}`,
       );
     } finally {
       setIsProcessing(false);
