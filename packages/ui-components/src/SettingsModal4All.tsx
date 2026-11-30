@@ -12,6 +12,7 @@ import {
   KeyboardAvoidingView,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import Constants from "expo-constants";
 import {
   Lock,
   Sun,
@@ -68,6 +69,7 @@ interface SettingsModal4AllProps {
   visible: boolean;
   onClose: () => void;
   appName: string;
+  appSlug?: string;
   appVersion?: string;
   /** Hex color for active accents matching the app category */
   accentColor: string;
@@ -128,12 +130,31 @@ function SettingsRow({
   );
 }
 
+const VALID_APP_SLUGS = new Set([
+  "apuntes-4all",
+  "seguridad-4all",
+  "pdf-4all",
+  "docs-4all",
+  "notas-voz-4all",
+  "qr-4all",
+  "zip-4all",
+  "fotos-ligeras-4all",
+  "lupa-4all",
+  "reproductor-4all",
+  "enfoque-4all",
+  "cuentas-4all",
+  "medidas-4all",
+  "azar-4all",
+  "festivos-4all",
+]);
+
 // ─── Main component ───────────────────────────────────────────────────────────
 export function SettingsModal4All({
   visible,
   onClose,
   appName,
-  appVersion = "1.0.2",
+  appSlug,
+  appVersion,
   accentColor,
   appSpecificSection,
   i18nInstance,
@@ -141,6 +162,9 @@ export function SettingsModal4All({
   const { language, theme, setLanguage, setTheme } = useSharedSettingsStore();
   const [showLegalModal, setShowLegalModal] = useState(false);
   const [checkingUpdate, setCheckingUpdate] = useState(false);
+
+  const resolvedVersion =
+    appVersion || Constants.expoConfig?.version || "1.0.3";
 
   const tr = (key: string, fallback: string) => {
     if (i18nInstance && typeof i18nInstance.t === "function") {
@@ -152,6 +176,9 @@ export function SettingsModal4All({
   const handleCheckUpdates = async () => {
     setCheckingUpdate(true);
     try {
+      const configSlug = (appSlug || Constants.expoConfig?.slug || "")
+        .trim()
+        .toLowerCase();
       const rawSlug = appName
         .toLowerCase()
         .normalize("NFD")
@@ -162,10 +189,14 @@ export function SettingsModal4All({
         "lupa-y-linterna-4all": "lupa-4all",
         "festivos-colombia-4all": "festivos-4all",
       };
-      const slug = SLUG_ALIASES[rawSlug] || rawSlug;
+      const candidateSlug = VALID_APP_SLUGS.has(configSlug)
+        ? configSlug
+        : SLUG_ALIASES[rawSlug] || rawSlug;
       const activeLang = language || "en";
       const portalBase = ECOSYSTEM_CONFIG.PORTAL_BASE_URL.replace(/\/+$/, "");
-      const candidateUrl = `${portalBase}/${activeLang}/apps/${slug}/`;
+      const candidateUrl = VALID_APP_SLUGS.has(candidateSlug)
+        ? `${portalBase}/${activeLang}/apps/${candidateSlug}/`
+        : ECOSYSTEM_CONFIG.GITHUB_RELEASES_URL;
       const isTrustedUrl =
         candidateUrl.startsWith("https://apps-4all.pages.dev/") ||
         candidateUrl.startsWith("https://apps.mauriciosg.com/") ||
@@ -396,7 +427,7 @@ export function SettingsModal4All({
                   <SettingsRow
                     icon={<Smartphone size={16} color={accentColor} />}
                     label={appName}
-                    sublabel={`v${appVersion} • Para Todos (4All)`}
+                    sublabel={`v${resolvedVersion} • Para Todos (4All)`}
                   />
                   {Platform.OS !== "ios" && (
                     <SettingsRow

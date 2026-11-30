@@ -99,6 +99,7 @@ export default function MainScreen() {
   const [viewerPages, setViewerPages] = useState<string[]>([]);
   const [viewerTotalPages, setViewerTotalPages] = useState(0);
   const [viewerZoom, setViewerZoom] = useState<number>(1);
+  const [isPinching, setIsPinching] = useState(false);
   const [pdfHistory, setPdfHistory] = useState<PdfHistoryItem[]>([]);
   const [renameTarget, setRenameTarget] = useState<PdfHistoryItem | null>(null);
   const [renameInput, setRenameInput] = useState("");
@@ -116,11 +117,15 @@ export default function MainScreen() {
 
   const pdfPinchResponder = useRef(
     PanResponder.create({
+      onStartShouldSetPanResponderCapture: (evt) => evt.nativeEvent.touches.length >= 2,
+      onMoveShouldSetPanResponderCapture: (evt) => evt.nativeEvent.touches.length >= 2,
       onStartShouldSetPanResponder: (evt) => evt.nativeEvent.touches.length >= 2,
       onMoveShouldSetPanResponder: (evt) => evt.nativeEvent.touches.length >= 2,
+      onPanResponderTerminationRequest: () => false,
       onPanResponderGrant: (evt) => {
         const touches = evt.nativeEvent.touches;
         if (touches.length >= 2) {
+          setIsPinching(true);
           pinchStartDistRef.current = Math.hypot(
             touches[0].pageX - touches[1].pageX,
             touches[0].pageY - touches[1].pageY,
@@ -136,6 +141,7 @@ export default function MainScreen() {
             touches[0].pageY - touches[1].pageY,
           );
           if (pinchStartDistRef.current == null || pinchStartDistRef.current < 10) {
+            setIsPinching(true);
             pinchStartDistRef.current = dist;
             pinchStartZoomRef.current = viewerZoomRef.current;
             return;
@@ -145,9 +151,11 @@ export default function MainScreen() {
         }
       },
       onPanResponderRelease: () => {
+        setIsPinching(false);
         pinchStartDistRef.current = null;
       },
       onPanResponderTerminate: () => {
+        setIsPinching(false);
         pinchStartDistRef.current = null;
       },
     }),
@@ -1491,16 +1499,34 @@ export default function MainScreen() {
                   {t("pdf_pages_label", "páginas")}
                 </Text>
               </View>
-              <View className="flex-row items-center gap-2">
+              <View className="flex-row items-center gap-1.5">
+                <TouchableOpacity
+                  onPress={() => updateViewerZoom(viewerZoom - 0.25)}
+                  disabled={viewerZoom <= 1}
+                  className="px-2.5 py-1.5 rounded-xl bg-zinc-800 border border-zinc-700"
+                >
+                  <Text className={`font-black text-xs ${viewerZoom <= 1 ? "text-zinc-600" : "text-white"}`}>
+                    −
+                  </Text>
+                </TouchableOpacity>
                 <TouchableOpacity
                   onPress={() => {
                     const next = viewerZoom < 1.4 ? 1.5 : viewerZoom < 1.9 ? 2 : 1;
                     updateViewerZoom(next);
                   }}
-                  className="px-3 py-1.5 rounded-xl bg-zinc-800 border border-zinc-700"
+                  className="px-2.5 py-1.5 rounded-xl bg-zinc-800 border border-zinc-700"
                 >
                   <Text className="text-white font-bold text-xs">
                     {viewerZoom.toFixed(1).replace(/\.0$/, "")}x
+                  </Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  onPress={() => updateViewerZoom(viewerZoom + 0.25)}
+                  disabled={viewerZoom >= 3}
+                  className="px-2.5 py-1.5 rounded-xl bg-zinc-800 border border-zinc-700"
+                >
+                  <Text className={`font-black text-xs ${viewerZoom >= 3 ? "text-zinc-600" : "text-white"}`}>
+                    +
                   </Text>
                 </TouchableOpacity>
                 {viewerUri && (
@@ -1523,36 +1549,54 @@ export default function MainScreen() {
             <View className="flex-1" {...pdfPinchResponder.panHandlers}>
               <FlatList
                 data={viewerPages}
+                extraData={viewerZoom}
                 keyExtractor={(uri, idx) => `${uri}-${idx}`}
-                initialNumToRender={3}
-                maxToRenderPerBatch={3}
-                windowSize={5}
-                removeClippedSubviews={true}
+                scrollEnabled={!isPinching}
+                initialNumToRender={5}
+                maxToRenderPerBatch={4}
+                windowSize={9}
+                removeClippedSubviews={false}
                 contentContainerStyle={{ padding: 12, gap: 14, alignItems: "center" }}
-                renderItem={({ item, index }) => (
-                  <View className="bg-white rounded-xl overflow-hidden shadow-md">
-                    <ScrollView
-                      horizontal={viewerZoom > 1}
-                      showsHorizontalScrollIndicator={viewerZoom > 1}
+                renderItem={({ item, index }) => {
+                  const pageW = Math.round((screenWidth - 24) * viewerZoom);
+                  const pageH = Math.round((screenWidth - 24) * 1.414 * viewerZoom);
+                  const pageImg = (
+                    <Image
+                      source={{ uri: item }}
+                      fadeDuration={0}
+                      style={{
+                        width: pageW,
+                        height: pageH,
+                        backgroundColor: "#ffffff",
+                      }}
+                      resizeMode="contain"
+                    />
+                  );
+                  return (
+                    <View
+                      className="bg-white rounded-xl overflow-hidden shadow-md"
+                      style={{ width: screenWidth - 24 }}
                     >
-                      <Image
-                        source={{ uri: item }}
-                        fadeDuration={0}
-                        style={{
-                          width: (screenWidth - 24) * viewerZoom,
-                          height: (screenWidth - 24) * 1.414 * viewerZoom,
-                          backgroundColor: "#ffffff",
-                        }}
-                        resizeMode="contain"
-                      />
-                    </ScrollView>
-                    <View className="bg-zinc-900/90 py-1 px-3 items-center">
-                      <Text className="text-zinc-300 text-[11px] font-bold">
-                        {index + 1} / {viewerTotalPages}
-                      </Text>
+                      {viewerZoom > 1.01 ? (
+                        <ScrollView
+                          horizontal
+                          nestedScrollEnabled
+                          scrollEnabled={!isPinching}
+                          showsHorizontalScrollIndicator={true}
+                        >
+                          {pageImg}
+                        </ScrollView>
+                      ) : (
+                        pageImg
+                      )}
+                      <View className="bg-zinc-900/90 py-1 px-3 items-center">
+                        <Text className="text-zinc-300 text-[11px] font-bold">
+                          {index + 1} / {viewerTotalPages}
+                        </Text>
+                      </View>
                     </View>
-                  </View>
-                )}
+                  );
+                }}
               />
             </View>
           </SafeAreaView>
