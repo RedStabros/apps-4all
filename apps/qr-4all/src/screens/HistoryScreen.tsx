@@ -14,7 +14,9 @@ import { useTranslation } from "react-i18next";
 import * as FileSystem from "expo-file-system/legacy";
 import * as Sharing from "expo-sharing";
 import * as DocumentPicker from "expo-document-picker";
+import * as Clipboard from "expo-clipboard";
 import { useQRStore, QRRecord } from "../store/useQRStore";
+import { parseQrPayload } from "../utils/qrParser";
 import {
   ChevronLeft,
   Trash2,
@@ -31,6 +33,8 @@ import {
   Download,
   Upload,
   Pencil,
+  Copy,
+  ExternalLink,
 } from "lucide-react-native";
 import FramedQRCode from "../components/FramedQRCode";
 
@@ -57,6 +61,7 @@ export default function HistoryScreen({
 
   const [activeTab, setActiveTab] = useState<"saved" | "scanned">("saved");
   const [previewQR, setPreviewQR] = useState<QRRecord | null>(null);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const confirmClear = () => {
     Alert.alert(

@@ -39,6 +39,7 @@ import {
 } from "lucide-react-native";
 import * as Clipboard from "expo-clipboard";
 import * as ImagePicker from "expo-image-picker";
+import { parseQrPayload } from "../utils/qrParser";
 
 const QR_ONLY_TYPES: BarcodeType[] = ["qr"];
 const ALL_BARCODE_TYPES: BarcodeType[] = [
@@ -407,64 +408,98 @@ export default function ScannerScreen({ navigation }: { navigation: { navigate: 
         animationType="fade"
         onRequestClose={() => setScannedData(null)}
       >
-        <View className="flex-1 bg-black/80 justify-center items-center p-6">
-          <View className="bg-white dark:bg-zinc-900 w-full p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-2xl">
-            <View className="flex-row justify-between items-center mb-4">
-              <View className="flex-row items-center gap-2">
-                <Text className="text-xl font-black text-zinc-900 dark:text-white">
-                  {t("qr_scanned", "Código Escaneado")}
-                </Text>
-                <View className="bg-teal-50 dark:bg-teal-950/50 px-2 py-0.5 rounded-full">
-                  <Text className="text-[10px] font-bold text-teal-700 dark:text-teal-400">
-                    {scannedFormat}
-                  </Text>
+        {(() => {
+          const parsed = scannedData ? parseQrPayload(scannedData) : null;
+          return (
+            <View className="flex-1 bg-black/80 justify-center items-center p-6">
+              <View className="bg-white dark:bg-zinc-900 w-full p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-2xl">
+                <View className="flex-row justify-between items-center mb-4">
+                  <View className="flex-row items-center gap-2 flex-1 mr-2">
+                    <Text className="text-xl font-black text-zinc-900 dark:text-white">
+                      {t("qr_scanned", "Código Escaneado")}
+                    </Text>
+                    <View className="bg-teal-50 dark:bg-teal-950/50 px-2.5 py-0.5 rounded-full">
+                      <Text className="text-[10px] font-bold text-teal-700 dark:text-teal-400">
+                        {parsed?.kind !== "text" ? parsed?.badgeLabel : scannedFormat}
+                      </Text>
+                    </View>
+                  </View>
+                  <TouchableOpacity
+                    onPress={() => setScannedData(null)}
+                    accessible={true}
+                    accessibilityRole="button"
+                    accessibilityLabel={t("cancel", "Cancelar")}
+                    className="p-2"
+                  >
+                    <X color="#a1a1aa" size={22} />
+                  </TouchableOpacity>
+                </View>
+
+                <View className="bg-zinc-100 dark:bg-zinc-800/70 p-4 rounded-2xl mb-6 gap-2.5">
+                  {parsed?.fields.map((field, idx) => (
+                    <View key={`${field.label}-${idx}`}>
+                      {parsed.fields.length > 1 || parsed.kind !== "text" ? (
+                        <Text className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 mb-0.5">
+                          {field.label}
+                        </Text>
+                      ) : null}
+                      {parsed.kind === "url" ? (
+                        <TouchableOpacity
+                          onPress={() => parsed.onPrimaryAction?.()}
+                          activeOpacity={0.7}
+                        >
+                          <Text
+                            className="text-teal-700 dark:text-teal-400 text-base font-semibold underline"
+                            numberOfLines={4}
+                          >
+                            {field.value}
+                          </Text>
+                        </TouchableOpacity>
+                      ) : (
+                        <Text
+                          selectable
+                          className="text-zinc-900 dark:text-zinc-100 text-base font-semibold"
+                          numberOfLines={6}
+                        >
+                          {field.value}
+                        </Text>
+                      )}
+                    </View>
+                  ))}
+                </View>
+
+                <View className="flex-row gap-3">
+                  <TouchableOpacity
+                    onPress={async () => {
+                      if (!parsed) return;
+                      await Clipboard.setStringAsync(parsed.copyValue);
+                      setCopied(true);
+                      setTimeout(() => setCopied(false), 2000);
+                    }}
+                    className="flex-1 bg-zinc-100 dark:bg-zinc-800 py-3.5 rounded-2xl flex-row items-center justify-center border border-zinc-200 dark:border-zinc-700"
+                  >
+                    <Copy color={accentHex} size={18} />
+                    <Text className="text-zinc-900 dark:text-white font-bold text-sm ml-2">
+                      {copied ? t("copied", "¡Copiado!") : parsed?.copyLabel || t("qr_copy", "Copiar")}
+                    </Text>
+                  </TouchableOpacity>
+
+                  {parsed?.primaryActionLabel && parsed.onPrimaryAction && (
+                    <TouchableOpacity
+                      onPress={() => parsed.onPrimaryAction?.()}
+                      className="flex-1 bg-teal-700 py-3.5 rounded-2xl flex-row items-center justify-center shadow-sm"
+                    >
+                      <ExternalLink color="#fff" size={18} />
+                      <Text className="text-white font-bold text-sm ml-2">
+                        {parsed.primaryActionLabel}
+                      </Text>
+                    </TouchableOpacity>
+                  )}
                 </View>
               </View>
-              <TouchableOpacity
-                onPress={() => setScannedData(null)}
-                accessible={true}
-                accessibilityRole="button"
-                accessibilityLabel={t("cancel", "Cancelar")}
-                className="p-2"
-              >
-                <X color="#a1a1aa" size={22} />
-              </TouchableOpacity>
             </View>
-
-            <View className="bg-zinc-100 dark:bg-zinc-800/70 p-4 rounded-2xl mb-6">
-              <Text
-                className="text-zinc-800 dark:text-zinc-200 text-base font-mono"
-                numberOfLines={6}
-              >
-                {scannedData}
-              </Text>
-            </View>
-
-            <View className="flex-row gap-3">
-              <TouchableOpacity
-                onPress={handleCopy}
-                className="flex-1 bg-zinc-100 dark:bg-zinc-800 py-3.5 rounded-2xl flex-row items-center justify-center border border-zinc-200 dark:border-zinc-700"
-              >
-                <Copy color={accentHex} size={18} />
-                <Text className="text-zinc-900 dark:text-white font-bold text-sm ml-2">
-                  {copied ? t("copied", "¡Copiado!") : t("qr_copy", "Copiar")}
-                </Text>
-              </TouchableOpacity>
-
-              {scannedData && isLink(scannedData) && (
-                <TouchableOpacity
-                  onPress={handleOpenLink}
-                  className="flex-1 bg-teal-700 py-3.5 rounded-2xl flex-row items-center justify-center shadow-sm"
-                >
-                  <ExternalLink color="#fff" size={18} />
-                  <Text className="text-white font-bold text-sm ml-2">
-                    {t("qr_open_link", "Abrir Link")}
-                  </Text>
-                </TouchableOpacity>
-              )}
-            </View>
-          </View>
-        </View>
+          );
+        })()}
       </Modal>
 
       <SettingsModal4All
