@@ -256,12 +256,28 @@ const WIDGET_LAYOUT_XML = `<?xml version="1.0" encoding="utf-8"?>
 
 const WIDGET_INFO_XML = `<?xml version="1.0" encoding="utf-8"?>
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="250dp"
+    android:minHeight="110dp"
+    android:targetCellWidth="4"
+    android:targetCellHeight="2"
+    android:minResizeWidth="180dp"
+    android:minResizeHeight="100dp"
+    android:resizeMode="horizontal|vertical"
+    android:updatePeriodMillis="1800000"
+    android:initialLayout="@layout/widget_medicinas"
+    android:previewLayout="@layout/widget_medicinas"
+    android:previewImage="@drawable/widget_preview_medicinas"
+    android:widgetCategory="home_screen" />
+`;
+
+const WIDGET_INFO_LARGE_XML = `<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:minWidth="320dp"
     android:minHeight="180dp"
     android:targetCellWidth="5"
     android:targetCellHeight="3"
-    android:minResizeWidth="180dp"
-    android:minResizeHeight="110dp"
+    android:minResizeWidth="240dp"
+    android:minResizeHeight="140dp"
     android:resizeMode="horizontal|vertical"
     android:updatePeriodMillis="1800000"
     android:initialLayout="@layout/widget_medicinas"
@@ -428,7 +444,7 @@ import android.widget.RemoteViews
 import org.json.JSONArray
 import org.json.JSONObject
 
-class MedicinasWidgetProvider : AppWidgetProvider() {
+open class MedicinasWidgetProvider : AppWidgetProvider() {
 
     override fun onUpdate(
         context: Context,
@@ -470,13 +486,18 @@ class MedicinasWidgetProvider : AppWidgetProvider() {
 
         fun updateAllWidgets(context: Context) {
             val manager = AppWidgetManager.getInstance(context)
-            val component = ComponentName(context, MedicinasWidgetProvider::class.java)
-            val ids = manager.getAppWidgetIds(component)
-            if (ids.isNotEmpty()) {
-                for (id in ids) {
-                    updateWidget(context, manager, id)
+            val providers = listOf(
+                ComponentName(context, MedicinasWidgetProvider::class.java),
+                ComponentName(context, MedicinasLargeWidgetProvider::class.java)
+            )
+            for (component in providers) {
+                val ids = manager.getAppWidgetIds(component)
+                if (ids.isNotEmpty()) {
+                    for (id in ids) {
+                        updateWidget(context, manager, id)
+                    }
+                    manager.notifyAppWidgetViewDataChanged(ids, R.id.widget_med_list)
                 }
-                manager.notifyAppWidgetViewDataChanged(ids, R.id.widget_med_list)
             }
         }
 
@@ -642,6 +663,8 @@ class MedicinasWidgetProvider : AppWidgetProvider() {
         }
     }
 }
+
+class MedicinasLargeWidgetProvider : MedicinasWidgetProvider()
 `;
 
 const MODULE_KT = `package com.apps4all.medicinas4all
@@ -765,6 +788,7 @@ module.exports = function withMedWidget(config) {
       fs.writeFileSync(path.join(resDir, "layout", "widget_medicinas.xml"), WIDGET_LAYOUT_XML, "utf8");
       fs.writeFileSync(path.join(resDir, "layout", "widget_medicinas_item.xml"), WIDGET_ROW_ITEM_XML, "utf8");
       fs.writeFileSync(path.join(resDir, "xml", "widget_medicinas_info.xml"), WIDGET_INFO_XML, "utf8");
+      fs.writeFileSync(path.join(resDir, "xml", "widget_medicinas_large_info.xml"), WIDGET_INFO_LARGE_XML, "utf8");
 
       const previewSrc = path.join(
         config.modRequest.projectRoot,
@@ -808,7 +832,7 @@ module.exports = function withMedWidget(config) {
         $: {
           "android:name": ".MedicinasWidgetProvider",
           "android:exported": "true",
-          "android:label": "Medicinas 4All",
+          "android:label": "Medicinas 4All (4×2)",
         },
         "intent-filter": [
           {
@@ -823,6 +847,35 @@ module.exports = function withMedWidget(config) {
             $: {
               "android:name": "android.appwidget.provider",
               "android:resource": "@xml/widget_medicinas_info",
+            },
+          },
+        ],
+      });
+    }
+
+    const hasLargeReceiver = app.receiver.some(
+      (r) => r.$?.["android:name"] === ".MedicinasLargeWidgetProvider"
+    );
+    if (!hasLargeReceiver) {
+      app.receiver.push({
+        $: {
+          "android:name": ".MedicinasLargeWidgetProvider",
+          "android:exported": "true",
+          "android:label": "Medicinas 4All Grande (5×3)",
+        },
+        "intent-filter": [
+          {
+            action: [
+              { $: { "android:name": "android.appwidget.action.APPWIDGET_UPDATE" } },
+              { $: { "android:name": "com.apps4all.medicinas4all.ACTION_ROW_CLICK" } },
+            ],
+          },
+        ],
+        "meta-data": [
+          {
+            $: {
+              "android:name": "android.appwidget.provider",
+              "android:resource": "@xml/widget_medicinas_large_info",
             },
           },
         ],
