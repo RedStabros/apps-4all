@@ -649,7 +649,7 @@ export default function MainScreen() {
                     )}
 
                     {/* Giant 2 buttons in Senior Mode, clean row in normal */}
-                    <View className="flex-row gap-2.5">
+                    <View className="flex-row gap-2">
                       <TouchableOpacity
                         disabled={taken}
                         onPress={() =>
@@ -661,21 +661,21 @@ export default function MainScreen() {
                             "taken"
                           )
                         }
-                        className={`flex-1 ${
+                        className={`${
+                          taken ? "flex-1" : "flex-[1.4]"
+                        } px-2.5 ${
                           senior ? "py-4" : "py-2.5"
-                        } rounded-xl flex-row items-center justify-center ${
+                        } rounded-xl flex-row items-center justify-center gap-1.5 ${
                           taken
                             ? "bg-emerald-600"
                             : "bg-teal-700 dark:bg-teal-500"
                         }`}
                       >
-                        <Check size={senior ? 22 : 16} color="#ffffff" />
+                        <Check size={senior ? 20 : 15} color="#ffffff" />
                         <Text
-                          numberOfLines={1}
-                          adjustsFontSizeToFit
                           className={`${
-                            senior ? "text-base" : "text-xs"
-                          } font-black text-white ms-1.5 shrink`}
+                            senior ? "text-sm" : "text-xs"
+                          } font-bold text-white text-center`}
                         >
                           {taken ? t("med_taken_done") : t("med_btn_taken")}
                         </Text>
@@ -684,17 +684,15 @@ export default function MainScreen() {
                       {!taken && (
                         <TouchableOpacity
                           onPress={() => handleSnooze15(item.med, item.time)}
-                          className={`flex-1 ${
+                          className={`flex-1 px-2 ${
                             senior ? "py-4" : "py-2.5"
-                          } rounded-xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 flex-row items-center justify-center`}
+                          } rounded-xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 flex-row items-center justify-center gap-1.5`}
                         >
-                          <Clock size={senior ? 20 : 15} color="#71717a" />
+                          <Clock size={senior ? 18 : 14} color="#71717a" />
                           <Text
-                            numberOfLines={1}
-                            adjustsFontSizeToFit
                             className={`${
-                              senior ? "text-base" : "text-xs"
-                            } font-black text-zinc-800 dark:text-zinc-200 ms-1.5 shrink`}
+                              senior ? "text-sm" : "text-xs"
+                            } font-bold text-zinc-800 dark:text-zinc-200 text-center`}
                           >
                             {t("med_btn_snooze_15")}
                           </Text>
