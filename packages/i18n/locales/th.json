@@ -931,5 +931,6 @@
   "cv_kw_title": "Offline ATS Keyword Matcher",
   "cv_kw_placeholder": "Paste the job description here to compare keywords against your CV...",
   "cv_kw_matched": "Matched in your CV",
-  "cv_kw_missing": "Missing keywords to consider"
+  "cv_kw_missing": "Missing keywords to consider",
+  "cv_sup_shared_added": "Saved {{count}} support document(s) to your resume automatically."
 }

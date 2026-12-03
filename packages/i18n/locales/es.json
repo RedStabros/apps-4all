@@ -931,5 +931,6 @@
   "cv_kw_title": "Comparador de Palabras Clave ATS (Offline)",
   "cv_kw_placeholder": "Pega aquí la descripción de la oferta laboral para comparar con tu CV...",
   "cv_kw_matched": "Ya presentes en tu CV",
-  "cv_kw_missing": "Palabras clave que te faltan"
+  "cv_kw_missing": "Palabras clave que te faltan",
+  "cv_sup_shared_added": "Se guardaron {{count}} soporte(s) en tu CV automáticamente."
 }

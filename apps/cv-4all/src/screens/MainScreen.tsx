@@ -12,6 +12,8 @@ import {
   Platform,
   Image,
   useColorScheme,
+  AppState,
+  NativeModules,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
@@ -148,6 +150,49 @@ export default function MainScreen() {
   useEffect(() => {
     hydrate(t("cv_default_profile_name"));
   }, [hydrate, t]);
+
+  useEffect(() => {
+    if (!hydrated || Platform.OS !== "android") return;
+    const checkShared = async () => {
+      try {
+        const mod = NativeModules.CvShare4All;
+        if (!mod?.getSharedFiles) return;
+        const incoming: {
+          uri: string;
+          name: string;
+          mimeType: string;
+          size: number;
+        }[] = await mod.getSharedFiles();
+        if (!Array.isArray(incoming) || incoming.length === 0) return;
+        const newDocs = incoming.map((f) => ({
+          id: `sup_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          name: f.name || "Soporte.pdf",
+          category: "other" as const,
+          localUri: f.uri,
+          mimeType: f.mimeType || "application/pdf",
+          sizeBytes: f.size || 0,
+          addedAt: Date.now(),
+          includeInMerge: true,
+        }));
+        updateActiveProfile((p) => ({
+          ...p,
+          supportDocs: [...(p.supportDocs || []), ...newDocs],
+        }));
+        setActiveTab("supports");
+        Alert.alert(
+          t("cv_app_name"),
+          t("cv_sup_shared_added", { count: newDocs.length })
+        );
+      } catch {
+        // Non-fatal share check
+      }
+    };
+    checkShared();
+    const sub = AppState.addEventListener("change", (state) => {
+      if (state === "active") checkShared();
+    });
+    return () => sub.remove();
+  }, [hydrated, t, updateActiveProfile]);
 
   const activeProfile = useMemo(
     () => profiles.find((p) => p.id === activeProfileId) || profiles[0],
