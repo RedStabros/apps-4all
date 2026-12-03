@@ -40,6 +40,8 @@ interface StudioSnapshot {
   adjustments: GpuFilterParams;
   frame: FrameStyle;
   mosaicEnabled: boolean;
+  texts: TextOverlayItem[];
+  stickers: StickerOverlayItem[];
 }
 
 interface StudioStoreState {
@@ -70,6 +72,7 @@ interface StudioStoreState {
   addSticker: (stickerId: string) => void;
   updateSticker: (id: string, patch: Partial<Omit<StickerOverlayItem, "id">>) => void;
   removeSticker: (id: string) => void;
+  pushHistorySnapshot: () => void;
   undo: () => void;
   redo: () => void;
   resetEdits: () => void;
@@ -102,6 +105,8 @@ function takeSnapshot(s: StudioStoreState): StudioSnapshot {
     adjustments: { ...s.adjustments },
     frame: s.frame,
     mosaicEnabled: s.mosaicEnabled,
+    texts: s.texts.map((item) => ({ ...item })),
+    stickers: s.stickers.map((item) => ({ ...item })),
   };
 }
 
@@ -196,7 +201,10 @@ export const useStudioStore = create<StudioStoreState>((set, get) => ({
   addText: (text, color, style) => {
     const clean = text.trim();
     if (!clean) return;
-    set((s) => ({
+    const s = get();
+    set({
+      undoStack: [...s.undoStack.slice(-19), takeSnapshot(s)],
+      redoStack: [],
       texts: [
         ...s.texts,
         {
@@ -210,7 +218,7 @@ export const useStudioStore = create<StudioStoreState>((set, get) => ({
           rotation: 0,
         },
       ],
-    }));
+    });
   },
 
   updateText: (id, patch) =>
@@ -218,11 +226,20 @@ export const useStudioStore = create<StudioStoreState>((set, get) => ({
       texts: s.texts.map((item) => (item.id === id ? { ...item, ...patch } : item)),
     })),
 
-  removeText: (id) =>
-    set((s) => ({ texts: s.texts.filter((t) => t.id !== id) })),
+  removeText: (id) => {
+    const s = get();
+    set({
+      undoStack: [...s.undoStack.slice(-19), takeSnapshot(s)],
+      redoStack: [],
+      texts: s.texts.filter((t) => t.id !== id),
+    });
+  },
 
-  addSticker: (stickerId) =>
-    set((s) => ({
+  addSticker: (stickerId) => {
+    const s = get();
+    set({
+      undoStack: [...s.undoStack.slice(-19), takeSnapshot(s)],
+      redoStack: [],
       stickers: [
         ...s.stickers,
         {
@@ -234,7 +251,8 @@ export const useStudioStore = create<StudioStoreState>((set, get) => ({
           rotation: 0,
         },
       ],
-    })),
+    });
+  },
 
   updateSticker: (id, patch) =>
     set((s) => ({
@@ -243,8 +261,22 @@ export const useStudioStore = create<StudioStoreState>((set, get) => ({
       ),
     })),
 
-  removeSticker: (id) =>
-    set((s) => ({ stickers: s.stickers.filter((x) => x.id !== id) })),
+  removeSticker: (id) => {
+    const s = get();
+    set({
+      undoStack: [...s.undoStack.slice(-19), takeSnapshot(s)],
+      redoStack: [],
+      stickers: s.stickers.filter((x) => x.id !== id),
+    });
+  },
+
+  pushHistorySnapshot: () => {
+    const s = get();
+    set({
+      undoStack: [...s.undoStack.slice(-19), takeSnapshot(s)],
+      redoStack: [],
+    });
+  },
 
   undo: () => {
     const s = get();
@@ -258,6 +290,8 @@ export const useStudioStore = create<StudioStoreState>((set, get) => ({
       adjustments: prev.adjustments,
       frame: prev.frame,
       mosaicEnabled: prev.mosaicEnabled,
+      texts: prev.texts.map((item) => ({ ...item })),
+      stickers: prev.stickers.map((item) => ({ ...item })),
     });
   },
 
@@ -273,6 +307,8 @@ export const useStudioStore = create<StudioStoreState>((set, get) => ({
       adjustments: next.adjustments,
       frame: next.frame,
       mosaicEnabled: next.mosaicEnabled,
+      texts: next.texts.map((item) => ({ ...item })),
+      stickers: next.stickers.map((item) => ({ ...item })),
     });
   },
 

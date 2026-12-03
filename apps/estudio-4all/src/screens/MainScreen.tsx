@@ -131,6 +131,7 @@ export default function MainScreen() {
     addSticker,
     updateSticker,
     removeSticker,
+    pushHistorySnapshot,
     undo,
     redo,
     resetEdits,
@@ -574,6 +575,7 @@ export default function MainScreen() {
                           canvasHeight={imgRect.h}
                           selected={isSel}
                           onSelect={() => setSelectedOverlay({ kind: "text", id: item.id })}
+                          onGestureStart={pushHistorySnapshot}
                           onMove={(nx, ny) => updateText(item.id, { x: nx, y: ny })}
                           onScale={(sc) =>
                             updateText(item.id, {
@@ -641,6 +643,7 @@ export default function MainScreen() {
                           canvasHeight={imgRect.h}
                           selected={isSel}
                           onSelect={() => setSelectedOverlay({ kind: "sticker", id: s.id })}
+                          onGestureStart={pushHistorySnapshot}
                           onMove={(nx, ny) => updateSticker(s.id, { x: nx, y: ny })}
                           onScale={(sc) => updateSticker(s.id, { scale: sc })}
                           onRotate={(deg) => updateSticker(s.id, { rotation: deg })}

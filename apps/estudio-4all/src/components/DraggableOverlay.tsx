@@ -17,6 +17,7 @@ interface DraggableOverlayProps {
   canvasHeight: number;
   selected: boolean;
   onSelect: () => void;
+  onGestureStart?: () => void;
   onMove: (nx: number, ny: number) => void;
   onScale: (nextScale: number) => void;
   onRotate: (nextDeg: number) => void;
@@ -35,6 +36,7 @@ export function DraggableOverlay({
   canvasHeight,
   selected,
   onSelect,
+  onGestureStart,
   onMove,
   onScale,
   onRotate,
@@ -43,8 +45,8 @@ export function DraggableOverlay({
 }: DraggableOverlayProps) {
   const [boxSize, setBoxSize] = useState({ w: 80, h: 48 });
 
-  const posRef = useRef({ x, y, scale, rotation, cw: canvasWidth, ch: canvasHeight });
-  posRef.current = { x, y, scale, rotation, cw: canvasWidth, ch: canvasHeight };
+  const posRef = useRef({ x, y, scale, rotation, cw: canvasWidth, ch: canvasHeight, onGestureStart });
+  posRef.current = { x, y, scale, rotation, cw: canvasWidth, ch: canvasHeight, onGestureStart };
 
   const startPosRef = useRef({ x: 0.5, y: 0.5 });
   const startScaleRef = useRef(1);
@@ -57,6 +59,7 @@ export function DraggableOverlay({
       onPanResponderTerminationRequest: () => false,
       onPanResponderGrant: () => {
         onSelect();
+        posRef.current.onGestureStart?.();
         startPosRef.current = { x: posRef.current.x, y: posRef.current.y };
       },
       onPanResponderMove: (_, g) => {
@@ -76,6 +79,7 @@ export function DraggableOverlay({
       onPanResponderTerminationRequest: () => false,
       onPanResponderGrant: () => {
         onSelect();
+        posRef.current.onGestureStart?.();
         startScaleRef.current = posRef.current.scale;
       },
       onPanResponderMove: (_, g) => {
@@ -93,6 +97,7 @@ export function DraggableOverlay({
       onPanResponderTerminationRequest: () => false,
       onPanResponderGrant: () => {
         onSelect();
+        posRef.current.onGestureStart?.();
         startRotRef.current = posRef.current.rotation;
       },
       onPanResponderMove: (_, g) => {
