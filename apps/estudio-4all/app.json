@@ -1,0 +1,53 @@
+{
+  "expo": {
+    "name": "Estudio 4All",
+    "slug": "estudio-4all",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.apps4all.estudio4all",
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "Selecciona fotos de tu galería para editarlas localmente sin conexión.",
+        "NSPhotoLibraryAddUsageDescription": "Guarda tus fotos editadas en la galería sin marcas de agua."
+      }
+    },
+    "android": {
+      "package": "com.apps4all.estudio4all",
+      "allowBackup": false,
+      "adaptiveIcon": {
+        "backgroundColor": "#09090b",
+        "foregroundImage": "./assets/android-icon-foreground.png"
+      },
+      "versionCode": 1,
+      "blockedPermissions": [
+        "android.permission.INTERNET"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "splash": {
+      "image": "./assets/icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#09090b"
+    },
+    "plugins": [
+      "./plugins/withPhotoStudioGpu.js",
+      [
+        "../../packages/ui-components/plugins/withLocalizedAppName.js",
+        {
+          "es": "Estudio 4All",
+          "en": "Photo Studio 4All",
+          "pt": "Estúdio 4All",
+          "fr": "Studio Photo 4All",
+          "de": "Fotostudio 4All",
+          "it": "Studio Foto 4All"
+        }
+      ]
+    ]
+  }
+}
+

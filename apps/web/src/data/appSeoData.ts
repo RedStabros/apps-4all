@@ -1,4 +1,4 @@
-// appSeoData.ts — High-intent On-Page SEO metadata, FAQs, and semantic anchors for all 15 4All apps
+// appSeoData.ts — High-intent On-Page SEO metadata, FAQs, and semantic anchors for all 20 4All apps
 
 export interface AppFaqItem {
   question: string;
@@ -686,6 +686,231 @@ export const APP_SEO_DATA: Record<string, AppSeoEntry> = {
         {
           question: 'Can I switch countries inside the app?',
           answer: 'Yes. Supports multiple country holiday calendars plus custom personal events.',
+        },
+      ],
+    },
+  },
+
+  'cv-4all': {
+    seoTitle: {
+      es: 'Crear Currículum ATS Gratis Sin Marcas de Agua (Android) — CV 4All',
+      en: 'Free ATS Resume Builder No Watermark Offline (Android) — Resume 4All',
+    },
+    seoDescription: {
+      es: 'App Android 100% offline para crear hojas de vida formato ATS (Harvard/Tech), carta de presentación y unir diplomas en un solo PDF gratis y sin marcas de agua.',
+      en: '100% offline Android app to build ATS-friendly resumes (Harvard/Tech), write cover letters, and merge certificates into one clean PDF—free, no ads, no watermarks.',
+    },
+    anchorText: {
+      es: 'Crear currículum ATS gratis sin marcas de agua',
+      en: 'Free ATS resume builder no watermark offline',
+    },
+    faqs: {
+      es: [
+        {
+          question: '¿Las plantillas de CV 4All pasan los filtros automáticos ATS?',
+          answer: 'Sí. Incluye 3 plantillas verificadas de una sola columna (Harvard, Tech y Executive) más un verificador de texto plano y comparador de palabras clave offline.',
+        },
+        {
+          question: '¿Puedo unir mi hoja de vida con diplomas y certificados en un solo PDF?',
+          answer: 'Sí. Puedes compartir cualquier PDF de soporte desde WhatsApp o Archivos a CV 4All, ordenarlos y fusionarlos con tu currículum en un único PDF limpio.',
+        },
+        {
+          question: '¿Agrega marcas de agua o pide suscripción para descargar el PDF?',
+          answer: 'Nunca. Todos los PDF se exportan gratis, sin marcas de agua, sin anuncios y sin subir tus datos a la nube.',
+        },
+      ],
+      en: [
+        {
+          question: 'Are Resume 4All templates truly ATS-friendly?',
+          answer: 'Yes. Includes 3 single-column ATS-verified templates (Harvard, Tech, Executive) plus an offline plain-text inspector and job-description keyword matcher.',
+        },
+        {
+          question: 'Can I merge my resume with diplomas and certificates into one PDF?',
+          answer: 'Yes. Share any PDF certificate directly into Resume 4All, reorder your supports, and merge them with your CV into a single clean PDF.',
+        },
+        {
+          question: 'Does it add watermarks or require a subscription to export PDF?',
+          answer: 'Never. Every resume and merged packet exports 100% free with zero watermarks, zero ads, and zero cloud uploads.',
+        },
+      ],
+    },
+  },
+
+  'recetario-4all': {
+    seoTitle: {
+      es: 'App de Recetario Familiar Offline con Fotos, Voz y PDF — Recetario 4All',
+      en: 'Offline Family Cookbook App with Voice Notes & Smart PDF — Recipes 4All',
+    },
+    seoDescription: {
+      es: 'Guarda tus recetas de cocina offline con hasta 6 fotos, notas de voz, escalador de porciones, modo cocina y libros PDF inteligentes gratis y sin anuncios.',
+      en: 'Save family recipes offline with up to 6 photos, voice notes, smart portion scaler, keep-awake cooking mode, and shareable PDF cookbooks—free and ad-free.',
+    },
+    anchorText: {
+      es: 'Recetario familiar offline con libros PDF y voz',
+      en: 'Offline family cookbook app with PDF and voice notes',
+    },
+    faqs: {
+      es: [
+        {
+          question: '¿Puedo guardar notas de voz dentro de una receta?',
+          answer: 'Sí. Puedes grabar un audio M4A offline en cada receta (ideal para conservar consejos de familia) y compartirlo junto con el PDF.',
+        },
+        {
+          question: '¿Cómo funciona el escalador de porciones?',
+          answer: 'Cambias el número de porciones y la app recalcula automáticamente las cantidades usando fracciones culinarias reales (¼, ½, ¾, ⅓, ⅔).',
+        },
+        {
+          question: '¿Puedo compartir un libro de recetas PDF y que otra persona lo importe?',
+          answer: 'Sí. Los PDF generados incrustan los datos de la receta de forma invisible para reimportarlos en Recetario 4All con un solo toque.',
+        },
+      ],
+      en: [
+        {
+          question: 'Can I attach a voice note to a recipe?',
+          answer: 'Yes. Record an offline M4A voice memo inside any recipe and share it right alongside the recipe PDF.',
+        },
+        {
+          question: 'How does the portion scaler work?',
+          answer: 'Adjust the serving count and all ingredient quantities scale automatically with real culinary fractions (¼, ½, ¾, ⅓, ⅔).',
+        },
+        {
+          question: 'Can someone else import a PDF cookbook I share?',
+          answer: 'Yes. Generated PDFs embed invisible recipe data so recipients can re-import the full recipe in 1 tap.',
+        },
+      ],
+    },
+  },
+
+  'ciclo-4all': {
+    seoTitle: {
+      es: 'Calendario Menstrual 100% Privado y Offline Sin Nube — Ciclo 4All',
+      en: '100% Private Offline Period Tracker No Cloud No Account — Cycle 4All',
+    },
+    seoDescription: {
+      es: 'App de seguimiento menstrual privada y discreta para Android: sin cuenta, ciclos irregulares, manchado separado, informe ginecológico PDF, cifrado AES-256 y widget 2×2.',
+      en: 'Private, discreet offline period tracker for Android: zero account, irregular cycle median math, separate spotting, gynecologist PDF report, AES-256 backup, and 2×2 widget.',
+    },
+    anchorText: {
+      es: 'Calendario menstrual privado 100% offline sin nube',
+      en: 'Private offline period tracker with zero cloud',
+    },
+    faqs: {
+      es: [
+        {
+          question: '¿Ciclo 4All sube mis datos de salud menstrual a algún servidor?',
+          answer: 'Jamás. La app tiene el permiso de internet bloqueado a nivel de Android. Todo vive en tu teléfono con bloqueo biométrico, FLAG_SECURE y respaldo cifrado AES-256-GCM.',
+        },
+        {
+          question: '¿Sirve si tengo ciclos irregulares o manchado intermenstrual?',
+          answer: 'Sí. El manchado se registra aparte sin reiniciar el ciclo, las estimaciones usan mediana y rango real mín–máx, y puedes excluir ciclos atípicos.',
+        },
+        {
+          question: '¿El recordatorio y el widget son discretos?',
+          answer: 'Sí. Tanto el recordatorio local opcional como el widget 2×2 usan texto e indicadores neutros sin palabras explícitas.',
+        },
+      ],
+      en: [
+        {
+          question: 'Does Cycle 4All ever upload my menstrual health data?',
+          answer: 'Never. Internet permission is blocked at the Android manifest level. Everything stays locally on your phone with biometric lock, FLAG_SECURE, and AES-256-GCM backups.',
+        },
+        {
+          question: 'Does it work well for irregular cycles and spotting?',
+          answer: 'Yes. Spotting is tracked separately without resetting your cycle, estimates use true median and min–max range, and you can exclude atypical cycles.',
+        },
+        {
+          question: 'Are the reminder and widget discreet?',
+          answer: 'Yes. Both the optional local reminder and the 2×2 home widget use completely neutral labels with zero explicit wording.',
+        },
+      ],
+    },
+  },
+
+  'medicinas-4all': {
+    seoTitle: {
+      es: 'Recordatorio de Medicamentos Familiar y Adulto Mayor Offline — Medicinas 4All',
+      en: 'Offline Family Medication Reminder & Senior Mode App — Meds 4All',
+    },
+    seoDescription: {
+      es: 'App gratis y sin anuncios para controlar pastillas de varios pacientes, Modo Adulto Mayor, citas médicas, archivo de recetas PDF y widget 4×2 con botón Tomada.',
+      en: 'Free, ad-free offline app to manage medications for multiple family members with Senior Mode, appointments, medical PDF vault, and interactive 4×2 home widget.',
+    },
+    anchorText: {
+      es: 'Recordatorio de medicamentos familiar offline con Modo Mayor',
+      en: 'Offline family medication reminder with Senior Mode',
+    },
+    faqs: {
+      es: [
+        {
+          question: '¿Puedo llevar los medicamentos de varios familiares (papá, mamá, hijos)?',
+          answer: 'Sí. Soporta perfiles ilimitados con hoja clínica opcional (RH, EPS, alergias, contacto de emergencia) y tarjeta médica de emergencia en PDF.',
+        },
+        {
+          question: '¿Cómo funciona el programador rápido "Comienza ya"?',
+          answer: 'Indicas por ejemplo 30 pastillas cada 4 horas y la app calcula automáticamente todos los horarios, alarmas locales y el descuento de inventario.',
+        },
+        {
+          question: '¿Puedo guardar recetas médicas y resultados de exámenes en PDF?',
+          answer: 'Sí. Comparte cualquier PDF desde WhatsApp o tu EPS a Medicinas 4All para archivarlo por paciente de forma segura y offline.',
+        },
+      ],
+      en: [
+        {
+          question: 'Can I track medications for multiple family members?',
+          answer: 'Yes. Supports unlimited patient profiles with optional clinical details (blood type, insurance, allergies, emergency contact) and an Emergency Card PDF.',
+        },
+        {
+          question: 'How does the "Start Now" quick scheduler work?',
+          answer: 'Enter e.g. 30 pills every 4 hours and the app automatically builds every dose time, local alarm, and pill inventory countdown.',
+        },
+        {
+          question: 'Can I store medical prescriptions and lab exam PDFs?',
+          answer: 'Yes. Share any PDF directly into Meds 4All from WhatsApp or Files and assign it to the right patient in 1 tap.',
+        },
+      ],
+    },
+  },
+
+  'estudio-4all': {
+    seoTitle: {
+      es: 'Editor de Fotos Offline Sin Anuncios ni Marcas de Agua (GPU) — Estudio 4All',
+      en: 'Offline GPU Photo Editor No Ads No Watermarks (Android) — Photo Studio 4All',
+    },
+    seoDescription: {
+      es: 'Editor de fotos para Android 100% offline con motor GPU OpenGL ES 2.0: 80 filtros originales, retoque natural, 12 ajustes Pro, stickers SVG y exportación limpia.',
+      en: '100% offline Android photo editor powered by OpenGL ES 2.0 GPU shaders: 80 original filters, natural beauty retouch, 12 Pro sliders, SVG stickers, and watermark-free export.',
+    },
+    anchorText: {
+      es: 'Editor de fotos offline GPU sin anuncios ni marcas de agua',
+      en: 'Offline GPU photo editor no ads no watermarks',
+    },
+    faqs: {
+      es: [
+        {
+          question: '¿Estudio 4All agrega marcas de agua o limita los filtros con suscripción?',
+          answer: 'No. Los 80 filtros originales, 8 packs de stickers SVG, retoque natural y exportación hasta 4096 px son 100% gratis y sin marcas de agua.',
+        },
+        {
+          question: '¿Funciona fluido en celulares Android de gama baja o media?',
+          answer: 'Sí. Usa un motor nativo OpenGL ES 2.0 en Kotlin/GLSL con vista previa ligera y separación de frecuencias en 9 taps optimizada para GPUs Mali y Adreno.',
+        },
+        {
+          question: '¿Mis fotos se suben a la nube para aplicar filtros o retoque?',
+          answer: 'Nunca. Todo se procesa localmente en la GPU de tu dispositivo sin permiso de internet.',
+        },
+      ],
+      en: [
+        {
+          question: 'Does Photo Studio 4All add watermarks or lock filters behind subscriptions?',
+          answer: 'No. All 80 original filters, 8 SVG sticker packs, natural retouch, and full-res exports up to 4096 px are 100% free with zero watermarks.',
+        },
+        {
+          question: 'Does it run smoothly on budget and mid-range Android phones?',
+          answer: 'Yes. Powered by a native Kotlin/OpenGL ES 2.0 single-pass shader with 9-tap frequency separation tuned for Mali and Adreno GPUs.',
+        },
+        {
+          question: 'Are my photos uploaded to any cloud server for editing?',
+          answer: 'Never. Everything runs 100% locally on your phone’s GPU with internet permission blocked.',
         },
       ],
     },

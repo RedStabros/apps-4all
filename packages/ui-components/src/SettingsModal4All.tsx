@@ -113,10 +113,10 @@ function SettingsRow({
       className={`flex-row items-center px-4 py-3.5 bg-white dark:bg-zinc-900 ${!isLast ? "border-b border-zinc-100 dark:border-zinc-800" : ""
         }`}
     >
-      <View className="w-8 h-8 rounded-xl bg-zinc-100 dark:bg-zinc-800 items-center justify-center mr-3">
+      <View className="w-8 h-8 rounded-xl bg-zinc-100 dark:bg-zinc-800 items-center justify-center me-3">
         {icon}
       </View>
-      <View className="flex-1 mr-2">
+      <View className="flex-1 me-2">
         <Text className="text-sm font-semibold text-zinc-900 dark:text-white">
           {label}
         </Text>

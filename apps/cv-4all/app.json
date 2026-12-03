@@ -1,0 +1,52 @@
+{
+  "expo": {
+    "name": "CV 4All",
+    "slug": "cv-4all",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.apps4all.cv4all",
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "Selecciona una foto opcional de tu galería para incluirla localmente en plantillas visuales de CV."
+      }
+    },
+    "android": {
+      "package": "com.apps4all.cv4all",
+      "allowBackup": false,
+      "adaptiveIcon": {
+        "backgroundColor": "#09090b",
+        "foregroundImage": "./assets/android-icon-foreground.png"
+      },
+      "versionCode": 1,
+      "blockedPermissions": [
+        "android.permission.INTERNET"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "splash": {
+      "image": "./assets/icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#09090b"
+    },
+    "plugins": [
+      "./plugins/withCvShareSupport.js",
+      [
+        "../../packages/ui-components/plugins/withLocalizedAppName.js",
+        {
+          "es": "CV 4All",
+          "en": "Resume 4All",
+          "pt": "CV 4All",
+          "fr": "CV 4All",
+          "it": "CV 4All",
+          "de": "Lebenslauf 4All"
+        }
+      ]
+    ]
+  }
+}
+

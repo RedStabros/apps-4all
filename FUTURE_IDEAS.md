@@ -153,9 +153,9 @@ Este documento maestro recopila ideas conceptuales, análisis de viabilidad téc
   - **Editor 100% flexible:** Reordenar secciones, renombrar títulos, múltiples versiones de CV (ej. uno en español y otro en inglés), respaldo JSON local y **"Vista Previa de Texto ATS"** (muestra el texto plano exacto tal como lo leerá el robot antes de exportar).
 * **Licenciamiento e IP:** 100% código propio + `expo-print` / `pdf-lib` (MIT). Cero servidores, cero paywalls.
 
-### 21. Dosis 4All / Meds 4All (Recordatorio de Medicamentos Familiar y Modo Adulto Mayor)
+### 21. Medicinas 4All / Meds 4All (Recordatorio de Medicamentos Familiar y Modo Adulto Mayor)
 * **Categoría Sugerida:** 🛠️ Utilidades (Acento Turquesa).
-* **Nombre y Localización (Opción B):** `Dosis 4All` (`es`), `Meds 4All` (`en`), `Doses 4All` (`pt`, `fr`), `Dosi 4All` (`it`), `Medikamente 4All` (`de`). Slug: `dosis-4all`.
+* **Nombre y Localización (Opción B):** `Medicinas 4All` (`es`), `Meds 4All` (`en`), `Remédios 4All` (`pt`), `Médicaments 4All` (`fr`), `Medicine 4All` (`it`), `Medizin 4All` (`de`). Slug: `medicinas-4all`.
 * **El Hueco Real (Investigación de Usuarios y Cuidadores):**
   - *Medisafe* bloqueó su plan gratuito a solo 2 medicamentos y saturó la UI con menús complejos y letras pequeñas para adultos mayores.
   - *MyTherapy* es pesada y recopila datos de salud con cuenta obligatoria.
