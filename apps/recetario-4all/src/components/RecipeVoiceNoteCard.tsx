@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { View, Text, TouchableOpacity, Alert } from "react-native";
 import { useTranslation } from "react-i18next";
 import {
@@ -28,10 +28,21 @@ export function RecipeVoiceNoteCard({
 }: RecipeVoiceNoteCardProps) {
   const { t } = useTranslation();
   const [isRecording, setIsRecording] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
+  const [elapsedSec, setElapsedSec] = useState(0);
 
   const recorder = useAudioRecorder(RecordingPresets.HIGH_QUALITY);
   const player = useAudioPlayer(voiceNoteUri || null);
   const playerStatus = useAudioPlayerStatus(player);
+
+  useEffect(() => {
+    if (!isRecording || isPaused) return;
+    const id = setInterval(() => setElapsedSec((s) => s + 1), 1000);
+    return () => clearInterval(id);
+  }, [isRecording, isPaused]);
+
+  const formatElapsed = (sec: number) =>
+    `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
 
   const beginRecording = async () => {
     try {
@@ -47,10 +58,27 @@ export function RecipeVoiceNoteCard({
       });
       await recorder.prepareToRecordAsync();
       recorder.record();
+      setElapsedSec(0);
+      setIsPaused(false);
       setIsRecording(true);
     } catch {
       setIsRecording(false);
+      setIsPaused(false);
       Alert.alert(t("rec_app_name"), t("rec_voice_error"));
+    }
+  };
+
+  const handlePauseResume = () => {
+    try {
+      if (isPaused) {
+        recorder.record();
+        setIsPaused(false);
+      } else {
+        recorder.pause();
+        setIsPaused(true);
+      }
+    } catch {
+      // Fallback if device refuses pause
     }
   };
 
@@ -75,6 +103,7 @@ export function RecipeVoiceNoteCard({
     try {
       await recorder.stop();
       setIsRecording(false);
+      setIsPaused(false);
       await setAudioModeAsync({
         allowsRecording: false,
         playsInSilentMode: true,
@@ -152,7 +181,7 @@ export function RecipeVoiceNoteCard({
             </Text>
             <Text className="text-[11px] text-zinc-500 dark:text-zinc-400 text-start">
               {isRecording
-                ? t("rec_voice_recording")
+                ? `${isPaused ? t("rec_voice_paused") : t("rec_voice_recording")} ${formatElapsed(elapsedSec)}`
                 : voiceNoteUri
                   ? t("rec_voice_ready")
                   : t("rec_voice_hint")}
@@ -188,6 +217,19 @@ export function RecipeVoiceNoteCard({
                 </TouchableOpacity>
               )}
             </>
+          )}
+
+          {editable && isRecording && (
+            <TouchableOpacity
+              onPress={handlePauseResume}
+              className="w-9 h-9 rounded-xl bg-amber-500 items-center justify-center"
+            >
+              {isPaused ? (
+                <Play size={15} color="#ffffff" />
+              ) : (
+                <Pause size={15} color="#ffffff" />
+              )}
+            </TouchableOpacity>
           )}
 
           {editable && (

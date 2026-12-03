@@ -1021,5 +1021,6 @@
   "rec_share_pdf_title": "Share Recipe",
   "rec_share_pdf_choose": "This recipe includes a voice note. How would you like to share it?",
   "rec_share_pdf_only": "PDF Only",
-  "rec_share_pdf_audio": "PDF + Audio"
+  "rec_share_pdf_audio": "PDF + Audio",
+  "rec_voice_paused": "Recording paused"
 }
