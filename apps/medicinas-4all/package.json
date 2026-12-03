@@ -14,6 +14,7 @@
     "expo-file-system": "^57.0.6",
     "expo-image-picker": "^57.0.15",
     "expo-local-authentication": "^57.0.2",
+    "expo-localization": "^57.0.1",
     "expo-print": "^57.0.1",
     "expo-sharing": "^57.0.17",
     "expo-status-bar": "~57.0.1",
@@ -39,4 +40,3 @@
     "typescript": "^5.8.3"
   }
 }
-

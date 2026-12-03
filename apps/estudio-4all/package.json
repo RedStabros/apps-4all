@@ -10,6 +10,7 @@
     "expo-file-system": "^57.0.6",
     "expo-image-manipulator": "^57.0.15",
     "expo-image-picker": "^57.0.15",
+    "expo-localization": "^57.0.1",
     "expo-sharing": "^57.0.17",
     "expo-status-bar": "~57.0.1",
     "i18next": "^25.8.0",
@@ -35,4 +36,3 @@
     "typescript": "^5.8.3"
   }
 }
-

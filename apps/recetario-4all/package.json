@@ -13,6 +13,7 @@
     "expo-image-manipulator": "^57.0.15",
     "expo-image-picker": "^57.0.15",
     "expo-keep-awake": "^57.0.1",
+    "expo-localization": "^57.0.1",
     "expo-print": "^57.0.1",
     "expo-sharing": "^57.0.17",
     "expo-status-bar": "~57.0.1",
@@ -39,4 +40,3 @@
     "typescript": "^5.8.3"
   }
 }
-

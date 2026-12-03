@@ -1583,8 +1583,11 @@ export default function MainScreen() {
         transparent
         onRequestClose={() => setProfilesModalOpen(false)}
       >
-        <View className="flex-1 justify-end bg-black/50">
-          <View className="bg-white dark:bg-zinc-900 rounded-t-3xl p-5 pb-14 max-h-[80%]">
+        <KeyboardAvoidingView
+          behavior={Platform.OS === "ios" ? "padding" : "height"}
+          className="flex-1 justify-end bg-black/50"
+        >
+          <View className="bg-white dark:bg-zinc-900 rounded-t-3xl p-5 pb-14 max-h-[85%]">
             <View className="flex-row items-center justify-between mb-4">
               <Text className="text-base font-black text-zinc-900 dark:text-white">
                 {t("cv_my_profiles")}
@@ -1603,6 +1606,13 @@ export default function MainScreen() {
                 onChangeText={setNewProfileName}
                 placeholder={t("cv_new_profile_placeholder")}
                 placeholderTextColor="#a1a1aa"
+                returnKeyType="done"
+                onSubmitEditing={() => {
+                  if (!newProfileName.trim()) return;
+                  createProfile(newProfileName);
+                  setNewProfileName("");
+                  setProfilesModalOpen(false);
+                }}
                 className="flex-1 bg-zinc-50 dark:bg-zinc-800 rounded-xl px-3.5 py-2.5 text-sm text-zinc-900 dark:text-white border border-zinc-200 dark:border-zinc-700 text-start"
               />
               <TouchableOpacity
@@ -1618,7 +1628,7 @@ export default function MainScreen() {
               </TouchableOpacity>
             </View>
 
-            <ScrollView className="max-h-72">
+            <ScrollView className="max-h-72" keyboardShouldPersistTaps="handled">
               {profiles.map((p) => {
                 const isCurrent = p.id === activeProfile.id;
                 return (
@@ -1683,7 +1693,7 @@ export default function MainScreen() {
               })}
             </ScrollView>
           </View>
-        </View>
+        </KeyboardAvoidingView>
       </Modal>
 
       {/* ATS Preview Modal */}
