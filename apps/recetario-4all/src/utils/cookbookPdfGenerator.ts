@@ -11,6 +11,7 @@ export interface CookbookPdfLabels {
   prep: string;
   cook: string;
   minutes: string;
+  utensils: string;
   ingredients: string;
   steps: string;
   notes: string;
@@ -41,7 +42,7 @@ function fontForStyle(style: CookbookConfig["fontStyle"]): string {
 function renderRecipeCardHtml(
   recipe: Recipe,
   targetServings: number,
-  photoDataUri: string | undefined,
+  photoDataUris: string[],
   labels: CookbookPdfLabels
 ): string {
   const ingHtml = recipe.ingredients
@@ -83,8 +84,23 @@ function renderRecipeCardHtml(
       </div>
     </div>
     ${
-      photoDataUri
-        ? `<div class="photo-wrap"><img src="${photoDataUri}" alt="" /></div>`
+      photoDataUris.length > 0
+        ? `<div class="photo-gallery">${photoDataUris
+            .slice(0, 4)
+            .map(
+              (uri) =>
+                `<img class="${
+                  photoDataUris.length === 1 ? "single-photo" : "multi-photo"
+                }" src="${uri}" alt="" />`
+            )
+            .join("")}</div>`
+        : ""
+    }
+    ${
+      recipe.utensils && recipe.utensils.length > 0
+        ? `<div class="utensils-bar"><strong>${esc(
+            labels.utensils
+          )}:</strong> ${recipe.utensils.map((u) => esc(u)).join(" · ")}</div>`
         : ""
     }
     <div class="recipe-grid">
@@ -172,8 +188,17 @@ function baseStyles(accent: string, fontFamily: string): string {
     }
     .recipe-title { font-size: 20pt; margin: 0 0 6px 0; color: #09090b; border-bottom: 2px solid ${accent}; padding-bottom: 6px; }
     .recipe-stats { font-size: 9.5pt; color: #52525b; margin-bottom: 12px; }
-    .photo-wrap { margin-bottom: 14px; text-align: center; }
-    .photo-wrap img { max-width: 100%; max-height: 72mm; object-fit: cover; border-radius: 10px; }
+    .photo-gallery { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 12px; }
+    .single-photo { max-width: 100%; max-height: 70mm; object-fit: cover; border-radius: 10px; }
+    .multi-photo { width: 47%; max-height: 46mm; object-fit: cover; border-radius: 8px; }
+    .utensils-bar {
+      margin-bottom: 12px;
+      padding: 7px 12px;
+      background: #f4f4f5;
+      border-radius: 8px;
+      font-size: 9.2pt;
+      color: #3f3f46;
+    }
     .recipe-grid { display: flex; gap: 16px; align-items: flex-start; }
     .ing-box {
       width: 36%;
@@ -201,7 +226,7 @@ function baseStyles(accent: string, fontFamily: string): string {
 export function generateSingleRecipeHtml(
   recipe: Recipe,
   targetServings: number,
-  photoDataUri: string | undefined,
+  photoDataUris: string[],
   labels: CookbookPdfLabels,
   lang: string
 ): string {
@@ -209,7 +234,7 @@ export function generateSingleRecipeHtml(
   const card = renderRecipeCardHtml(
     recipe,
     targetServings,
-    photoDataUri,
+    photoDataUris,
     labels
   ).replace('class="recipe-page"', 'class="recipe-page single"');
 
@@ -225,7 +250,7 @@ export function generateSingleRecipeHtml(
 
 export function generateCookbookHtml(
   recipes: Recipe[],
-  photoMap: Record<string, string | undefined>,
+  photoMap: Record<string, string[]>,
   coverPhotoDataUri: string | undefined,
   config: CookbookConfig,
   labels: CookbookPdfLabels,
@@ -260,7 +285,7 @@ export function generateCookbookHtml(
   const pagesHtml = grouped
     .flatMap((g) =>
       g.items.map((r) =>
-        renderRecipeCardHtml(r, r.servings, photoMap[r.id], labels)
+        renderRecipeCardHtml(r, r.servings, photoMap[r.id] || [], labels)
       )
     )
     .join("");

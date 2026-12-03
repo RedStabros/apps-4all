@@ -996,5 +996,11 @@
   "rec_backup_json": "Export Recipes Backup (JSON)",
   "rec_restore_json": "Import Recipes Backup (JSON)",
   "rec_restore_ok": "Imported {{count}} recipe(s) successfully.",
-  "rec_restore_invalid": "Invalid Cookbook 4All backup file."
+  "rec_restore_invalid": "Invalid Cookbook 4All backup file.",
+  "rec_utensils": "Utensils & Equipment",
+  "rec_utensils_placeholder": "e.g. Blender, Oven 180°C, Pan (comma-separated)...",
+  "rec_photos_label": "Recipe photos (auto-optimized)",
+  "rec_paste_import_btn": "Paste recipe from WhatsApp / Notes",
+  "rec_paste_placeholder": "Paste a recipe text here (title, ingredients, steps)...",
+  "rec_paste_apply": "Fill recipe automatically"
 }

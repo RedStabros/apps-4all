@@ -29,6 +29,8 @@ export interface Recipe {
   prepMinutes: number;
   cookMinutes: number;
   photoUri?: string;
+  photoUris: string[];
+  utensils: string[];
   ingredients: RecipeIngredient[];
   steps: string[];
   familyNotes: string;
@@ -113,7 +115,15 @@ export const useRecipeStore = create<RecipeStoreState>((set, get) => ({
       if (raw) {
         const parsed = JSON.parse(raw);
         const recipes: Recipe[] = Array.isArray(parsed?.recipes)
-          ? parsed.recipes
+          ? parsed.recipes.map((r: Recipe) => ({
+              ...r,
+              photoUris: Array.isArray(r.photoUris)
+                ? r.photoUris
+                : r.photoUri
+                  ? [r.photoUri]
+                  : [],
+              utensils: Array.isArray(r.utensils) ? r.utensils : [],
+            }))
           : [];
         const cookbook: CookbookConfig = {
           ...createDefaultCookbookConfig(defaultBookTitle),
@@ -212,29 +222,81 @@ export const useRecipeStore = create<RecipeStoreState>((set, get) => ({
   importJson: (raw: string) => {
     try {
       const parsed = JSON.parse(raw);
-      const list: Recipe[] = Array.isArray(parsed)
+      const rawList = Array.isArray(parsed)
         ? parsed
         : Array.isArray(parsed?.recipes)
           ? parsed.recipes
-          : [];
-      if (list.length === 0) return { ok: false, count: 0 };
+          : parsed?.["@type"] === "Recipe" || parsed?.recipeIngredient
+            ? [parsed]
+            : [];
+      if (rawList.length === 0) return { ok: false, count: 0 };
       const now = Date.now();
-      const imported = list.map((item) => ({
-        id: makeId("rec"),
-        title: item.title || "Receta",
-        category: item.category || "other",
-        difficulty: item.difficulty || "easy",
-        servings: Math.max(1, Number(item.servings) || 2),
-        prepMinutes: Math.max(0, Number(item.prepMinutes) || 0),
-        cookMinutes: Math.max(0, Number(item.cookMinutes) || 0),
-        photoUri: undefined,
-        ingredients: Array.isArray(item.ingredients) ? item.ingredients : [],
-        steps: Array.isArray(item.steps) ? item.steps : [],
-        familyNotes: item.familyNotes || "",
-        favorite: Boolean(item.favorite),
-        createdAt: now,
-        updatedAt: now,
-      }));
+      const imported: Recipe[] = rawList.map((item: Record<string, unknown>) => {
+        // Support Schema.org Recipe JSON-LD (Broccoli, Mealie, Tandoor, Nextcloud)
+        const isSchemaOrg =
+          item["@type"] === "Recipe" || Array.isArray(item.recipeIngredient);
+        if (isSchemaOrg) {
+          const rawIngs = Array.isArray(item.recipeIngredient)
+            ? (item.recipeIngredient as string[])
+            : [];
+          const rawSteps = Array.isArray(item.recipeInstructions)
+            ? (item.recipeInstructions as unknown[]).map((s) =>
+                typeof s === "string"
+                  ? s
+                  : String((s as { text?: string })?.text || "")
+              )
+            : typeof item.recipeInstructions === "string"
+              ? item.recipeInstructions.split(/\r?\n/)
+              : [];
+          return {
+            id: makeId("rec"),
+            title: String(item.name || "Receta"),
+            category: "other",
+            difficulty: "easy",
+            servings: Math.max(
+              1,
+              parseInt(String(item.recipeYield || "2"), 10) || 2
+            ),
+            prepMinutes: 0,
+            cookMinutes: 0,
+            photoUris: [],
+            utensils: [],
+            ingredients: rawIngs
+              .filter(Boolean)
+              .map((line, idx) => ({
+                id: `ing_${now}_${idx}`,
+                amount: "",
+                unit: "",
+                name: String(line).trim(),
+              })),
+            steps: rawSteps.map((s) => s.trim()).filter(Boolean),
+            familyNotes: String(item.description || ""),
+            favorite: false,
+            createdAt: now,
+            updatedAt: now,
+          };
+        }
+
+        const r = item as Partial<Recipe>;
+        return {
+          id: makeId("rec"),
+          title: r.title || "Receta",
+          category: r.category || "other",
+          difficulty: r.difficulty || "easy",
+          servings: Math.max(1, Number(r.servings) || 2),
+          prepMinutes: Math.max(0, Number(r.prepMinutes) || 0),
+          cookMinutes: Math.max(0, Number(r.cookMinutes) || 0),
+          photoUri: undefined,
+          photoUris: [],
+          utensils: Array.isArray(r.utensils) ? r.utensils : [],
+          ingredients: Array.isArray(r.ingredients) ? r.ingredients : [],
+          steps: Array.isArray(r.steps) ? r.steps : [],
+          familyNotes: r.familyNotes || "",
+          favorite: Boolean(r.favorite),
+          createdAt: now,
+          updatedAt: now,
+        };
+      });
       const { recipes, cookbook } = get();
       const next = [...imported, ...recipes];
       const nextBook = {

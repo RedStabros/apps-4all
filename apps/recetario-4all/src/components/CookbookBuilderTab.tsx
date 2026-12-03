@@ -86,15 +86,20 @@ export function CookbookBuilderTab({
         cookbook.coverPhotoUri,
         900
       );
-      const photoMap: Record<string, string | undefined> = {};
+      const photoMap: Record<string, string[]> = {};
       // Optimize sequentially to keep RAM usage flat even on 50-100 recipes
       for (const rec of selectedRecipes) {
-        if (rec.photoUri) {
-          photoMap[rec.id] = await optimizeRecipePhotoToDataUri(
-            rec.photoUri,
-            720
-          );
+        const list = rec.photoUris?.length
+          ? rec.photoUris
+          : rec.photoUri
+            ? [rec.photoUri]
+            : [];
+        const optimizedList: string[] = [];
+        for (const u of list.slice(0, 4)) {
+          const d = await optimizeRecipePhotoToDataUri(u, 680);
+          if (d) optimizedList.push(d);
         }
+        photoMap[rec.id] = optimizedList;
       }
 
       const html = generateCookbookHtml(

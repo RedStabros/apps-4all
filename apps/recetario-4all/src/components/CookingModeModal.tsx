@@ -106,6 +106,7 @@ export function CookingModeModal({
   const handleShareText = async () => {
     const text = formatRecipeAsText(recipe, servings, {
       servings: t("rec_servings"),
+      utensils: t("rec_utensils"),
       ingredients: t("rec_ingredients"),
       steps: t("rec_steps"),
       notes: t("rec_family_notes"),
@@ -116,11 +117,20 @@ export function CookingModeModal({
   const handleExportPdf = async () => {
     setExporting(true);
     try {
-      const photoData = await optimizeRecipePhotoToDataUri(recipe.photoUri, 800);
+      const allUris = recipe.photoUris?.length
+        ? recipe.photoUris
+        : recipe.photoUri
+          ? [recipe.photoUri]
+          : [];
+      const photoDatas: string[] = [];
+      for (const u of allUris.slice(0, 4)) {
+        const d = await optimizeRecipePhotoToDataUri(u, 800);
+        if (d) photoDatas.push(d);
+      }
       const html = generateSingleRecipeHtml(
         recipe,
         servings,
-        photoData,
+        photoDatas,
         pdfLabels,
         i18n.language
       );
@@ -194,12 +204,54 @@ export function CookingModeModal({
           className="flex-1 px-4 pt-4"
           contentContainerStyle={{ paddingBottom: 56 }}
         >
-          {recipe.photoUri && (
-            <Image
-              source={{ uri: recipe.photoUri }}
-              className="w-full h-52 rounded-2xl mb-4"
-              resizeMode="cover"
-            />
+          {(() => {
+            const gallery = recipe.photoUris?.length
+              ? recipe.photoUris
+              : recipe.photoUri
+                ? [recipe.photoUri]
+                : [];
+            if (gallery.length === 0) return null;
+            return (
+              <ScrollView
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                className="mb-4"
+                contentContainerStyle={{ gap: 10 }}
+              >
+                {gallery.map((u, i) => (
+                  <Image
+                    key={u + i}
+                    source={{ uri: u }}
+                    className={
+                      gallery.length === 1
+                        ? "w-80 h-52 rounded-2xl"
+                        : "w-64 h-48 rounded-2xl"
+                    }
+                    resizeMode="cover"
+                  />
+                ))}
+              </ScrollView>
+            );
+          })()}
+
+          {recipe.utensils && recipe.utensils.length > 0 && (
+            <View className="bg-white dark:bg-zinc-900 rounded-2xl p-3.5 border border-zinc-200 dark:border-zinc-800 mb-4">
+              <Text className="text-[11px] font-black uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-2 text-start">
+                {t("rec_utensils")}
+              </Text>
+              <View className="flex-row flex-wrap gap-1.5">
+                {recipe.utensils.map((u) => (
+                  <View
+                    key={u}
+                    className="px-2.5 py-1 rounded-full bg-zinc-100 dark:bg-zinc-800"
+                  >
+                    <Text className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                      {u}
+                    </Text>
+                  </View>
+                ))}
+              </View>
+            </View>
           )}
 
           {/* Portion Scaler + Kitchen Timer */}

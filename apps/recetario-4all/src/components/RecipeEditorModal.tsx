@@ -14,14 +14,17 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
 import * as ImagePicker from "expo-image-picker";
-import { X, Plus, Trash2, Camera, Check } from "lucide-react-native";
+import { X, Plus, Trash2, Camera, Check, ClipboardPaste } from "lucide-react-native";
 import {
   Recipe,
   RecipeCategory,
   RecipeDifficulty,
   RecipeIngredient,
 } from "../store/useRecipeStore";
-import { saveLocalRecipePhoto } from "../utils/recipeHelpers";
+import {
+  saveLocalRecipePhoto,
+  parseRecipeFromPlainText,
+} from "../utils/recipeHelpers";
 
 interface RecipeEditorModalProps {
   visible: boolean;
@@ -58,7 +61,11 @@ export function RecipeEditorModal({
   const [servings, setServings] = useState("4");
   const [prepMinutes, setPrepMinutes] = useState("15");
   const [cookMinutes, setCookMinutes] = useState("30");
-  const [photoUri, setPhotoUri] = useState<string | undefined>(undefined);
+  const [photoUris, setPhotoUris] = useState<string[]>([]);
+  const [utensils, setUtensils] = useState<string[]>([]);
+  const [utensilInput, setUtensilInput] = useState("");
+  const [pasteBoxOpen, setPasteBoxOpen] = useState(false);
+  const [pasteRaw, setPasteRaw] = useState("");
   const [ingredients, setIngredients] = useState<RecipeIngredient[]>([]);
   const [stepsText, setStepsText] = useState("");
   const [familyNotes, setFamilyNotes] = useState("");
@@ -72,7 +79,17 @@ export function RecipeEditorModal({
       setServings(String(editing.servings));
       setPrepMinutes(String(editing.prepMinutes));
       setCookMinutes(String(editing.cookMinutes));
-      setPhotoUri(editing.photoUri);
+      setPhotoUris(
+        editing.photoUris?.length
+          ? editing.photoUris
+          : editing.photoUri
+            ? [editing.photoUri]
+            : []
+      );
+      setUtensils(editing.utensils || []);
+      setUtensilInput("");
+      setPasteBoxOpen(false);
+      setPasteRaw("");
       setIngredients(
         editing.ingredients.length > 0
           ? editing.ingredients
@@ -87,7 +104,11 @@ export function RecipeEditorModal({
       setServings("4");
       setPrepMinutes("15");
       setCookMinutes("25");
-      setPhotoUri(undefined);
+      setPhotoUris([]);
+      setUtensils([]);
+      setUtensilInput("");
+      setPasteBoxOpen(false);
+      setPasteRaw("");
       setIngredients([
         { id: `ing_${Date.now()}`, amount: "", unit: "", name: "" },
       ]);
@@ -97,20 +118,55 @@ export function RecipeEditorModal({
   }, [visible, editing]);
 
   const handlePickPhoto = async () => {
+    const remaining = Math.max(0, 6 - photoUris.length);
+    if (remaining === 0) return;
     const res = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: ["images"],
-      allowsEditing: true,
-      aspect: [4, 3],
+      allowsMultipleSelection: true,
+      selectionLimit: remaining,
       quality: 0.8,
     });
-    if (!res.canceled && res.assets[0]?.uri) {
-      try {
-        const local = await saveLocalRecipePhoto(res.assets[0].uri);
-        setPhotoUri(local);
-      } catch {
-        setPhotoUri(res.assets[0].uri);
+    if (!res.canceled && res.assets?.length) {
+      const optimized: string[] = [];
+      for (const asset of res.assets.slice(0, remaining)) {
+        try {
+          const local = await saveLocalRecipePhoto(asset.uri);
+          optimized.push(local);
+        } catch {
+          optimized.push(asset.uri);
+        }
       }
+      setPhotoUris((prev) => [...prev, ...optimized].slice(0, 6));
     }
+  };
+
+  const handleAddUtensils = () => {
+    const tokens = utensilInput
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
+    if (tokens.length === 0) return;
+    setUtensils((prev) => {
+      const existing = new Set(prev.map((x) => x.toLowerCase()));
+      const next = [...prev];
+      for (const tk of tokens) {
+        if (!existing.has(tk.toLowerCase())) {
+          next.push(tk);
+          existing.add(tk.toLowerCase());
+        }
+      }
+      return next;
+    });
+    setUtensilInput("");
+  };
+
+  const handleApplyPastedText = () => {
+    const parsed = parseRecipeFromPlainText(pasteRaw);
+    if (parsed.title && !title.trim()) setTitle(parsed.title);
+    if (parsed.ingredients.length > 0) setIngredients(parsed.ingredients);
+    if (parsed.steps.length > 0) setStepsText(parsed.steps.join("\n"));
+    setPasteRaw("");
+    setPasteBoxOpen(false);
   };
 
   const handleSave = () => {
@@ -132,7 +188,9 @@ export function RecipeEditorModal({
       servings: Math.max(1, parseInt(servings, 10) || 2),
       prepMinutes: Math.max(0, parseInt(prepMinutes, 10) || 0),
       cookMinutes: Math.max(0, parseInt(cookMinutes, 10) || 0),
-      photoUri,
+      photoUri: photoUris[0],
+      photoUris,
+      utensils,
       ingredients: cleanIngs,
       steps: cleanSteps,
       familyNotes: familyNotes.trim(),
@@ -179,26 +237,85 @@ export function RecipeEditorModal({
             contentContainerStyle={{ paddingBottom: 60 }}
             keyboardShouldPersistTaps="handled"
           >
-            {/* Photo picker */}
-            <TouchableOpacity
-              onPress={handlePickPhoto}
-              className="h-40 rounded-2xl bg-zinc-200/70 dark:bg-zinc-900 border border-dashed border-zinc-400 dark:border-zinc-700 overflow-hidden items-center justify-center mb-4"
+            {/* Quick Paste from WhatsApp / Notes */}
+            {!editing && (
+              <View className="mb-3">
+                <TouchableOpacity
+                  onPress={() => setPasteBoxOpen((o) => !o)}
+                  className="flex-row items-center justify-center py-2.5 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800"
+                >
+                  <ClipboardPaste size={15} color={accentColor} />
+                  <Text className="text-xs font-bold text-blue-700 dark:text-blue-300 ms-1.5">
+                    {t("rec_paste_import_btn")}
+                  </Text>
+                </TouchableOpacity>
+                {pasteBoxOpen && (
+                  <View className="mt-2 bg-white dark:bg-zinc-900 rounded-xl p-3 border border-zinc-200 dark:border-zinc-800 gap-2">
+                    <TextInput
+                      value={pasteRaw}
+                      onChangeText={setPasteRaw}
+                      multiline
+                      numberOfLines={4}
+                      textAlignVertical="top"
+                      placeholder={t("rec_paste_placeholder")}
+                      placeholderTextColor="#a1a1aa"
+                      className="bg-zinc-50 dark:bg-zinc-800 rounded-lg p-2.5 text-xs text-zinc-900 dark:text-white min-h-[84px] text-start"
+                    />
+                    <TouchableOpacity
+                      onPress={handleApplyPastedText}
+                      className="py-2 rounded-lg bg-blue-600 items-center"
+                    >
+                      <Text className="text-xs font-bold text-white">
+                        {t("rec_paste_apply")}
+                      </Text>
+                    </TouchableOpacity>
+                  </View>
+                )}
+              </View>
+            )}
+
+            {/* Multi-photo picker (auto-optimized on upload, up to 6) */}
+            <Text className="text-xs font-bold text-zinc-500 dark:text-zinc-400 mb-1.5 text-start">
+              {t("rec_photos_label")} ({photoUris.length}/6)
+            </Text>
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              className="mb-4"
+              contentContainerStyle={{ gap: 10 }}
             >
-              {photoUri ? (
-                <Image
-                  source={{ uri: photoUri }}
-                  className="w-full h-full"
-                  resizeMode="cover"
-                />
-              ) : (
-                <View className="items-center">
-                  <Camera size={24} color={accentColor} />
-                  <Text className="text-xs font-semibold text-zinc-600 dark:text-zinc-400 mt-1.5">
+              {photoUris.map((uri, idx) => (
+                <View
+                  key={uri + idx}
+                  className="w-28 h-28 rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 relative"
+                >
+                  <Image
+                    source={{ uri }}
+                    className="w-full h-full"
+                    resizeMode="cover"
+                  />
+                  <TouchableOpacity
+                    onPress={() =>
+                      setPhotoUris((list) => list.filter((_, i) => i !== idx))
+                    }
+                    className="absolute top-1.5 end-1.5 w-6 h-6 rounded-full bg-black/70 items-center justify-center"
+                  >
+                    <X size={13} color="#ffffff" />
+                  </TouchableOpacity>
+                </View>
+              ))}
+              {photoUris.length < 6 && (
+                <TouchableOpacity
+                  onPress={handlePickPhoto}
+                  className="w-28 h-28 rounded-2xl bg-zinc-200/70 dark:bg-zinc-900 border border-dashed border-zinc-400 dark:border-zinc-700 items-center justify-center px-2"
+                >
+                  <Camera size={22} color={accentColor} />
+                  <Text className="text-[11px] font-semibold text-zinc-600 dark:text-zinc-400 mt-1 text-center">
                     {t("rec_add_photo")}
                   </Text>
-                </View>
+                </TouchableOpacity>
               )}
-            </TouchableOpacity>
+            </ScrollView>
 
             <TextInput
               value={title}
@@ -300,6 +417,45 @@ export function RecipeEditorModal({
                 />
               </View>
             </View>
+
+            {/* Utensils / Instruments */}
+            <Text className="text-xs font-black uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2 text-start">
+              {t("rec_utensils")}
+            </Text>
+            <View className="flex-row gap-2 mb-2">
+              <TextInput
+                value={utensilInput}
+                onChangeText={setUtensilInput}
+                onSubmitEditing={handleAddUtensils}
+                placeholder={t("rec_utensils_placeholder")}
+                placeholderTextColor="#a1a1aa"
+                className="flex-1 bg-white dark:bg-zinc-900 rounded-xl px-3 py-2 text-xs text-zinc-900 dark:text-white border border-zinc-200 dark:border-zinc-800 text-start"
+              />
+              <TouchableOpacity
+                onPress={handleAddUtensils}
+                className="px-3.5 rounded-xl bg-blue-600 dark:bg-blue-500 items-center justify-center"
+              >
+                <Plus size={16} color="#ffffff" />
+              </TouchableOpacity>
+            </View>
+            {utensils.length > 0 && (
+              <View className="flex-row flex-wrap gap-1.5 mb-4">
+                {utensils.map((u) => (
+                  <TouchableOpacity
+                    key={u}
+                    onPress={() =>
+                      setUtensils((list) => list.filter((x) => x !== u))
+                    }
+                    className="flex-row items-center px-2.5 py-1 rounded-full bg-zinc-200/80 dark:bg-zinc-800"
+                  >
+                    <Text className="text-xs font-medium text-zinc-800 dark:text-zinc-200 me-1">
+                      {u}
+                    </Text>
+                    <X size={11} color="#71717a" />
+                  </TouchableOpacity>
+                ))}
+              </View>
+            )}
 
             {/* Structured ingredients */}
             <Text className="text-xs font-black uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2 text-start">

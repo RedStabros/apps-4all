@@ -89,6 +89,7 @@ export default function MainScreen() {
       prep: t("rec_prep"),
       cook: t("rec_cook"),
       minutes: t("rec_min_short"),
+      utensils: t("rec_utensils"),
       ingredients: t("rec_ingredients"),
       steps: t("rec_steps"),
       notes: t("rec_family_notes"),
@@ -323,9 +324,9 @@ export default function MainScreen() {
                       onPress={() => setCookingRecipe(rec)}
                       className="bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden"
                     >
-                      {rec.photoUri && (
+                      {(rec.photoUris?.[0] || rec.photoUri) && (
                         <Image
-                          source={{ uri: rec.photoUri }}
+                          source={{ uri: rec.photoUris?.[0] || rec.photoUri }}
                           className="w-full h-36"
                           resizeMode="cover"
                         />

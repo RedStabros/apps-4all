@@ -112,6 +112,7 @@ export function formatRecipeAsText(
   targetServings: number,
   labels: {
     servings: string;
+    utensils?: string;
     ingredients: string;
     steps: string;
     notes: string;
@@ -121,6 +122,10 @@ export function formatRecipeAsText(
   lines.push(recipe.title.toUpperCase());
   lines.push(`${labels.servings}: ${targetServings}`);
   lines.push("");
+  if (recipe.utensils && recipe.utensils.length > 0 && labels.utensils) {
+    lines.push(`${labels.utensils}: ${recipe.utensils.join(", ")}`);
+    lines.push("");
+  }
   if (recipe.ingredients.length > 0) {
     lines.push(`${labels.ingredients}:`);
     for (const ing of recipe.ingredients) {
@@ -139,4 +144,59 @@ export function formatRecipeAsText(
     lines.push(recipe.familyNotes.trim());
   }
   return lines.join("\n").trim();
+}
+
+export function parseRecipeFromPlainText(rawText: string): {
+  title: string;
+  ingredients: { id: string; amount: string; unit: string; name: string }[];
+  steps: string[];
+} {
+  const lines = (rawText || "")
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter(Boolean);
+  if (lines.length === 0) {
+    return { title: "", ingredients: [], steps: [] };
+  }
+  const title = lines[0].replace(/^#+\s*/, "").trim();
+  const ingredients: { id: string; amount: string; unit: string; name: string }[] = [];
+  const steps: string[] = [];
+  let mode: "ing" | "step" = "ing";
+
+  for (let i = 1; i < lines.length; i++) {
+    const l = lines[i];
+    if (/^(ingredientes|ingredients)\b/i.test(l)) {
+      mode = "ing";
+      continue;
+    }
+    if (/^(pasos|preparaci[oó]n|instrucciones|steps|directions|instructions)\b/i.test(l)) {
+      mode = "step";
+      continue;
+    }
+    if (mode === "ing" && /^\d+[.)]\s+/.test(l)) {
+      mode = "step";
+    }
+    if (mode === "ing") {
+      const clean = l.replace(/^[-•*]\s*/, "").trim();
+      const m = clean.match(/^(\d+(?:[.,/]\d+)?(?:\s+\d+\/\d+)?)\s+([^\s]+)\s+(.+)$/);
+      if (m) {
+        ingredients.push({
+          id: `ing_${Date.now()}_${i}`,
+          amount: m[1],
+          unit: m[2],
+          name: m[3],
+        });
+      } else {
+        ingredients.push({
+          id: `ing_${Date.now()}_${i}`,
+          amount: "",
+          unit: "",
+          name: clean,
+        });
+      }
+    } else {
+      steps.push(l.replace(/^\d+[.)]\s*/, "").replace(/^[-•*]\s*/, "").trim());
+    }
+  }
+  return { title, ingredients, steps };
 }

@@ -996,5 +996,11 @@
   "rec_backup_json": "Exportar Respaldo de Recetas (JSON)",
   "rec_restore_json": "Importar Respaldo de Recetas (JSON)",
   "rec_restore_ok": "Se importaron {{count}} receta(s) correctamente.",
-  "rec_restore_invalid": "El archivo no es un respaldo válido de Recetario 4All."
+  "rec_restore_invalid": "El archivo no es un respaldo válido de Recetario 4All.",
+  "rec_utensils": "Instrumentos y Utensilios",
+  "rec_utensils_placeholder": "ej. Licuadora, Sartén, Horno 180°C (separados por comas)...",
+  "rec_photos_label": "Fotos de la receta (optimizadas al subir)",
+  "rec_paste_import_btn": "Pegar receta de WhatsApp / Notas",
+  "rec_paste_placeholder": "Pega aquí el texto de la receta (título, ingredientes, pasos)...",
+  "rec_paste_apply": "Rellenar receta automáticamente"
 }
