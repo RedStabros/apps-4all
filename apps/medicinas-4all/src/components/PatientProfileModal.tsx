@@ -338,3 +338,4 @@ export function PatientProfileModal({
     </Modal>
   );
 }
+

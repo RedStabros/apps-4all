@@ -237,3 +237,4 @@ export function generateEmergencyCardHtml(
 </body>
 </html>`;
 }
+

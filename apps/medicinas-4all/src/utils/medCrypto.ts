@@ -108,3 +108,4 @@ export async function decryptMedBackup(
   );
   return JSON.parse(utf8Decode(plain));
 }
+

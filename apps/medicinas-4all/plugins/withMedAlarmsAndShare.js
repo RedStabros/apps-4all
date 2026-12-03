@@ -348,3 +348,4 @@ module.exports = function withMedAlarmsAndShare(config) {
 
   return config;
 };
+
