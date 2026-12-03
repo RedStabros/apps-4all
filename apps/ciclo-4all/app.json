@@ -1,0 +1,51 @@
+{
+  "expo": {
+    "name": "Ciclo 4All",
+    "slug": "ciclo-4all",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.apps4all.ciclo4all",
+      "infoPlist": {
+        "NSFaceIDUsageDescription": "Usa Face ID o tu huella para proteger tu historial privado de ciclo."
+      }
+    },
+    "android": {
+      "package": "com.apps4all.ciclo4all",
+      "allowBackup": false,
+      "adaptiveIcon": {
+        "backgroundColor": "#09090b",
+        "foregroundImage": "./assets/android-icon-foreground.png"
+      },
+      "versionCode": 1,
+      "blockedPermissions": [
+        "android.permission.INTERNET"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "splash": {
+      "image": "./assets/icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#09090b"
+    },
+    "plugins": [
+      "./plugins/withFlagSecure.js",
+      [
+        "../../packages/ui-components/plugins/withLocalizedAppName.js",
+        {
+          "es": "Ciclo 4All",
+          "en": "Cycle 4All",
+          "pt": "Ciclo 4All",
+          "fr": "Cycle 4All",
+          "de": "Zyklus 4All",
+          "it": "Ciclo 4All"
+        }
+      ]
+    ]
+  }
+}
