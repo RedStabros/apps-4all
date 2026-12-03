@@ -4,7 +4,7 @@
     "releaseTag":  "v1.0.4",
     "latest_release":  "v1.0.4",
     "updated_at":  "2026-12-02",
-    "updatedAt":  "2026-12-03T19:53:21Z",
+    "updatedAt":  "2026-12-03T21:27:59Z",
     "portalUrl":  "https://apps4all.mauriciosg.com",
     "releasesUrl":  "https://github.com/RedStabros/apps-4all/releases/latest",
     "apps":  {
@@ -124,7 +124,7 @@
                                         "version":  "1.0.0",
                                         "versionCode":  1,
                                         "downloadUrl":  "https://github.com/RedStabros/apps-4all/releases/download/recetario-4all-v1.0.0/recetario-4all-v1.0.0.apk",
-                                        "sha256":  "5ea7f564d1bbb77a2607cc2272e691eca66124504ed43b045e85074b358fcba4",
+                                        "sha256":  "6d7d896a237615af6c045c37a104a5b7884203b8c5c58486b88e333ab1bbf70f",
                                         "sizeMB":  52.09
                                     },
                  "ciclo-4all":  {
@@ -138,14 +138,14 @@
                                         "version":  "1.0.0",
                                         "versionCode":  1,
                                         "downloadUrl":  "https://github.com/RedStabros/apps-4all/releases/download/medicinas-4all-v1.0.0/medicinas-4all-v1.0.0.apk",
-                                        "sha256":  "1106d35b138f9f3e327f1e111fe68c7dad9bf745fea62f4a23c7803d6cf4821e",
+                                        "sha256":  "35708f32f0b07365265d214bda4bbd780d349ea13563ec4a5aee20e3ab760754",
                                         "sizeMB":  48.78
                                     },
                  "estudio-4all":  {
                                       "version":  "1.0.0",
                                       "versionCode":  1,
                                       "downloadUrl":  "https://github.com/RedStabros/apps-4all/releases/download/estudio-4all-v1.0.0/estudio-4all-v1.0.0.apk",
-                                      "sha256":  "465ec56f2e0bdead802581d5687ed4145257c53113efe77d864e091065abc3a6",
+                                      "sha256":  "fb17a4d74659bb5facaa33ba89301ad5430b99e244ff6d85252e6d7ff9113504",
                                       "sizeMB":  48.33
                                   }
              }
