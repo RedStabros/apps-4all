@@ -260,6 +260,8 @@ const WIDGET_INFO_XML = `<?xml version="1.0" encoding="utf-8"?>
     android:resizeMode="horizontal|vertical"
     android:updatePeriodMillis="1800000"
     android:initialLayout="@layout/widget_medicinas"
+    android:previewLayout="@layout/widget_medicinas"
+    android:previewImage="@drawable/widget_preview_medicinas"
     android:widgetCategory="home_screen" />
 `;
 
@@ -677,6 +679,17 @@ module.exports = function withMedWidget(config) {
       fs.writeFileSync(path.join(resDir, "drawable", "widget_btn_med.xml"), WIDGET_BTN_DRAWABLE, "utf8");
       fs.writeFileSync(path.join(resDir, "layout", "widget_medicinas.xml"), WIDGET_LAYOUT_XML, "utf8");
       fs.writeFileSync(path.join(resDir, "xml", "widget_medicinas_info.xml"), WIDGET_INFO_XML, "utf8");
+
+      const nodpiDir = path.join(resDir, "drawable-nodpi");
+      fs.mkdirSync(nodpiDir, { recursive: true });
+      const previewSrc = path.join(
+        config.modRequest.projectRoot,
+        "assets",
+        "widget_preview_medicinas.png"
+      );
+      if (fs.existsSync(previewSrc)) {
+        fs.copyFileSync(previewSrc, path.join(nodpiDir, "widget_preview_medicinas.png"));
+      }
 
       fs.writeFileSync(path.join(pkgDir, "MedicinasWidgetProvider.kt"), PROVIDER_KT, "utf8");
       fs.writeFileSync(path.join(pkgDir, "MedWidgetModule.kt"), MODULE_KT, "utf8");

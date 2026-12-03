@@ -109,6 +109,8 @@ const WIDGET_INFO_XML = `<?xml version="1.0" encoding="utf-8"?>
     android:resizeMode="horizontal|vertical"
     android:updatePeriodMillis="21600000"
     android:initialLayout="@layout/widget_ciclo"
+    android:previewLayout="@layout/widget_ciclo"
+    android:previewImage="@drawable/widget_preview_ciclo"
     android:widgetCategory="home_screen" />
 `;
 
@@ -270,6 +272,17 @@ module.exports = function withCycleWidget(config) {
       fs.writeFileSync(path.join(resDir, "drawable", "widget_pill_ciclo.xml"), WIDGET_PILL_DRAWABLE, "utf8");
       fs.writeFileSync(path.join(resDir, "layout", "widget_ciclo.xml"), WIDGET_LAYOUT_XML, "utf8");
       fs.writeFileSync(path.join(resDir, "xml", "widget_ciclo_info.xml"), WIDGET_INFO_XML, "utf8");
+
+      const nodpiDir = path.join(resDir, "drawable-nodpi");
+      fs.mkdirSync(nodpiDir, { recursive: true });
+      const previewSrc = path.join(
+        config.modRequest.projectRoot,
+        "assets",
+        "widget_preview_ciclo.png"
+      );
+      if (fs.existsSync(previewSrc)) {
+        fs.copyFileSync(previewSrc, path.join(nodpiDir, "widget_preview_ciclo.png"));
+      }
 
       fs.writeFileSync(path.join(pkgDir, "CicloWidgetProvider.kt"), PROVIDER_KT, "utf8");
       fs.writeFileSync(path.join(pkgDir, "CicloWidgetModule.kt"), MODULE_KT, "utf8");
