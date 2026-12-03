@@ -1653,8 +1653,25 @@ export default function MainScreen() {
                         <Copy size={15} color="#71717a" />
                       </TouchableOpacity>
                       <TouchableOpacity
+                        accessibilityRole="button"
+                        accessibilityLabel={t("cv_delete_confirm_title")}
                         onPress={() =>
-                          deleteProfile(p.id, t("cv_default_profile_name"))
+                          Alert.alert(
+                            t("cv_delete_confirm_title"),
+                            t("cv_delete_confirm_msg", { name: p.profileName }),
+                            [
+                              { text: t("cv_cancel"), style: "cancel" },
+                              {
+                                text: t("cv_delete_btn"),
+                                style: "destructive",
+                                onPress: () =>
+                                  deleteProfile(
+                                    p.id,
+                                    t("cv_default_profile_name")
+                                  ),
+                              },
+                            ]
+                          )
                         }
                         className="p-2 rounded-lg bg-white dark:bg-zinc-900"
                       >

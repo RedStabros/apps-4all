@@ -462,19 +462,36 @@ export default function MainScreen() {
 
                           <View className="flex-row items-center gap-2">
                             <TouchableOpacity
+                              accessibilityRole="button"
+                              accessibilityLabel={t("rec_edit_recipe")}
                               onPress={() => {
                                 setEditingRecipe(rec);
                                 setEditorOpen(true);
                               }}
-                              className="p-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-800"
+                              className="p-2 rounded-lg bg-zinc-100 dark:bg-zinc-800"
                             >
-                              <Edit3 size={14} color={accentColor} />
+                              <Edit3 size={15} color={accentColor} />
                             </TouchableOpacity>
                             <TouchableOpacity
-                              onPress={() => deleteRecipe(rec.id)}
-                              className="p-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-800"
+                              accessibilityRole="button"
+                              accessibilityLabel={t("rec_delete_confirm_title")}
+                              onPress={() =>
+                                Alert.alert(
+                                  t("rec_delete_confirm_title"),
+                                  t("rec_delete_confirm_msg", { title: rec.title }),
+                                  [
+                                    { text: t("rec_cancel"), style: "cancel" },
+                                    {
+                                      text: t("rec_delete_btn"),
+                                      style: "destructive",
+                                      onPress: () => deleteRecipe(rec.id),
+                                    },
+                                  ]
+                                )
+                              }
+                              className="p-2 rounded-lg bg-zinc-100 dark:bg-zinc-800"
                             >
-                              <Trash2 size={14} color="#ef4444" />
+                              <Trash2 size={15} color="#ef4444" />
                             </TouchableOpacity>
                           </View>
                         </View>

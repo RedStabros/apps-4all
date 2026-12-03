@@ -317,3 +317,4 @@ export const useStudioStore = create<StudioStoreState>((set, get) => ({
     persistPrefs(s.favoriteFilterIds, savedRecipes);
   },
 }));
+

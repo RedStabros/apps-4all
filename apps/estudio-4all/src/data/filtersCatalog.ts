@@ -178,3 +178,4 @@ export const FILTERS_CATALOG: FilterPreset[] = [
   { id: "u_fresco", name: "Fresco Pro", category: "classic", swatch: "#0EA5E9", params: { temperature: -0.14, contrast: 0.16, vibrance: 0.2, sharpen: 0.2 } },
   { id: "u_urbano", name: "Urbano", category: "classic", swatch: "#475569", params: { contrast: 0.24, saturation: -0.12, sharpen: 0.26, vignette: 0.22 } },
 ];
+

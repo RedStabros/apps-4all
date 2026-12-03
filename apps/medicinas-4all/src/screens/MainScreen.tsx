@@ -777,7 +777,22 @@ export default function MainScreen() {
                     <Edit3 size={15} color={accentColor} />
                   </TouchableOpacity>
                   <TouchableOpacity
-                    onPress={() => deleteMedication(m.id)}
+                    accessibilityRole="button"
+                    accessibilityLabel={t("med_delete_confirm_title")}
+                    onPress={() =>
+                      Alert.alert(
+                        t("med_delete_confirm_title"),
+                        t("med_delete_confirm_msg", { name: m.name }),
+                        [
+                          { text: t("med_cancel"), style: "cancel" },
+                          {
+                            text: t("med_delete_btn"),
+                            style: "destructive",
+                            onPress: () => deleteMedication(m.id),
+                          },
+                        ]
+                      )
+                    }
                     className="p-2 rounded-lg bg-zinc-100 dark:bg-zinc-800"
                   >
                     <Trash2 size={15} color="#ef4444" />

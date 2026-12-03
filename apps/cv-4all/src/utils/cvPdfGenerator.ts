@@ -59,8 +59,16 @@ function escapeHtml(text: string): string {
 function normalizeUrl(raw: string): string {
   const trimmed = (raw || "").trim();
   if (!trimmed) return "";
+  if (/^(javascript|data|vbscript|file):/i.test(trimmed)) return "";
   if (/^https?:\/\//i.test(trimmed)) return trimmed;
   return `https://${trimmed}`;
+}
+
+function sanitizeImageDataUri(raw?: string): string {
+  if (!raw) return "";
+  return /^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=\s]+$/i.test(raw)
+    ? raw
+    : "";
 }
 
 function splitBullets(raw: string): string[] {
@@ -427,9 +435,10 @@ export function generateCvHtml(
     : DEFAULT_SECTION_ORDER;
 
   const contactHtml = buildContactHtml(profile, labels);
+  const safePhoto = sanitizeImageDataUri(profile.personal.photoDataUri);
   const photoHtml =
-    isVisual && profile.personal.photoDataUri
-      ? `<img class="avatar" src="${profile.personal.photoDataUri}" alt="" />`
+    isVisual && safePhoto
+      ? `<img class="avatar" src="${safePhoto}" alt="" />`
       : "";
 
   const isSidebar = profile.templateId === "visual-sidebar";

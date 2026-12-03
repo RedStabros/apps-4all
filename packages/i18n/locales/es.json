@@ -1294,5 +1294,16 @@
   "est_frame_minimal": "Minimal",
   "est_privacy_mosaic": "Mosaico de Privacidad",
   "est_mosaic_active": "Mosaico Privacidad Activo",
-  "est_recipe_name_ph": "Guardar combinación en Mis Recetas..."
+  "est_recipe_name_ph": "Guardar combinación en Mis Recetas...",
+  "cv_cancel": "Cancelar",
+  "cv_delete_btn": "Eliminar",
+  "cv_delete_confirm_title": "¿Eliminar hoja de vida?",
+  "cv_delete_confirm_msg": "¿Seguro que deseas eliminar {{name}}?",
+  "rec_delete_btn": "Eliminar",
+  "rec_delete_confirm_title": "¿Eliminar receta?",
+  "rec_delete_confirm_msg": "¿Eliminar {{title}} junto con sus fotos y nota de voz?",
+  "med_cancel": "Cancelar",
+  "med_delete_btn": "Eliminar",
+  "med_delete_confirm_title": "¿Eliminar medicina?",
+  "med_delete_confirm_msg": "¿Quitar {{name}} de tus recordatorios?"
 }

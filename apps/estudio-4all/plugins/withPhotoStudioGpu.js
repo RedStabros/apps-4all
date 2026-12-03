@@ -426,6 +426,12 @@ class PhotoStudioGpuModule(reactContext: ReactApplicationContext) :
                 val out = renderWithOpenGL(src, params)
                 if (out != src) src.recycle()
 
+                // Clean older preview files so cache never grows unbounded
+                reactApplicationContext.cacheDir.listFiles()?.forEach { f ->
+                    if (f.name.startsWith("studio_preview_") && f.name.endsWith(".jpg")) {
+                        f.delete()
+                    }
+                }
                 val previewFile = File(reactApplicationContext.cacheDir, "studio_preview_\${System.currentTimeMillis()}.jpg")
                 FileOutputStream(previewFile).use { fos ->
                     out.compress(Bitmap.CompressFormat.JPEG, 88, fos)
@@ -561,3 +567,4 @@ module.exports = function withPhotoStudioGpu(config) {
 
   return config;
 };
+

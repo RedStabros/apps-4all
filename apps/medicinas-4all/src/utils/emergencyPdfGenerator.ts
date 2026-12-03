@@ -39,6 +39,13 @@ function esc(s: string): string {
     .replace(/'/g, "&#39;");
 }
 
+function sanitizeImageDataUri(raw?: string): string {
+  if (!raw) return "";
+  return /^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=\s]+$/i.test(raw)
+    ? raw
+    : "";
+}
+
 export function generateEmergencyCardHtml(
   patient: PatientProfile,
   meds: Medication[],
@@ -159,8 +166,10 @@ export function generateEmergencyCardHtml(
       <div class="sub">${esc(labels.generated)}: <bdi>${today}</bdi> · Medicinas 4All (Offline)</div>
     </div>
     ${
-      patient.photoDataUri
-        ? `<img class="avatar" src="${patient.photoDataUri}" alt="" />`
+      sanitizeImageDataUri(patient.photoDataUri)
+        ? `<img class="avatar" src="${sanitizeImageDataUri(
+            patient.photoDataUri
+          )}" alt="" />`
         : ""
     }
   </header>

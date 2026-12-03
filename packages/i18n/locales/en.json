@@ -1294,5 +1294,16 @@
   "est_frame_minimal": "Minimal",
   "est_privacy_mosaic": "Privacy Mosaic Blur Box",
   "est_mosaic_active": "Privacy Mosaic Active",
-  "est_recipe_name_ph": "Save current look as preset..."
+  "est_recipe_name_ph": "Save current look as preset...",
+  "cv_cancel": "Cancel",
+  "cv_delete_btn": "Delete",
+  "cv_delete_confirm_title": "Delete resume?",
+  "cv_delete_confirm_msg": "Are you sure you want to delete {{name}}?",
+  "rec_delete_btn": "Delete",
+  "rec_delete_confirm_title": "Delete recipe?",
+  "rec_delete_confirm_msg": "Delete {{title}} along with its photos and voice note?",
+  "med_cancel": "Cancel",
+  "med_delete_btn": "Delete",
+  "med_delete_confirm_title": "Delete medication?",
+  "med_delete_confirm_msg": "Remove {{name}} from your schedule?"
 }
