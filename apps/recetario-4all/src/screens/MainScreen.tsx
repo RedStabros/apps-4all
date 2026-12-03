@@ -38,6 +38,7 @@ import {
   RecipeCategoryItem,
 } from "../store/useRecipeStore";
 import { CookbookPdfLabels } from "../utils/cookbookPdfGenerator";
+import { extractRecipesJsonFromSmartPdf } from "../utils/smartRecipePdf";
 import { CookingModeModal } from "../components/CookingModeModal";
 import { RecipeEditorModal } from "../components/RecipeEditorModal";
 import { CookbookBuilderTab } from "../components/CookbookBuilderTab";
@@ -53,6 +54,7 @@ export default function MainScreen() {
     recipes,
     categories,
     cookbook,
+    savedBooks,
     hydrated,
     hydrate,
     upsertRecipe,
@@ -64,6 +66,8 @@ export default function MainScreen() {
     updateCookbook,
     toggleRecipeInBook,
     selectAllInBook,
+    addSavedBook,
+    deleteSavedBook,
     importJson,
   } = useRecipeStore();
 
@@ -165,13 +169,26 @@ export default function MainScreen() {
   const handleRestore = async () => {
     try {
       const picked = await DocumentPicker.getDocumentAsync({
-        type: ["application/json", "text/plain"],
+        type: ["application/json", "application/pdf", "text/plain"],
         copyToCacheDirectory: true,
       });
       if (picked.canceled || !picked.assets[0]?.uri) return;
-      const raw = await FileSystem.readAsStringAsync(picked.assets[0].uri, {
-        encoding: FileSystem.EncodingType.UTF8,
-      });
+      const asset = picked.assets[0];
+      const isPdf =
+        (asset.mimeType || "").toLowerCase().includes("pdf") ||
+        (asset.name || "").toLowerCase().endsWith(".pdf");
+      let raw: string | null = null;
+      if (isPdf) {
+        raw = await extractRecipesJsonFromSmartPdf(asset.uri);
+      } else {
+        raw = await FileSystem.readAsStringAsync(asset.uri, {
+          encoding: FileSystem.EncodingType.UTF8,
+        });
+      }
+      if (!raw) {
+        Alert.alert(t("rec_app_name"), t("rec_restore_invalid"));
+        return;
+      }
       const res = importJson(raw);
       Alert.alert(
         t("rec_app_name"),
@@ -434,11 +451,14 @@ export default function MainScreen() {
         <CookbookBuilderTab
           recipes={recipes}
           cookbook={cookbook}
+          savedBooks={savedBooks}
           accentColor={accentColor}
           pdfLabels={pdfLabels}
           onUpdateCookbook={updateCookbook}
           onToggleRecipe={toggleRecipeInBook}
           onSelectAll={selectAllInBook}
+          onAddSavedBook={addSavedBook}
+          onDeleteSavedBook={deleteSavedBook}
         />
       )}
 

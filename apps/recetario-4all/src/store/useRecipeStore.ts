@@ -40,6 +40,7 @@ export interface Recipe {
   cookMinutes: number;
   photoUri?: string;
   photoUris: string[];
+  voiceNoteUri?: string;
   utensils: string[];
   ingredients: RecipeIngredient[];
   steps: string[];
@@ -47,6 +48,14 @@ export interface Recipe {
   favorite: boolean;
   createdAt: number;
   updatedAt: number;
+}
+
+export interface SavedCookbookPdf {
+  id: string;
+  title: string;
+  localUri: string;
+  recipeCount: number;
+  createdAt: number;
 }
 
 export interface CookbookConfig {
@@ -91,6 +100,7 @@ interface RecipeStoreState {
   recipes: Recipe[];
   categories: RecipeCategoryItem[];
   cookbook: CookbookConfig;
+  savedBooks: SavedCookbookPdf[];
   hydrated: boolean;
   hydrate: (
     defaultBookTitle: string,
@@ -107,6 +117,8 @@ interface RecipeStoreState {
   updateCookbook: (patch: Partial<CookbookConfig>) => void;
   toggleRecipeInBook: (id: string) => void;
   selectAllInBook: (selectAll: boolean) => void;
+  addSavedBook: (book: SavedCookbookPdf) => void;
+  deleteSavedBook: (id: string) => void;
   importJson: (raw: string) => { ok: boolean; count: number };
 }
 
@@ -123,12 +135,13 @@ function buildDefaultCategories(
 async function persist(
   recipes: Recipe[],
   categories: RecipeCategoryItem[],
-  cookbook: CookbookConfig
+  cookbook: CookbookConfig,
+  savedBooks: SavedCookbookPdf[] = []
 ) {
   try {
     await AsyncStorage.setItem(
       STORAGE_KEY,
-      JSON.stringify({ recipes, categories, cookbook })
+      JSON.stringify({ recipes, categories, cookbook, savedBooks })
     );
   } catch {
     // Non-fatal local storage error
@@ -139,6 +152,7 @@ export const useRecipeStore = create<RecipeStoreState>((set, get) => ({
   recipes: [],
   categories: buildDefaultCategories(),
   cookbook: createDefaultCookbookConfig("Recetario Familiar"),
+  savedBooks: [],
   hydrated: false,
 
   hydrate: async (defaultBookTitle, defaultCategoryNames) => {
@@ -166,14 +180,23 @@ export const useRecipeStore = create<RecipeStoreState>((set, get) => ({
           ...createDefaultCookbookConfig(defaultBookTitle),
           ...(parsed?.cookbook || {}),
         };
-        set({ recipes, categories, cookbook, hydrated: true });
+        const savedBooks: SavedCookbookPdf[] = Array.isArray(parsed?.savedBooks)
+          ? parsed.savedBooks
+          : [];
+        set({ recipes, categories, cookbook, savedBooks, hydrated: true });
         return;
       }
     } catch {
       // Fallback
     }
     const freshBook = createDefaultCookbookConfig(defaultBookTitle);
-    set({ recipes: [], categories: defaults, cookbook: freshBook, hydrated: true });
+    set({
+      recipes: [],
+      categories: defaults,
+      cookbook: freshBook,
+      savedBooks: [],
+      hydrated: true,
+    });
   },
 
   upsertRecipe: (data) => {
@@ -281,13 +304,27 @@ export const useRecipeStore = create<RecipeStoreState>((set, get) => ({
   },
 
   selectAllInBook: (selectAll: boolean) => {
-    const { recipes, categories, cookbook } = get();
+    const { recipes, categories, cookbook, savedBooks } = get();
     const nextBook = {
       ...cookbook,
       selectedRecipeIds: selectAll ? recipes.map((r) => r.id) : [],
     };
     set({ cookbook: nextBook });
-    persist(recipes, categories, nextBook);
+    persist(recipes, categories, nextBook, savedBooks);
+  },
+
+  addSavedBook: (book: SavedCookbookPdf) => {
+    const { recipes, categories, cookbook, savedBooks } = get();
+    const nextBooks = [book, ...savedBooks];
+    set({ savedBooks: nextBooks });
+    persist(recipes, categories, cookbook, nextBooks);
+  },
+
+  deleteSavedBook: (id: string) => {
+    const { recipes, categories, cookbook, savedBooks } = get();
+    const nextBooks = savedBooks.filter((b) => b.id !== id);
+    set({ savedBooks: nextBooks });
+    persist(recipes, categories, cookbook, nextBooks);
   },
 
   importJson: (raw: string) => {

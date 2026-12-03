@@ -26,6 +26,7 @@ import {
   saveLocalRecipePhoto,
   parseRecipeFromPlainText,
 } from "../utils/recipeHelpers";
+import { RecipeVoiceNoteCard } from "./RecipeVoiceNoteCard";
 
 interface RecipeEditorModalProps {
   visible: boolean;
@@ -61,6 +62,7 @@ export function RecipeEditorModal({
   const [prepMinutes, setPrepMinutes] = useState("15");
   const [cookMinutes, setCookMinutes] = useState("30");
   const [photoUris, setPhotoUris] = useState<string[]>([]);
+  const [voiceNoteUri, setVoiceNoteUri] = useState<string | undefined>(undefined);
   const [utensils, setUtensils] = useState<string[]>([]);
   const [utensilInput, setUtensilInput] = useState("");
   const [pasteBoxOpen, setPasteBoxOpen] = useState(false);
@@ -85,6 +87,7 @@ export function RecipeEditorModal({
             ? [editing.photoUri]
             : []
       );
+      setVoiceNoteUri(editing.voiceNoteUri);
       setUtensils(editing.utensils || []);
       setUtensilInput("");
       setPasteBoxOpen(false);
@@ -104,6 +107,7 @@ export function RecipeEditorModal({
       setPrepMinutes("15");
       setCookMinutes("25");
       setPhotoUris([]);
+      setVoiceNoteUri(undefined);
       setUtensils([]);
       setUtensilInput("");
       setPasteBoxOpen(false);
@@ -189,6 +193,7 @@ export function RecipeEditorModal({
       cookMinutes: Math.max(0, parseInt(cookMinutes, 10) || 0),
       photoUri: photoUris[0],
       photoUris,
+      voiceNoteUri,
       utensils,
       ingredients: cleanIngs,
       steps: cleanSteps,
@@ -566,6 +571,14 @@ export function RecipeEditorModal({
               placeholder={t("rec_steps_placeholder")}
               placeholderTextColor="#a1a1aa"
               className="bg-white dark:bg-zinc-900 rounded-xl p-3 text-sm text-zinc-900 dark:text-white border border-zinc-200 dark:border-zinc-800 min-h-[120px] mb-4 text-start"
+            />
+
+            {/* Optional Local Voice Note */}
+            <RecipeVoiceNoteCard
+              voiceNoteUri={voiceNoteUri}
+              accentColor={accentColor}
+              editable
+              onChangeUri={setVoiceNoteUri}
             />
 
             {/* Family Notes */}

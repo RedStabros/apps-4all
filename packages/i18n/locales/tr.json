@@ -994,7 +994,7 @@
   "rec_deselect_all": "Deselect all",
   "rec_export_error": "Could not export file. Please try again.",
   "rec_backup_json": "Export Recipes Backup (JSON)",
-  "rec_restore_json": "Import Recipes Backup (JSON)",
+  "rec_restore_json": "Import Recipes (JSON or Smart PDF)",
   "rec_restore_ok": "Imported {{count}} recipe(s) successfully.",
   "rec_restore_invalid": "Invalid Cookbook 4All backup file.",
   "rec_utensils": "Utensils & Equipment",
@@ -1005,5 +1005,14 @@
   "rec_paste_apply": "Fill recipe automatically",
   "rec_cat_cocktails": "Cocktails",
   "rec_new_cat_placeholder": "New category (e.g. BBQ, Sauces, Vegan)...",
-  "rec_manage_categories": "Book Chapters & Categories"
+  "rec_manage_categories": "Book Chapters & Categories",
+  "rec_voice_title": "Recipe Voice Note",
+  "rec_voice_hint": "Record a family tip or audio step (offline)",
+  "rec_voice_recording": "Recording audio...",
+  "rec_voice_ready": "Audio note saved offline",
+  "rec_voice_record": "Record",
+  "rec_voice_stop": "Stop",
+  "rec_voice_perm_denied": "Microphone permission is required to record.",
+  "rec_voice_error": "Could not record audio.",
+  "rec_book_saved_shelf": "Saved PDF Cookbooks"
 }

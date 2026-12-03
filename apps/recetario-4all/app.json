@@ -10,7 +10,8 @@
       "supportsTablet": true,
       "bundleIdentifier": "com.apps4all.recetario4all",
       "infoPlist": {
-        "NSPhotoLibraryUsageDescription": "Selecciona fotos locales para tus recetas y la portada de tu libro de cocina."
+        "NSPhotoLibraryUsageDescription": "Selecciona fotos locales para tus recetas y la portada de tu libro de cocina.",
+        "NSMicrophoneUsageDescription": "Graba notas de voz locales dentro de tus recetas familiares."
       }
     },
     "android": {
@@ -34,6 +35,7 @@
       "backgroundColor": "#09090b"
     },
     "plugins": [
+      "expo-audio",
       [
         "../../packages/ui-components/plugins/withLocalizedAppName.js",
         {
@@ -48,3 +50,4 @@
     ]
   }
 }
+

@@ -1,0 +1,201 @@
+import React, { useState } from "react";
+import { View, Text, TouchableOpacity, Alert } from "react-native";
+import { useTranslation } from "react-i18next";
+import {
+  useAudioRecorder,
+  useAudioPlayer,
+  useAudioPlayerStatus,
+  RecordingPresets,
+  requestRecordingPermissionsAsync,
+  setAudioModeAsync,
+} from "expo-audio";
+import * as FileSystem from "expo-file-system/legacy";
+import * as Sharing from "expo-sharing";
+import { Mic, Square, Play, Pause, Share2, Trash2 } from "lucide-react-native";
+
+interface RecipeVoiceNoteCardProps {
+  voiceNoteUri?: string;
+  accentColor: string;
+  editable?: boolean;
+  onChangeUri?: (uri: string | undefined) => void;
+}
+
+export function RecipeVoiceNoteCard({
+  voiceNoteUri,
+  accentColor,
+  editable = false,
+  onChangeUri,
+}: RecipeVoiceNoteCardProps) {
+  const { t } = useTranslation();
+  const [isRecording, setIsRecording] = useState(false);
+
+  const recorder = useAudioRecorder(RecordingPresets.HIGH_QUALITY);
+  const player = useAudioPlayer(voiceNoteUri || null);
+  const playerStatus = useAudioPlayerStatus(player);
+
+  const handleStartRecording = async () => {
+    try {
+      const perm = await requestRecordingPermissionsAsync();
+      if (!perm.granted) {
+        Alert.alert(t("rec_app_name"), t("rec_voice_perm_denied"));
+        return;
+      }
+      await setAudioModeAsync({
+        allowsRecording: true,
+        playsInSilentMode: true,
+      });
+      await recorder.prepareToRecordAsync();
+      recorder.record();
+      setIsRecording(true);
+    } catch {
+      setIsRecording(false);
+      Alert.alert(t("rec_app_name"), t("rec_voice_error"));
+    }
+  };
+
+  const handleStopRecording = async () => {
+    try {
+      await recorder.stop();
+      setIsRecording(false);
+      await setAudioModeAsync({
+        allowsRecording: false,
+        playsInSilentMode: true,
+      });
+      const tempUri = recorder.uri;
+      if (!tempUri) return;
+      const audioDir = `${FileSystem.documentDirectory}recipe-audio/`;
+      const info = await FileSystem.getInfoAsync(audioDir);
+      if (!info.exists) {
+        await FileSystem.makeDirectoryAsync(audioDir, { intermediates: true });
+      }
+      const dest = `${audioDir}voice_${Date.now()}.m4a`;
+      await FileSystem.copyAsync({ from: tempUri, to: dest });
+      onChangeUri?.(dest);
+    } catch {
+      setIsRecording(false);
+      Alert.alert(t("rec_app_name"), t("rec_voice_error"));
+    }
+  };
+
+  const handleTogglePlay = () => {
+    if (!voiceNoteUri) return;
+    if (playerStatus.playing) {
+      player.pause();
+    } else {
+      if (
+        playerStatus.duration > 0 &&
+        playerStatus.currentTime >= playerStatus.duration - 0.1
+      ) {
+        player.seekTo(0);
+      }
+      player.play();
+    }
+  };
+
+  const handleShareAudio = async () => {
+    if (!voiceNoteUri) return;
+    try {
+      await Sharing.shareAsync(voiceNoteUri, {
+        mimeType: "audio/mp4",
+        dialogTitle: t("rec_voice_title"),
+      });
+    } catch {
+      Alert.alert(t("rec_app_name"), t("rec_export_error"));
+    }
+  };
+
+  const handleDelete = async () => {
+    if (playerStatus.playing) player.pause();
+    if (voiceNoteUri) {
+      try {
+        await FileSystem.deleteAsync(voiceNoteUri, { idempotent: true });
+      } catch {
+        // Ignore
+      }
+    }
+    onChangeUri?.(undefined);
+  };
+
+  if (!editable && !voiceNoteUri) return null;
+
+  return (
+    <View className="bg-white dark:bg-zinc-900 rounded-2xl p-3.5 border border-zinc-200 dark:border-zinc-800 mb-4">
+      <View className="flex-row items-center justify-between">
+        <View className="flex-row items-center flex-1 me-2">
+          <View className="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/60 items-center justify-center me-2.5">
+            <Mic size={16} color={isRecording ? "#ef4444" : accentColor} />
+          </View>
+          <View className="flex-1">
+            <Text className="text-xs font-bold text-zinc-900 dark:text-white text-start">
+              {t("rec_voice_title")}
+            </Text>
+            <Text className="text-[11px] text-zinc-500 dark:text-zinc-400 text-start">
+              {isRecording
+                ? t("rec_voice_recording")
+                : voiceNoteUri
+                  ? t("rec_voice_ready")
+                  : t("rec_voice_hint")}
+            </Text>
+          </View>
+        </View>
+
+        <View className="flex-row items-center gap-1.5">
+          {voiceNoteUri && !isRecording && (
+            <>
+              <TouchableOpacity
+                onPress={handleTogglePlay}
+                className="w-9 h-9 rounded-xl bg-blue-600 dark:bg-blue-500 items-center justify-center"
+              >
+                {playerStatus.playing ? (
+                  <Pause size={15} color="#ffffff" />
+                ) : (
+                  <Play size={15} color="#ffffff" />
+                )}
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={handleShareAudio}
+                className="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-zinc-800 items-center justify-center"
+              >
+                <Share2 size={15} color={accentColor} />
+              </TouchableOpacity>
+              {editable && (
+                <TouchableOpacity
+                  onPress={handleDelete}
+                  className="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-zinc-800 items-center justify-center"
+                >
+                  <Trash2 size={15} color="#ef4444" />
+                </TouchableOpacity>
+              )}
+            </>
+          )}
+
+          {editable && (
+            <TouchableOpacity
+              onPress={isRecording ? handleStopRecording : handleStartRecording}
+              className={`px-3 py-2 rounded-xl flex-row items-center ${
+                isRecording
+                  ? "bg-rose-600"
+                  : "bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700"
+              }`}
+            >
+              {isRecording ? (
+                <Square size={13} color="#ffffff" />
+              ) : (
+                <Mic size={14} color={accentColor} />
+              )}
+              <Text
+                className={`text-xs font-bold ms-1.5 ${
+                  isRecording
+                    ? "text-white"
+                    : "text-zinc-800 dark:text-zinc-200"
+                }`}
+              >
+                {isRecording ? t("rec_voice_stop") : t("rec_voice_record")}
+              </Text>
+            </TouchableOpacity>
+          )}
+        </View>
+      </View>
+    </View>
+  );
+}

@@ -19,6 +19,7 @@ import {
   Camera,
   Check,
   Download,
+  Share2,
   Trash2,
 } from "lucide-react-native";
 import {
@@ -26,6 +27,7 @@ import {
   CookbookConfig,
   CookbookFontStyle,
   COOKBOOK_ACCENTS,
+  SavedCookbookPdf,
 } from "../store/useRecipeStore";
 import {
   optimizeRecipePhotoToDataUri,
@@ -35,25 +37,32 @@ import {
   generateCookbookHtml,
   CookbookPdfLabels,
 } from "../utils/cookbookPdfGenerator";
+import { embedRecipesInPdf } from "../utils/smartRecipePdf";
 
 interface CookbookBuilderTabProps {
   recipes: Recipe[];
   cookbook: CookbookConfig;
+  savedBooks: SavedCookbookPdf[];
   accentColor: string;
   pdfLabels: CookbookPdfLabels;
   onUpdateCookbook: (patch: Partial<CookbookConfig>) => void;
   onToggleRecipe: (id: string) => void;
   onSelectAll: (selectAll: boolean) => void;
+  onAddSavedBook: (book: SavedCookbookPdf) => void;
+  onDeleteSavedBook: (id: string) => void;
 }
 
 export function CookbookBuilderTab({
   recipes,
   cookbook,
+  savedBooks,
   accentColor,
   pdfLabels,
   onUpdateCookbook,
   onToggleRecipe,
   onSelectAll,
+  onAddSavedBook,
+  onDeleteSavedBook,
 }: CookbookBuilderTabProps) {
   const { t } = useTranslation();
   const [generating, setGenerating] = useState(false);
@@ -115,8 +124,21 @@ export function CookbookBuilderTab({
         .replace(/[^a-zA-Z0-9_\-\s]/g, "")
         .trim()
         .replace(/\s+/g, "_");
-      const target = `${FileSystem.cacheDirectory}${safe || "Recetario_4All"}.pdf`;
+      const booksDir = `${FileSystem.documentDirectory}cookbook-pdfs/`;
+      const dirInfo = await FileSystem.getInfoAsync(booksDir);
+      if (!dirInfo.exists) {
+        await FileSystem.makeDirectoryAsync(booksDir, { intermediates: true });
+      }
+      const target = `${booksDir}${safe || "Recetario_4All"}_${Date.now()}.pdf`;
       await FileSystem.copyAsync({ from: uri, to: target });
+      await embedRecipesInPdf(target, selectedRecipes);
+      onAddSavedBook({
+        id: `book_${Date.now()}`,
+        title: cookbook.title || t("rec_default_book_title"),
+        localUri: target,
+        recipeCount: selectedRecipes.length,
+        createdAt: Date.now(),
+      });
       await Sharing.shareAsync(target, {
         mimeType: "application/pdf",
         dialogTitle: cookbook.title || t("rec_book_generate_btn"),
@@ -320,6 +342,73 @@ export function CookbookBuilderTab({
           );
         })}
       </View>
+
+      {/* Saved PDF Cookbooks Shelf (Alacena) */}
+      {savedBooks.length > 0 && (
+        <View className="mt-5">
+          <Text className="text-xs font-black uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2 px-1 text-start">
+            {t("rec_book_saved_shelf")} ({savedBooks.length})
+          </Text>
+          <View className="gap-2">
+            {savedBooks.map((book) => (
+              <View
+                key={book.id}
+                className="bg-white dark:bg-zinc-900 rounded-xl p-3 border border-zinc-200 dark:border-zinc-800 flex-row items-center justify-between"
+              >
+                <View className="flex-row items-center flex-1 me-2">
+                  <View className="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/60 items-center justify-center me-2.5">
+                    <BookOpen size={15} color={accentColor} />
+                  </View>
+                  <View className="flex-1">
+                    <Text
+                      numberOfLines={1}
+                      className="text-xs font-bold text-zinc-900 dark:text-white text-start"
+                    >
+                      {book.title}
+                    </Text>
+                    <Text className="text-[11px] text-zinc-500 dark:text-zinc-400 text-start">
+                      {t("rec_count_label", { count: book.recipeCount })}
+                    </Text>
+                  </View>
+                </View>
+                <View className="flex-row items-center gap-1.5">
+                  <TouchableOpacity
+                    onPress={async () => {
+                      try {
+                        await Sharing.shareAsync(book.localUri, {
+                          mimeType: "application/pdf",
+                          dialogTitle: book.title,
+                          UTI: "com.adobe.pdf",
+                        });
+                      } catch {
+                        Alert.alert(t("rec_app_name"), t("rec_export_error"));
+                      }
+                    }}
+                    className="p-2 rounded-lg bg-zinc-100 dark:bg-zinc-800"
+                  >
+                    <Share2 size={15} color={accentColor} />
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    onPress={async () => {
+                      try {
+                        await FileSystem.deleteAsync(book.localUri, {
+                          idempotent: true,
+                        });
+                      } catch {
+                        // Ignore
+                      }
+                      onDeleteSavedBook(book.id);
+                    }}
+                    className="p-2 rounded-lg bg-zinc-100 dark:bg-zinc-800"
+                  >
+                    <Trash2 size={15} color="#ef4444" />
+                  </TouchableOpacity>
+                </View>
+              </View>
+            ))}
+          </View>
+        </View>
+      )}
     </ScrollView>
   );
 }

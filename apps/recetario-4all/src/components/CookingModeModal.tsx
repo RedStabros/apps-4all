@@ -40,6 +40,8 @@ import {
   generateSingleRecipeHtml,
   CookbookPdfLabels,
 } from "../utils/cookbookPdfGenerator";
+import { embedRecipesInPdf } from "../utils/smartRecipePdf";
+import { RecipeVoiceNoteCard } from "./RecipeVoiceNoteCard";
 
 interface CookingModeModalProps {
   visible: boolean;
@@ -141,6 +143,7 @@ export function CookingModeModal({
         .replace(/\s+/g, "_");
       const target = `${FileSystem.cacheDirectory}${safe || "Receta"}.pdf`;
       await FileSystem.copyAsync({ from: uri, to: target });
+      await embedRecipesInPdf(target, [recipe]);
       await Sharing.shareAsync(target, {
         mimeType: "application/pdf",
         dialogTitle: recipe.title,
@@ -252,6 +255,13 @@ export function CookingModeModal({
                 ))}
               </View>
             </View>
+          )}
+
+          {recipe.voiceNoteUri && (
+            <RecipeVoiceNoteCard
+              voiceNoteUri={recipe.voiceNoteUri}
+              accentColor={accentColor}
+            />
           )}
 
           {/* Portion Scaler + Kitchen Timer */}

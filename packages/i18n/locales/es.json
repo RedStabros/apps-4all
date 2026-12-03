@@ -994,7 +994,7 @@
   "rec_deselect_all": "Quitar todas",
   "rec_export_error": "No se pudo exportar el archivo. Intenta de nuevo.",
   "rec_backup_json": "Exportar Respaldo de Recetas (JSON)",
-  "rec_restore_json": "Importar Respaldo de Recetas (JSON)",
+  "rec_restore_json": "Importar Recetas (JSON o PDF Inteligente)",
   "rec_restore_ok": "Se importaron {{count}} receta(s) correctamente.",
   "rec_restore_invalid": "El archivo no es un respaldo válido de Recetario 4All.",
   "rec_utensils": "Instrumentos y Utensilios",
@@ -1005,5 +1005,14 @@
   "rec_paste_apply": "Rellenar receta automáticamente",
   "rec_cat_cocktails": "Cócteles",
   "rec_new_cat_placeholder": "Nueva categoría (ej. Asados, Salsas, Navidad)...",
-  "rec_manage_categories": "Capítulos y Categorías del Libro"
+  "rec_manage_categories": "Capítulos y Categorías del Libro",
+  "rec_voice_title": "Nota de Voz de la Receta",
+  "rec_voice_hint": "Graba un truco familiar o paso hablado (offline)",
+  "rec_voice_recording": "Grabando audio...",
+  "rec_voice_ready": "Nota de voz guardada offline",
+  "rec_voice_record": "Grabar",
+  "rec_voice_stop": "Detener",
+  "rec_voice_perm_denied": "Se necesita permiso de micrófono para grabar.",
+  "rec_voice_error": "No se pudo grabar el audio.",
+  "rec_book_saved_shelf": "Alacena de Libros PDF Guardados"
 }
