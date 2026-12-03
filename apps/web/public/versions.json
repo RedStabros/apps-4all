@@ -1,117 +1,117 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-30T18:17:47Z",
-  "portalUrl": "https://apps-4all.pages.dev",
+  "version": "1.0.4",
+  "releaseTag": "v1.0.4",
+  "latest_release": "v1.0.4",
+  "updated_at": "2026-12-02",
+  "updatedAt": "2026-12-03T00:02:15Z",
+  "portalUrl": "https://apps4all.mauriciosg.com",
   "releasesUrl": "https://github.com/RedStabros/apps-4all/releases/latest",
   "apps": {
     "apuntes-4all": {
-      "version": "1.0.3",
-      "downloadUrl": "https://github.com/RedStabros/apps-4all/releases/download/v1.0.2/apuntes-4all-v1.0.2.apk",
-      "sha256": "82c320fed4c5d7c962464a6a0c89859b3187e21e8f27fa326cf4be32708db5e3",
-      "versionCode": 4,
+      "version": "1.0.4",
+      "versionCode": 5,
+      "downloadUrl": "https://github.com/RedStabros/apps-4all/releases/download/v1.0.4/apuntes-4all-v1.0.4.apk",
+      "sha256": "9916a12ba5e9607a330b007cd6a27683dbddf7394f16bcbdc59462c40d7c8dc9",
       "sizeMB": 52
     },
     "azar-4all": {
-      "version": "1.0.3",
-      "downloadUrl": "https://github.com/RedStabros/apps-4all/releases/download/v1.0.2/azar-4all-v1.0.2.apk",
-      "sha256": "02d8068fc60e9f38b9e641bb4a7e9af684b4893dc38288567353fb9031bef6fe",
-      "versionCode": 4,
+      "version": "1.0.4",
+      "versionCode": 5,
+      "downloadUrl": "https://github.com/RedStabros/apps-4all/releases/download/v1.0.4/azar-4all-v1.0.4.apk",
+      "sha256": "77d524b2a255d22ed4efc8c4b0f0666b0a97c7322f251e6ec5b35d907821d3b0",
       "sizeMB": 51.5
     },
     "cuentas-4all": {
-      "version": "1.0.3",
-      "downloadUrl": "https://github.com/RedStabros/apps-4all/releases/download/v1.0.2/cuentas-4all-v1.0.2.apk",
-      "sha256": "f0ead097c40283acffd6e1822ad726e853463ea8a0cdcdd0952aa5061eee9f9d",
-      "versionCode": 4,
+      "version": "1.0.4",
+      "versionCode": 5,
+      "downloadUrl": "https://github.com/RedStabros/apps-4all/releases/download/v1.0.4/cuentas-4all-v1.0.4.apk",
+      "sha256": "3b52038859fc47baf40bcb1ea4e6e1724fa00bcceea6c149770ccc3ab1fe0069",
       "sizeMB": 51.1
     },
     "docs-4all": {
-      "version": "1.0.3",
-      "downloadUrl": "https://github.com/RedStabros/apps-4all/releases/download/v1.0.2/docs-4all-v1.0.2.apk",
-      "sha256": "c770eebc6de2f4568b4fa0639ef87533cd171a9f8728c5fff36510f34a5f0840",
-      "versionCode": 4,
+      "version": "1.0.4",
+      "versionCode": 5,
+      "downloadUrl": "https://github.com/RedStabros/apps-4all/releases/download/v1.0.4/docs-4all-v1.0.4.apk",
+      "sha256": "aef2ba029f91ecb253ede588477da262265f7a6c863514a877bd21030e465451",
       "sizeMB": 52.5
     },
     "enfoque-4all": {
-      "version": "1.0.3",
-      "downloadUrl": "https://github.com/RedStabros/apps-4all/releases/download/v1.0.2/enfoque-4all-v1.0.2.apk",
-      "sha256": "04503a696be269865cd33d4c282486427b14e8ddde995bb6c0c5f002586cca82",
-      "versionCode": 4,
+      "version": "1.0.4",
+      "versionCode": 5,
+      "downloadUrl": "https://github.com/RedStabros/apps-4all/releases/download/v1.0.4/enfoque-4all-v1.0.4.apk",
+      "sha256": "d9f20cc8a2677996a643ca294f5b0270768a6662546ea6b5a4f84f0d403aa1c4",
       "sizeMB": 54
     },
     "festivos-4all": {
-      "version": "1.0.3",
-      "downloadUrl": "https://github.com/RedStabros/apps-4all/releases/download/v1.0.2/festivos-4all-v1.0.2.apk",
-      "sha256": "fb0403c0f95fff855f374297763a59a687c7d6f0f106556b6fc2a2f08379987e",
-      "versionCode": 4,
+      "version": "1.0.4",
+      "versionCode": 5,
+      "downloadUrl": "https://github.com/RedStabros/apps-4all/releases/download/v1.0.4/festivos-4all-v1.0.4.apk",
+      "sha256": "7ac0f1be8154739014c7415f476fe30f54ddce7776936b7683a84474cfab3760",
       "sizeMB": 53.5
     },
     "fotos-ligeras-4all": {
-      "version": "1.0.3",
-      "downloadUrl": "https://github.com/RedStabros/apps-4all/releases/download/v1.0.2/fotos-ligeras-4all-v1.0.2.apk",
-      "sha256": "ba2caeebdced20e752fb619b9e7dde76fd0d19029e3823266ca72ba5a3036e27",
-      "versionCode": 4,
+      "version": "1.0.4",
+      "versionCode": 5,
+      "downloadUrl": "https://github.com/RedStabros/apps-4all/releases/download/v1.0.4/fotos-ligeras-4all-v1.0.4.apk",
+      "sha256": "f2ee742745a10fbebd995310c8416ccd4ce7100b23267528d6a9535bc47bbe83",
       "sizeMB": 51.9
     },
     "lupa-4all": {
-      "version": "1.0.3",
-      "downloadUrl": "https://github.com/RedStabros/apps-4all/releases/download/v1.0.2/lupa-4all-v1.0.2.apk",
-      "sha256": "20ff06c255decf8a5b883057a92da503f352ad57c75c8194c326f7e57e170541",
-      "versionCode": 4,
+      "version": "1.0.4",
+      "versionCode": 5,
+      "downloadUrl": "https://github.com/RedStabros/apps-4all/releases/download/v1.0.4/lupa-4all-v1.0.4.apk",
+      "sha256": "9d4d46cebcc8ca253808f476e6a7be1922440a1bf290e7b820dbb0cbc11c4987",
       "sizeMB": 60.1
     },
     "medidas-4all": {
-      "version": "1.0.3",
-      "downloadUrl": "https://github.com/RedStabros/apps-4all/releases/download/v1.0.2/medidas-4all-v1.0.2.apk",
-      "sha256": "12bf30608236827b4510e40053d33b0b84cc30f79de321d371158e1c8fead243",
-      "versionCode": 4,
+      "version": "1.0.4",
+      "versionCode": 5,
+      "downloadUrl": "https://github.com/RedStabros/apps-4all/releases/download/v1.0.4/medidas-4all-v1.0.4.apk",
+      "sha256": "2b9d4404461991da76fdb7c3b5feb5b752e1c0e9f20cbf0c1936e68763f6eec0",
       "sizeMB": 51.2
     },
     "notas-voz-4all": {
-      "version": "1.0.3",
-      "downloadUrl": "https://github.com/RedStabros/apps-4all/releases/download/v1.0.2/notas-voz-4all-v1.0.2.apk",
-      "sha256": "9a5d0a2d05f79c0c874b71e1435343e2828c7beb705b5211640eec1e7a853fd1",
-      "versionCode": 4,
-      "sizeMB": 54
+      "version": "1.0.4",
+      "versionCode": 5,
+      "downloadUrl": "https://github.com/RedStabros/apps-4all/releases/download/v1.0.4/notas-voz-4all-v1.0.4.apk",
+      "sha256": "510b4deb1ce382be9af46656868d33780c7155c7ed72d20fe5026f882646991f",
+      "sizeMB": 54.1
     },
     "pdf-4all": {
-      "version": "1.0.3",
-      "downloadUrl": "https://github.com/RedStabros/apps-4all/releases/download/v1.0.2/pdf-4all-v1.0.2.apk",
-      "sha256": "0f6b090ee79bb2bfa2778e1562c18c9369ce1a3794f2ee49c3136468a82c5d4c",
-      "versionCode": 4,
-      "sizeMB": 52
-    },
-    "qr-4all": {
-      "version": "1.0.3",
-      "downloadUrl": "https://github.com/RedStabros/apps-4all/releases/download/v1.0.2/qr-4all-v1.0.2.apk",
-      "sha256": "662ebfe7eee700c01e4e13a02c72974c556d49bfb20b53563c0cb4936817a01b",
-      "versionCode": 4,
-      "sizeMB": 64.6
-    },
-    "reproductor-4all": {
-      "version": "1.0.3",
-      "downloadUrl": "https://github.com/RedStabros/apps-4all/releases/download/v1.0.2/reproductor-4all-v1.0.2.apk",
-      "sha256": "d2490e9ab8974247a54036b7304abd2d3d70e5742d17104bdb4d16a9a5145889",
-      "versionCode": 4,
+      "version": "1.0.4",
+      "versionCode": 5,
+      "downloadUrl": "https://github.com/RedStabros/apps-4all/releases/download/v1.0.4/pdf-4all-v1.0.4.apk",
+      "sha256": "9b0de41390d4e520a04ab59a3e68e792f3f3ae14a51d3a13b95aaed0a145e36e",
       "sizeMB": 52.1
     },
+    "qr-4all": {
+      "version": "1.0.4",
+      "versionCode": 5,
+      "downloadUrl": "https://github.com/RedStabros/apps-4all/releases/download/v1.0.4/qr-4all-v1.0.4.apk",
+      "sha256": "b482875a4c886e7cd31be6fc2cc7dbd707e6fb5cce26bdb0bdbfb7490265204e",
+      "sizeMB": 64.7
+    },
+    "reproductor-4all": {
+      "version": "1.0.4",
+      "versionCode": 5,
+      "downloadUrl": "https://github.com/RedStabros/apps-4all/releases/download/v1.0.4/reproductor-4all-v1.0.4.apk",
+      "sha256": "fd7a9b70bef637319e42aa803a3a6ba943e3d815aff4f93d2d64c9ff089bfcef",
+      "sizeMB": 52.2
+    },
     "seguridad-4all": {
-      "version": "1.0.3",
-      "downloadUrl": "https://github.com/RedStabros/apps-4all/releases/download/v1.0.2/seguridad-4all-v1.0.2.apk",
-      "sha256": "318827197499bc58798d19cb0b5821dd14939eac7d17872234dc0c220db4e6fe",
-      "versionCode": 4,
+      "version": "1.0.4",
+      "versionCode": 5,
+      "downloadUrl": "https://github.com/RedStabros/apps-4all/releases/download/v1.0.4/seguridad-4all-v1.0.4.apk",
+      "sha256": "f40b5aa3ca481e7704df383f87c6dfc0e60581dc0cb98a54cecad1b7d9b371ff",
       "sizeMB": 52.1
     },
     "zip-4all": {
-      "version": "1.0.3",
-      "downloadUrl": "https://github.com/RedStabros/apps-4all/releases/download/v1.0.2/zip-4all-v1.0.2.apk",
-      "sha256": "beb6242187f993747b4b25f9013f5becaa1560042631509ae750dbfae794b260",
-      "versionCode": 4,
+      "version": "1.0.4",
+      "versionCode": 5,
+      "downloadUrl": "https://github.com/RedStabros/apps-4all/releases/download/v1.0.4/zip-4all-v1.0.4.apk",
+      "sha256": "115c18c8fd6fa1243d0d091da280d32e6e3df2adf6db5620edee7cb8ce576d37",
       "sizeMB": 51
     }
-  },
-  "version": "1.0.3",
-  "releaseTag": "v1.0.3",
-  "latest_release": "v1.0.3",
-  "updated_at": "2026-11-30"
+  }
 }

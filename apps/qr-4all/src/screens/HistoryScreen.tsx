@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import {
   View,
   Text,
@@ -7,6 +7,7 @@ import {
   Alert,
   Share,
   Modal,
+  Platform,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useColorScheme } from "nativewind";
@@ -14,11 +15,14 @@ import { useTranslation } from "react-i18next";
 import * as FileSystem from "expo-file-system/legacy";
 import * as Sharing from "expo-sharing";
 import * as DocumentPicker from "expo-document-picker";
+import * as MediaLibrary from "expo-media-library/legacy";
+import * as Clipboard from "expo-clipboard";
 import { useQRStore, QRRecord } from "../store/useQRStore";
+import { parseQrPayload } from "../utils/qrParser";
 import {
   ChevronLeft,
   Trash2,
-  Share as ShareIcon,
+  Share2,
   Link as LinkIcon,
   QrCode,
   Wifi,
@@ -31,8 +35,10 @@ import {
   Download,
   Upload,
   Pencil,
+  Copy,
+  ExternalLink,
 } from "lucide-react-native";
-import FramedQRCode from "../components/FramedQRCode";
+import FramedQRCode, { FramedQRCodeRef } from "../components/FramedQRCode";
 
 export default function HistoryScreen({
   navigation,
@@ -57,6 +63,85 @@ export default function HistoryScreen({
 
   const [activeTab, setActiveTab] = useState<"saved" | "scanned">("saved");
   const [previewQR, setPreviewQR] = useState<QRRecord | null>(null);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const previewQrRef = useRef<FramedQRCodeRef>(null);
+
+  const exportPreviewPng = (): Promise<string> =>
+    new Promise((resolve, reject) => {
+      if (!previewQrRef.current) {
+        reject(new Error("QR ref not ready"));
+        return;
+      }
+      previewQrRef.current.toDataURL(async (data: string) => {
+        try {
+          const cleanBase64 = (data || "")
+            .replace(/^data:image\/png;base64,/, "")
+            .replace(/\s+/g, "");
+          if (!cleanBase64 || cleanBase64.length < 32) {
+            reject(new Error("Empty PNG data"));
+            return;
+          }
+          const path = `${FileSystem.cacheDirectory}qr4all_saved_${Date.now()}.png`;
+          await FileSystem.writeAsStringAsync(path, cleanBase64, {
+            encoding: FileSystem.EncodingType.Base64,
+          });
+          resolve(path);
+        } catch (err) {
+          reject(err);
+        }
+      });
+    });
+
+  const handleSavePreviewToGallery = async () => {
+    try {
+      const perm =
+        Platform.OS === "android"
+          ? await MediaLibrary.requestPermissionsAsync(false, ["photo"])
+          : await MediaLibrary.requestPermissionsAsync(true);
+      if (perm.status !== "granted") {
+        Alert.alert(
+          t("qr_perm_gallery_title", "Permiso de galería"),
+          t(
+            "qr_perm_gallery_desc",
+            "Autoriza el acceso a tus fotos para guardar el código QR como imagen.",
+          ),
+        );
+        return;
+      }
+      const path = await exportPreviewPng();
+      await MediaLibrary.saveToLibraryAsync(path);
+      Alert.alert(
+        t("zip_success", "¡Éxito!"),
+        t("qr_saved_gallery_success", "¡Código QR guardado en tu Galería!"),
+      );
+    } catch {
+      Alert.alert(
+        t("qr_err_save_title", "No se pudo guardar"),
+        t(
+          "qr_err_save_desc",
+          "Verifica el espacio disponible y los permisos de fotos en tu dispositivo.",
+        ),
+      );
+    }
+  };
+
+  const handleSharePreviewImage = async () => {
+    try {
+      const path = await exportPreviewPng();
+      if (await Sharing.isAvailableAsync()) {
+        await Sharing.shareAsync(path, {
+          mimeType: "image/png",
+          UTI: "public.png",
+          dialogTitle: t("qr_share", "Compartir código QR"),
+        });
+      }
+    } catch {
+      Alert.alert(
+        t("qr_err_save_title", "No se pudo compartir"),
+        t("qr_err_save_desc", "Tu dispositivo no soporta compartir archivos."),
+      );
+    }
+  };
 
   const confirmClear = () => {
     Alert.alert(
@@ -193,79 +278,151 @@ export default function HistoryScreen({
 
   const currentList = activeTab === "saved" ? savedQRs : history;
 
-  const renderRecordItem = ({ item: record }: { item: QRRecord }) => (
-    <View className="bg-white dark:bg-zinc-900 p-4 rounded-3xl mb-3 border border-zinc-200 dark:border-zinc-800 shadow-sm">
-      <View className="flex-row items-center mb-2">
-        {renderTypeIcon(record.type)}
-        <Text
-          className="text-teal-700 dark:text-teal-400 text-xs font-bold uppercase tracking-wider ml-2 flex-1 mr-2"
-          numberOfLines={1}
-        >
-          {record.title || record.type}
-        </Text>
-        <Text className="text-zinc-400 text-xs font-mono">
-          {new Date(record.timestamp).toLocaleDateString()}
-        </Text>
-      </View>
+  const renderRecordItem = ({ item: record }: { item: QRRecord }) => {
+    const parsed = parseQrPayload(record.data);
+    const iconKey =
+      parsed.kind === "contact"
+        ? "vcard"
+        : parsed.kind !== "text"
+          ? parsed.kind
+          : record.type;
+    const headerLabel =
+      record.title || (parsed.kind !== "text" ? parsed.badgeLabel : record.type);
 
-      <Text
-        className="text-zinc-900 dark:text-white font-medium text-base mb-3 font-mono"
-        numberOfLines={2}
-      >
-        {record.data}
-      </Text>
-
-      <View className="flex-row justify-between items-center border-t border-zinc-100 dark:border-zinc-800 pt-3">
-        {/* View QR Code Button */}
-        <TouchableOpacity
-          onPress={() => setPreviewQR(record)}
-          className="bg-teal-50 dark:bg-teal-950/40 px-3.5 py-2 rounded-xl flex-row items-center border border-teal-500/20"
-        >
-          <QrCode color={accentHex} size={14} />
-          <Text className="text-teal-800 dark:text-teal-400 font-bold text-xs ml-1.5">
-            {t("qr_view_qr", "Ver QR")}
+    return (
+      <View className="bg-white dark:bg-zinc-900 p-4 rounded-3xl mb-3 border border-zinc-200 dark:border-zinc-800 shadow-sm">
+        <View className="flex-row items-center mb-2">
+          {renderTypeIcon(iconKey)}
+          <Text
+            className="text-teal-700 dark:text-teal-400 text-xs font-bold uppercase tracking-wider ml-2 flex-1 mr-2"
+            numberOfLines={1}
+          >
+            {headerLabel}
           </Text>
-        </TouchableOpacity>
+          <Text className="text-zinc-400 text-xs font-mono">
+            {new Date(record.timestamp).toLocaleDateString()}
+          </Text>
+        </View>
 
-        <View className="flex-row items-center gap-2">
-          {activeTab === "saved" && (
+        <View className="mb-3 gap-1.5">
+          {parsed.fields.map((field, idx) => (
+            <View key={`${field.label}-${idx}`}>
+              {parsed.fields.length > 1 || parsed.kind !== "text" ? (
+                <Text className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                  {field.label}
+                </Text>
+              ) : null}
+              {parsed.kind === "url" ? (
+                <TouchableOpacity
+                  onPress={() => parsed.onPrimaryAction?.()}
+                  activeOpacity={0.7}
+                >
+                  <Text
+                    className="text-teal-700 dark:text-teal-400 font-semibold text-sm underline"
+                    numberOfLines={2}
+                  >
+                    {field.value}
+                  </Text>
+                </TouchableOpacity>
+              ) : (
+                <Text
+                  selectable
+                  className="text-zinc-900 dark:text-white font-semibold text-sm"
+                  numberOfLines={2}
+                >
+                  {field.value}
+                </Text>
+              )}
+            </View>
+          ))}
+        </View>
+
+        <View className="flex-row flex-wrap justify-between items-center gap-2 border-t border-zinc-100 dark:border-zinc-800 pt-3">
+          <View className="flex-row items-center gap-1.5">
+            {/* View QR Code Button */}
             <TouchableOpacity
-              onPress={() =>
-                navigation.navigate("Generator", { editRecord: record })
-              }
+              onPress={() => setPreviewQR(record)}
+              className="bg-teal-50 dark:bg-teal-950/40 px-3 py-2 rounded-xl flex-row items-center border border-teal-500/20"
+            >
+              <QrCode color={accentHex} size={14} />
+              <Text className="text-teal-800 dark:text-teal-400 font-bold text-xs ml-1.5">
+                {t("qr_view_qr", "Ver QR")}
+              </Text>
+            </TouchableOpacity>
+
+            {/* Contextual primary action (Open Wi-Fi / Open Link / Call / Mail / Maps) */}
+            {parsed.primaryActionLabel && parsed.onPrimaryAction && (
+              <TouchableOpacity
+                onPress={() => parsed.onPrimaryAction?.()}
+                className="bg-teal-700 px-3 py-2 rounded-xl flex-row items-center"
+              >
+                <ExternalLink color="#fff" size={13} />
+                <Text className="text-white font-bold text-xs ml-1.5">
+                  {parsed.primaryActionLabel}
+                </Text>
+              </TouchableOpacity>
+            )}
+          </View>
+
+          <View className="flex-row items-center gap-1.5">
+            <TouchableOpacity
+              onPress={async () => {
+                await Clipboard.setStringAsync(parsed.copyValue);
+                setCopiedId(record.id);
+                setTimeout(() => setCopiedId(null), 1800);
+              }}
               accessible={true}
               accessibilityRole="button"
-              accessibilityLabel={t("edit", "Editar")}
+              accessibilityLabel={parsed.copyLabel}
               className="p-2.5 bg-zinc-100 dark:bg-zinc-800 rounded-xl"
             >
-              <Pencil color={accentHex} size={17} />
+              <Copy color={copiedId === record.id ? accentHex : mutedHex} size={16} />
             </TouchableOpacity>
-          )}
-          <TouchableOpacity
-            onPress={() => handleShare(record.data)}
-            accessible={true}
-            accessibilityRole="button"
-            accessibilityLabel={t("qr_share", "Compartir")}
-            className="p-2.5 bg-zinc-100 dark:bg-zinc-800 rounded-xl"
-          >
-            <ShareIcon color={mutedHex} size={17} />
-          </TouchableOpacity>
-          <TouchableOpacity
-            onPress={() => {
-              if (activeTab === "saved") deleteCreatedQR(record.id);
-              else deleteRecord(record.id);
-            }}
-            accessible={true}
-            accessibilityRole="button"
-            accessibilityLabel={t("delete", "Eliminar")}
-            className="p-2.5 bg-zinc-100 dark:bg-zinc-800 rounded-xl"
-          >
-            <Trash2 color="#ef4444" size={17} />
-          </TouchableOpacity>
+            {activeTab === "saved" && (
+              <TouchableOpacity
+                onPress={() =>
+                  navigation.navigate("Generator", { editRecord: record })
+                }
+                accessible={true}
+                accessibilityRole="button"
+                accessibilityLabel={t("edit", "Editar")}
+                className="p-2.5 bg-zinc-100 dark:bg-zinc-800 rounded-xl"
+              >
+                <Pencil color={accentHex} size={16} />
+              </TouchableOpacity>
+            )}
+            <TouchableOpacity
+              onPress={() => {
+                if (activeTab === "saved") {
+                  setPreviewQR(record);
+                } else {
+                  handleShare(parsed.copyValue);
+                }
+              }}
+              accessible={true}
+              accessibilityRole="button"
+              accessibilityLabel={t("qr_share", "Compartir")}
+              className="p-2.5 bg-zinc-100 dark:bg-zinc-800 rounded-xl"
+            >
+              <Share2 color={mutedHex} size={16} />
+            </TouchableOpacity>
+            <TouchableOpacity
+              onPress={() => {
+                if (activeTab === "saved") deleteCreatedQR(record.id);
+                else deleteRecord(record.id);
+              }}
+              accessible={true}
+              accessibilityRole="button"
+              accessibilityLabel={t("delete", "Eliminar")}
+              className="p-2.5 bg-zinc-100 dark:bg-zinc-800 rounded-xl"
+            >
+              <Trash2 color="#ef4444" size={16} />
+            </TouchableOpacity>
+          </View>
         </View>
       </View>
-    </View>
-  );
+    );
+  };
 
   return (
     <SafeAreaView
@@ -424,6 +581,7 @@ export default function HistoryScreen({
             {previewQR && (
               <View className="bg-white p-4 rounded-2xl border border-zinc-100 mb-4 shadow-sm items-center justify-center">
                 <FramedQRCode
+                  ref={previewQrRef}
                   value={previewQR.data}
                   size={190}
                   styleConfig={
@@ -449,16 +607,27 @@ export default function HistoryScreen({
               {previewQR?.data}
             </Text>
 
-            <TouchableOpacity
-              onPress={() => {
-                if (previewQR) handleShare(previewQR.data);
-              }}
-              className="w-full py-3.5 rounded-2xl bg-teal-700 dark:bg-teal-600 items-center"
-            >
-              <Text className="text-white font-bold text-sm">
-                {t("qr_share_content", "Compartir Contenido")}
-              </Text>
-            </TouchableOpacity>
+            <View className="w-full flex-row gap-2.5">
+              <TouchableOpacity
+                onPress={handleSavePreviewToGallery}
+                className="flex-1 py-3.5 rounded-2xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 flex-row items-center justify-center"
+              >
+                <Download color={accentHex} size={16} />
+                <Text className="text-zinc-900 dark:text-white font-bold text-xs ml-1.5">
+                  {t("qr_save_gallery", "Guardar PNG")}
+                </Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                onPress={handleSharePreviewImage}
+                className="flex-1 py-3.5 rounded-2xl bg-teal-700 dark:bg-teal-600 flex-row items-center justify-center"
+              >
+                <Share2 color="#fff" size={16} />
+                <Text className="text-white font-bold text-xs ml-1.5">
+                  {t("qr_share", "Compartir PNG")}
+                </Text>
+              </TouchableOpacity>
+            </View>
           </View>
         </View>
       </Modal>

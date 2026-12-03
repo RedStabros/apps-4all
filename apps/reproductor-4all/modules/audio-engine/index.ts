@@ -56,6 +56,7 @@ export interface ScannedTrack {
   format: "FLAC" | "MP3" | "M4A" | "WAV" | "AAC";
   folder: string;
   pathHint?: string;
+  lrcUri?: string;
 }
 
 export interface PickedFolderResult {
@@ -64,8 +65,18 @@ export interface PickedFolderResult {
 }
 
 export const AudioEngine = {
-  async openFile(path: string): Promise<{ durationMs: number }> {
+  async openFile(path: string): Promise<{ durationMs: number; sampleRateHz?: number }> {
     return NativeAudioEngine.openFile(path);
+  },
+
+  async readTextUri(uri: string): Promise<string> {
+    if (Platform.OS !== "android" || !NativeAudioEngine.readTextUri) return "";
+    return NativeAudioEngine.readTextUri(uri);
+  },
+
+  async pickTextFile(): Promise<string | null> {
+    if (Platform.OS !== "android" || !NativeAudioEngine.pickTextFile) return null;
+    return NativeAudioEngine.pickTextFile();
   },
 
   async scanDeviceAudio(): Promise<ScannedTrack[]> {
@@ -138,7 +149,7 @@ export const AudioEngine = {
   },
 
   syncAutoQueue(
-    tracks: Array<{ id: string; title: string; artist: string; durationMs: number; folder?: string }>,
+    tracks: Array<{ id: string; title: string; artist: string; durationMs: number; folder?: string; uri?: string }>,
   ): void {
     if (Platform.OS !== "android") return;
     try {

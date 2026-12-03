@@ -1,5 +1,6 @@
 import React, { useState, useRef, useMemo, useEffect } from "react";
 import {
+  Platform,
   View,
   Text,
   TextInput,
@@ -7,7 +8,6 @@ import {
   ScrollView,
   Alert,
   KeyboardAvoidingView,
-  Platform,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useColorScheme } from "nativewind";
@@ -35,7 +35,7 @@ import FramedQRCode, { FramedQRCodeRef } from "../components/FramedQRCode";
 import QRStyleSelector from "../components/QRStyleSelector";
 import * as FileSystem from "expo-file-system/legacy";
 import * as Sharing from "expo-sharing";
-import * as MediaLibrary from "expo-media-library";
+import * as MediaLibrary from "expo-media-library/legacy";
 
 type QRType =
   | "url"
@@ -333,8 +333,11 @@ export default function GeneratorScreen({
     if (!qrSvgRef.current || !isValid) return;
 
     try {
-      const { status } = await MediaLibrary.requestPermissionsAsync(true);
-      if (status !== "granted") {
+      const perm =
+        Platform.OS === "android"
+          ? await MediaLibrary.requestPermissionsAsync(false, ["photo"])
+          : await MediaLibrary.requestPermissionsAsync(true);
+      if (perm.status !== "granted") {
         Alert.alert(
           t("qr_perm_gallery_title", "Permiso de galería"),
           t(

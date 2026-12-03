@@ -12,6 +12,7 @@ import {
   KeyboardAvoidingView,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import Constants from "expo-constants";
 import {
   Lock,
   Sun,
@@ -21,6 +22,7 @@ import {
   FileText,
   Scale,
   RefreshCw,
+  MessageSquarePlus,
   Code2,
   Terminal,
   X,
@@ -68,6 +70,7 @@ interface SettingsModal4AllProps {
   visible: boolean;
   onClose: () => void;
   appName: string;
+  appSlug?: string;
   appVersion?: string;
   /** Hex color for active accents matching the app category */
   accentColor: string;
@@ -128,12 +131,31 @@ function SettingsRow({
   );
 }
 
+const VALID_APP_SLUGS = new Set([
+  "apuntes-4all",
+  "seguridad-4all",
+  "pdf-4all",
+  "docs-4all",
+  "notas-voz-4all",
+  "qr-4all",
+  "zip-4all",
+  "fotos-ligeras-4all",
+  "lupa-4all",
+  "reproductor-4all",
+  "enfoque-4all",
+  "cuentas-4all",
+  "medidas-4all",
+  "azar-4all",
+  "festivos-4all",
+]);
+
 // ─── Main component ───────────────────────────────────────────────────────────
 export function SettingsModal4All({
   visible,
   onClose,
   appName,
-  appVersion = "1.0.2",
+  appSlug,
+  appVersion,
   accentColor,
   appSpecificSection,
   i18nInstance,
@@ -142,6 +164,9 @@ export function SettingsModal4All({
   const [showLegalModal, setShowLegalModal] = useState(false);
   const [checkingUpdate, setCheckingUpdate] = useState(false);
 
+  const resolvedVersion =
+    appVersion || Constants.expoConfig?.version || "1.0.4";
+
   const tr = (key: string, fallback: string) => {
     if (i18nInstance && typeof i18nInstance.t === "function") {
       return i18nInstance.t(key, fallback);
@@ -149,26 +174,37 @@ export function SettingsModal4All({
     return fallback;
   };
 
+  const resolveCandidateSlug = () => {
+    const configSlug = (appSlug || Constants.expoConfig?.slug || "")
+      .trim()
+      .toLowerCase();
+    const rawSlug = appName
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/\s+/g, "-");
+    const SLUG_ALIASES: Record<string, string> = {
+      "notas-de-voz-4all": "notas-voz-4all",
+      "lupa-y-linterna-4all": "lupa-4all",
+      "festivos-colombia-4all": "festivos-4all",
+    };
+    return VALID_APP_SLUGS.has(configSlug)
+      ? configSlug
+      : SLUG_ALIASES[rawSlug] || rawSlug;
+  };
+
   const handleCheckUpdates = async () => {
     setCheckingUpdate(true);
     try {
-      const rawSlug = appName
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .replace(/\s+/g, "-");
-      const SLUG_ALIASES: Record<string, string> = {
-        "notas-de-voz-4all": "notas-voz-4all",
-        "lupa-y-linterna-4all": "lupa-4all",
-        "festivos-colombia-4all": "festivos-4all",
-      };
-      const slug = SLUG_ALIASES[rawSlug] || rawSlug;
+      const candidateSlug = resolveCandidateSlug();
       const activeLang = language || "en";
       const portalBase = ECOSYSTEM_CONFIG.PORTAL_BASE_URL.replace(/\/+$/, "");
-      const candidateUrl = `${portalBase}/${activeLang}/apps/${slug}/`;
+      const candidateUrl = VALID_APP_SLUGS.has(candidateSlug)
+        ? `${portalBase}/${activeLang}/apps/${candidateSlug}/?installed=${encodeURIComponent(resolvedVersion)}`
+        : ECOSYSTEM_CONFIG.GITHUB_RELEASES_URL;
       const isTrustedUrl =
         candidateUrl.startsWith("https://apps-4all.pages.dev/") ||
-        candidateUrl.startsWith("https://apps.mauriciosg.com/") ||
+        candidateUrl.startsWith("https://apps4all.mauriciosg.com/") ||
         candidateUrl.startsWith("https://github.com/RedStabros/apps-4all/");
       const targetUrl = isTrustedUrl
         ? candidateUrl
@@ -185,6 +221,25 @@ export function SettingsModal4All({
       );
     } finally {
       setCheckingUpdate(false);
+    }
+  };
+
+  const handleOpenFeedback = async () => {
+    try {
+      const candidateSlug = resolveCandidateSlug();
+      const activeLang = language || "en";
+      const portalBase = ECOSYSTEM_CONFIG.PORTAL_BASE_URL.replace(/\/+$/, "");
+      const appParam = VALID_APP_SLUGS.has(candidateSlug) ? candidateSlug : "ecosystem";
+      const url = `${portalBase}/${activeLang}/feedback/?app=${encodeURIComponent(appParam)}&v=${encodeURIComponent(resolvedVersion)}`;
+      await Linking.openURL(url);
+    } catch {
+      Alert.alert(
+        appName,
+        tr(
+          "settings_update_offline",
+          "Sin conexión a internet. La app sigue funcionando 100% offline.",
+        ),
+      );
     }
   };
 
@@ -396,7 +451,7 @@ export function SettingsModal4All({
                   <SettingsRow
                     icon={<Smartphone size={16} color={accentColor} />}
                     label={appName}
-                    sublabel={`v${appVersion} • Para Todos (4All)`}
+                    sublabel={`v${resolvedVersion} • Para Todos (4All)`}
                   />
                   {Platform.OS !== "ios" && (
                     <SettingsRow
@@ -416,6 +471,16 @@ export function SettingsModal4All({
                       }
                     />
                   )}
+                  <SettingsRow
+                    icon={<MessageSquarePlus size={16} color={accentColor} />}
+                    label={tr("settings_feedback", "Reportar error o sugerir mejora")}
+                    sublabel={tr(
+                      "settings_feedback_sub",
+                      "Sin cuenta · Abre el formulario oficial en tu navegador",
+                    )}
+                    onPress={handleOpenFeedback}
+                    right={<ExternalLink size={15} color="#a1a1aa" />}
+                  />
                   <SettingsRow
                     icon={<Code2 size={16} color={accentColor} />}
                     label={tr("settings_source_code", "Código Fuente Público")}

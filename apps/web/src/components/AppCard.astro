@@ -1,5 +1,8 @@
 ---
-// AppCard.astro v3 — Premium card with account badge, 96px icon, manual link, and APK download
+// AppCard.astro v3 — Premium card with account badge, 96px icon, manual link, version pill, and APK download
+import versionsData from '../../public/versions.json';
+import { APP_SEO_DATA } from '../data/appSeoData';
+
 interface Props {
   name: string;
   description: string;
@@ -82,6 +85,8 @@ const delayClass = index < 5 ? `reveal-delay-${index + 1}` : '';
 const manualUrl = `/${lang}/apps/${slug}/`;
 const manualLabel = uiText.manual;
 const downloadLabel = uiText.download;
+const appVersion: string = (versionsData as any)?.apps?.[slug]?.version ?? '';
+const seoAnchor: string = APP_SEO_DATA[slug]?.anchorText[lang === 'es' ? 'es' : 'en'] ?? name;
 ---
 
 <article
@@ -132,11 +137,18 @@ const downloadLabel = uiText.download;
 
   <!-- Content -->
   <div class="flex-1 mb-5">
-    <h3 class="text-base font-bold text-zinc-900 dark:text-zinc-50 mb-1.5 leading-snug">
-      <a href={manualUrl} class="hover:text-primary dark:hover:text-primary-dark transition-colors">
-        {name}
-      </a>
-    </h3>
+    <div class="flex items-center justify-between gap-2 mb-1.5">
+      <h3 class="text-base font-bold text-zinc-900 dark:text-zinc-50 leading-snug">
+        <a href={manualUrl} title={seoAnchor} class="hover:text-primary dark:hover:text-primary-dark transition-colors">
+          {name}
+        </a>
+      </h3>
+      {appVersion && (
+        <span class="shrink-0 inline-flex items-center font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700">
+          v{appVersion}
+        </span>
+      )}
+    </div>
     <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">{description}</p>
   </div>
 
@@ -144,6 +156,8 @@ const downloadLabel = uiText.download;
   <div class="flex flex-col gap-2 mt-auto">
     <a
       href={manualUrl}
+      title={seoAnchor}
+      aria-label={`${name}: ${seoAnchor}`}
       class="inline-flex items-center justify-center gap-1.5 w-full px-3 py-2 rounded-xl text-xs font-semibold bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 border border-zinc-200/80 dark:border-zinc-700 transition-all duration-200 active:scale-95"
       id={`manual-${slug || name.toLowerCase().replace(/\s+/g, '-')}`}
     >

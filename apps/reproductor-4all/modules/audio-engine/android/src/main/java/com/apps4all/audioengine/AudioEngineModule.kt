@@ -44,9 +44,32 @@ class AudioEngineModule(reactContext: ReactApplicationContext) : ReactContextBas
 
     private val ioExecutor = Executors.newSingleThreadExecutor()
     private var pendingFolderPromise: Promise? = null
+    private var pendingTextFilePromise: Promise? = null
 
     private val activityEventListener: ActivityEventListener = object : BaseActivityEventListener() {
         override fun onActivityResult(activity: Activity, requestCode: Int, resultCode: Int, data: Intent?) {
+            if (requestCode == 44012) {
+                val promise = pendingTextFilePromise ?: return
+                pendingTextFilePromise = null
+                if (resultCode != Activity.RESULT_OK || data?.data == null) {
+                    promise.resolve(null)
+                    return
+                }
+                val docUri = data.data!!
+                ioExecutor.execute {
+                    try {
+                        val content = reactApplicationContext.contentResolver.openInputStream(docUri)?.use { input ->
+                            val bytes = input.readBytes()
+                            if (bytes.size > 262_144) String(bytes, 0, 262_144, Charsets.UTF_8)
+                            else String(bytes, Charsets.UTF_8)
+                        } ?: ""
+                        promise.resolve(content)
+                    } catch (e: Throwable) {
+                        promise.reject("ERR_READ_LRC", e.message ?: "Error leyendo archivo")
+                    }
+                }
+                return
+            }
             if (requestCode != REQUEST_CODE_OPEN_DOCUMENT_TREE) return
             val promise = pendingFolderPromise ?: return
             pendingFolderPromise = null
@@ -196,8 +219,12 @@ class AudioEngineModule(reactContext: ReactApplicationContext) : ReactContextBas
                 nativeOpenFile(decodedPath)
             }
             if (success) {
+                val sampleRateHz = extractSampleRateHz(path)
                 val result = Arguments.createMap().apply {
                     putDouble("durationMs", nativeGetDurationMs().toDouble())
+                    if (sampleRateHz > 0) {
+                        putDouble("sampleRateHz", sampleRateHz.toDouble())
+                    }
                 }
                 promise.resolve(result)
             } else {
@@ -205,6 +232,78 @@ class AudioEngineModule(reactContext: ReactApplicationContext) : ReactContextBas
             }
         } catch (e: Throwable) {
             promise.reject("ERR_EXCEPTION", e.message)
+        }
+    }
+
+    private fun extractSampleRateHz(path: String): Int {
+        val mmr = android.media.MediaMetadataRetriever()
+        return try {
+            if (path.startsWith("content://")) {
+                mmr.setDataSource(reactApplicationContext, Uri.parse(path))
+            } else {
+                val decoded = if (path.startsWith("file://")) {
+                    Uri.parse(path).path ?: Uri.decode(path.removePrefix("file://"))
+                } else path
+                mmr.setDataSource(decoded)
+            }
+            val sr = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                mmr.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_SAMPLERATE)
+            } else {
+                null
+            }
+            sr?.toIntOrNull() ?: 0
+        } catch (_: Throwable) {
+            0
+        } finally {
+            try { mmr.release() } catch (_: Throwable) {}
+        }
+    }
+
+    @ReactMethod
+    fun pickTextFile(promise: Promise) {
+        val activity = reactApplicationContext.currentActivity
+        if (activity == null) {
+            promise.reject("ERR_NO_ACTIVITY", "Actividad no disponible")
+            return
+        }
+        if (pendingTextFilePromise != null) {
+            promise.reject("ERR_BUSY", "Ya hay un selector abierto")
+            return
+        }
+        pendingTextFilePromise = promise
+        try {
+            val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                addCategory(Intent.CATEGORY_OPENABLE)
+                type = "*/*"
+            }
+            activity.startActivityForResult(intent, 44012)
+        } catch (e: Throwable) {
+            pendingTextFilePromise = null
+            promise.reject("ERR_PICKER", e.message ?: "No se pudo abrir el selector")
+        }
+    }
+
+    @ReactMethod
+    fun readTextUri(uriStr: String, promise: Promise) {
+        ioExecutor.execute {
+            try {
+                val content = if (uriStr.startsWith("content://")) {
+                    reactApplicationContext.contentResolver.openInputStream(Uri.parse(uriStr))?.use { input ->
+                        val bytes = input.readBytes()
+                        if (bytes.size > 262_144) String(bytes, 0, 262_144, Charsets.UTF_8)
+                        else String(bytes, Charsets.UTF_8)
+                    } ?: ""
+                } else {
+                    val decoded = if (uriStr.startsWith("file://")) {
+                        Uri.parse(uriStr).path ?: Uri.decode(uriStr.removePrefix("file://"))
+                    } else uriStr
+                    val f = java.io.File(decoded)
+                    if (f.exists() && f.length() <= 262_144) f.readText(Charsets.UTF_8) else ""
+                }
+                promise.resolve(content)
+            } catch (e: Throwable) {
+                promise.reject("ERR_READ_TEXT", e.message ?: "No se pudo leer el archivo")
+            }
         }
     }
 
@@ -347,38 +446,54 @@ class AudioEngineModule(reactContext: ReactApplicationContext) : ReactContextBas
             val nameIdx = cursor.getColumnIndex(DocumentsContract.Document.COLUMN_DISPLAY_NAME)
             val mimeIdx = cursor.getColumnIndex(DocumentsContract.Document.COLUMN_MIME_TYPE)
 
-            while (cursor.moveToNext() && outTracks.size() < 3000) {
+            val subdirs = mutableListOf<Pair<String, String>>()
+            val audioEntries = mutableListOf<Triple<String, String, String>>()
+            val lrcMap = mutableMapOf<String, String>()
+
+            while (cursor.moveToNext()) {
                 val docId = if (idIdx >= 0) cursor.getString(idIdx) ?: continue else continue
                 val displayName = if (nameIdx >= 0) cursor.getString(nameIdx) ?: "" else ""
                 val mime = if (mimeIdx >= 0) cursor.getString(mimeIdx) ?: "" else ""
 
                 if (mime == DocumentsContract.Document.MIME_TYPE_DIR) {
-                    walkDocumentTree(
-                        treeUri,
-                        docId,
-                        displayName.ifBlank { currentFolderName },
-                        outTracks,
-                        depth + 1
-                    )
+                    subdirs.add(docId to displayName.ifBlank { currentFolderName })
                 } else {
                     val ext = displayName.substringAfterLast('.', "").lowercase()
-                    val isAudio = mime.startsWith("audio/") || ext in AUDIO_EXTENSIONS
-                    if (!isAudio) continue
-
-                    val docUri = DocumentsContract.buildDocumentUriUsingTree(treeUri, docId).toString()
-                    val cleanTitle = displayName.substringBeforeLast('.').ifBlank { displayName }
-                    val map = Arguments.createMap().apply {
-                        putString("id", "saf-${docId.hashCode()}-${outTracks.size()}")
-                        putString("title", cleanTitle)
-                        putString("artist", currentFolderName)
-                        putString("uri", docUri)
-                        putDouble("durationMs", 0.0)
-                        putString("format", normalizeFormat(ext))
-                        putString("folder", currentFolderName)
-                        putString("pathHint", "$currentFolderName/$displayName")
+                    if (ext == "lrc") {
+                        val baseKey = displayName.substringBeforeLast('.').trim().lowercase()
+                        if (baseKey.isNotEmpty()) {
+                            lrcMap[baseKey] = DocumentsContract.buildDocumentUriUsingTree(treeUri, docId).toString()
+                        }
+                    } else if (mime.startsWith("audio/") || ext in AUDIO_EXTENSIONS) {
+                        audioEntries.add(Triple(docId, displayName, ext))
                     }
-                    outTracks.pushMap(map)
                 }
+            }
+
+            for ((docId, displayName, ext) in audioEntries) {
+                if (outTracks.size() >= 3000) break
+                val docUri = DocumentsContract.buildDocumentUriUsingTree(treeUri, docId).toString()
+                val cleanTitle = displayName.substringBeforeLast('.').ifBlank { displayName }
+                val matchedLrc = lrcMap[cleanTitle.trim().lowercase()]
+                val map = Arguments.createMap().apply {
+                    putString("id", "saf-${docId.hashCode()}-${outTracks.size()}")
+                    putString("title", cleanTitle)
+                    putString("artist", currentFolderName)
+                    putString("uri", docUri)
+                    putDouble("durationMs", 0.0)
+                    putString("format", normalizeFormat(ext))
+                    putString("folder", currentFolderName)
+                    putString("pathHint", "$currentFolderName/$displayName")
+                    if (matchedLrc != null) {
+                        putString("lrcUri", matchedLrc)
+                    }
+                }
+                outTracks.pushMap(map)
+            }
+
+            for ((dirDocId, dirName) in subdirs) {
+                if (outTracks.size() >= 3000) break
+                walkDocumentTree(treeUri, dirDocId, dirName, outTracks, depth + 1)
             }
         }
     }
@@ -522,7 +637,7 @@ class AudioEngineModule(reactContext: ReactApplicationContext) : ReactContextBas
     @ReactMethod
     fun syncAutoQueue(tracksJson: String) {
         try {
-            AudioPlaybackService.updateAutoQueueFromJson(tracksJson)
+            AudioPlaybackService.updateAutoQueueFromJson(tracksJson, reactApplicationContext)
         } catch (_: Throwable) {}
     }
 

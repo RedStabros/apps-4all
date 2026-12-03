@@ -1,0 +1,428 @@
+---
+// feedback.astro — Centro de reportes de errores, mejoras y solicitud de nuevas apps (sin cuenta, $0/mes)
+import Layout from '../../layouts/Layout.astro';
+import { APPS_DATA, getLocalizedAppName } from '../../data/appsData';
+
+export function getStaticPaths() {
+  const locales = [
+    'en', 'es', 'pt', 'it', 'tr', 'pl', 'hi', 'id',
+    'ru', 'fr', 'de', 'zh-CN', 'zh-TW', 'ko', 'ja', 'vi', 'th',
+    'bn', 'fil', 'sw', 'ha', 'ms', 'uk', 'ta', 'te', 'mr',
+  ];
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params;
+const isEs = lang === 'es';
+
+const SHORT_UI: Record<string, { badge: string; heading: string; typeBug: string; typeEnhancement: string; typeNewApp: string; submit: string; backHome: string }> = {
+  pt: { badge: 'Sem conta · Privacidade total', heading: 'Relatar erro, sugerir melhoria ou pedir um app', typeBug: 'Relatar erro', typeEnhancement: 'Sugerir melhoria', typeNewApp: 'Solicitar novo app', submit: 'Enviar relatório', backHome: 'Voltar ao catálogo' },
+  fr: { badge: 'Sans compte · Confidentialité totale', heading: 'Signaler un bug, proposer une idée ou demander une app', typeBug: 'Signaler un bug', typeEnhancement: 'Proposer une amélioration', typeNewApp: 'Demander une app', submit: 'Envoyer le rapport', backHome: 'Retour au catalogue' },
+  de: { badge: 'Kein Konto · Volle Privatsphäre', heading: 'Fehler melden, Idee vorschlagen oder App anfragen', typeBug: 'Fehler melden', typeEnhancement: 'Verbesserung vorschlagen', typeNewApp: 'Neue App anfragen', submit: 'Bericht senden', backHome: 'Zurück zum Katalog' },
+  it: { badge: 'Senza account · Privacy totale', heading: 'Segnala un errore, proponi una miglioria o richiedi un’app', typeBug: 'Segnala errore', typeEnhancement: 'Proponi miglioria', typeNewApp: 'Richiedi nuova app', submit: 'Invia segnalazione', backHome: 'Torna al catalogo' },
+  hi: { badge: 'बिना खाते के · पूर्ण गोपनीयता', heading: 'बग रिपोर्ट करें, सुधार सुझाएँ या नया ऐप माँगें', typeBug: 'बग रिपोर्ट', typeEnhancement: 'सुधार सुझाएँ', typeNewApp: 'नया ऐप माँगें', submit: 'रिपोर्ट भेजें', backHome: 'कैटलॉग पर वापस जाएँ' },
+  id: { badge: 'Tanpa akun · Privasi penuh', heading: 'Laporkan bug, sarankan fitur, atau minta aplikasi baru', typeBug: 'Laporkan bug', typeEnhancement: 'Sarankan perbaikan', typeNewApp: 'Minta aplikasi baru', submit: 'Kirim laporan', backHome: 'Kembali ke katalog' },
+};
+
+const baseCopy = isEs
+  ? {
+      title: 'Reportar Error o Sugerir Mejora — Para Todos (4All)',
+      description:
+        'Envía reportes de errores, ideas de mejora o solicita nuevas apps 100% offline para el ecosistema Para Todos (4All). Sin cuentas ni rastreo.',
+      badge: 'Sin cuenta · Privacidad total',
+      heading: 'Reportar error, proponer mejora o pedir una app',
+      subtitle:
+        'Tu mensaje crea un registro público en el repositorio del ecosistema para darle seguimiento. No recopilamos datos ocultos ni necesitas cuenta de GitHub.',
+      typeLabel: '¿Qué quieres enviar?',
+      typeBug: 'Reportar error',
+      typeEnhancement: 'Proponer mejora',
+      typeNewApp: 'Solicitar nueva app',
+      appLabel: 'Aplicación',
+      appEcosystem: 'Ecosistema 4All / Nueva App',
+      versionLabel: 'Versión (opcional)',
+      versionPlaceholder: 'Ej. 1.0.4',
+      titleLabel: 'Resumen corto *',
+      titlePlaceholder: 'Ej. Error al guardar imagen en galería en Android 15',
+      descLabel: 'Detalles *',
+      descPlaceholder:
+        'Cuéntanos qué pasó, cómo reproducirlo o qué función te gustaría ver...',
+      deviceLabel: 'Modelo / versión de Android (opcional)',
+      devicePlaceholder: 'Ej. Samsung A54 · Android 15',
+      contactLabel: 'Correo opcional (solo si quieres respuesta)',
+      contactPlaceholder: 'tu@correo.com',
+      submit: 'Enviar reporte',
+      sending: 'Enviando...',
+      successTitle: '¡Gracias! Reporte recibido',
+      successBody: 'Tu reporte quedó registrado correctamente para revisión.',
+      viewIssue: 'Ver registro en GitHub',
+      sendAnother: 'Enviar otro reporte',
+      errorGeneric: 'No se pudo enviar automáticamente en este momento.',
+      mailtoFallback: 'Enviar por correo a contact@mauriciosg.com',
+      githubDirect: '¿Usas GitHub? También puedes abrir un Issue directamente',
+      backHome: 'Volver al catálogo',
+    }
+  : {
+      title: 'Report a Bug or Suggest a Feature — Para Todos (4All)',
+      description:
+        'Submit bug reports, feature suggestions, or request new 100% offline utility apps for the Para Todos (4All) ecosystem. No account required.',
+      badge: 'No account needed · Privacy-first',
+      heading: 'Report a bug, suggest a feature, or request an app',
+      subtitle:
+        'Your submission opens a public tracking item in our repository. Zero hidden tracking and no GitHub account required.',
+      typeLabel: 'What would you like to send?',
+      typeBug: 'Report a bug',
+      typeEnhancement: 'Suggest improvement',
+      typeNewApp: 'Request a new app',
+      appLabel: 'Application',
+      appEcosystem: '4All Ecosystem / New App',
+      versionLabel: 'Version (optional)',
+      versionPlaceholder: 'e.g. 1.0.4',
+      titleLabel: 'Short summary *',
+      titlePlaceholder: 'e.g. Error saving image to gallery on Android 15',
+      descLabel: 'Details *',
+      descPlaceholder:
+        'Describe what happened, steps to reproduce, or the feature/app you would like to see...',
+      deviceLabel: 'Device / Android version (optional)',
+      devicePlaceholder: 'e.g. Pixel 8 · Android 15',
+      contactLabel: 'Optional email (only if you want a reply)',
+      contactPlaceholder: 'you@example.com',
+      submit: 'Submit feedback',
+      sending: 'Sending...',
+      successTitle: 'Thank you! Feedback received',
+      successBody: 'Your report has been logged for review.',
+      viewIssue: 'View issue on GitHub',
+      sendAnother: 'Send another report',
+      errorGeneric: 'Could not submit automatically right now.',
+      mailtoFallback: 'Send via email to contact@mauriciosg.com',
+      githubDirect: 'Use GitHub? You can also open an Issue directly',
+      backHome: 'Back to catalog',
+    };
+
+const copy = { ...baseCopy, ...(SHORT_UI[lang || 'en'] ?? {}) };
+
+const appOptions = APPS_DATA.map((a) => ({
+  slug: a.slug,
+  name: getLocalizedAppName(a, lang || 'en'),
+}));
+---
+
+<Layout
+  title={copy.title}
+  description={copy.description}
+  lang={lang || 'es'}
+  canonicalPath={`/${isEs ? 'es' : 'en'}/feedback/`}
+  alternateLangs={['es', 'en']}
+  alternatePathTemplate="/{lang}/feedback/"
+>
+  <section class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl mx-auto">
+      <a
+        href={`/${lang}/`}
+        class="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 dark:text-zinc-400 hover:text-primary dark:hover:text-primary-dark mb-6 transition-colors"
+      >
+        ← {copy.backHome}
+      </a>
+
+      <div class="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-8 shadow-xl">
+        <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800 mb-4">
+          {copy.badge}
+        </span>
+
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-white mb-2">
+          {copy.heading}
+        </h1>
+        <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-8">
+          {copy.subtitle}
+        </p>
+
+        <form id="feedback-form" class="space-y-5" data-lang={lang || 'es'}>
+          <!-- Honeypot anti-spam -->
+          <div class="hidden" aria-hidden="true">
+            <label for="fb-website">Website</label>
+            <input id="fb-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <!-- Type selector -->
+          <div>
+            <span class="block text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">
+              {copy.typeLabel}
+            </span>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" role="radiogroup">
+              <label class="fb-type-card cursor-pointer">
+                <input type="radio" name="type" value="bug" checked class="sr-only peer" />
+                <span class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/70 text-zinc-700 dark:text-zinc-300 peer-checked:border-red-500 peer-checked:bg-red-50 dark:peer-checked:bg-red-950/50 peer-checked:text-red-700 dark:peer-checked:text-red-300 transition-all">
+                  {copy.typeBug}
+                </span>
+              </label>
+              <label class="fb-type-card cursor-pointer">
+                <input type="radio" name="type" value="enhancement" class="sr-only peer" />
+                <span class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/70 text-zinc-700 dark:text-zinc-300 peer-checked:border-blue-500 peer-checked:bg-blue-50 dark:peer-checked:bg-blue-950/50 peer-checked:text-blue-700 dark:peer-checked:text-blue-300 transition-all">
+                  {copy.typeEnhancement}
+                </span>
+              </label>
+              <label class="fb-type-card cursor-pointer">
+                <input type="radio" name="type" value="app-request" class="sr-only peer" />
+                <span class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/70 text-zinc-700 dark:text-zinc-300 peer-checked:border-teal-500 peer-checked:bg-teal-50 dark:peer-checked:bg-teal-950/50 peer-checked:text-teal-700 dark:peer-checked:text-teal-300 transition-all">
+                  {copy.typeNewApp}
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <!-- App & Version -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="sm:col-span-2">
+              <label for="fb-app" class="block text-xs font-bold text-zinc-700 dark:text-zinc-300 mb-1.5">
+                {copy.appLabel}
+              </label>
+              <select
+                id="fb-app"
+                name="app"
+                class="w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 px-3.5 py-2.5 text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-primary"
+              >
+                <option value="ecosystem">{copy.appEcosystem}</option>
+                {appOptions.map((opt) => (
+                  <option value={opt.slug}>{opt.name}</option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label for="fb-version" class="block text-xs font-bold text-zinc-700 dark:text-zinc-300 mb-1.5">
+                {copy.versionLabel}
+              </label>
+              <input
+                id="fb-version"
+                name="version"
+                type="text"
+                maxlength="24"
+                placeholder={copy.versionPlaceholder}
+                class="w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 px-3.5 py-2.5 text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-primary"
+              />
+            </div>
+          </div>
+
+          <!-- Title -->
+          <div>
+            <label for="fb-title" class="block text-xs font-bold text-zinc-700 dark:text-zinc-300 mb-1.5">
+              {copy.titleLabel}
+            </label>
+            <input
+              id="fb-title"
+              name="title"
+              type="text"
+              required
+              minlength="5"
+              maxlength="140"
+              placeholder={copy.titlePlaceholder}
+              class="w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 px-3.5 py-2.5 text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-primary"
+            />
+          </div>
+
+          <!-- Description -->
+          <div>
+            <label for="fb-desc" class="block text-xs font-bold text-zinc-700 dark:text-zinc-300 mb-1.5">
+              {copy.descLabel}
+            </label>
+            <textarea
+              id="fb-desc"
+              name="description"
+              rows="5"
+              required
+              minlength="15"
+              maxlength="3000"
+              placeholder={copy.descPlaceholder}
+              class="w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 px-3.5 py-2.5 text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-primary resize-y"
+            ></textarea>
+          </div>
+
+          <!-- Optional Device & Contact -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="fb-device" class="block text-xs font-bold text-zinc-700 dark:text-zinc-300 mb-1.5">
+                {copy.deviceLabel}
+              </label>
+              <input
+                id="fb-device"
+                name="device"
+                type="text"
+                maxlength="120"
+                placeholder={copy.devicePlaceholder}
+                class="w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 px-3.5 py-2.5 text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-primary"
+              />
+            </div>
+            <div>
+              <label for="fb-contact" class="block text-xs font-bold text-zinc-700 dark:text-zinc-300 mb-1.5">
+                {copy.contactLabel}
+              </label>
+              <input
+                id="fb-contact"
+                name="contact"
+                type="text"
+                maxlength="120"
+                placeholder={copy.contactPlaceholder}
+                class="w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 px-3.5 py-2.5 text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-primary"
+              />
+            </div>
+          </div>
+
+          <!-- Error box -->
+          <div
+            id="fb-error"
+            class="hidden rounded-2xl border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/50 p-4 text-xs text-amber-800 dark:text-amber-200 space-y-2"
+            role="alert"
+          >
+            <p id="fb-error-text" class="font-semibold"></p>
+            <a
+              id="fb-mailto-link"
+              href="mailto:contact@mauriciosg.com"
+              class="inline-flex items-center gap-1.5 font-bold underline"
+            >
+              {copy.mailtoFallback}
+            </a>
+          </div>
+
+          <button
+            id="fb-submit"
+            type="submit"
+            data-label={copy.submit}
+            data-sending={copy.sending}
+            class="w-full py-3 px-6 rounded-2xl bg-primary hover:bg-blue-700 dark:bg-primary-dark dark:hover:bg-blue-300 text-white dark:text-zinc-950 font-bold text-sm shadow-lg transition-all active:scale-[0.99] disabled:opacity-60 cursor-pointer"
+          >
+            {copy.submit}
+          </button>
+        </form>
+
+        <!-- Success state -->
+        <div
+          id="fb-success"
+          class="hidden rounded-2xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 p-6 text-center space-y-3"
+        >
+          <h2 class="text-lg font-extrabold text-emerald-800 dark:text-emerald-300">
+            {copy.successTitle}
+          </h2>
+          <p class="text-sm text-emerald-700 dark:text-emerald-200">{copy.successBody}</p>
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <a
+              id="fb-issue-link"
+              href="https://github.com/RedStabros/apps-4all/issues"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors"
+            >
+              {copy.viewIssue}
+            </a>
+            <button
+              id="fb-reset"
+              type="button"
+              class="px-4 py-2 rounded-xl border border-emerald-300 dark:border-emerald-700 text-emerald-800 dark:text-emerald-200 text-xs font-bold hover:bg-emerald-100 dark:hover:bg-emerald-900/50 transition-colors cursor-pointer"
+            >
+              {copy.sendAnother}
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-5 border-t border-zinc-200 dark:border-zinc-800 text-center">
+          <a
+            href="https://github.com/RedStabros/apps-4all/issues/new"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-xs text-zinc-500 dark:text-zinc-400 hover:text-primary dark:hover:text-primary-dark underline"
+          >
+            {copy.githubDirect} ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline define:vars={{ errorGeneric: copy.errorGeneric }}>
+    (function () {
+      const form = document.getElementById('feedback-form');
+      if (!form) return;
+      const appSelect = document.getElementById('fb-app');
+      const versionInput = document.getElementById('fb-version');
+      const submitBtn = document.getElementById('fb-submit');
+      const errorBox = document.getElementById('fb-error');
+      const errorText = document.getElementById('fb-error-text');
+      const mailtoLink = document.getElementById('fb-mailto-link');
+      const successBox = document.getElementById('fb-success');
+      const issueLink = document.getElementById('fb-issue-link');
+      const resetBtn = document.getElementById('fb-reset');
+
+      // Pre-fill from query params (?app=pdf-4all&v=1.0.4&type=bug)
+      const params = new URLSearchParams(window.location.search);
+      const qApp = params.get('app');
+      const qVer = params.get('v');
+      const qType = params.get('type');
+      if (qApp && appSelect) {
+        const match = Array.from(appSelect.options).find((o) => o.value === qApp);
+        if (match) appSelect.value = qApp;
+      }
+      if (qVer && versionInput) versionInput.value = qVer.slice(0, 24);
+      if (qType) {
+        const radio = form.querySelector(`input[name="type"][value="${qType}"]`);
+        if (radio) radio.checked = true;
+      }
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        errorBox.classList.add('hidden');
+        submitBtn.disabled = true;
+        submitBtn.textContent = submitBtn.dataset.sending || '...';
+
+        const fd = new FormData(form);
+        const payload = {
+          type: String(fd.get('type') || 'bug'),
+          app: String(fd.get('app') || 'ecosystem'),
+          version: String(fd.get('version') || ''),
+          title: String(fd.get('title') || ''),
+          description: String(fd.get('description') || ''),
+          device: String(fd.get('device') || ''),
+          contact: String(fd.get('contact') || ''),
+          website: String(fd.get('website') || ''),
+          lang: form.dataset.lang || 'es',
+        };
+
+        try {
+          const res = await fetch('/api/feedback', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && data.ok) {
+            form.classList.add('hidden');
+            successBox.classList.remove('hidden');
+            if (data.issueUrl && issueLink) {
+              issueLink.href = data.issueUrl;
+              issueLink.classList.remove('hidden');
+            }
+          } else {
+            errorText.textContent = data.error || errorGeneric;
+            const subject = encodeURIComponent(`[4All ${payload.type}] [${payload.app}] ${payload.title}`);
+            const body = encodeURIComponent(
+              `${payload.description}\n\nApp: ${payload.app}\nVersion: ${payload.version}\nDevice: ${payload.device}`
+            );
+            mailtoLink.href = `mailto:contact@mauriciosg.com?subject=${subject}&body=${body}`;
+            errorBox.classList.remove('hidden');
+          }
+        } catch {
+          errorText.textContent = errorGeneric;
+          errorBox.classList.remove('hidden');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = submitBtn.dataset.label || 'Submit';
+        }
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          form.reset();
+          successBox.classList.add('hidden');
+          form.classList.remove('hidden');
+        });
+      }
+    })();
+  </script>
+</Layout>
+

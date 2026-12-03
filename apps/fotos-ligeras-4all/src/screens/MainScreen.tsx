@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   View,
   Text,
@@ -11,13 +11,17 @@ import {
   Dimensions,
   KeyboardAvoidingView,
   Platform,
+  NativeModules,
+  Modal,
+  FlatList,
+  Linking,
 } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useColorScheme } from "nativewind";
 import * as ImagePicker from "expo-image-picker";
 import * as ImageManipulator from "expo-image-manipulator";
-import * as MediaLibrary from "expo-media-library";
+import * as MediaLibrary from "expo-media-library/legacy";
 import * as FileSystem from "expo-file-system/legacy";
 import { useTranslation } from "react-i18next";
 import i18n from "@apps4all/i18n";
@@ -33,6 +37,8 @@ import {
   RotateCw,
   ShieldCheck,
   History,
+  Eye,
+  ExternalLink,
 } from "lucide-react-native";
 import Slider from "@react-native-community/slider";
 
@@ -46,6 +52,7 @@ interface CompressionHistoryItem {
   compBytes: number;
   savedPct: number;
   createdAt: number;
+  savedUris?: string[];
 }
 
 type PresetType = "whatsapp" | "email" | "max" | "balanced";
@@ -65,6 +72,12 @@ export default function MainScreen() {
   const [compressionHistory, setCompressionHistory] = useState<
     CompressionHistoryItem[]
   >([]);
+  const [viewerItem, setViewerItem] = useState<CompressionHistoryItem | null>(null);
+  const [viewerIndex, setViewerIndex] = useState(0);
+  const [failedUris, setFailedUris] = useState<Record<string, boolean>>({});
+  const screenWidth = Dimensions.get("window").width;
+  const screenHeight = Dimensions.get("window").height;
+  const swipeStartXRef = useRef<number | null>(null);
 
   useEffect(() => {
     AsyncStorage.getItem(FOTOS_HISTORY_KEY)
@@ -220,16 +233,24 @@ export default function MainScreen() {
   const processImages = async () => {
     if (selectedImages.length === 0) return;
 
-    const { status } = await MediaLibrary.requestPermissionsAsync(true);
-    if (status !== "granted") {
-      Alert.alert(
-        t("fotos_perm_title", "Permiso de galería"),
-        t(
-          "fotos_perm_desc",
-          "Autoriza guardar fotos en tu galería para almacenar las imágenes comprimidas.",
-        ),
-      );
-      return;
+    const useNativeSaver =
+      Platform.OS === "android" && !!NativeModules.NativeGallerySaver4All?.saveImage;
+
+    if (!useNativeSaver) {
+      const perm =
+        Platform.OS === "android"
+          ? await MediaLibrary.requestPermissionsAsync(false, ["photo"])
+          : await MediaLibrary.requestPermissionsAsync(true);
+      if (perm.status !== "granted") {
+        Alert.alert(
+          t("fotos_perm_title", "Permiso de galería"),
+          t(
+            "fotos_perm_desc",
+            "Autoriza guardar fotos en tu galería para almacenar las imágenes comprimidas.",
+          ),
+        );
+        return;
+      }
     }
 
     setIsProcessing(true);
@@ -238,6 +259,20 @@ export default function MainScreen() {
     try {
       let totalOrigBytes = 0;
       let totalCompBytes = 0;
+      const mimeType =
+        format === ImageManipulator.SaveFormat.PNG
+          ? "image/png"
+          : format === ImageManipulator.SaveFormat.WEBP
+            ? "image/webp"
+            : "image/jpeg";
+      const ext =
+        format === ImageManipulator.SaveFormat.PNG
+          ? "png"
+          : format === ImageManipulator.SaveFormat.WEBP
+            ? "webp"
+            : "jpg";
+
+      const savedUris: string[] = [];
 
       for (let i = 0; i < selectedImages.length; i++) {
         const img = selectedImages[i];
@@ -258,7 +293,18 @@ export default function MainScreen() {
           totalCompBytes += compInfo.size;
         }
 
-        await MediaLibrary.saveToLibraryAsync(manipResult.uri);
+        if (useNativeSaver) {
+          const outName = `4all_${Date.now()}_${i + 1}.${ext}`;
+          const savedUri: string | null = await NativeModules.NativeGallerySaver4All.saveImage(
+            manipResult.uri,
+            mimeType,
+            outName,
+          );
+          if (savedUri) savedUris.push(savedUri);
+        } else {
+          const asset = await MediaLibrary.createAssetAsync(manipResult.uri);
+          if (asset?.uri) savedUris.push(asset.uri);
+        }
 
         setProgress(Math.round(((i + 1) / selectedImages.length) * 100));
       }
@@ -281,6 +327,7 @@ export default function MainScreen() {
         compBytes: totalCompBytes,
         savedPct,
         createdAt: Date.now(),
+        savedUris: savedUris.length > 0 ? savedUris : undefined,
       };
       setCompressionHistory((prev) => {
         const next = [entry, ...prev].slice(0, 20);
@@ -294,13 +341,14 @@ export default function MainScreen() {
       );
       setSelectedImages([]);
       setRotationDeg(0);
-    } catch {
+    } catch (err: any) {
+      const detail = err?.message ? `\n(${String(err.message).slice(0, 120)})` : "";
       Alert.alert(
         t("fotos_err_compress_title", "No se pudieron comprimir las fotos"),
-        t(
+        `${t(
           "fotos_err_compress_desc",
           "Verifica el espacio disponible en tu galería e intenta con menos fotos a la vez.",
-        ),
+        )}${detail}`,
       );
     } finally {
       setIsProcessing(false);
@@ -741,30 +789,51 @@ export default function MainScreen() {
                 </TouchableOpacity>
               </View>
 
-              {compressionHistory.map((item) => (
-                <View
-                  key={item.id}
-                  className="bg-white dark:bg-zinc-900 p-3.5 rounded-2xl border border-zinc-200 dark:border-zinc-800 mb-2 flex-row items-center justify-between"
-                >
-                  <View className="flex-1 mr-2">
-                    <Text className="text-xs font-bold text-zinc-900 dark:text-white">
-                      {item.count}{" "}
-                      {item.count === 1
-                        ? t("fotos_selected_one", "foto")
-                        : t("fotos_selected_many", "fotos")}{" "}
-                      • {item.formatLabel}
-                    </Text>
-                    <Text className="text-[11px] text-zinc-500 mt-0.5">
-                      {item.origBytes > 0
-                        ? `${formatBytes(item.origBytes)} → ${formatBytes(item.compBytes)} (-${item.savedPct}%)`
-                        : new Date(item.createdAt).toLocaleString()}
-                    </Text>
-                  </View>
-                  <Text className="text-[10px] font-mono text-zinc-400">
-                    {new Date(item.createdAt).toLocaleDateString()}
-                  </Text>
-                </View>
-              ))}
+              {compressionHistory.map((item) => {
+                const hasUris = Boolean(item.savedUris && item.savedUris.length > 0);
+                return (
+                  <TouchableOpacity
+                    key={item.id}
+                    activeOpacity={hasUris ? 0.75 : 1}
+                    disabled={!hasUris}
+                    onPress={() => {
+                      if (!hasUris) return;
+                      setViewerIndex(0);
+                      setFailedUris({});
+                      setViewerItem(item);
+                    }}
+                    className="bg-white dark:bg-zinc-900 p-3.5 rounded-2xl border border-zinc-200 dark:border-zinc-800 mb-2 flex-row items-center justify-between"
+                  >
+                    {hasUris && item.savedUris && (
+                      <Image
+                        source={{ uri: item.savedUris[0] }}
+                        className="w-11 h-11 rounded-xl mr-3 bg-zinc-200 dark:bg-zinc-800"
+                        resizeMode="cover"
+                      />
+                    )}
+                    <View className="flex-1 mr-2">
+                      <Text className="text-xs font-bold text-zinc-900 dark:text-white">
+                        {item.count}{" "}
+                        {item.count === 1
+                          ? t("fotos_selected_one", "foto")
+                          : t("fotos_selected_many", "fotos")}{" "}
+                        • {item.formatLabel}
+                      </Text>
+                      <Text className="text-[11px] text-zinc-500 mt-0.5">
+                        {item.origBytes > 0
+                          ? `${formatBytes(item.origBytes)} → ${formatBytes(item.compBytes)} (-${item.savedPct}%)`
+                          : new Date(item.createdAt).toLocaleString()}
+                      </Text>
+                    </View>
+                    <View className="items-end gap-1">
+                      <Text className="text-[10px] font-mono text-zinc-400">
+                        {new Date(item.createdAt).toLocaleDateString()}
+                      </Text>
+                      {hasUris && <Eye color={accentHex} size={15} />}
+                    </View>
+                  </TouchableOpacity>
+                );
+              })}
             </View>
           )}
         </ScrollView>
@@ -803,6 +872,123 @@ export default function MainScreen() {
             </TouchableOpacity>
           </View>
         )}
+
+        {/* History Image Carousel Viewer Modal */}
+        <Modal
+          visible={viewerItem !== null}
+          animationType="fade"
+          onRequestClose={() => setViewerItem(null)}
+        >
+          <SafeAreaView edges={["top", "bottom"]} className="flex-1 bg-zinc-950">
+            <View className="px-4 py-3 flex-row items-center justify-between border-b border-zinc-800">
+              <View className="flex-1 mr-3">
+                <Text className="text-white font-bold text-sm" numberOfLines={1}>
+                  {viewerItem
+                    ? `${viewerIndex + 1} / ${viewerItem.savedUris?.length ?? 1} • ${viewerItem.formatLabel}`
+                    : ""}
+                </Text>
+                {viewerItem && viewerItem.origBytes > 0 && (
+                  <Text className="text-teal-400 text-[11px] font-mono mt-0.5">
+                    {formatBytes(viewerItem.origBytes)} → {formatBytes(viewerItem.compBytes)} (-{viewerItem.savedPct}%)
+                  </Text>
+                )}
+              </View>
+              <View className="flex-row items-center gap-2">
+                {viewerItem?.savedUris?.[viewerIndex] && (
+                  <TouchableOpacity
+                    onPress={() => {
+                      const uri = viewerItem.savedUris?.[viewerIndex];
+                      if (uri) Linking.openURL(uri).catch(() => {});
+                    }}
+                    className="flex-row items-center gap-1.5 px-3 py-2 rounded-xl bg-teal-600"
+                  >
+                    <ExternalLink color="#fff" size={14} />
+                    <Text className="text-white font-bold text-xs">
+                      {t("fotos_open_gallery", "Galería")}
+                    </Text>
+                  </TouchableOpacity>
+                )}
+                <TouchableOpacity
+                  onPress={() => setViewerItem(null)}
+                  className="p-2 rounded-xl bg-zinc-800"
+                >
+                  <X color="#fff" size={18} />
+                </TouchableOpacity>
+              </View>
+            </View>
+
+            {viewerItem?.savedUris && viewerItem.savedUris.length > 0 && (() => {
+              const uris = viewerItem.savedUris!;
+              const safeIdx = Math.max(0, Math.min(viewerIndex, uris.length - 1));
+              const activeUri = uris[safeIdx];
+              const previewW = Math.round(screenWidth - 24);
+              const previewH = Math.round(screenHeight * 0.62);
+              return (
+                <View
+                  className="flex-1 items-center justify-center px-3 py-4"
+                  onTouchStart={(e) => {
+                    swipeStartXRef.current = e.nativeEvent.pageX;
+                  }}
+                  onTouchEnd={(e) => {
+                    if (swipeStartXRef.current == null || uris.length <= 1) return;
+                    const dx = e.nativeEvent.pageX - swipeStartXRef.current;
+                    swipeStartXRef.current = null;
+                    if (dx < -45 && safeIdx < uris.length - 1) setViewerIndex(safeIdx + 1);
+                    else if (dx > 45 && safeIdx > 0) setViewerIndex(safeIdx - 1);
+                  }}
+                >
+                  {failedUris[activeUri] ? (
+                    <View className="items-center px-6">
+                      <ImageIcon color="#52525b" size={44} />
+                      <Text className="text-zinc-400 text-xs text-center mt-3">
+                        {t("fotos_deleted_gallery", "Esta imagen ya no está disponible en tu galería.")}
+                      </Text>
+                    </View>
+                  ) : (
+                    <Image
+                      key={activeUri}
+                      source={{ uri: activeUri }}
+                      fadeDuration={0}
+                      style={{ width: previewW, height: previewH }}
+                      resizeMode="contain"
+                      onError={() =>
+                        setFailedUris((prev) => ({ ...prev, [activeUri]: true }))
+                      }
+                    />
+                  )}
+                </View>
+              );
+            })()}
+
+            {viewerItem?.savedUris && viewerItem.savedUris.length > 1 && (
+              <View
+                style={{ paddingBottom: Math.max(insets.bottom + 8, 16) }}
+                className="border-t border-zinc-800 pt-3 px-4"
+              >
+                <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+                  <View className="flex-row gap-2">
+                    {viewerItem.savedUris.map((uri, idx) => (
+                      <TouchableOpacity
+                        key={`${uri}-thumb-${idx}`}
+                        onPress={() => setViewerIndex(idx)}
+                        className={`rounded-xl overflow-hidden border-2 ${
+                          idx === viewerIndex ? "border-teal-400" : "border-zinc-800"
+                        }`}
+                      >
+                        <Image
+                          source={{ uri }}
+                          style={{ width: 48, height: 48 }}
+                          className="bg-zinc-900"
+                          resizeMode="cover"
+                        />
+                      </TouchableOpacity>
+                    ))}
+                  </View>
+                </ScrollView>
+              </View>
+            )}
+          </SafeAreaView>
+        </Modal>
 
         <SettingsModal4All
           visible={settingsVisible}

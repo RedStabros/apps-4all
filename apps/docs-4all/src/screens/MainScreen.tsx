@@ -80,12 +80,21 @@ export default function MainScreen() {
     setFontSize(clamped);
   };
 
+  const getTouches = (evt: unknown): ReadonlyArray<{ pageX: number; pageY: number }> => {
+    const native = (evt as { nativeEvent?: { touches?: ReadonlyArray<{ pageX: number; pageY: number }> } })
+      ?.nativeEvent;
+    return native?.touches ?? [];
+  };
+
   const docPinchResponder = useRef(
     PanResponder.create({
-      onStartShouldSetPanResponder: (evt) => evt.nativeEvent.touches.length >= 2,
-      onMoveShouldSetPanResponder: (evt) => evt.nativeEvent.touches.length >= 2,
+      onStartShouldSetPanResponderCapture: (evt) => getTouches(evt).length >= 2,
+      onMoveShouldSetPanResponderCapture: (evt) => getTouches(evt).length >= 2,
+      onStartShouldSetPanResponder: (evt) => getTouches(evt).length >= 2,
+      onMoveShouldSetPanResponder: (evt) => getTouches(evt).length >= 2,
+      onPanResponderTerminationRequest: () => false,
       onPanResponderGrant: (evt) => {
-        const touches = evt.nativeEvent.touches;
+        const touches = getTouches(evt);
         if (touches.length >= 2) {
           pinchDistRef.current = Math.hypot(
             touches[0].pageX - touches[1].pageX,
@@ -95,7 +104,7 @@ export default function MainScreen() {
         }
       },
       onPanResponderMove: (evt) => {
-        const touches = evt.nativeEvent.touches;
+        const touches = getTouches(evt);
         if (touches.length >= 2) {
           const dist = Math.hypot(
             touches[0].pageX - touches[1].pageX,

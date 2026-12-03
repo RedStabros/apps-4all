@@ -15,7 +15,7 @@ export function getStaticPaths() {
 const { lang } = Astro.params;
 const isEs = lang === 'es';
 const canonicalLang = isEs ? 'es' : 'en';
-const SITE_URL = import.meta.env.PUBLIC_SITE_URL || 'https://apps-4all.pages.dev';
+const SITE_URL = import.meta.env.PUBLIC_SITE_URL || 'https://apps4all.mauriciosg.com';
 
 const WIDGET_SLUGS = new Set(APP_WIDGETS.map((w) => w.slug));
 
@@ -71,6 +71,7 @@ const copy = isEs
       factsTitle: 'Ficha Rápida (Fact Sheet)',
       facts: [
         ['Autor / Arquitecto', 'Mauricio Saldarriaga García (@RedStabros)'],
+        ['Contacto de prensa', 'contact@mauriciosg.com'],
         ['Catálogo Actual', `${APPS_DATA.length} aplicaciones Android firmadas (camino a 20)`],
         ['Widgets Nativos Android', '12 widgets Kotlin 0-KB en 8 apps (Reproductor, Festivos, Apuntes, Enfoque, Lupa, Notas de Voz, QR, Azar)'],
         ['Cifrado Local', 'AES-256-GCM + PBKDF2-HMAC-SHA256 (120.000 iteraciones)'],
@@ -126,6 +127,7 @@ const copy = isEs
       factsTitle: 'Fact Sheet',
       facts: [
         ['Author / Architect', 'Mauricio Saldarriaga Garcia (@RedStabros)'],
+        ['Press Contact', 'contact@mauriciosg.com'],
         ['Current Catalog', `${APPS_DATA.length} signed Android apps (expanding to 20)`],
         ['Native Android Widgets', '12 zero-KB Kotlin widgets across 8 apps (Player, Holidays, Notes, Focus, Magnifier, Voice Notes, QR, Random)'],
         ['Local Encryption', 'AES-256-GCM + PBKDF2-HMAC-SHA256 (120,000 iterations)'],

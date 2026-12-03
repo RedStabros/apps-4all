@@ -78,6 +78,7 @@ export default function PlayerScreen() {
     bands,
     currentProfileId,
     activeBluetoothDevice,
+    currentSampleRateHz,
     shuffleMode,
     repeatMode,
     sleepTimerEndAt,
@@ -262,7 +263,11 @@ export default function PlayerScreen() {
               className="text-[10px] text-teal-700 dark:text-teal-400 font-bold uppercase tracking-wider"
               numberOfLines={1}
             >
-              {t("reproductor_engine_tag", "Google Oboe C++")}
+              {playlist.length > 0 && currentTrack?.format
+                ? currentSampleRateHz > 0
+                  ? `${currentTrack.format} • ${(currentSampleRateHz / 1000).toFixed(1).replace(/\.0$/, "")} kHz`
+                  : `${currentTrack.format} • ${t("reproductor_hifi_offline", "Audio Offline")}`
+                : t("reproductor_hifi_offline", "Audio Hi-Fi Offline")}
             </Text>
           </View>
         </View>
@@ -897,7 +902,7 @@ export default function PlayerScreen() {
               <View className="flex-row items-center justify-between bg-zinc-950 border border-zinc-800 rounded-2xl px-4 py-3">
                 <View className="flex-1 mr-3">
                   <Text className="text-xs font-black text-white">
-                    {t("reproductor_mixer", "Mixer Suave (Fade + Sin Silencios)")}
+                    {t("reproductor_fade_transition", "Transición Suave (Fade)")}
                   </Text>
                   <Text className="text-[10px] text-zinc-400">
                     {t(
@@ -1085,6 +1090,7 @@ export default function PlayerScreen() {
         trackKey={(currentTrack as any).id || currentTrack.title}
         trackTitle={currentTrack.title}
         trackUri={(currentTrack as any).uri}
+        lrcUri={(currentTrack as any).lrcUri}
         positionMs={positionMs}
         onSeek={seekTo}
       />

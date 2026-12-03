@@ -16,7 +16,7 @@ import {
   NativeModules,
   Dimensions,
   AppState,
-  PanResponder,
+  Animated,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -63,6 +63,11 @@ interface PdfHistoryItem {
 import { PDFDocument, degrees, rgb, StandardFonts } from "pdf-lib";
 import DocumentScanner from "react-native-document-scanner-plugin";
 
+const AnimatedViewerContainer = Animated.View as unknown as React.ComponentType<{
+  style?: unknown;
+  children?: React.ReactNode;
+}>;
+
 export default function MainScreen() {
   const { t } = useTranslation();
   const isDark = useColorScheme() === "dark";
@@ -99,6 +104,7 @@ export default function MainScreen() {
   const [viewerPages, setViewerPages] = useState<string[]>([]);
   const [viewerTotalPages, setViewerTotalPages] = useState(0);
   const [viewerZoom, setViewerZoom] = useState<number>(1);
+  const [isPinching, setIsPinching] = useState(false);
   const [pdfHistory, setPdfHistory] = useState<PdfHistoryItem[]>([]);
   const [renameTarget, setRenameTarget] = useState<PdfHistoryItem | null>(null);
   const [renameInput, setRenameInput] = useState("");
@@ -107,51 +113,89 @@ export default function MainScreen() {
   const pinchStartDistRef = useRef<number | null>(null);
   const pinchStartZoomRef = useRef<number>(1);
   const screenWidth = Dimensions.get("window").width;
+  const livePinchScale = useRef(new Animated.Value(1)).current;
+  const pendingZoomRef = useRef(1);
+  const lastTapRef = useRef(0);
+  const pdfListRef = useRef<FlatList<string>>(null);
+  const viewerScrollYRef = useRef(0);
+
+  const getPageStride = (z: number) =>
+    Math.round((screenWidth - 24) * 1.414 * z) + 24 + 14;
 
   const updateViewerZoom = (next: number) => {
     const clamped = Math.max(1, Math.min(3, Math.round(next * 20) / 20));
+    const oldStride = getPageStride(viewerZoomRef.current);
+    const pageFloat =
+      oldStride > 0 ? Math.max(0, viewerScrollYRef.current) / oldStride : 0;
     viewerZoomRef.current = clamped;
+    pendingZoomRef.current = clamped;
+    livePinchScale.setValue(1);
     setViewerZoom(clamped);
+    const nextOffset = Math.round(pageFloat * getPageStride(clamped));
+    viewerScrollYRef.current = nextOffset;
+    requestAnimationFrame(() => {
+      pdfListRef.current?.scrollToOffset({ offset: nextOffset, animated: false });
+    });
   };
 
-  const pdfPinchResponder = useRef(
-    PanResponder.create({
-      onStartShouldSetPanResponder: (evt) => evt.nativeEvent.touches.length >= 2,
-      onMoveShouldSetPanResponder: (evt) => evt.nativeEvent.touches.length >= 2,
-      onPanResponderGrant: (evt) => {
-        const touches = evt.nativeEvent.touches;
-        if (touches.length >= 2) {
-          pinchStartDistRef.current = Math.hypot(
-            touches[0].pageX - touches[1].pageX,
-            touches[0].pageY - touches[1].pageY,
-          );
-          pinchStartZoomRef.current = viewerZoomRef.current;
-        }
-      },
-      onPanResponderMove: (evt) => {
-        const touches = evt.nativeEvent.touches;
-        if (touches.length >= 2) {
-          const dist = Math.hypot(
-            touches[0].pageX - touches[1].pageX,
-            touches[0].pageY - touches[1].pageY,
-          );
-          if (pinchStartDistRef.current == null || pinchStartDistRef.current < 10) {
-            pinchStartDistRef.current = dist;
-            pinchStartZoomRef.current = viewerZoomRef.current;
-            return;
-          }
-          const ratio = dist / pinchStartDistRef.current;
-          updateViewerZoom(pinchStartZoomRef.current * ratio);
-        }
-      },
-      onPanResponderRelease: () => {
-        pinchStartDistRef.current = null;
-      },
-      onPanResponderTerminate: () => {
-        pinchStartDistRef.current = null;
-      },
-    }),
-  ).current;
+  const handlePdfTouchStart = (evt: any) => {
+    const touches = evt.nativeEvent.touches;
+    if (touches && touches.length >= 2) {
+      setIsPinching(true);
+      pinchStartDistRef.current = Math.hypot(
+        touches[0].pageX - touches[1].pageX,
+        touches[0].pageY - touches[1].pageY,
+      );
+      pinchStartZoomRef.current = viewerZoomRef.current;
+      pendingZoomRef.current = viewerZoomRef.current;
+    } else if (touches && touches.length === 1) {
+      const now = Date.now();
+      if (now - lastTapRef.current < 280) {
+        lastTapRef.current = 0;
+        const target = viewerZoomRef.current > 1.25 ? 1 : 2.2;
+        Animated.spring(livePinchScale, {
+          toValue: target / viewerZoomRef.current,
+          useNativeDriver: true,
+          speed: 24,
+          bounciness: 0,
+        }).start(() => updateViewerZoom(target));
+      } else {
+        lastTapRef.current = now;
+      }
+    }
+  };
+
+  const handlePdfTouchMove = (evt: any) => {
+    const touches = evt.nativeEvent.touches;
+    if (touches && touches.length >= 2) {
+      const dist = Math.hypot(
+        touches[0].pageX - touches[1].pageX,
+        touches[0].pageY - touches[1].pageY,
+      );
+      if (pinchStartDistRef.current == null || pinchStartDistRef.current < 10) {
+        setIsPinching(true);
+        pinchStartDistRef.current = dist;
+        pinchStartZoomRef.current = viewerZoomRef.current;
+        return;
+      }
+      const ratio = dist / pinchStartDistRef.current;
+      const targetZoom = Math.max(1, Math.min(3, pinchStartZoomRef.current * ratio));
+      pendingZoomRef.current = targetZoom;
+      // 60-120 FPS GPU transform: ZERO React setState / FlatList relayout during pinch!
+      livePinchScale.setValue(targetZoom / viewerZoomRef.current);
+    }
+  };
+
+  const handlePdfTouchEnd = (evt: any) => {
+    const touches = evt.nativeEvent.touches;
+    if (!touches || touches.length < 2) {
+      if (pinchStartDistRef.current !== null) {
+        updateViewerZoom(pendingZoomRef.current);
+      }
+      setIsPinching(false);
+      pinchStartDistRef.current = null;
+    }
+  };
 
   const formatKB = (bytes: number) =>
     bytes >= 1024 * 1024
@@ -293,31 +337,77 @@ export default function MainScreen() {
     persistHistory(pdfHistory.filter((x) => x.id !== item.id));
   };
 
+  // Ensure opened PDFs (content:// or cacheDirectory) are copied to persistent documentDirectory
+  const ensurePersistentPdfUri = useCallback(async (uri: string, title: string): Promise<string> => {
+    const docDir = FileSystem.documentDirectory;
+    if (!docDir || uri.startsWith(docDir)) return uri;
+    try {
+      const histDir = `${docDir}pdf_history/`;
+      await FileSystem.makeDirectoryAsync(histDir, { intermediates: true });
+      const safeName = title
+        .replace(/[\\/:*?"<>|\s]+/g, "_")
+        .replace(/\.pdf$/i, "")
+        .slice(0, 48) || "documento";
+      const destUri = `${histDir}${Date.now()}_${safeName}.pdf`;
+      await FileSystem.copyAsync({ from: uri, to: destUri });
+      const info = await FileSystem.getInfoAsync(destUri);
+      if (info.exists) return destUri;
+    } catch {
+      // Fallback to original URI if copy fails
+    }
+    return uri;
+  }, []);
+
   // 1. READ PDF IN-APP (Android native PdfRenderer — 0 KB external libs)
   const openPdfInApp = useCallback(async (uri: string, title: string) => {
     setIsProcessing(true);
     try {
+      // If it's a local file:// path, verify it still exists before rendering
+      if (uri.startsWith("file://")) {
+        const info = await FileSystem.getInfoAsync(uri);
+        if (!info.exists) {
+          setPdfHistory((prev) => {
+            const next = prev.filter((x) => x.uri !== uri);
+            AsyncStorage.setItem(PDF_HISTORY_KEY, JSON.stringify(next)).catch(() => {});
+            return next;
+          });
+          Alert.alert(
+            t("pdf_err_open_title", "No se pudo abrir el PDF"),
+            t("pdf_err_open_desc", "El archivo ya no está disponible en el dispositivo y se retiró del historial."),
+          );
+          return;
+        }
+      }
+
+      const persistentUri = await ensurePersistentPdfUri(uri, title);
       const nativeRenderer = NativeModules.PdfRenderer4All;
       if (Platform.OS === "android" && nativeRenderer?.renderPdfPages) {
-        const res = await nativeRenderer.renderPdfPages(uri, 40);
+        const res = await nativeRenderer.renderPdfPages(persistentUri, 40);
         if (res?.pages && res.pages.length > 0) {
           setViewerTitle(title);
-          setViewerUri(uri);
+          setViewerUri(persistentUri);
           setViewerPages(res.pages);
           setViewerTotalPages(res.pageCount || res.pages.length);
           updateViewerZoom(1);
           setViewerVisible(true);
           // Also record opened PDF in persistent history (max 20)
           setPdfHistory((prev) => {
-            const filtered = prev.filter((x) => x.uri !== uri);
+            const filtered = prev.filter((x) => x.uri !== persistentUri && x.uri !== uri);
             const item: PdfHistoryItem = {
               id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
               name: title,
-              uri,
+              uri: persistentUri,
               meta: `${res.pageCount || res.pages.length} ${t("pdf_pages_label", "páginas")}`,
               createdAt: Date.now(),
             };
-            const next = [item, ...filtered].slice(0, 20);
+            const combined = [item, ...filtered];
+            const next = combined.slice(0, 20);
+            const evicted = combined.slice(20);
+            evicted.forEach((ev) => {
+              if (ev.uri.includes("/pdf_history/")) {
+                FileSystem.deleteAsync(ev.uri, { idempotent: true }).catch(() => {});
+              }
+            });
             AsyncStorage.setItem(PDF_HISTORY_KEY, JSON.stringify(next)).catch(() => {});
             return next;
           });
@@ -325,19 +415,32 @@ export default function MainScreen() {
         }
       }
       if (Platform.OS === "android") {
-        const contentUri = await FileSystem.getContentUriAsync(uri);
+        const contentUri = await FileSystem.getContentUriAsync(persistentUri);
         await IntentLauncher.startActivityAsync("android.intent.action.VIEW", {
           data: contentUri,
           flags: 1,
           type: "application/pdf",
         });
       } else {
-        await Sharing.shareAsync(uri);
+        await Sharing.shareAsync(persistentUri);
       }
+    } catch {
+      // Remove stale content:// URI whose temporary Android grant expired
+      if (uri.startsWith("content://")) {
+        setPdfHistory((prev) => {
+          const next = prev.filter((x) => x.uri !== uri);
+          AsyncStorage.setItem(PDF_HISTORY_KEY, JSON.stringify(next)).catch(() => {});
+          return next;
+        });
+      }
+      Alert.alert(
+        t("pdf_err_open_title", "No se pudo abrir el PDF"),
+        t("pdf_err_open_desc", "El archivo podría estar dañado, protegido o haber sido movido."),
+      );
     } finally {
       setIsProcessing(false);
     }
-  }, []);
+  }, [ensurePersistentPdfUri, t]);
 
   // Auto-open incoming PDF when user taps a .pdf in WhatsApp/Files and chooses "PDF 4All"
   useEffect(() => {
@@ -1491,16 +1594,34 @@ export default function MainScreen() {
                   {t("pdf_pages_label", "páginas")}
                 </Text>
               </View>
-              <View className="flex-row items-center gap-2">
+              <View className="flex-row items-center gap-1.5">
+                <TouchableOpacity
+                  onPress={() => updateViewerZoom(viewerZoom - 0.25)}
+                  disabled={viewerZoom <= 1}
+                  className="px-2.5 py-1.5 rounded-xl bg-zinc-800 border border-zinc-700"
+                >
+                  <Text className={`font-black text-xs ${viewerZoom <= 1 ? "text-zinc-600" : "text-white"}`}>
+                    −
+                  </Text>
+                </TouchableOpacity>
                 <TouchableOpacity
                   onPress={() => {
                     const next = viewerZoom < 1.4 ? 1.5 : viewerZoom < 1.9 ? 2 : 1;
                     updateViewerZoom(next);
                   }}
-                  className="px-3 py-1.5 rounded-xl bg-zinc-800 border border-zinc-700"
+                  className="px-2.5 py-1.5 rounded-xl bg-zinc-800 border border-zinc-700"
                 >
                   <Text className="text-white font-bold text-xs">
                     {viewerZoom.toFixed(1).replace(/\.0$/, "")}x
+                  </Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  onPress={() => updateViewerZoom(viewerZoom + 0.25)}
+                  disabled={viewerZoom >= 3}
+                  className="px-2.5 py-1.5 rounded-xl bg-zinc-800 border border-zinc-700"
+                >
+                  <Text className={`font-black text-xs ${viewerZoom >= 3 ? "text-zinc-600" : "text-white"}`}>
+                    +
                   </Text>
                 </TouchableOpacity>
                 {viewerUri && (
@@ -1520,40 +1641,80 @@ export default function MainScreen() {
               </View>
             </View>
 
-            <View className="flex-1" {...pdfPinchResponder.panHandlers}>
+            <View
+              className="flex-1 overflow-hidden"
+              onTouchStart={handlePdfTouchStart}
+              onTouchMove={handlePdfTouchMove}
+              onTouchEnd={handlePdfTouchEnd}
+              onTouchCancel={handlePdfTouchEnd}
+            >
+              <AnimatedViewerContainer
+                style={{ flex: 1, transform: [{ scale: livePinchScale }] }}
+              >
               <FlatList
+                ref={pdfListRef}
                 data={viewerPages}
+                extraData={viewerZoom}
                 keyExtractor={(uri, idx) => `${uri}-${idx}`}
-                initialNumToRender={3}
-                maxToRenderPerBatch={3}
-                windowSize={5}
-                removeClippedSubviews={true}
-                contentContainerStyle={{ padding: 12, gap: 14, alignItems: "center" }}
-                renderItem={({ item, index }) => (
-                  <View className="bg-white rounded-xl overflow-hidden shadow-md">
-                    <ScrollView
-                      horizontal={viewerZoom > 1}
-                      showsHorizontalScrollIndicator={viewerZoom > 1}
+                scrollEnabled={!isPinching}
+                onScroll={(e) => {
+                  viewerScrollYRef.current = e.nativeEvent.contentOffset.y;
+                }}
+                scrollEventThrottle={32}
+                getItemLayout={(_, index) => {
+                  const stride = getPageStride(viewerZoom);
+                  return { length: stride, offset: stride * index + 12, index };
+                }}
+                initialNumToRender={5}
+                maxToRenderPerBatch={4}
+                windowSize={9}
+                removeClippedSubviews={false}
+                contentContainerStyle={{ padding: 12, alignItems: "center" }}
+                renderItem={({ item, index }) => {
+                  const pageW = Math.round((screenWidth - 24) * viewerZoom);
+                  const pageH = Math.round((screenWidth - 24) * 1.414 * viewerZoom);
+                  const pageImg = (
+                    <Image
+                      source={{ uri: item }}
+                      fadeDuration={0}
+                      style={{
+                        width: pageW,
+                        height: pageH,
+                        backgroundColor: "#ffffff",
+                      }}
+                      resizeMode="contain"
+                    />
+                  );
+                  return (
+                    <View
+                      className="bg-white rounded-xl overflow-hidden shadow-md"
+                      style={{ width: screenWidth - 24, marginBottom: 14 }}
                     >
-                      <Image
-                        source={{ uri: item }}
-                        fadeDuration={0}
-                        style={{
-                          width: (screenWidth - 24) * viewerZoom,
-                          height: (screenWidth - 24) * 1.414 * viewerZoom,
-                          backgroundColor: "#ffffff",
-                        }}
-                        resizeMode="contain"
-                      />
-                    </ScrollView>
-                    <View className="bg-zinc-900/90 py-1 px-3 items-center">
-                      <Text className="text-zinc-300 text-[11px] font-bold">
-                        {index + 1} / {viewerTotalPages}
-                      </Text>
+                      {viewerZoom > 1.01 ? (
+                        <ScrollView
+                          horizontal
+                          nestedScrollEnabled
+                          scrollEnabled={!isPinching}
+                          showsHorizontalScrollIndicator={true}
+                        >
+                          {pageImg}
+                        </ScrollView>
+                      ) : (
+                        pageImg
+                      )}
+                      <View
+                        style={{ height: 24 }}
+                        className="bg-zinc-900/90 px-3 items-center justify-center"
+                      >
+                        <Text className="text-zinc-300 text-[11px] font-bold">
+                          {index + 1} / {viewerTotalPages}
+                        </Text>
+                      </View>
                     </View>
-                  </View>
-                )}
+                  );
+                }}
               />
+              </AnimatedViewerContainer>
             </View>
           </SafeAreaView>
         </Modal>
