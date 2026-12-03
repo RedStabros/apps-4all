@@ -140,6 +140,28 @@ export const APP_WIDGETS: AppWidgetInfo[] = [
       en: 'Flip a Coin or roll a 1–6 Die directly on your home screen without opening the app.',
     },
   },
+  {
+    id: 'medicinas-4x2',
+    slug: 'medicinas-4all',
+    size: '4×2',
+    image: '/widgets/medicinas-4x2.webp',
+    name: { es: 'Medicinas Hoy y Citas de la Semana', en: 'Today’s Meds & Weekly Appointments' },
+    desc: {
+      es: 'Próximas tomas de hoy con botón rápido "✓ Tomada", Modo Mayor, citas/exámenes de esta semana y modo discreto automático si hay bloqueo biométrico.',
+      en: 'Today’s upcoming doses with quick "✓ Taken" button, Senior Mode, this week’s appointments/exams, and automatic discreet mode when biometric lock is on.',
+    },
+  },
+  {
+    id: 'ciclo-2x2',
+    slug: 'ciclo-4all',
+    size: '2×2',
+    image: '/widgets/ciclo-2x2.webp',
+    name: { es: 'Día de Ciclo Discreto (2×2)', en: 'Discreet Cycle Day (2×2)' },
+    desc: {
+      es: 'Tarjeta minimalista ultra discreta (solo día y contador neutro, sin palabras explícitas) con modo claro/oscuro automático.',
+      en: 'Ultra-discreet minimalist card (only day and neutral counter, zero explicit labels) with automatic dark/light theming.',
+    },
+  },
 ];
 
 export function getWidgetsForApp(slug: string): AppWidgetInfo[] {

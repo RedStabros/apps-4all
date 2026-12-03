@@ -431,6 +431,166 @@ export const EXTRA_APP_COPY: Record<string, Partial<Record<Exclude<PriorityLocal
       summary: 'Cek hari libur nasional berbagai negara, lihat hitung mundur menuju libur berikutnya, dan rencanakan cuti 100% offline.',
     },
   },
+  'cv-4all': {
+    pt: {
+      name: 'Currículo 4All',
+      tagline: 'Criador de currículos 100% ATS, carta de apresentação e união de certificados em 1 PDF sem marca d’água.',
+      summary: 'Crie currículos em 6 modelos (3 ATS + 3 modernos), verifique palavras-chave offline, guarde certificados localmente e una tudo em um único PDF.',
+    },
+    de: {
+      name: 'Lebenslauf 4All',
+      tagline: '100% ATS-Lebenslauf-Builder, Anschreiben und PDF-Zeugnis-Merger ohne Wasserzeichen.',
+      summary: 'Erstelle Lebensläufe mit 6 Vorlagen (3 ATS + 3 modern), prüfe Keywords offline, speichere Nachweise lokal und verbinde alles in einem PDF.',
+    },
+    fr: {
+      name: 'CV 4All',
+      tagline: 'Créateur de CV 100% ATS, lettre de motivation et fusion de diplômes en 1 PDF sans filigrane.',
+      summary: 'Créez des CV avec 6 modèles (3 ATS + 3 modernes), vérifiez vos mots-clés hors ligne, conservez vos diplômes localement et fusionnez le tout en un PDF.',
+    },
+    it: {
+      name: 'CV 4All',
+      tagline: 'Creatore di CV 100% ATS, lettera di presentazione e unione di certificati in 1 PDF senza filigrana.',
+      summary: 'Crea curriculum con 6 modelli (3 ATS + 3 moderni), verifica le parole chiave offline, archivia i certificati in locale e uniscili in un unico PDF.',
+    },
+    hi: {
+      name: 'Resume 4All',
+      tagline: '100% ATS रिज़्यूमे बिल्डर, कवर लेटर और बिना वॉटरमार्क के PDF सर्टिफिकेट मर्जर।',
+      summary: '6 टेम्पलेट्स में रिज़्यूमे बनाएँ, ऑफ़लाइन ATS कीवर्ड जाँचें, प्रमाणपत्र स्थानीय रूप से सहेजें और सबको एक साफ PDF में जोड़ें।',
+    },
+    id: {
+      name: 'CV 4All',
+      tagline: 'Pembuat CV 100% ATS, surat lamaran, dan penggabung sertifikat PDF tanpa watermark.',
+      summary: 'Buat CV dengan 6 template (3 ATS + 3 modern), cocokkan kata kunci secara offline, simpan sertifikat lokal, dan gabungkan menjadi satu PDF.',
+    },
+  },
+  'recetario-4all': {
+    pt: {
+      name: 'Receitas 4All',
+      tagline: 'Livro de receitas familiar offline com fotos, notas de voz, escala de porções e PDF inteligente.',
+      summary: 'Guarde receitas com até 6 fotos, utensílios, áudio de voz, modo cozinha com tela ativa e livros PDF inteligentes reimportáveis em 1 toque.',
+    },
+    de: {
+      name: 'Rezepte 4All',
+      tagline: 'Offline-Familienkochbuch mit Fotos, Sprachnotizen, Portionsrechner und smarten PDF-Büchern.',
+      summary: 'Speichere Rezepte mit bis zu 6 Fotos, Utensilien, Sprachnotiz, Kochmodus mit aktivem Display und teilbaren PDF-Kochbüchern.',
+    },
+    fr: {
+      name: 'Recettes 4All',
+      tagline: 'Livre de recettes familial hors ligne avec photos, notes vocales, portions et PDF intelligents.',
+      summary: 'Conservez vos recettes avec 6 photos, ustensiles, mémo vocal, mode cuisine écran allumé et livres PDF intelligents réimportables en 1 clic.',
+    },
+    it: {
+      name: 'Ricette 4All',
+      tagline: 'Ricettario di famiglia offline con foto, note vocali, dosi automatiche e libri PDF smart.',
+      summary: 'Conserva ricette con 6 foto, utensili, note vocali, modalità cucina a schermo sempre attivo e libri PDF intelligenti reimportabili.',
+    },
+    hi: {
+      name: 'Recipes 4All',
+      tagline: 'फ़ोटो, वॉइस नोट्स, स्मार्ट सर्विंग स्केलर और PDF कुकबुक के साथ ऑफ़लाइन रेसिपी ऐप।',
+      summary: 'परिवार की रेसिपी 6 फ़ोटो, वॉइस नोट, कुकिंग मोड और 1-टैप री-इंपोर्ट वाले स्मार्ट PDF बुक्स के साथ ऑफ़लाइन सहेजें।',
+    },
+    id: {
+      name: 'Resep 4All',
+      tagline: 'Buku resep keluarga offline dengan foto, catatan suara, skala porsi, dan buku PDF pintar.',
+      summary: 'Simpan resep dengan 6 foto, peralatan, rekaman suara, mode memasak layar tetap menyala, dan buku PDF yang bisa diimpor ulang dalam 1 ketukan.',
+    },
+  },
+  'ciclo-4all': {
+    pt: {
+      name: 'Ciclo 4All',
+      tagline: 'Calendário menstrual 100% privado e discreto: zero nuvem, ciclos irregulares e widget 2×2.',
+      summary: 'Sem contas, bloqueio biométrico + FLAG_SECURE, escape separado do fluxo real, relatório ginecológico em PDF e backup cifrado AES-256-GCM.',
+    },
+    de: {
+      name: 'Zyklus 4All',
+      tagline: '100% privater, diskreter Zykluskalender: ohne Cloud, unregelmäßige Zyklen und 2×2-Widget.',
+      summary: 'Ohne Konto, Biometrie-Sperre + FLAG_SECURE, Schmierblutung getrennt, Gynäkologie-PDF-Bericht und AES-256-GCM-Backup.',
+    },
+    fr: {
+      name: 'Cycle 4All',
+      tagline: 'Suivi menstruel 100% privé et discret : zéro cloud, cycles irréguliers et widget 2×2.',
+      summary: 'Sans compte, biométrie + FLAG_SECURE, spotting séparé, rapport gynécologique PDF, rappels neutres et sauvegarde chiffrée AES-256-GCM.',
+    },
+    it: {
+      name: 'Ciclo 4All',
+      tagline: 'Calendario mestruale 100% privato e discreto: zero cloud, cicli irregolari e widget 2×2.',
+      summary: 'Senza account, blocco biometrico + FLAG_SECURE, spotting separato, report ginecologico PDF e backup cifrato AES-256-GCM.',
+    },
+    hi: {
+      name: 'Cycle 4All',
+      tagline: '100% निजी और गोपनीय पीरियड ट्रैकर: बिना क्लाउड, अनियमित चक्र और 2×2 विजेट।',
+      summary: 'बायोमेट्रिक लॉक + FLAG_SECURE, अलग स्पॉटिंग लॉग, डॉक्टर PDF रिपोर्ट और AES-256-GCM एन्क्रिप्टेड बैकअप, पूरी तरह ऑफ़लाइन।',
+    },
+    id: {
+      name: 'Siklus 4All',
+      tagline: 'Pelacak siklus 100% privat dan diskret: tanpa cloud, siklus tidak teratur, dan widget 2×2.',
+      summary: 'Tanpa akun, kunci biometrik + FLAG_SECURE, bercak terpisah, laporan medis PDF, pengingat netral, dan cadangan terenkripsi AES-256-GCM.',
+    },
+  },
+  'medicinas-4all': {
+    pt: {
+      name: 'Remédios 4All',
+      tagline: 'Controle familiar de medicamentos, Modo Sênior, consultas, cofre de receitas PDF e widget 4×2.',
+      summary: 'Gerencie doses de vários pacientes offline com agendamento "Começar agora", botões gigantes, alertas de consultas e widget interativo 4×2.',
+    },
+    de: {
+      name: 'Medizin 4All',
+      tagline: 'Familien-Medikamentenplan, Seniorenmodus, Arzttermine, Rezept-PDF-Tresor und 4×2-Widget.',
+      summary: 'Verwalte mehrere Patienten offline mit Sofort-Intervallplaner, großen Tasten, Termin-Alarmen, PDF-Archiv und interaktivem 4×2-Widget.',
+    },
+    fr: {
+      name: 'Médicaments 4All',
+      tagline: 'Suivi familial des médicaments, Mode Senior, rendez-vous, coffre d’ordonnances PDF et widget 4×2.',
+      summary: 'Organisez les prises de toute la famille hors ligne : planificateur instantané, grands boutons, rendez-vous, PDF médicaux et widget 4×2.',
+    },
+    it: {
+      name: 'Medicine 4All',
+      tagline: 'Gestione farmaci familiare, Modalità Senior, visite, archivio ricette PDF e widget 4×2.',
+      summary: 'Gestisci più pazienti offline con pianificatore rapido, pulsanti grandi, visite ed esami, ricette PDF e widget interattivo 4×2.',
+    },
+    hi: {
+      name: 'Meds 4All',
+      tagline: 'पारिवारिक दवा रिमाइंडर, सीनियर मोड, अपॉइंटमेंट्स, प्रिस्क्रिप्शन PDF वॉल्ट और 4×2 विजेट।',
+      summary: 'कई मरीज़ों की दवाइयाँ ऑफ़लाइन मैनेज करें: ऑटो-शेड्यूलर, बड़े बटन, डॉक्टर अपॉइंटमेंट्स, PDF दस्तावेज़ और इंटरैक्टिव 4×2 विजेट।',
+    },
+    id: {
+      name: 'Obat 4All',
+      tagline: 'Pengingat obat keluarga, Mode Lansia, jadwal dokter, brankas resep PDF, dan widget 4×2.',
+      summary: 'Kelola obat banyak pasien secara offline dengan penjadwal otomatis, tombol besar, pengingat pemeriksaan, arsip PDF, dan widget 4×2.',
+    },
+  },
+  'estudio-4all': {
+    pt: {
+      name: 'Estúdio 4All',
+      tagline: 'Editor de fotos GPU OpenGL ES 2.0: 80 filtros originais, retoque natural, stickers SVG e zero marcas d’água.',
+      summary: 'Edite fotos com fluidez offline: motor GPU nativo, 80 filtros curados, 12 ajustes Pro, stickers SVG, molduras, texto e mosaico de privacidade.',
+    },
+    de: {
+      name: 'Fotostudio 4All',
+      tagline: 'OpenGL ES 2.0 GPU-Fotoeditor: 80 Original-Filter, natürliche Retusche, SVG-Sticker, ohne Wasserzeichen.',
+      summary: 'Bearbeite Fotos flüssig offline: nativer GPU-Shader, 80 Filter, 12 Pro-Regler, SVG-Sticker, Rahmen, Text und Privatsphäre-Mosaik.',
+    },
+    fr: {
+      name: 'Studio Photo 4All',
+      tagline: 'Éditeur photo GPU OpenGL ES 2.0 : 80 filtres originaux, retouche naturelle, stickers SVG, sans filigrane.',
+      summary: 'Retouchez vos photos hors ligne : moteur GPU natif, 80 filtres, 12 réglages Pro, stickers SVG, cadres, texte et mosaïque de confidentialité.',
+    },
+    it: {
+      name: 'Studio Foto 4All',
+      tagline: 'Editor foto GPU OpenGL ES 2.0: 80 filtri originali, ritocco naturale, sticker SVG e zero filigrane.',
+      summary: 'Modifica foto fluidamente offline: motore GPU nativo, 80 filtri, 12 controlli Pro, sticker SVG, cornici, testo e mosaico privacy.',
+    },
+    hi: {
+      name: 'Photo Studio 4All',
+      tagline: 'OpenGL ES 2.0 GPU फ़ोटो एडिटर: 80 ओरिजिनल फ़िल्टर, नेचुरल रिटच, SVG स्टिकर और बिना वॉटरमार्क।',
+      summary: 'लोकल GPU पर स्मूथ फ़ोटो एडिटिंग: 80 फ़िल्टर, 12 प्रो स्लाइडर्स, SVG स्टिकर, टेक्स्ट, फ़्रेम और प्राइवेसी मोज़ेक, 100% ऑफ़लाइन।',
+    },
+    id: {
+      name: 'Studio Foto 4All',
+      tagline: 'Editor foto GPU OpenGL ES 2.0: 80 filter asli, retouch alami, stiker SVG, tanpa watermark.',
+      summary: 'Edit foto lancar secara offline: mesin GPU native, 80 filter, 12 kontrol Pro, stiker SVG, bingkai, teks, dan mozaik privasi.',
+    },
+  },
 };
 
 export const DETAIL_PAGE_UI: Record<PriorityLocale, {

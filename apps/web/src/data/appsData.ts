@@ -1,4 +1,4 @@
-// appsData.ts — Fuente de verdad para las 15 aplicaciones del ecosistema 4All en la web (v1.0.4 — 100% Offline)
+// appsData.ts — Fuente de verdad para las 20 aplicaciones del ecosistema 4All en la web (100% Offline)
 export interface AppFeature {
   title: string;
   description: string;
@@ -75,6 +75,11 @@ export const LOCALIZED_APP_NAMES: Record<string, Record<string, string>> = {
   'medidas-4all':      { es: 'Medidas 4All',       en: 'Units 4All',        pt: 'Medidas 4All',      fr: 'Unités 4All',      de: 'Einheiten 4All',   it: 'Unità 4All' },
   'azar-4all':         { es: 'Azar 4All',          en: 'Random 4All',       pt: 'Sorteio 4All',      fr: 'Hasard 4All',      de: 'Zufall 4All',      it: 'Casuale 4All' },
   'festivos-4all':     { es: 'Festivos 4All',      en: 'Holidays 4All',     pt: 'Feriados 4All',     fr: 'Jours Fériés 4All',de: 'Feiertage 4All',   it: 'Festività 4All' },
+  'cv-4all':           { es: 'CV 4All',            en: 'Resume 4All',       pt: 'Currículo 4All',    fr: 'CV 4All',          de: 'Lebenslauf 4All',  it: 'CV 4All' },
+  'recetario-4all':    { es: 'Recetario 4All',     en: 'Recipes 4All',      pt: 'Receitas 4All',     fr: 'Recettes 4All',    de: 'Rezepte 4All',     it: 'Ricette 4All' },
+  'ciclo-4all':        { es: 'Ciclo 4All',         en: 'Cycle 4All',        pt: 'Ciclo 4All',        fr: 'Cycle 4All',       de: 'Zyklus 4All',      it: 'Ciclo 4All' },
+  'medicinas-4all':    { es: 'Medicinas 4All',     en: 'Meds 4All',         pt: 'Remédios 4All',     fr: 'Médicaments 4All', de: 'Medizin 4All',     it: 'Medicine 4All' },
+  'estudio-4all':      { es: 'Estudio 4All',       en: 'Photo Studio 4All', pt: 'Estúdio 4All',      fr: 'Studio Photo 4All',de: 'Fotostudio 4All',  it: 'Studio Foto 4All' },
 };
 
 export function getLocalizedAppName(app: Pick<AppData, 'slug' | 'name'>, lang: string): string {
@@ -1074,6 +1079,345 @@ export const APPS_DATA: AppData[] = [
       { label: 'Motor de Festivos', value: 'Ley Emiliani + date-holidays (CC-BY-3.0)' },
       { label: 'Utilidades', value: 'Filtro Solo Puentes + Días Hábiles' },
       { label: 'Operación', value: '100% Offline Perpetuo' },
+      { label: 'Cuentas / Nube', value: 'Ninguna (100% Offline)' },
+    ],
+  },
+  // ─────────────────────────────────────────────
+  // OLA 2 — PRODUCTIVIDAD & UTILIDADES (v1.0.0)
+  // ─────────────────────────────────────────────
+  {
+    slug: 'cv-4all',
+    name: 'CV 4All',
+    category: 'productivity',
+    iconUrl: '/icons/cv-4all.png',
+    apkUrl: 'https://github.com/RedStabros/apps-4all/releases/download/cv-4all-v1.0.0/cv-4all-v1.0.0.apk',
+    hasAccountOption: false,
+    tagline: {
+      es: 'Creador de hojas de vida 100% ATS, carta de presentación y unión con soportes PDF sin marcas de agua.',
+      en: '100% ATS-ready resume builder, cover letter studio, and PDF credential packet merger with zero watermarks.',
+    },
+    summary: {
+      es: 'Crea múltiples perfiles de currículum en 6 plantillas (3 ATS puras + 3 modernas), analiza palabras clave de la vacante offline, guarda certificados en bóveda local y únelos con tu CV en un solo PDF.',
+      en: 'Build multiple tailored resumes across 6 templates (3 pure ATS + 3 modern), run an offline job-description keyword matcher, store certificates locally, and merge them with your CV into one clean PDF.',
+    },
+    accountBadge: {
+      es: '100% Offline • Sin Cuentas',
+      en: '100% Offline • No Accounts',
+    },
+    accountExplanation: {
+      es: 'Tus datos laborales, fotografía, diplomas y certificados viven exclusivamente en el almacenamiento privado de tu teléfono. Nunca se suben a servidores de reclutamiento ni a terceros.',
+      en: 'Your work history, photo, diplomas, and certificates live strictly in your phone’s private local storage. Nothing is ever uploaded to third-party servers.',
+    },
+    features: {
+      es: [
+        { title: '6 Plantillas (3 ATS Puras + 3 Modernas)', description: 'Harvard, Tech y Executive 100% legibles por filtros ATS, más 3 diseños visuales con color editable y foto opcional.', icon: '📄' },
+        { title: 'Verificador ATS y Comparador Offline', description: 'Puntaje de compatibilidad ATS, vista de texto plano real y detector de palabras clave faltantes frente a la oferta.', icon: '🎯' },
+        { title: 'Carta de Presentación Guiada', description: '3 estructuras profesionales adaptables a cualquier vacante con exportación limpia a PDF.', icon: '✉️' },
+        { title: 'Bóveda de Soportes y Unión en 1 PDF', description: 'Recibe certificados desde WhatsApp/Archivos (Compartir a CV 4All), ordénalos y fúndelos con tu CV usando pdf-lib.', icon: '📎' },
+        { title: 'Paquetes Guardados y Backup JSON', description: 'Conserva versiones finales de tus paquetes enviados y respalda todos tus perfiles en un archivo portátil.', icon: '📦' },
+      ],
+      en: [
+        { title: '6 Templates (3 Pure ATS + 3 Modern)', description: 'Harvard, Tech, and Executive single-column ATS formats plus 3 modern layouts with editable accent and optional photo.', icon: '📄' },
+        { title: 'Offline ATS Score & Keyword Matcher', description: 'Check ATS readiness, inspect exact plain-text extraction, and match missing keywords against any job description offline.', icon: '🎯' },
+        { title: 'Guided Cover Letter Studio', description: '3 proven cover letter frameworks tailored to any role with clean PDF export.', icon: '✉️' },
+        { title: 'Local Supports Vault & 1-PDF Merger', description: 'Send diplomas directly via Android Share, reorder them, and merge with your resume into a single PDF using pdf-lib.', icon: '📎' },
+        { title: 'Saved Packets & Portable JSON Backup', description: 'Keep final merged application packets ready to resend and back up all resume profiles anytime.', icon: '📦' },
+      ],
+    },
+    manualSteps: {
+      es: [
+        { step: 1, title: 'Completa tu Perfil Laboral', description: 'Agrega experiencia, educación, idiomas y habilidades; puedes duplicar perfiles para distintas vacantes.' },
+        { step: 2, title: 'Elige Plantilla y Verifica ATS', description: 'Selecciona Harvard/Tech/Executive o un diseño moderno y valida el puntaje ATS antes de exportar.' },
+        { step: 3, title: 'Adjunta Soportes y Exporta en 1 PDF', description: 'Comparte tus diplomas a CV 4All, selecciona cuáles incluir y genera el PDF final sin marcas de agua.' },
+      ],
+      en: [
+        { step: 1, title: 'Fill Your Career Profile', description: 'Add experience, education, languages, and skills; duplicate profiles for different roles.' },
+        { step: 2, title: 'Pick a Template & Run ATS Check', description: 'Choose Harvard/Tech/Executive or a modern design and verify ATS readiness before exporting.' },
+        { step: 3, title: 'Attach Certificates & Export 1 PDF', description: 'Share diplomas into Resume 4All, select which to attach, and export a clean watermark-free PDF.' },
+      ],
+    },
+    permissions: {
+      es: [
+        { name: 'Archivos / Galería (Bajo demanda)', usage: 'Importar foto opcional o certificados PDF cuando tú lo eliges.' },
+      ],
+      en: [
+        { name: 'Files / Gallery (On-demand)', usage: 'Import an optional profile photo or PDF certificates only when you choose them.' },
+      ],
+    },
+    technicalSpecs: [
+      { label: 'Motor PDF', value: 'expo-print + pdf-lib (Unión vectorial local)' },
+      { label: 'Integración Android', value: 'Compartir a CV 4All (ACTION_SEND nativo)' },
+      { label: 'Privacidad', value: '0 permisos de red · 0 marcas de agua' },
+      { label: 'Cuentas / Nube', value: 'Ninguna (100% Offline)' },
+    ],
+  },
+  {
+    slug: 'recetario-4all',
+    name: 'Recetario 4All',
+    category: 'productivity',
+    iconUrl: '/icons/recetario-4all.png',
+    apkUrl: 'https://github.com/RedStabros/apps-4all/releases/download/recetario-4all-v1.0.0/recetario-4all-v1.0.0.apk',
+    hasAccountOption: false,
+    tagline: {
+      es: 'Libro de cocina familiar offline con fotos, notas de voz, escalador de porciones y libros PDF inteligentes.',
+      en: 'Offline family cookbook with multi-photos, voice memos, smart portion scaler, and smart shareable PDF books.',
+    },
+    summary: {
+      es: 'Conserva recetas de familia con hasta 6 fotos, lista de utensilios, nota de voz de la abuela, modo cocina con pantalla siempre encendida y libros PDF editables que se reimportan en 1 toque.',
+      en: 'Preserve family recipes with up to 6 photos, utensils list, voice notes, keep-awake cooking mode, and smart PDF cookbooks with embedded data for 1-tap re-import.',
+    },
+    accountBadge: {
+      es: '100% Offline • Sin Cuentas',
+      en: '100% Offline • No Accounts',
+    },
+    accountExplanation: {
+      es: 'Tus recetas, fotos optimizadas y audios de voz se guardan localmente en tu teléfono. Cuando compartes un PDF inteligente por WhatsApp, viaja directo de dispositivo a dispositivo.',
+      en: 'Your recipes, optimized photos, and voice recordings stay locally on your device. Smart PDFs shared over messaging travel directly peer-to-peer with no cloud account.',
+    },
+    features: {
+      es: [
+        { title: 'Recetas Completas + Nota de Voz Offline', description: 'Hasta 6 fotos auto-optimizadas, utensilios, capítulos personalizables (incluye Cócteles) y grabación de voz M4A.', icon: '🎙️' },
+        { title: 'Escalador Inteligente de Porciones', description: 'Ajusta porciones y recalcula automáticamente cantidades y fracciones culinarias reales (¼, ½, ¾, ⅓, ⅔).', icon: '⚖️' },
+        { title: 'Modo Cocina (Pantalla Encendida)', description: 'Ingredientes marcables, pasos grandes legibles a distancia y temporizador integrado sin que se apague la pantalla.', icon: '👨‍🍳' },
+        { title: 'Libros PDF Inteligentes + Audio', description: 'Arma recetarios PDF con portada e índice; incrusta metadatos invisibles para reimportar la receta y su audio en 1 toque.', icon: '📖' },
+        { title: 'Importador WhatsApp y Schema.org', description: 'Pega una receta enviada por chat o JSON estructurado y conviértela en ficha ordenada al instante.', icon: '📥' },
+      ],
+      en: [
+        { title: 'Rich Recipes + Offline Voice Notes', description: 'Up to 6 auto-optimized photos, utensils chips, custom chapters (including Cocktails), and M4A voice memos.', icon: '🎙️' },
+        { title: 'Smart Culinary Portion Scaler', description: 'Scale servings up or down with automatic real cooking fractions (¼, ½, ¾, ⅓, ⅔).', icon: '⚖️' },
+        { title: 'Keep-Awake Cooking Mode', description: 'Checkable ingredients, large step-by-step instructions, and built-in timer while keeping the screen awake.', icon: '👨‍🍳' },
+        { title: 'Smart PDF Cookbooks + Audio Share', description: 'Build PDF cookbooks with cover and index; embeds invisible recipe data so recipients re-import recipe + audio in 1 tap.', icon: '📖' },
+        { title: 'WhatsApp & Schema.org Importer', description: 'Paste plain-text recipes from chats or structured JSON and turn them into clean recipe cards instantly.', icon: '📥' },
+      ],
+    },
+    manualSteps: {
+      es: [
+        { step: 1, title: 'Crea o Importa tus Recetas', description: 'Añade ingredientes, pasos, fotos, utensilios y una nota de voz opcional, o pega una receta desde WhatsApp.' },
+        { step: 2, title: 'Cocina sin Tocar la Pantalla', description: 'Escala las porciones y abre el Modo Cocina para tachar ingredientes y usar el temporizador.' },
+        { step: 3, title: 'Arma y Comparte tu Libro PDF', description: 'Selecciona tus recetas favoritas, crea el libro PDF inteligente y compártelo junto con el audio.' },
+      ],
+      en: [
+        { step: 1, title: 'Create or Import Recipes', description: 'Add ingredients, steps, photos, utensils, and an optional voice note—or paste a recipe from chat.' },
+        { step: 2, title: 'Cook Hands-Free', description: 'Scale servings and enter Cooking Mode to check off ingredients with keep-awake and timer.' },
+        { step: 3, title: 'Build & Share Smart PDF Books', description: 'Pick your favorite recipes, generate a smart PDF cookbook, and share PDF + audio together.' },
+      ],
+    },
+    permissions: {
+      es: [
+        { name: 'Micrófono (Opcional)', usage: 'Grabar notas de voz locales adjuntas a tus recetas (solo cuando pulsas grabar).' },
+        { name: 'Galería (Bajo demanda)', usage: 'Seleccionar fotos de tus platos para guardarlas optimizadas localmente.' },
+      ],
+      en: [
+        { name: 'Microphone (Optional)', usage: 'Record local voice notes attached to recipes only when you tap record.' },
+        { name: 'Gallery (On-demand)', usage: 'Pick dish photos to optimize and store locally.' },
+      ],
+    },
+    technicalSpecs: [
+      { label: 'Audio y PDF', value: 'expo-audio M4A + pdf-lib (JSON incrustado)' },
+      { label: 'Multi-compartir', value: 'Plugin nativo ClipData (PDF + Audio)' },
+      { label: 'Optimización', value: 'Compresión automática 1080px / 680px' },
+      { label: 'Cuentas / Nube', value: 'Ninguna (100% Offline)' },
+    ],
+  },
+  {
+    slug: 'ciclo-4all',
+    name: 'Ciclo 4All',
+    category: 'utilities',
+    iconUrl: '/icons/ciclo-4all.png',
+    apkUrl: 'https://github.com/RedStabros/apps-4all/releases/download/ciclo-4all-v1.0.0/ciclo-4all-v1.0.0.apk',
+    hasAccountOption: false,
+    tagline: {
+      es: 'Calendario menstrual 100% privado y discreto: cero nube, ciclos irregulares, informe ginecológico y widget 2×2.',
+      en: '100% private, discreet period tracker: zero cloud, irregular-cycle math, gynecologist PDF report, and 2×2 widget.',
+    },
+    summary: {
+      es: 'Diseñada para máxima privacidad: sin cuentas, bloqueo biométrico + pantalla protegida (FLAG_SECURE), manchado separado del periodo real, ciclos irregulares por mediana, recordatorio neutro y respaldo cifrado AES-256-GCM.',
+      en: 'Engineered for absolute privacy: no accounts, biometric lock + FLAG_SECURE screenshot protection, spotting separated from true period flow, median irregular-cycle stats, neutral local reminders, and AES-256-GCM encrypted backups.',
+    },
+    accountBadge: {
+      es: '100% Offline • Privacidad Extrema',
+      en: '100% Offline • Extreme Privacy',
+    },
+    accountExplanation: {
+      es: 'Tus datos de salud íntima jamás salen de tu dispositivo ni se sincronizan con la nube. Incluye cifrado AES-256-GCM + PBKDF2 (120.000 iteraciones) para respaldos y botón de borrado de emergencia.',
+      en: 'Your intimate health records never leave your phone or touch any cloud server. Includes AES-256-GCM + PBKDF2 (120,000 iterations) encrypted backups and an emergency wipe option.',
+    },
+    features: {
+      es: [
+        { title: 'Manchado Separado y Ciclos Irregulares', description: 'El manchado leve nunca reinicia el ciclo por error; calcula mediana real, rango mín–máx y permite excluir ciclos atípicos.', icon: '🌙' },
+        { title: 'Privacidad Real (Biometría + FLAG_SECURE)', description: 'Bloquea la app con huella/PIN, impide capturas de pantalla y ofrece borrado instantáneo de emergencia.', icon: '🛡️' },
+        { title: 'Recordatorio Local Neutro + Widget 2×2', description: 'Aviso configurable (ej. 2 días antes) con texto discreto y widget 2×2 sin palabras explícitas.', icon: '🔔' },
+        { title: 'Informe Clínico PDF para Ginecología', description: 'Genera un resumen médico limpio con fechas, duraciones y síntomas frecuentes listo para consulta.', icon: '🩺' },
+        { title: 'Ventana Fértil Opcional (Oculta por Defecto)', description: 'Actívala solo si la deseas y oculta grupos de síntomas que no necesites ver.', icon: '⚙️' },
+      ],
+      en: [
+        { title: 'Separate Spotting & Irregular Cycle Math', description: 'Light spotting never resets your cycle; calculates true median, min–max range, and lets you exclude atypical cycles.', icon: '🌙' },
+        { title: 'True Privacy (Biometrics + FLAG_SECURE)', description: 'Lock with fingerprint/PIN, block screenshots/recents previews, and wipe all data instantly if needed.', icon: '🛡️' },
+        { title: 'Neutral Local Reminder + Discreet 2×2 Widget', description: 'Configurable local alert (e.g. 2 days before) with neutral wording plus a 2×2 widget with zero explicit labels.', icon: '🔔' },
+        { title: 'Clinical Gynecologist PDF Report', description: 'Export a clean medical summary of cycle lengths, dates, and top symptoms for doctor visits.', icon: '🩺' },
+        { title: 'Optional Fertile Window (Hidden by Default)', description: 'Toggle fertile window visibility anytime and hide symptom categories you prefer not to track.', icon: '⚙️' },
+      ],
+    },
+    manualSteps: {
+      es: [
+        { step: 1, title: 'Registra Inicio o Manchado en 1 Toque', description: 'Marca inicio/fin del periodo o registra manchado leve y síntomas desde la pantalla principal o el calendario.' },
+        { step: 2, title: 'Configura Privacidad y Recordatorio Neutro', description: 'Activa huella/PIN, FLAG_SECURE y el aviso discreto local 2 días antes del estimado.' },
+        { step: 3, title: 'Exporta Informe PDF o Respaldo Cifrado', description: 'Genera tu informe ginecológico en PDF o guarda una copia cifrada AES-256-GCM en tu dispositivo.' },
+      ],
+      en: [
+        { step: 1, title: 'Log Flow or Spotting in 1 Tap', description: 'Record period start/end, light spotting, and symptoms from Today or retroactively in the calendar.' },
+        { step: 2, title: 'Enable Privacy & Neutral Reminder', description: 'Turn on biometric lock, FLAG_SECURE, and the discreet local reminder before your estimated date.' },
+        { step: 3, title: 'Export Clinical PDF or Encrypted Backup', description: 'Generate a gynecologist summary PDF or export an AES-256-GCM encrypted backup file.' },
+      ],
+    },
+    permissions: {
+      es: [
+        { name: 'Notificaciones Locales (Opcional)', usage: 'Mostrar recordatorios locales neutros con AlarmManager si tú los activas.' },
+        { name: 'Biometría (Opcional)', usage: 'Desbloquear la app localmente con huella o PIN.' },
+      ],
+      en: [
+        { name: 'Local Notifications (Optional)', usage: 'Display neutral local AlarmManager reminders only if you enable them.' },
+        { name: 'Biometrics (Optional)', usage: 'Unlock the app locally with fingerprint or PIN.' },
+      ],
+    },
+    technicalSpecs: [
+      { label: 'Cifrado Backup', value: 'AES-256-GCM + PBKDF2-HMAC-SHA256 (120k)' },
+      { label: 'Widget Nativo', value: '2×2 Discreto (Kotlin 0-KB)' },
+      { label: 'Protección UI', value: 'Biometría + FLAG_SECURE + Wipe' },
+      { label: 'Cuentas / Nube', value: 'Ninguna (100% Offline)' },
+    ],
+  },
+  {
+    slug: 'medicinas-4all',
+    name: 'Medicinas 4All',
+    category: 'utilities',
+    iconUrl: '/icons/medicinas-4all.png',
+    apkUrl: 'https://github.com/RedStabros/apps-4all/releases/download/medicinas-4all-v1.0.0/medicinas-4all-v1.0.0.apk',
+    hasAccountOption: false,
+    tagline: {
+      es: 'Control familiar de medicamentos, Modo Mayor, citas/exámenes, bóveda de recetas PDF y widget interactivo 4×2.',
+      en: 'Family medication tracker with Senior Mode, appointments/exams, medical PDF vault, and interactive 4×2 widget.',
+    },
+    summary: {
+      es: 'Organiza tomas de toda tu familia sin internet: calculadora "Comienza ya" (ej. 30 pastillas cada 4h), Modo Adulto Mayor con botones gigantes, citas médicas, archivo de recetas PDF y widget 4×2 con botón "Tomada".',
+      en: 'Manage medications for your whole family offline: "Start Now" interval auto-scheduler (e.g. 30 pills every 4h), giant-button Senior Mode, appointments & lab exams, medical PDF vault, and 4×2 interactive widget.',
+    },
+    accountBadge: {
+      es: '100% Offline • Salud Familiar Privada',
+      en: '100% Offline • Private Family Health',
+    },
+    accountExplanation: {
+      es: 'Los perfiles clínicos, medicamentos, recetas y exámenes de tu familia se almacenan exclusivamente en tu teléfono con bloqueo biométrico, FLAG_SECURE y respaldo cifrado AES-256-GCM.',
+      en: 'Your family’s clinical profiles, medications, prescriptions, and lab results stay strictly on your phone with biometric lock, FLAG_SECURE, and AES-256-GCM encrypted backups.',
+    },
+    features: {
+      es: [
+        { title: 'Multipaís / Multi-Paciente + Hoja Clínica', description: 'Perfiles ilimitados con foto, RH, EPS/seguro, alergias, médico tratante, contacto de emergencia y Tarjeta PDF.', icon: '👨‍👩‍👧‍👦' },
+        { title: 'Programador "Comienza Ya" + Inventario', description: 'Ingresa ej. 30 pastillas cada 4 horas y organiza automáticamente todos los horarios, alarmas locales y alerta de stock bajo.', icon: '⏰' },
+        { title: 'Modo Adulto Mayor (A+) y Widget 4×2', description: 'Botones gigantes (TOMADA / +15 MIN), guía visual de pastilla y widget 4×2 con dosis de hoy y citas de la semana.', icon: '💊' },
+        { title: 'Citas Médicas y Exámenes con Alertas', description: 'Registra citas y laboratorios con notas de preparación (ej. ayuno) y recordatorios previos por AlarmManager.', icon: '📅' },
+        { title: 'Bóveda de Recetas y Exámenes PDF', description: 'Comparte recetas desde WhatsApp/EPS directo a Medicinas 4All (carpeta general o por paciente) sin perderlas al limpiar Descargas.', icon: '📁' },
+      ],
+      en: [
+        { title: 'Unlimited Family Profiles + Clinical Card', description: 'Optional photo, blood type, insurance, allergies, doctor, emergency contact, and printable Emergency PDF Card.', icon: '👨‍👩‍👧‍👦' },
+        { title: '"Start Now" Auto-Scheduler + Stock Counter', description: 'Enter e.g. 30 pills every 4 hours to auto-build all times, local AlarmManager alerts, and low-stock warnings.', icon: '⏰' },
+        { title: 'Senior Mode (A+) & Interactive 4×2 Widget', description: 'Giant TAKEN / +15 MIN buttons, pill shape/color visual aid, and 4×2 home widget with today’s doses & weekly appointments.', icon: '💊' },
+        { title: 'Appointments & Lab Exams with Alerts', description: 'Track visits and lab tests with prep notes (e.g. fasting) and local advance reminders.', icon: '📅' },
+        { title: 'Medical Document Vault (Share-To PDF)', description: 'Share prescriptions and lab PDFs directly from WhatsApp/Files into Unassigned or a patient’s private local folder.', icon: '📁' },
+      ],
+    },
+    manualSteps: {
+      es: [
+        { step: 1, title: 'Crea los Perfiles de tu Familia', description: 'Añade pacientes (tú, mamá, papá, hijos) y completa opcionalmente su hoja clínica de emergencia.' },
+        { step: 2, title: 'Programa Medicinas o Citas en Segundos', description: 'Usa "Comienza ya" (cantidad + cada cuántas horas) o horario fijo; añade el widget 4×2 a tu pantalla de inicio.' },
+        { step: 3, title: 'Guarda Recetas y Exámenes PDF', description: 'Comparte cualquier PDF médico a Medicinas 4All y asígnalo en 1 toque al paciente correspondiente.' },
+      ],
+      en: [
+        { step: 1, title: 'Create Family Profiles', description: 'Add patients and optionally fill in their emergency clinical profile.' },
+        { step: 2, title: 'Schedule Meds & Add the 4×2 Widget', description: 'Use "Start Now" (pill count + interval) or fixed times, and place the 4×2 widget on your home screen.' },
+        { step: 3, title: 'Store Prescriptions & Lab PDFs', description: 'Share any medical PDF into Meds 4All and assign it to the right patient in 1 tap.' },
+      ],
+    },
+    permissions: {
+      es: [
+        { name: 'Alarmas y Notificaciones Locales', usage: 'Disparar recordatorios locales puntuales de tomas y citas sin internet.' },
+        { name: 'Biometría (Opcional)', usage: 'Proteger historiales y activar modo discreto en el widget.' },
+      ],
+      en: [
+        { name: 'Local Alarms & Notifications', usage: 'Fire punctual local medication and appointment alerts offline.' },
+        { name: 'Biometrics (Optional)', usage: 'Lock medical records and enable discreet widget mode.' },
+      ],
+    },
+    technicalSpecs: [
+      { label: 'Alarmas & Share', value: 'AlarmManager + ACTION_SEND nativo Kotlin' },
+      { label: 'Widget Nativo', value: '4×2 Interactivo (Dosis hoy + Citas semana)' },
+      { label: 'Cifrado Backup', value: 'AES-256-GCM + PBKDF2-HMAC-SHA256 (120k)' },
+      { label: 'Cuentas / Nube', value: 'Ninguna (100% Offline)' },
+    ],
+  },
+  {
+    slug: 'estudio-4all',
+    name: 'Estudio 4All',
+    category: 'utilities',
+    iconUrl: '/icons/estudio-4all.png',
+    apkUrl: 'https://github.com/RedStabros/apps-4all/releases/download/estudio-4all-v1.0.0/estudio-4all-v1.0.0.apk',
+    hasAccountOption: false,
+    tagline: {
+      es: 'Editor de fotos por GPU OpenGL ES 2.0: 80 filtros originales, retoque natural, stickers SVG y 0 marcas de agua.',
+      en: 'OpenGL ES 2.0 GPU photo editor: 80 original filters, natural beauty retouch, SVG stickers, and zero watermarks.',
+    },
+    summary: {
+      es: 'Edita fotografías con fluidez en cualquier Android: motor GPU nativo en Kotlin/GLSL con separación de frecuencias en 9 taps, 80 filtros curados, 12 controles Pro, stickers vectoriales, marcos, texto y mosaico de privacidad.',
+      en: 'Edit photos smoothly on any Android device: native Kotlin/OpenGL ES 2.0 shader engine with 9-tap frequency-separation skin smoothing, 80 curated filters, 12 Pro sliders, SVG stickers, frames, text, and privacy mosaic.',
+    },
+    accountBadge: {
+      es: '100% Offline • Sin Marcas de Agua',
+      en: '100% Offline • Zero Watermarks',
+    },
+    accountExplanation: {
+      es: 'Todo el procesamiento de color, filtros y retoque se ejecuta en la GPU local de tu teléfono. Tus fotos nunca se suben a la nube y se exportan limpias a Pictures/Estudio 4All.',
+      en: 'All color grading, filters, and retouching run strictly on your device’s local GPU. Your photos never touch the cloud and export cleanly to Pictures/Estudio 4All.',
+    },
+    features: {
+      es: [
+        { title: 'Motor GPU OpenGL ES 2.0 (60 FPS)', description: 'Shader GLSL single-pass optimizado para GPUs Mali y Adreno de gama baja/media con exportación hasta 4096 px.', icon: '⚡' },
+        { title: '80 Filtros Originales y Recetas', description: 'Colecciones Cine, Retrato, Vintage, B&N, Comida y Paisaje, más guardado de tus propias recetas de edición.', icon: '🎨' },
+        { title: 'Retoque Natural + 12 Controles Pro', description: 'Suavizado de piel por separación de frecuencias que conserva textura real, luz, contraste, HSL, viñeta y grano.', icon: '✨' },
+        { title: 'Stickers SVG, Texto, Marcos y Mosaico', description: '8 packs de stickers vectoriales propios, tipografías limpias, marcos de color y censura/mosaico de privacidad.', icon: '🖼️' },
+        { title: 'Antes/Después y Deshacer/Rehacer', description: 'Mantén presionado para comparar con la foto original y navega todo el historial de cambios sin pérdida.', icon: '🔄' },
+      ],
+      en: [
+        { title: 'OpenGL ES 2.0 GPU Engine (60 FPS)', description: 'Single-pass GLSL shader tuned for budget Mali/Adreno GPUs with full-resolution export up to 4096 px.', icon: '⚡' },
+        { title: '80 Original Filters & Saved Recipes', description: 'Cinema, Portrait, Vintage, B&W, Food, and Landscape collections plus custom reusable edit recipes.', icon: '🎨' },
+        { title: 'Natural Retouch + 12 Pro Sliders', description: 'Edge-safe frequency-separation smoothing preserving natural texture alongside exposure, contrast, warmth, vignette, and grain.', icon: '✨' },
+        { title: 'SVG Stickers, Text, Frames & Privacy Mosaic', description: '8 original vector sticker packs, clean text overlays, color frames, and pixel-mosaic privacy blur.', icon: '🖼️' },
+        { title: 'Hold-to-Compare & Undo/Redo', description: 'Hold anywhere to compare Before/After and step freely through non-destructive edit history.', icon: '🔄' },
+      ],
+    },
+    manualSteps: {
+      es: [
+        { step: 1, title: 'Elige una Foto de tu Galería', description: 'Abre cualquier fotografía; el motor GPU carga una vista previa fluida de 1080 px al instante.' },
+        { step: 2, title: 'Aplica Filtros, Ajustes Pro o Stickers', description: 'Explora los 80 filtros, ajusta luz/color/retoque natural o añade texto, marcos y mosaico de privacidad.' },
+        { step: 3, title: 'Exporta en Alta Resolución sin Marcas', description: 'Guarda directamente en Pictures/Estudio 4All a máxima calidad (hasta 4096 px) sin marcas de agua.' },
+      ],
+      en: [
+        { step: 1, title: 'Pick a Photo from Your Gallery', description: 'Open any image; the GPU engine generates a smooth 1080 px live preview immediately.' },
+        { step: 2, title: 'Apply Filters, Pro Sliders & Overlays', description: 'Browse 80 filters, dial in Pro sliders or natural retouch, and add stickers, text, frames, or privacy mosaic.' },
+        { step: 3, title: 'Export Full-Res with Zero Watermarks', description: 'Save straight to Pictures/Estudio 4All at full quality (up to 4096 px) completely clean.' },
+      ],
+    },
+    permissions: {
+      es: [
+        { name: 'Galería (Solo escritura al guardar)', usage: 'Guardar la foto editada en Pictures/Estudio 4All mediante MediaStore.' },
+      ],
+      en: [
+        { name: 'Gallery (Write-only on save)', usage: 'Save your edited photo to Pictures/Estudio 4All via MediaStore.' },
+      ],
+    },
+    technicalSpecs: [
+      { label: 'Motor Gráfico', value: 'Kotlin + OpenGL ES 2.0 (GLSL single-pass)' },
+      { label: 'Catálogo', value: '80 filtros originales + 8 packs SVG' },
+      { label: 'Exportación', value: 'MediaStore hasta 4096 px · 0 marcas de agua' },
       { label: 'Cuentas / Nube', value: 'Ninguna (100% Offline)' },
     ],
   },
