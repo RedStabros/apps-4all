@@ -112,3 +112,16 @@ La mayoría de apps indie solo traducen la ficha al inglés y español. Traducir
   3. **Android Vitals / Crash-free users:** mantener **> 99.5%**.
   4. **Actualizaciones constantes:** publicar mejoras menores cada 4–6 semanas (ambas tiendas premian apps activamente mantenidas).
 - **Iteración de Keywords:** Cada 60 días revisar qué términos traen búsquedas en *Google Play Search Terms* y *App Store Connect Analytics*, reemplazando keywords sin tráfico por búsquedas reales con mejor conversión.
+
+---
+
+## 8. Tareas Pendientes del Desarrollador (Registro de Llaves en Google)
+
+- [ ] **Registrar los 5 nuevos certificados de firma RSA-4096 (Ola 2) en Google Android Developer / Play Console** (junto con los 15 originales en `4All_Keystores_PRIVADO\SHA256_FINGERPRINTS.txt`):
+  - [ ] `com.apps4all.cv4all` (`cv-4all`) — `D1:3D:F8:93:5C:9D:F6:44:32:2A:02:DD:02:BF:26:12:FB:D0:B4:E3:FA:48:11:35:72:F9:2D:BA:B7:94:9D:08`
+  - [ ] `com.apps4all.recetario4all` (`recetario-4all`) — `06:43:F4:83:7E:24:13:E9:E5:FC:AD:75:70:E2:A1:B6:DD:C6:45:E2:63:51:B1:D6:DF:54:22:F1:55:B9:A7:5E`
+  - [ ] `com.apps4all.ciclo4all` (`ciclo-4all`) — `6A:38:B4:AD:00:75:6C:45:31:90:2C:F5:A4:35:A8:82:64:1D:E3:1C:59:77:7B:28:B8:50:1E:08:B3:25:D7:FC`
+  - [ ] `com.apps4all.medicinas4all` (`medicinas-4all`) — `FD:37:6A:AA:E0:5A:6B:04:6C:40:B4:09:AF:B1:34:29:47:EC:58:B1:76:5C:DA:40:44:C9:7D:4F:97:80:5D:77`
+  - [ ] `com.apps4all.estudio4all` (`estudio-4all`) — `1A:70:31:DA:CD:40:31:F5:95:05:F2:8B:86:4E:F5:CA:E6:0A:3C:58:10:22:08:5E:9A:99:16:5F:66:0F:4B:3F`
+- [ ] **Respaldar los 5 nuevos `.keystore` y `.env.signing`** de `D:\APP_development\4All_Keystores_PRIVADO\` en USB cifrada + gestor de contraseñas.
+
