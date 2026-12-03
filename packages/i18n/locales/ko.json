@@ -1326,5 +1326,6 @@
   "rec_utensils_presets_basic": "프라이팬,냄비,압력솥,오븐용기,베이킹팬,도마와 칼,체,밀대,거품기,뒤집개,셰이커",
   "rec_utensils_presets_appliances": "오븐,에어프라이어,블렌더,핸드믹서,푸드프로세서,전자레인지,그릴,토스터,커피메이커",
   "est_beauty_blemish": "잡티 및 모공 매끈하게",
-  "est_beauty_brighten": "얼굴과 눈가 환하게 보정"
+  "est_beauty_brighten": "얼굴과 눈가 환하게 보정",
+  "med_setting_24h": "24시간 형식"
 }

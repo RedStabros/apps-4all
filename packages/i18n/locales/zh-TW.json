@@ -1326,5 +1326,6 @@
   "rec_utensils_presets_basic": "平底鍋,湯鍋,壓力鍋,烤皿,烤盤,砧板與菜刀,濾網,擀麵棍,打蛋器,鍋鏟,雪克杯",
   "rec_utensils_presets_appliances": "烤箱,氣炸鍋,果汁機,攪拌機,食物調理機,微波爐,烤架,烤麵包機,咖啡機",
   "est_beauty_blemish": "Smooth blemishes & pores",
-  "est_beauty_brighten": "Brighten face & under-eyes"
+  "est_beauty_brighten": "Brighten face & under-eyes",
+  "med_setting_24h": "24小時制時間格式"
 }

@@ -1326,5 +1326,6 @@
   "rec_utensils_presets_basic": "Sartén,Olla,Olla a presión,Refractaria,Molde para hornear,Tabla y cuchillo,Colador,Rodillo,Batidor manual,Espátula,Coctelera",
   "rec_utensils_presets_appliances": "Horno,Air Fryer,Licuadora,Batidora,Procesador,Microondas,Parrilla,Tostadora,Cafetera",
   "est_beauty_blemish": "Quitar imperfecciones y poros",
-  "est_beauty_brighten": "Iluminar rostro y ojeras"
+  "est_beauty_brighten": "Iluminar rostro y ojeras",
+  "med_setting_24h": "Formato de 24 horas (militar)"
 }

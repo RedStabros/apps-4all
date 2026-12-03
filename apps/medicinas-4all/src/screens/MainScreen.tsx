@@ -54,6 +54,7 @@ import {
 } from "../utils/medScheduler";
 import { encryptMedBackup, decryptMedBackup } from "../utils/medCrypto";
 import { generateEmergencyCardHtml } from "../utils/emergencyPdfGenerator";
+import { formatMedTime } from "../utils/timeFormat";
 import { PatientProfileModal } from "../components/PatientProfileModal";
 import { MedEditorModal } from "../components/MedEditorModal";
 import { AppointmentsTab } from "../components/AppointmentsTab";
@@ -346,7 +347,8 @@ export default function MainScreen() {
           disclaimer: t("med_medical_disclaimer"),
           foodLabel: (f) => t(`med_food_${f}`),
         },
-        i18n.language
+        i18n.language,
+        Boolean(settings.use24Hour)
       );
       const { uri } = await Print.printToFileAsync({ html });
       const safe = activePatient.name
@@ -624,7 +626,7 @@ export default function MainScreen() {
                           senior ? "text-xl" : "text-sm"
                         } font-black text-teal-700 dark:text-teal-400`}
                       >
-                        {item.time}
+                        {formatMedTime(item.time, Boolean(settings.use24Hour))}
                       </Text>
                     </View>
 
@@ -794,7 +796,7 @@ export default function MainScreen() {
                   <Text className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5 text-start">
                     {m.scheduleType === "prn"
                       ? t("med_sched_prn")
-                      : m.times.join(" · ")}{" "}
+                      : m.times.map((tm) => formatMedTime(tm, Boolean(settings.use24Hour))).join(" · ")}{" "}
                     · {t("med_stock_left", { count: m.stockCount })}
                   </Text>
                 </View>
@@ -842,6 +844,7 @@ export default function MainScreen() {
           patientId={activePatient.id}
           appointments={patientAppts}
           seniorMode={senior}
+          use24Hour={Boolean(settings.use24Hour)}
           accentColor={accentColor}
           onAdd={upsertAppointment}
           onDelete={deleteAppointment}
@@ -943,6 +946,16 @@ export default function MainScreen() {
               <Switch
                 value={settings.seniorMode}
                 onValueChange={(v) => updateSettings({ seniorMode: v })}
+                trackColor={{ false: "#d4d4d8", true: accentColor }}
+              />
+            </View>
+            <View className="flex-row items-center justify-between px-4 py-3 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800">
+              <Text className="text-sm font-semibold text-zinc-900 dark:text-white flex-1 me-2 text-start">
+                {t("med_setting_24h")}
+              </Text>
+              <Switch
+                value={Boolean(settings.use24Hour)}
+                onValueChange={(v) => updateSettings({ use24Hour: v })}
                 trackColor={{ false: "#d4d4d8", true: accentColor }}
               />
             </View>

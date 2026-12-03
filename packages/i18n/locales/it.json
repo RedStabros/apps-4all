@@ -1326,5 +1326,6 @@
   "rec_utensils_presets_basic": "Padella,Pentola,Pentola a pressione,Pirofila,Teglia da forno,Tagliere e coltello,Colino,Mattarello,Frusta,Spatola,Shaker",
   "rec_utensils_presets_appliances": "Forno,Friggitrice ad aria,Frullatore,Sbattitore,Robot da cucina,Microonde,Griglia,Tostapane,Caffettiera",
   "est_beauty_blemish": "Riduci imperfezioni e pori",
-  "est_beauty_brighten": "Illumina viso e occhiaie"
+  "est_beauty_brighten": "Illumina viso e occhiaie",
+  "med_setting_24h": "Formato 24 ore"
 }

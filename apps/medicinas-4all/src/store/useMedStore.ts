@@ -81,12 +81,14 @@ export interface MedSettings {
   seniorMode: boolean;
   biometricLock: boolean;
   flagSecure: boolean;
+  use24Hour: boolean;
 }
 
 const DEFAULT_SETTINGS: MedSettings = {
   seniorMode: false,
   biometricLock: false,
   flagSecure: true,
+  use24Hour: false,
 };
 
 export const PILL_COLORS = [

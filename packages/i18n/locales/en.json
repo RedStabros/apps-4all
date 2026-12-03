@@ -1326,5 +1326,6 @@
   "rec_utensils_presets_basic": "Skillet,Pot,Pressure cooker,Baking dish,Baking pan,Cutting board & knife,Strainer,Rolling pin,Whisk,Spatula,Shaker",
   "rec_utensils_presets_appliances": "Oven,Air Fryer,Blender,Mixer,Food processor,Microwave,Grill,Toaster,Coffee maker",
   "est_beauty_blemish": "Smooth blemishes & pores",
-  "est_beauty_brighten": "Brighten face & under-eyes"
+  "est_beauty_brighten": "Brighten face & under-eyes",
+  "med_setting_24h": "24-hour time format"
 }

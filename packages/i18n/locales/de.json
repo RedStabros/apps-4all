@@ -1326,5 +1326,6 @@
   "rec_utensils_presets_basic": "Pfanne,Topf,Schnellkochtopf,Auflaufform,Backform,Brett & Messer,Sieb,Nudelholz,Schneebesen,Pfannenwender,Shaker",
   "rec_utensils_presets_appliances": "Backofen,Heißluftfritteuse,Standmixer,Handrührgerät,Küchenmaschine,Mikrowelle,Grill,Toaster,Kaffeemaschine",
   "est_beauty_blemish": "Unreinheiten & Poren glätten",
-  "est_beauty_brighten": "Gesicht & Augenpartie aufhellen"
+  "est_beauty_brighten": "Gesicht & Augenpartie aufhellen",
+  "med_setting_24h": "24-Stunden-Format"
 }

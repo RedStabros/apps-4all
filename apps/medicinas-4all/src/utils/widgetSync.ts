@@ -6,12 +6,14 @@ import type {
   MedicalAppointment,
   MedSettings,
 } from "../store/useMedStore";
+import { formatMedTime, getCurrentHHMM } from "./timeFormat";
 
 export interface WidgetDoseItem {
   medId: string;
   patientId: string;
   dateKey: string;
   scheduledTime: string;
+  displayTime: string;
   title: string;
   subtitle: string;
 }
@@ -60,6 +62,8 @@ export function buildMedWidgetPayload(params: {
   const { patients, medications, doseLogs, appointments, settings, today, t } = params;
   const discreet = Boolean(settings.biometricLock);
   const seniorMode = Boolean(settings.seniorMode);
+  const use24Hour = Boolean(settings.use24Hour);
+  const nowHHMM = getCurrentHHMM();
   const multiPatient = patients.length > 1;
   const patientMap = new Map(patients.map((p) => [p.id, p.name]));
 
@@ -95,6 +99,7 @@ export function buildMedWidgetPayload(params: {
         patientId: m.patientId,
         dateKey: today,
         scheduledTime: hhmm,
+        displayTime: formatMedTime(hhmm, use24Hour),
         title,
         subtitle: subParts.join(" · "),
       });
@@ -127,10 +132,11 @@ export function buildMedWidgetPayload(params: {
       )
       .sort((a, b) => a.hhmm.localeCompare(b.hhmm))[0];
     if (earliestTomorrow) {
+      const formattedNext = formatMedTime(earliestTomorrow.hhmm, use24Hour);
       emptySub = discreet
-        ? t("med_widget_next_tomorrow_discreet", { time: earliestTomorrow.hhmm })
+        ? t("med_widget_next_tomorrow_discreet", { time: formattedNext })
         : t("med_widget_next_tomorrow", {
-            time: earliestTomorrow.hhmm,
+            time: formattedNext,
             name: earliestTomorrow.name,
           });
     } else {
@@ -138,11 +144,21 @@ export function buildMedWidgetPayload(params: {
     }
   }
 
-  // 2. Footer: This week's appointments & lab exams (today .. today + 7 days)
+  // 2. Footer: Upcoming appointments & lab exams (strictly future if today, up to +7 days)
   const tomorrow = addDaysToKey(today, 1);
   const weekEnd = addDaysToKey(today, 7);
   const weekEvents = appointments
-    .filter((a) => a.date >= today && a.date <= weekEnd)
+    .filter((a) => {
+      if (a.date < today || a.date > weekEnd) return false;
+      if (a.date === today) {
+        const apptTime = (a.time || "23:59").trim();
+        if (/^\d{1,2}:\d{2}$/.test(apptTime)) {
+          const norm = apptTime.length === 4 ? `0${apptTime}` : apptTime;
+          if (norm < nowHHMM) return false;
+        }
+      }
+      return true;
+    })
     .sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
 
   let footerText = "";
@@ -151,18 +167,19 @@ export function buildMedWidgetPayload(params: {
   if (weekEvents.length > 0) {
     const next = weekEvents[0];
     const dayLabel = formatShortDate(next.date, today, tomorrow, t);
+    const timeLabel = next.time ? formatMedTime(next.time, use24Hour) : "";
     const extraCount = weekEvents.length - 1;
     const extraSuffix =
       extraCount > 0 ? ` (+${extraCount})` : "";
     if (discreet) {
       footerText = `${t("med_widget_week_event_discreet", {
         day: dayLabel,
-        time: next.time || "",
+        time: timeLabel,
       })}${extraSuffix}`.trim();
     } else {
       const pName = multiPatient ? patientMap.get(next.patientId) || "" : "";
       const who = pName ? ` · ${pName}` : "";
-      footerText = `${dayLabel} ${next.time || ""} · ${next.title}${who}${extraSuffix}`.trim();
+      footerText = `${dayLabel} ${timeLabel} · ${next.title}${who}${extraSuffix}`.trim();
     }
     footerTab = "appts";
   } else if (!discreet) {

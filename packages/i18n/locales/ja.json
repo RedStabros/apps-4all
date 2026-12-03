@@ -1326,5 +1326,6 @@
   "rec_utensils_presets_basic": "フライパン,鍋,圧力鍋,耐熱皿,焼き型,まな板と包丁,ざる,麺棒,泡立て器,ヘラ,シェイカー",
   "rec_utensils_presets_appliances": "オーブン,エアフライヤー,ミキサー,ハンドミキサー,フードプロセッサー,電子レンジ,グリル,トースター,コーヒーメーカー",
   "est_beauty_blemish": "肌荒れ・毛穴をなめらかに",
-  "est_beauty_brighten": "顔と目元を明るく補正"
+  "est_beauty_brighten": "顔と目元を明るく補正",
+  "med_setting_24h": "24時間表示"
 }

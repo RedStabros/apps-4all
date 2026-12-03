@@ -1326,5 +1326,6 @@
   "rec_utensils_presets_basic": "Poêle,Casserole,Cocotte-minute,Plat à gratin,Moule à gâteau,Planche et couteau,Passoire,Rouleau,Fouet,Spatule,Shaker",
   "rec_utensils_presets_appliances": "Four,Air Fryer,Mixeur,Batteur,Robot culinaire,Micro-ondes,Gril,Grille-pain,Cafetière",
   "est_beauty_blemish": "Atténuer imperfections et pores",
-  "est_beauty_brighten": "Illuminer le visage et les cernes"
+  "est_beauty_brighten": "Illuminer le visage et les cernes",
+  "med_setting_24h": "Format 24 heures"
 }

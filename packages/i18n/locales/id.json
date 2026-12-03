@@ -1326,5 +1326,6 @@
   "rec_utensils_presets_basic": "Wajan,Panci,Panci presto,Loyang kaca,Loyang panggang,Talenan & pisau,Saringan,Penggilas adonan,Kocokan,Spatula,Shaker",
   "rec_utensils_presets_appliances": "Oven,Air Fryer,Blender,Mixer,Food processor,Microwave,Panggangan,Pemanggang roti,Pembuat kopi",
   "est_beauty_blemish": "Haluskan noda & pori-pori",
-  "est_beauty_brighten": "Cerahkan wajah & bawah mata"
+  "est_beauty_brighten": "Cerahkan wajah & bawah mata",
+  "med_setting_24h": "Format waktu 24 jam"
 }

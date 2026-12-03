@@ -367,6 +367,7 @@ class MedicinasRemoteViewsFactory(private val context: Context) :
         val d = doses.optJSONObject(position) ?: return views
 
         val hhmm = d.optString("scheduledTime", "")
+        val displayTime = d.optString("displayTime", hhmm).ifEmpty { hhmm }
         val title = d.optString("title", "")
         val sub = d.optString("subtitle", "")
         val medId = d.optString("medId", "")
@@ -374,13 +375,17 @@ class MedicinasRemoteViewsFactory(private val context: Context) :
         val dateKey = d.optString("dateKey", "")
 
         val titleSizeSp = if (seniorMode) 15f else 13f
-        val timeSizeSp = if (seniorMode) 15f else 13f
+        val timeSizeSp = if (displayTime.length > 5) {
+            if (seniorMode) 13f else 11.5f
+        } else {
+            if (seniorMode) 15f else 13f
+        }
         val subSizeSp = if (seniorMode) 12f else 11f
 
         val accentColor = ContextCompat.getColor(context, R.color.widget_med_accent)
         val overdueColor = ContextCompat.getColor(context, R.color.widget_med_overdue)
 
-        views.setTextViewText(R.id.widget_med_item_time, hhmm)
+        views.setTextViewText(R.id.widget_med_item_time, displayTime)
         views.setTextViewTextSize(R.id.widget_med_item_time, TypedValue.COMPLEX_UNIT_SP, timeSizeSp)
         views.setTextColor(
             R.id.widget_med_item_time,

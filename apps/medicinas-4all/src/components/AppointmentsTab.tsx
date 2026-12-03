@@ -10,11 +10,13 @@ import {
 import { useTranslation } from "react-i18next";
 import { Calendar, Plus, Trash2, Stethoscope, FlaskConical } from "lucide-react-native";
 import { MedicalAppointment } from "../store/useMedStore";
+import { formatMedTime } from "../utils/timeFormat";
 
 interface AppointmentsTabProps {
   patientId: string;
   appointments: MedicalAppointment[];
   seniorMode: boolean;
+  use24Hour: boolean;
   accentColor: string;
   onAdd: (a: Omit<MedicalAppointment, "id">) => void;
   onDelete: (id: string) => void;
@@ -24,6 +26,7 @@ export function AppointmentsTab({
   patientId,
   appointments,
   seniorMode,
+  use24Hour,
   accentColor,
   onAdd,
   onDelete,
@@ -188,7 +191,7 @@ export function AppointmentsTab({
             >
               <View className="flex-1 me-2">
                 <Text className="text-[11px] font-black uppercase tracking-wider text-teal-700 dark:text-teal-400 text-start">
-                  {t(`med_appt_type_${a.type}`)} · {a.date} {a.time}
+                  {t(`med_appt_type_${a.type}`)} · {a.date} {formatMedTime(a.time, use24Hour)}
                 </Text>
                 <Text
                   className={`${

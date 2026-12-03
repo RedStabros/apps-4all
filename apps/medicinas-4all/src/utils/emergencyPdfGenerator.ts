@@ -3,6 +3,7 @@ import {
   Medication,
   MedicalAppointment,
 } from "../store/useMedStore";
+import { formatMedTime } from "./timeFormat";
 
 export interface EmergencyPdfLabels {
   title: string;
@@ -51,7 +52,8 @@ export function generateEmergencyCardHtml(
   meds: Medication[],
   appointments: MedicalAppointment[],
   labels: EmergencyPdfLabels,
-  lang: string
+  lang: string,
+  use24Hour = false
 ): string {
   const dir = isRtl(lang) ? "rtl" : "ltr";
   const today = new Date().toISOString().slice(0, 10);
@@ -62,7 +64,7 @@ export function generateEmergencyCardHtml(
       const sched =
         m.scheduleType === "prn"
           ? labels.prnLabel
-          : m.times.join(", ");
+          : m.times.map((tm) => formatMedTime(tm, use24Hour)).join(", ");
       return `<tr>
         <td><strong>${esc(m.name)}</strong></td>
         <td><bdi>${esc(m.dosage)}</bdi></td>
@@ -76,7 +78,7 @@ export function generateEmergencyCardHtml(
     .slice(0, 8)
     .map(
       (a) =>
-        `<li><strong><bdi>${esc(a.date)} ${esc(a.time)}</bdi></strong> — ${esc(
+        `<li><strong><bdi>${esc(a.date)} ${esc(formatMedTime(a.time, use24Hour))}</bdi></strong> — ${esc(
           a.title
         )}${a.location ? ` (${esc(a.location)})` : ""}${
           a.prepNotes ? ` · ${esc(a.prepNotes)}` : ""

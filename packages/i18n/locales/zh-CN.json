@@ -1326,5 +1326,6 @@
   "rec_utensils_presets_basic": "平底锅,汤锅,高压锅,烤碗,烤盘,砧板与菜刀,滤网,擀面杖,打蛋器,锅铲,调酒壶",
   "rec_utensils_presets_appliances": "烤箱,空气炸锅,搅拌机,打蛋机,料理机,微波炉,烤架,烤面包机,咖啡机",
   "est_beauty_blemish": "Smooth blemishes & pores",
-  "est_beauty_brighten": "Brighten face & under-eyes"
+  "est_beauty_brighten": "Brighten face & under-eyes",
+  "med_setting_24h": "24小时制时间格式"
 }
