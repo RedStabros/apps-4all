@@ -41,13 +41,13 @@ const BRAND_COLORS = [
     name: isEs ? 'Productividad (Azul)' : 'Productivity (Blue)',
     hex: '#2563EB',
     darkHex: '#60A5FA',
-    role: isEs ? 'Apuntes, Seguridad, PDF, Docs, Voz' : 'Notes, Vault, PDF, Docs, Voice',
+    role: isEs ? 'Apuntes, Seguridad, PDF, Docs, Voz, CV, Recetario' : 'Notes, Vault, PDF, Docs, Voice, CV, Cookbook',
   },
   {
     name: isEs ? 'Utilidades (Teal)' : 'Utilities (Teal)',
     hex: '#0F766E',
     darkHex: '#2DD4BF',
-    role: isEs ? 'Reproductor, QR, ZIP, Fotos, Lupa' : 'Player, QR, ZIP, Photos, Magnifier',
+    role: isEs ? 'Reproductor, QR, ZIP, Fotos, Lupa, Ciclo, Medicinas, Estudio' : 'Player, QR, ZIP, Photos, Magnifier, Cycle, Meds, Studio',
   },
   {
     name: isEs ? 'Tiempo y Cálculo (Ámbar)' : 'Time & Math (Amber)',
@@ -65,7 +65,7 @@ const copy = isEs
       h1: '4All — Kit de Prensa Oficial',
       subtitle: 'Íconos, capturas reales, catálogo de funcionalidades, widgets nativos y pruebas técnicas verificables para periodistas, creadores de contenido y comunidades de Android/privacidad.',
       pitchTitle: 'Resumen en 1 frase (Elevator Pitch)',
-      pitch: '4All es un ecosistema de 20 aplicaciones Android de utilidad diaria 100% offline, gratuitas, sin anuncios, sin cuentas, sin rastreadores y con 0 permisos de internet, con 14 widgets nativos en Kotlin y 26 idiomas integrados.',
+      pitch: '4All es un ecosistema de 20 aplicaciones Android de utilidad diaria 100% offline, gratuitas, sin anuncios, sin cuentas, sin rastreadores y con 0 permisos de internet, con 15 widgets nativos en Kotlin y 26 idiomas integrados.',
       copyBtn: 'Copiar texto',
       copiedBtn: 'Copiado',
       factsTitle: 'Ficha Rápida (Fact Sheet)',
@@ -73,7 +73,7 @@ const copy = isEs
         ['Autor / Arquitecto', 'Mauricio Saldarriaga García (@RedStabros)'],
         ['Contacto de prensa', 'contact@mauriciosg.com'],
         ['Catálogo Actual', `${APPS_DATA.length} aplicaciones Android firmadas`],
-        ['Widgets Nativos Android', '14 widgets Kotlin 0-KB en 10 apps (Reproductor, Festivos, Apuntes, Enfoque, Lupa, Notas de Voz, QR, Azar, Medicinas, Ciclo)'],
+        ['Widgets Nativos Android', '15 widgets Kotlin 0-KB en 10 apps (Reproductor, Festivos, Apuntes, Enfoque, Lupa, Notas de Voz, QR, Azar, Medicinas 4×2 y 5×3, Ciclo)'],
         ['Cifrado Local', 'AES-256-GCM + PBKDF2-HMAC-SHA256 (120.000 iteraciones)'],
         ['Precio', '$0 — 100% gratuito para uso personal / no comercial'],
         ['Licencia', 'PolyForm Noncommercial 1.0.0 (código público auditable)'],
@@ -121,7 +121,7 @@ const copy = isEs
       h1: '4All — Official Press Kit',
       subtitle: 'App icons, real screenshots, complete feature breakdown, native Android widgets, and verifiable privacy proofs for journalists, YouTubers, and Android/privacy communities.',
       pitchTitle: 'Elevator Pitch',
-      pitch: '4All is an ecosystem of 20 everyday Android utility apps that are 100% offline, free, ad-free, account-free, tracker-free, and request zero internet permissions — featuring 14 native Kotlin widgets and 26 built-in languages.',
+      pitch: '4All is an ecosystem of 20 everyday Android utility apps that are 100% offline, free, ad-free, account-free, tracker-free, and request zero internet permissions — featuring 15 native Kotlin widgets and 26 built-in languages.',
       copyBtn: 'Copy text',
       copiedBtn: 'Copied',
       factsTitle: 'Fact Sheet',
@@ -129,7 +129,7 @@ const copy = isEs
         ['Author / Architect', 'Mauricio Saldarriaga Garcia (@RedStabros)'],
         ['Press Contact', 'contact@mauriciosg.com'],
         ['Current Catalog', `${APPS_DATA.length} signed Android apps`],
-        ['Native Android Widgets', '14 zero-KB Kotlin widgets across 10 apps (Player, Holidays, Notes, Focus, Magnifier, Voice Notes, QR, Random, Meds, Cycle)'],
+        ['Native Android Widgets', '15 zero-KB Kotlin widgets across 10 apps (Player, Holidays, Notes, Focus, Magnifier, Voice Notes, QR, Random, Meds 4×2 & 5×3, Cycle)'],
         ['Local Encryption', 'AES-256-GCM + PBKDF2-HMAC-SHA256 (120,000 iterations)'],
         ['Price', '$0 — 100% free for personal / noncommercial use'],
         ['License', 'PolyForm Noncommercial 1.0.0 (source-available)'],
@@ -172,10 +172,10 @@ const copy = isEs
     };
 
 const verifyCmd = `# 1. Verify 0 INTERNET permission (must return empty)
-aapt2 dump permissions apuntes-4all-v1.0.3.apk | grep INTERNET
+aapt2 dump permissions apuntes-4all-v1.0.4.apk | grep INTERNET
 
 # 2. Verify RSA-4096 signature & SHA-256 checksum
-apksigner verify --print-certs apuntes-4all-v1.0.3.apk
+apksigner verify --print-certs apuntes-4all-v1.0.4.apk
 sha256sum -c SHA256SUMS.txt`;
 ---
 

@@ -840,6 +840,8 @@ const productivityApps = [
   { slug: "pdf-4all",               emoji: "📄" },
   { slug: "docs-4all",              emoji: "📊" },
   { slug: "notas-voz-4all",         emoji: "🎙️" },
+  { slug: "cv-4all",                emoji: "💼" },
+  { slug: "recetario-4all",         emoji: "🍳" },
 ].map(item => {
   const data = appsMap.get(item.slug)!;
   return {
@@ -861,6 +863,9 @@ const utilitiesApps = [
   { slug: "fotos-ligeras-4all",      emoji: "🖼️" },
   { slug: "lupa-4all",               emoji: "🔦" },
   { slug: "reproductor-4all",        emoji: "🎵" },
+  { slug: "ciclo-4all",              emoji: "🌙" },
+  { slug: "medicinas-4all",          emoji: "💊" },
+  { slug: "estudio-4all",            emoji: "✨" },
 ].map(item => {
   const data = appsMap.get(item.slug)!;
   return {
@@ -906,7 +911,7 @@ const allLocales = [
 const faqItems = isEs
   ? [
       {
-        q: "¿Las 15 apps de Para Todos (4All) funcionan 100% sin internet?",
+        q: "¿Las 20 apps de Para Todos (4All) funcionan 100% sin internet?",
         a: "Sí. Todas las aplicaciones operan completamente en tu dispositivo sin requerir conexión a internet, cuentas de usuario ni servidores externos.",
       },
       {
@@ -924,7 +929,7 @@ const faqItems = isEs
     ]
   : [
       {
-        q: "Do all 15 Para Todos (4All) apps work 100% offline?",
+        q: "Do all 20 Para Todos (4All) apps work 100% offline?",
         a: "Yes. Every app runs completely locally on your device CPU without internet access, user accounts, or external cloud servers.",
       },
       {
@@ -962,7 +967,7 @@ const homeJsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: isEs ? "Ecosistema de 15 Apps Offline 4All" : "4All Ecosystem — 15 Offline Android Apps",
+    name: isEs ? "Ecosistema de 20 Apps Offline 4All" : "4All Ecosystem — 20 Offline Android Apps",
     numberOfItems: APPS_DATA.length,
     itemListElement: APPS_DATA.map((app, index) => ({
       "@type": "ListItem",
@@ -1162,7 +1167,7 @@ const homeJsonLd = [
           <h3 class="text-xl font-bold text-zinc-900 dark:text-white">{t.cat_productivity}</h3>
           <span class="text-sm text-zinc-500 dark:text-zinc-400">— {t.cat_productivity_d}</span>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
           {productivityApps.map((app, i) => (
             <AppCard
               name={app.name}
@@ -1188,7 +1193,7 @@ const homeJsonLd = [
           <h3 class="text-xl font-bold text-zinc-900 dark:text-white">{t.cat_utilities}</h3>
           <span class="text-sm text-zinc-500 dark:text-zinc-400">— {t.cat_utilities_d}</span>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
           {utilitiesApps.map((app, i) => (
             <AppCard
               name={app.name}
@@ -1242,15 +1247,15 @@ const homeJsonLd = [
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-12 reveal">
         <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-500/10 text-primary dark:text-primary-dark mb-3">
-          {isEs ? "14 Widgets Nativos · Kotlin · 0% Batería" : "14 Native Widgets · Kotlin · 0% Battery"}
+          {isEs ? "15 Widgets Nativos · Kotlin · 0% Batería" : "15 Native Widgets · Kotlin · 0% Battery"}
         </span>
         <h2 class="text-3xl sm:text-4xl font-extrabold text-zinc-900 dark:text-white mb-3">
           {isEs ? "Tus herramientas directo en la pantalla de inicio" : "Your tools right on your home screen"}
         </h2>
         <p class="text-sm sm:text-base text-zinc-500 dark:text-zinc-400 max-w-2xl mx-auto">
           {isEs
-            ? "10 apps del ecosistema incluyen 14 widgets nativos con modo claro/oscuro automático, 0 KB de librerías externas y acciones interactivas sin abrir la app."
-            : "10 ecosystem apps ship with 14 native widgets featuring automatic dark/light theming, 0 KB external libraries, and interactive controls right on your home screen."}
+            ? "10 apps del ecosistema incluyen 15 widgets nativos con modo claro/oscuro automático, 0 KB de librerías externas y acciones interactivas sin abrir la app."
+            : "10 ecosystem apps ship with 15 native widgets featuring automatic dark/light theming, 0 KB external libraries, and interactive controls right on your home screen."}
         </p>
       </div>
 
