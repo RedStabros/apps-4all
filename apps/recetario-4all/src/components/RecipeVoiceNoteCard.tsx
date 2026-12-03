@@ -15,6 +15,7 @@ import { Mic, Square, Play, Pause, Share2, Trash2 } from "lucide-react-native";
 
 interface RecipeVoiceNoteCardProps {
   voiceNoteUri?: string;
+  recipeTitle?: string;
   accentColor: string;
   editable?: boolean;
   onChangeUri?: (uri: string | undefined) => void;
@@ -22,6 +23,7 @@ interface RecipeVoiceNoteCardProps {
 
 export function RecipeVoiceNoteCard({
   voiceNoteUri,
+  recipeTitle,
   accentColor,
   editable = false,
   onChangeUri,
@@ -145,9 +147,18 @@ export function RecipeVoiceNoteCard({
   const handleShareAudio = async () => {
     if (!voiceNoteUri) return;
     try {
-      await Sharing.shareAsync(voiceNoteUri, {
+      const safeName = (recipeTitle || "Receta")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-zA-Z0-9_\-\s]/g, "")
+        .trim()
+        .replace(/\s+/g, "_") || "Receta";
+      const namedTarget = `${FileSystem.cacheDirectory}${safeName}_Audio.m4a`;
+      await FileSystem.deleteAsync(namedTarget, { idempotent: true });
+      await FileSystem.copyAsync({ from: voiceNoteUri, to: namedTarget });
+      await Sharing.shareAsync(namedTarget, {
         mimeType: "audio/mp4",
-        dialogTitle: t("rec_voice_title"),
+        dialogTitle: `${recipeTitle || t("rec_voice_title")} (Audio)`,
       });
     } catch {
       Alert.alert(t("rec_app_name"), t("rec_export_error"));

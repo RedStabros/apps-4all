@@ -1319,5 +1319,10 @@
   "med_widget_week_event_discreet": "Termin · {{day}} {{time}}",
   "med_widget_low_stock_footer": "Wenig Vorrat: {{name}} ({{count}})",
   "ciclo_widget_header": "Zyklus",
-  "ciclo_widget_empty_sub": "Zum Starten tippen"
+  "ciclo_widget_empty_sub": "Zum Starten tippen",
+  "rec_utensils_quick_select": "Schnellliste",
+  "rec_utensils_group_basic": "Grundausstattung",
+  "rec_utensils_group_appliances": "Küchengeräte",
+  "rec_utensils_presets_basic": "Pfanne,Topf,Schnellkochtopf,Auflaufform,Backform,Brett & Messer,Sieb,Nudelholz,Schneebesen,Pfannenwender,Shaker",
+  "rec_utensils_presets_appliances": "Backofen,Heißluftfritteuse,Standmixer,Handrührgerät,Küchenmaschine,Mikrowelle,Grill,Toaster,Kaffeemaschine"
 }

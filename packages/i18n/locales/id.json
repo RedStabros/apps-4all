@@ -1319,5 +1319,10 @@
   "med_widget_week_event_discreet": "Agenda · {{day}} {{time}}",
   "med_widget_low_stock_footer": "Stok menipis: {{name}} ({{count}})",
   "ciclo_widget_header": "Siklus",
-  "ciclo_widget_empty_sub": "Ketuk untuk mulai"
+  "ciclo_widget_empty_sub": "Ketuk untuk mulai",
+  "rec_utensils_quick_select": "Daftar cepat",
+  "rec_utensils_group_basic": "Peralatan dasar",
+  "rec_utensils_group_appliances": "Elektronik dapur",
+  "rec_utensils_presets_basic": "Wajan,Panci,Panci presto,Loyang kaca,Loyang panggang,Talenan & pisau,Saringan,Penggilas adonan,Kocokan,Spatula,Shaker",
+  "rec_utensils_presets_appliances": "Oven,Air Fryer,Blender,Mixer,Food processor,Microwave,Panggangan,Pemanggang roti,Pembuat kopi"
 }

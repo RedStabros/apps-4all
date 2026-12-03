@@ -1319,5 +1319,10 @@
   "med_widget_week_event_discreet": "Tukio · {{day}} {{time}}",
   "med_widget_low_stock_footer": "Akiba ndogo: {{name}} ({{count}})",
   "ciclo_widget_header": "Mzunguko",
-  "ciclo_widget_empty_sub": "Gusa kuanza"
+  "ciclo_widget_empty_sub": "Gusa kuanza",
+  "rec_utensils_quick_select": "Orodha ya haraka",
+  "rec_utensils_group_basic": "Vyombo vya msingi",
+  "rec_utensils_group_appliances": "Vifaa vya umeme",
+  "rec_utensils_presets_basic": "Kikaangio,Sufuria,Sufuria ya presha,Chombo cha kuokea,Trei ya kuokea,Ubao na kisu,Chujio,Mpini wa kusukuma,Mchapo,Mwiko,Shaker",
+  "rec_utensils_presets_appliances": "Oveni,Air Fryer,Blenda,Miksa,Kichakata chakula,Mikrowevu,Jiko la kuchoma,Tosta,Mashine ya kahawa"
 }

@@ -1319,5 +1319,10 @@
   "med_widget_week_event_discreet": "行程 · {{day}} {{time}}",
   "med_widget_low_stock_footer": "庫存不足：{{name}} ({{count}})",
   "ciclo_widget_header": "週期",
-  "ciclo_widget_empty_sub": "點擊開始"
+  "ciclo_widget_empty_sub": "點擊開始",
+  "rec_utensils_quick_select": "快速選擇",
+  "rec_utensils_group_basic": "常用廚具",
+  "rec_utensils_group_appliances": "廚房電器",
+  "rec_utensils_presets_basic": "平底鍋,湯鍋,壓力鍋,烤皿,烤盤,砧板與菜刀,濾網,擀麵棍,打蛋器,鍋鏟,雪克杯",
+  "rec_utensils_presets_appliances": "烤箱,氣炸鍋,果汁機,攪拌機,食物調理機,微波爐,烤架,烤麵包機,咖啡機"
 }

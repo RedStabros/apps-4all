@@ -14,7 +14,7 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
 import * as ImagePicker from "expo-image-picker";
-import { X, Plus, Trash2, Camera, Check, ClipboardPaste } from "lucide-react-native";
+import { X, Plus, Trash2, Camera, Check, ClipboardPaste, ChevronDown, ChevronUp } from "lucide-react-native";
 import {
   Recipe,
   RecipeCategory,
@@ -63,6 +63,7 @@ export function RecipeEditorModal({
   const [cookMinutes, setCookMinutes] = useState("30");
   const [photoUris, setPhotoUris] = useState<string[]>([]);
   const [voiceNoteUri, setVoiceNoteUri] = useState<string | undefined>(undefined);
+  const [utensilPickerOpen, setUtensilPickerOpen] = useState(false);
   const [utensils, setUtensils] = useState<string[]>([]);
   const [utensilInput, setUtensilInput] = useState("");
   const [pasteBoxOpen, setPasteBoxOpen] = useState(false);
@@ -446,9 +447,90 @@ export function RecipeEditorModal({
             </View>
 
             {/* Utensils / Instruments */}
-            <Text className="text-xs font-black uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2 text-start">
-              {t("rec_utensils")}
-            </Text>
+            <View className="flex-row items-center justify-between mb-2">
+              <Text className="text-xs font-black uppercase tracking-wider text-zinc-500 dark:text-zinc-400 text-start">
+                {t("rec_utensils")}
+              </Text>
+              <TouchableOpacity
+                onPress={() => setUtensilPickerOpen((v) => !v)}
+                className="flex-row items-center px-2.5 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800"
+              >
+                <Text className="text-[11px] font-bold text-blue-600 dark:text-blue-400 me-1">
+                  {t("rec_utensils_quick_select")}
+                </Text>
+                {utensilPickerOpen ? (
+                  <ChevronUp size={13} color={accentColor} />
+                ) : (
+                  <ChevronDown size={13} color={accentColor} />
+                )}
+              </TouchableOpacity>
+            </View>
+
+            {utensilPickerOpen && (() => {
+              const basicList = t("rec_utensils_presets_basic")
+                .split(",")
+                .map((s) => s.trim())
+                .filter(Boolean);
+              const appList = t("rec_utensils_presets_appliances")
+                .split(",")
+                .map((s) => s.trim())
+                .filter(Boolean);
+              const togglePreset = (item: string) => {
+                setUtensils((list) => {
+                  const exists = list.some(
+                    (x) => x.toLowerCase() === item.toLowerCase()
+                  );
+                  return exists
+                    ? list.filter((x) => x.toLowerCase() !== item.toLowerCase())
+                    : [...list, item];
+                });
+              };
+              const renderGroup = (label: string, items: string[]) => (
+                <View className="mb-2.5">
+                  <Text className="text-[10px] font-black uppercase tracking-wider text-zinc-400 mb-1.5 text-start">
+                    {label}
+                  </Text>
+                  <View className="flex-row flex-wrap gap-1.5">
+                    {items.map((item) => {
+                      const active = utensils.some(
+                        (x) => x.toLowerCase() === item.toLowerCase()
+                      );
+                      return (
+                        <TouchableOpacity
+                          key={item}
+                          onPress={() => togglePreset(item)}
+                          className={`flex-row items-center px-2.5 py-1.5 rounded-full border ${
+                            active
+                              ? "bg-blue-600 dark:bg-blue-500 border-blue-600 dark:border-blue-500"
+                              : "bg-zinc-50 dark:bg-zinc-800 border-zinc-200 dark:border-zinc-700"
+                          }`}
+                        >
+                          {active && (
+                            <Check size={11} color="#ffffff" style={{ marginEnd: 4 }} />
+                          )}
+                          <Text
+                            className={`text-xs font-semibold ${
+                              active
+                                ? "text-white"
+                                : "text-zinc-700 dark:text-zinc-300"
+                            }`}
+                          >
+                            {item}
+                          </Text>
+                        </TouchableOpacity>
+                      );
+                    })}
+                  </View>
+                </View>
+              );
+              return (
+                <View className="bg-white dark:bg-zinc-900 rounded-2xl p-3 border border-zinc-200 dark:border-zinc-800 mb-2.5">
+                  {renderGroup(t("rec_utensils_group_basic"), basicList)}
+                  {renderGroup(t("rec_utensils_group_appliances"), appList)}
+                </View>
+              );
+            })()}
+
             <View className="flex-row gap-2 mb-2">
               <TextInput
                 value={utensilInput}
@@ -576,6 +658,7 @@ export function RecipeEditorModal({
             {/* Optional Local Voice Note */}
             <RecipeVoiceNoteCard
               voiceNoteUri={voiceNoteUri}
+              recipeTitle={title}
               accentColor={accentColor}
               editable
               onChangeUri={setVoiceNoteUri}

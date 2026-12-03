@@ -1319,5 +1319,10 @@
   "med_widget_week_event_discreet": "กิจกรรม · {{day}} {{time}}",
   "med_widget_low_stock_footer": "ยาใกล้หมด: {{name}} ({{count}})",
   "ciclo_widget_header": "รอบ",
-  "ciclo_widget_empty_sub": "แตะเพื่อเริ่มต้น"
+  "ciclo_widget_empty_sub": "แตะเพื่อเริ่มต้น",
+  "rec_utensils_quick_select": "เลือกด่วน",
+  "rec_utensils_group_basic": "อุปกรณ์พื้นฐาน",
+  "rec_utensils_group_appliances": "เครื่องใช้ไฟฟ้า",
+  "rec_utensils_presets_basic": "กระทะ,หม้อ,หม้ออัดแรงดัน,ชามอบทนความร้อน,ถาดอบ,เขียงและมีด,กระชอน,ไม้นวดแป้ง,ตะกร้อมือ,ตะหลิว,เชคเกอร์",
+  "rec_utensils_presets_appliances": "เตาอบ,หม้อทอดไร้น้ำมัน,เครื่องปั่น,เครื่องตีแป้ง,เครื่องบดสับ,ไมโครเวฟ,เตาย่าง,เครื่องปิ้งขนมปัง,เครื่องชงกาแฟ"
 }

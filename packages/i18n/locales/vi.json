@@ -1319,5 +1319,10 @@
   "med_widget_week_event_discreet": "Sự kiện · {{day}} {{time}}",
   "med_widget_low_stock_footer": "Sắp hết: {{name}} ({{count}})",
   "ciclo_widget_header": "Chu kỳ",
-  "ciclo_widget_empty_sub": "Chạm để bắt đầu"
+  "ciclo_widget_empty_sub": "Chạm để bắt đầu",
+  "rec_utensils_quick_select": "Chọn nhanh",
+  "rec_utensils_group_basic": "Dụng cụ cơ bản",
+  "rec_utensils_group_appliances": "Thiết bị bếp",
+  "rec_utensils_presets_basic": "Chảo,Nồi,Nồi áp suất,Khay thủy tinh,Khuôn nướng,Thớt & dao,Rây lọc,Cây cán bột,Phới lồng,Xẻng lật,Bình lắc",
+  "rec_utensils_presets_appliances": "Lò nướng,Nồi chiên không dầu,Máy xay sinh tố,Máy đánh trứng,Máy xay thực phẩm,Lò vi sóng,Bếp nướng,Máy nướng bánh,Máy pha cà phê"
 }

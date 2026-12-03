@@ -1319,5 +1319,10 @@
   "med_widget_week_event_discreet": "Lamarin · {{day}} {{time}}",
   "med_widget_low_stock_footer": "Magani ya kusa ƙarewa: {{name}} ({{count}})",
   "ciclo_widget_header": "Zagaye",
-  "ciclo_widget_empty_sub": "Taɓa don farawa"
+  "ciclo_widget_empty_sub": "Taɓa don farawa",
+  "rec_utensils_quick_select": "Zaɓi da sauri",
+  "rec_utensils_group_basic": "Kayan girki na yau",
+  "rec_utensils_group_appliances": "Na'urorin girki",
+  "rec_utensils_presets_basic": "Kaskon suya,Tukunya,Tukunyar matsa lamba,Kwanon gasa,Tiren gasa,Allon yanka da wuƙa,Mataci,Sandar murza,Abun kaɗawa,Cokalin juyawa,Shaker",
+  "rec_utensils_presets_appliances": "Obin,Air Fryer,Blanda,Miksa,Na'urar niƙa,Microwave,Gasa nama,Tosta,Na'urar kofi"
 }

@@ -1319,5 +1319,10 @@
   "med_widget_week_event_discreet": "कार्यक्रम · {{day}} {{time}}",
   "med_widget_low_stock_footer": "कमी साठा: {{name}} ({{count}})",
   "ciclo_widget_header": "चक्र",
-  "ciclo_widget_empty_sub": "सुरू करण्यासाठी टॅप करा"
+  "ciclo_widget_empty_sub": "सुरू करण्यासाठी टॅप करा",
+  "rec_utensils_quick_select": "जलद यादी",
+  "rec_utensils_group_basic": "मूळ भांडी",
+  "rec_utensils_group_appliances": "उपकरणे",
+  "rec_utensils_presets_basic": "कढई,पातेले,प्रेशर कुकर,बेकिंग डिश,बेकिंग ट्रे,चॉपिंग बोर्ड व चाकू,चाळणी,लाटणे,व्हिस्क,स्पॅचुला,शेकर",
+  "rec_utensils_presets_appliances": "ओव्हन,एअर फ्रायर,ब्लेंडर,मिक्सर,फूड प्रोसेसर,मायक्रोवेव्ह,ग्रिल,टोस्टर,कॉफी मेकर"
 }

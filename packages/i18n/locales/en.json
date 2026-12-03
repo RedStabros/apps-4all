@@ -1319,5 +1319,10 @@
   "med_widget_week_event_discreet": "Event · {{day}} {{time}}",
   "med_widget_low_stock_footer": "Low stock: {{name}} ({{count}})",
   "ciclo_widget_header": "Cycle",
-  "ciclo_widget_empty_sub": "Tap to start"
+  "ciclo_widget_empty_sub": "Tap to start",
+  "rec_utensils_quick_select": "Quick list",
+  "rec_utensils_group_basic": "Basic utensils",
+  "rec_utensils_group_appliances": "Appliances",
+  "rec_utensils_presets_basic": "Skillet,Pot,Pressure cooker,Baking dish,Baking pan,Cutting board & knife,Strainer,Rolling pin,Whisk,Spatula,Shaker",
+  "rec_utensils_presets_appliances": "Oven,Air Fryer,Blender,Mixer,Food processor,Microwave,Grill,Toaster,Coffee maker"
 }

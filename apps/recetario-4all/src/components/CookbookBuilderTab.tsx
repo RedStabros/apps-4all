@@ -129,7 +129,9 @@ export function CookbookBuilderTab({
       if (!dirInfo.exists) {
         await FileSystem.makeDirectoryAsync(booksDir, { intermediates: true });
       }
-      const target = `${booksDir}${safe || "Recetario_4All"}_${Date.now()}.pdf`;
+      const now = new Date();
+      const dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+      const target = `${booksDir}${safe || "Recetario_4All"}_${dateStr}.pdf`;
       await FileSystem.copyAsync({ from: uri, to: target });
       await embedRecipesInPdf(target, selectedRecipes);
       onAddSavedBook({

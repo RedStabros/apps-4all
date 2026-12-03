@@ -1319,5 +1319,10 @@
   "med_widget_week_event_discreet": "Kaganapan · {{day}} {{time}}",
   "med_widget_low_stock_footer": "Mababang stock: {{name}} ({{count}})",
   "ciclo_widget_header": "Siklo",
-  "ciclo_widget_empty_sub": "I-tap upang magsimula"
+  "ciclo_widget_empty_sub": "I-tap upang magsimula",
+  "rec_utensils_quick_select": "Mabilisang listahan",
+  "rec_utensils_group_basic": "Mga pangunahing gamit",
+  "rec_utensils_group_appliances": "Mga appliance",
+  "rec_utensils_presets_basic": "Kawali,Kaldero,Pressure cooker,Baking dish,Baking pan,Sangkalan at kutsilyo,Salain,Rolling pin,Whisk,Spatula,Shaker",
+  "rec_utensils_presets_appliances": "Oven,Air Fryer,Blender,Mixer,Food processor,Microwave,Ihawan,Toaster,Coffee maker"
 }

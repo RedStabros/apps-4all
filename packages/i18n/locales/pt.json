@@ -1319,5 +1319,10 @@
   "med_widget_week_event_discreet": "Evento · {{day}} {{time}}",
   "med_widget_low_stock_footer": "Estoque baixo: {{name}} ({{count}})",
   "ciclo_widget_header": "Ciclo",
-  "ciclo_widget_empty_sub": "Toque para iniciar"
+  "ciclo_widget_empty_sub": "Toque para iniciar",
+  "rec_utensils_quick_select": "Lista rápida",
+  "rec_utensils_group_basic": "Utensílios básicos",
+  "rec_utensils_group_appliances": "Eletrodomésticos",
+  "rec_utensils_presets_basic": "Frigideira,Panela,Panela de pressão,Refratário,Forma de assar,Tábua e faca,Peneira,Rolo,Batedor manual,Espátula,Coqueteleira",
+  "rec_utensils_presets_appliances": "Forno,Air Fryer,Liquidificador,Batedeira,Processador,Micro-ondas,Churrasqueira,Torradeira,Cafeteira"
 }

@@ -1319,5 +1319,10 @@
   "med_widget_week_event_discreet": "Wydarzenie · {{day}} {{time}}",
   "med_widget_low_stock_footer": "Niski zapas: {{name}} ({{count}})",
   "ciclo_widget_header": "Cykl",
-  "ciclo_widget_empty_sub": "Dotknij, aby zacząć"
+  "ciclo_widget_empty_sub": "Dotknij, aby zacząć",
+  "rec_utensils_quick_select": "Szybka lista",
+  "rec_utensils_group_basic": "Podstawowe przybory",
+  "rec_utensils_group_appliances": "Sprzęt kuchenny",
+  "rec_utensils_presets_basic": "Patelnia,Garnek,Szybkowar,Naczynie żaroodporne,Forma do pieczenia,Deska i nóż,Sitko,Wałek,Trzepaczka,Łopatka,Shaker",
+  "rec_utensils_presets_appliances": "Piekarnik,Air Fryer,Blender,Mikser,Malakser,Mikrofalówka,Grill,Toster,Ekspres do kawy"
 }

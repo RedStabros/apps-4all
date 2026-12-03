@@ -1319,5 +1319,10 @@
   "med_widget_week_event_discreet": "ইভেন্ট · {{day}} {{time}}",
   "med_widget_low_stock_footer": "কম স্টক: {{name}} ({{count}})",
   "ciclo_widget_header": "চক্র",
-  "ciclo_widget_empty_sub": "শুরু করতে ট্যাপ করুন"
+  "ciclo_widget_empty_sub": "শুরু করতে ট্যাপ করুন",
+  "rec_utensils_quick_select": "দ্রুত তালিকা",
+  "rec_utensils_group_basic": "সাধারণ বাসনপত্র",
+  "rec_utensils_group_appliances": "যন্ত্রপাতি",
+  "rec_utensils_presets_basic": "ফ্রাইং প্যান,হাঁড়ি,প্রেসার কুকার,বেকিং ডিশ,বেকিং ট্রে,কাটিং বোর্ড ও ছুরি,ছাঁকনি,বেলন,হুইস্ক,স্প্যাচুলা,শেকার",
+  "rec_utensils_presets_appliances": "ওভেন,এয়ার ফ্রায়ার,ব্লেন্ডার,মিক্সার,ফুড প্রসেসর,মাইক্রোওয়েভ,গ্রিল,টোস্টার,কফি মেকার"
 }

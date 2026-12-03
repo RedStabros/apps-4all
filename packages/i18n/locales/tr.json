@@ -1319,5 +1319,10 @@
   "med_widget_week_event_discreet": "Etkinlik · {{day}} {{time}}",
   "med_widget_low_stock_footer": "Düşük stok: {{name}} ({{count}})",
   "ciclo_widget_header": "Döngü",
-  "ciclo_widget_empty_sub": "Başlamak için dokun"
+  "ciclo_widget_empty_sub": "Başlamak için dokun",
+  "rec_utensils_quick_select": "Hızlı liste",
+  "rec_utensils_group_basic": "Temel gereçler",
+  "rec_utensils_group_appliances": "Mutfak aletleri",
+  "rec_utensils_presets_basic": "Tava,Tencere,Düdüklü tencere,Fırın kabı,Kek kalıbı,Kesme tahtası ve bıçak,Süzgeç,Oklava,Çırpıcı,Spatula,Shaker",
+  "rec_utensils_presets_appliances": "Fırın,Air Fryer,Blender,Mikser,Mutfak robotu,Mikrodalga,Izgara,Ekmek kızartma,Kahve makinesi"
 }

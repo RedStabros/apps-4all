@@ -153,7 +153,9 @@ export function CookingModeModal({
         Platform.OS === "android" &&
         NativeModules.RecetarioShare4All?.shareMultiple
       ) {
-        const audioTarget = `${FileSystem.cacheDirectory}${safe}_audio.m4a`;
+        const safeAudio = (safe || "Receta").replace(/[^a-zA-Z0-9_\-]/g, "");
+        const audioTarget = `${FileSystem.cacheDirectory}${safeAudio}_Audio.m4a`;
+        await FileSystem.deleteAsync(audioTarget, { idempotent: true });
         await FileSystem.copyAsync({
           from: recipe.voiceNoteUri,
           to: audioTarget,
@@ -292,71 +294,73 @@ export function CookingModeModal({
           {recipe.voiceNoteUri && (
             <RecipeVoiceNoteCard
               voiceNoteUri={recipe.voiceNoteUri}
+              recipeTitle={recipe.title}
               accentColor={accentColor}
             />
           )}
 
-          {/* Portion Scaler + Kitchen Timer */}
-          <View className="flex-row gap-3 mb-4">
-            <View className="flex-1 bg-white dark:bg-zinc-900 rounded-2xl p-3.5 border border-zinc-200 dark:border-zinc-800">
-              <Text className="text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2 text-start">
-                {t("rec_servings")}
+          {/* Portion Scaler (full-width compact row) */}
+          <View className="bg-white dark:bg-zinc-900 rounded-2xl px-4 py-3 border border-zinc-200 dark:border-zinc-800 mb-3 flex-row items-center justify-between">
+            <Text className="text-xs font-black uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+              {t("rec_servings")}
+            </Text>
+            <View className="flex-row items-center gap-4">
+              <TouchableOpacity
+                onPress={() => setServings((s) => Math.max(1, s - 1))}
+                className="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-zinc-800 items-center justify-center"
+              >
+                <Minus size={16} color={accentColor} />
+              </TouchableOpacity>
+              <Text className="text-xl font-black text-zinc-900 dark:text-white min-w-[28px] text-center">
+                {servings}
               </Text>
-              <View className="flex-row items-center justify-between">
-                <TouchableOpacity
-                  onPress={() => setServings((s) => Math.max(1, s - 1))}
-                  className="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-zinc-800 items-center justify-center"
-                >
-                  <Minus size={16} color={accentColor} />
-                </TouchableOpacity>
-                <Text className="text-xl font-black text-zinc-900 dark:text-white">
-                  {servings}
-                </Text>
-                <TouchableOpacity
-                  onPress={() => setServings((s) => Math.min(50, s + 1))}
-                  className="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-zinc-800 items-center justify-center"
-                >
-                  <Plus size={16} color={accentColor} />
-                </TouchableOpacity>
-              </View>
+              <TouchableOpacity
+                onPress={() => setServings((s) => Math.min(50, s + 1))}
+                className="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-zinc-800 items-center justify-center"
+              >
+                <Plus size={16} color={accentColor} />
+              </TouchableOpacity>
             </View>
+          </View>
 
-            <View className="flex-1 bg-white dark:bg-zinc-900 rounded-2xl p-3.5 border border-zinc-200 dark:border-zinc-800">
-              <View className="flex-row items-center justify-between mb-1.5">
-                <View className="flex-row items-center">
-                  <Timer size={13} color={accentColor} />
-                  <Text className="text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 ms-1">
-                    {t("rec_timer")}
-                  </Text>
-                </View>
-                <Text className="text-base font-black font-mono text-zinc-900 dark:text-white">
-                  {formatTimer(timerSec)}
+          {/* Kitchen Cooking Timer (full-width, zero overflow) */}
+          <View className="bg-white dark:bg-zinc-900 rounded-2xl px-4 py-3 border border-zinc-200 dark:border-zinc-800 mb-4">
+            <View className="flex-row items-center justify-between mb-2.5">
+              <View className="flex-row items-center">
+                <Timer size={15} color={accentColor} />
+                <Text className="text-xs font-black uppercase tracking-wider text-zinc-500 dark:text-zinc-400 ms-1.5">
+                  {t("rec_timer")}
                 </Text>
               </View>
-              <View className="flex-row items-center gap-1.5">
-                {[5, 10, 15].map((m) => (
+              <Text className="text-lg font-black font-mono text-zinc-900 dark:text-white">
+                {formatTimer(timerSec)}
+              </Text>
+            </View>
+            <View className="flex-row items-center justify-between gap-2">
+              <View className="flex-row items-center gap-1.5 flex-wrap">
+                {[1, 5, 10, 15].map((m) => (
                   <TouchableOpacity
                     key={m}
-                    onPress={() => {
-                      setTimerSec((prev) => prev + m * 60);
-                    }}
-                    className="px-2 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800"
+                    onPress={() => setTimerSec((prev) => prev + m * 60)}
+                    className="px-2.5 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-800"
                   >
-                    <Text className="text-[11px] font-bold text-zinc-700 dark:text-zinc-300">
+                    <Text className="text-xs font-bold text-zinc-700 dark:text-zinc-300">
                       +{m}m
                     </Text>
                   </TouchableOpacity>
                 ))}
+              </View>
+              <View className="flex-row items-center gap-2">
                 <TouchableOpacity
                   disabled={timerSec === 0}
                   onPress={() => setTimerRunning((r) => !r)}
-                  className="p-1.5 rounded-lg bg-blue-600 dark:bg-blue-500"
+                  className="w-9 h-9 rounded-xl bg-blue-600 dark:bg-blue-500 items-center justify-center"
                   style={{ opacity: timerSec === 0 ? 0.4 : 1 }}
                 >
                   {timerRunning ? (
-                    <Pause size={13} color="#ffffff" />
+                    <Pause size={16} color="#ffffff" />
                   ) : (
-                    <Play size={13} color="#ffffff" />
+                    <Play size={16} color="#ffffff" />
                   )}
                 </TouchableOpacity>
                 <TouchableOpacity
@@ -364,9 +368,9 @@ export function CookingModeModal({
                     setTimerRunning(false);
                     setTimerSec(0);
                   }}
-                  className="p-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-800"
+                  className="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-zinc-800 items-center justify-center"
                 >
-                  <RotateCcw size={13} color="#71717a" />
+                  <RotateCcw size={15} color="#71717a" />
                 </TouchableOpacity>
               </View>
             </View>

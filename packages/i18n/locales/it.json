@@ -1319,5 +1319,10 @@
   "med_widget_week_event_discreet": "Evento · {{day}} {{time}}",
   "med_widget_low_stock_footer": "Scorta bassa: {{name}} ({{count}})",
   "ciclo_widget_header": "Ciclo",
-  "ciclo_widget_empty_sub": "Tocca per iniziare"
+  "ciclo_widget_empty_sub": "Tocca per iniziare",
+  "rec_utensils_quick_select": "Lista rapida",
+  "rec_utensils_group_basic": "Utensili base",
+  "rec_utensils_group_appliances": "Elettrodomestici",
+  "rec_utensils_presets_basic": "Padella,Pentola,Pentola a pressione,Pirofila,Teglia da forno,Tagliere e coltello,Colino,Mattarello,Frusta,Spatola,Shaker",
+  "rec_utensils_presets_appliances": "Forno,Friggitrice ad aria,Frullatore,Sbattitore,Robot da cucina,Microonde,Griglia,Tostapane,Caffettiera"
 }

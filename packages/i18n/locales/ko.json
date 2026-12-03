@@ -1319,5 +1319,10 @@
   "med_widget_week_event_discreet": "일정 · {{day}} {{time}}",
   "med_widget_low_stock_footer": "재고 부족: {{name}} ({{count}})",
   "ciclo_widget_header": "주기",
-  "ciclo_widget_empty_sub": "탭하여 시작"
+  "ciclo_widget_empty_sub": "탭하여 시작",
+  "rec_utensils_quick_select": "빠른 선택",
+  "rec_utensils_group_basic": "기본 조리도구",
+  "rec_utensils_group_appliances": "주방가전",
+  "rec_utensils_presets_basic": "프라이팬,냄비,압력솥,오븐용기,베이킹팬,도마와 칼,체,밀대,거품기,뒤집개,셰이커",
+  "rec_utensils_presets_appliances": "오븐,에어프라이어,블렌더,핸드믹서,푸드프로세서,전자레인지,그릴,토스터,커피메이커"
 }

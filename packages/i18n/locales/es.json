@@ -1319,5 +1319,10 @@
   "med_widget_week_event_discreet": "Evento · {{day}} {{time}}",
   "med_widget_low_stock_footer": "Stock bajo: {{name}} ({{count}})",
   "ciclo_widget_header": "Ciclo",
-  "ciclo_widget_empty_sub": "Toca para iniciar"
+  "ciclo_widget_empty_sub": "Toca para iniciar",
+  "rec_utensils_quick_select": "Lista rápida",
+  "rec_utensils_group_basic": "Utensilios básicos",
+  "rec_utensils_group_appliances": "Electrodomésticos",
+  "rec_utensils_presets_basic": "Sartén,Olla,Olla a presión,Refractaria,Molde para hornear,Tabla y cuchillo,Colador,Rodillo,Batidor manual,Espátula,Coctelera",
+  "rec_utensils_presets_appliances": "Horno,Air Fryer,Licuadora,Batidora,Procesador,Microondas,Parrilla,Tostadora,Cafetera"
 }

@@ -1319,5 +1319,10 @@
   "med_widget_week_event_discreet": "Acara · {{day}} {{time}}",
   "med_widget_low_stock_footer": "Stok rendah: {{name}} ({{count}})",
   "ciclo_widget_header": "Kitaran",
-  "ciclo_widget_empty_sub": "Ketik untuk mula"
+  "ciclo_widget_empty_sub": "Ketik untuk mula",
+  "rec_utensils_quick_select": "Senarai pantas",
+  "rec_utensils_group_basic": "Alatan asas",
+  "rec_utensils_group_appliances": "Perkakas elektrik",
+  "rec_utensils_presets_basic": "Kuali,Periuk,Periuk tekanan,Bekas pembakar,Loyang,Papan pemotong & pisau,Penapis,Penggelek,Pemukul,Spatula,Shaker",
+  "rec_utensils_presets_appliances": "Ketuhar,Air Fryer,Pengisar,Pengadun,Pemproses makanan,Ketuhar gelombang mikro,Gril,Pembakar roti,Pembuat kopi"
 }

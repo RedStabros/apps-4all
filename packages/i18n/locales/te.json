@@ -1319,5 +1319,10 @@
   "med_widget_week_event_discreet": "ఈవెంట్ · {{day}} {{time}}",
   "med_widget_low_stock_footer": "తక్కువ స్టాక్: {{name}} ({{count}})",
   "ciclo_widget_header": "సైకిల్",
-  "ciclo_widget_empty_sub": "ప్రారంభించడానికి నొక్కండి"
+  "ciclo_widget_empty_sub": "ప్రారంభించడానికి నొక్కండి",
+  "rec_utensils_quick_select": "త్వరిత జాబితా",
+  "rec_utensils_group_basic": "ప్రాథమిక పాత్రలు",
+  "rec_utensils_group_appliances": "పరికరాలు",
+  "rec_utensils_presets_basic": "పాన్,గిన్నె,ప్రెషర్ కుక్కర్,బేకింగ్ డిష్,బేకింగ్ ట్రే,కటింగ్ బోర్డ్ & కత్తి,జల్లెడ,రోలింగ్ పిన్,విస్క్,గరిటె,షేకర్",
+  "rec_utensils_presets_appliances": "ఓవెన్,ఎయిర్ ఫ్రైయర్,బ్లెండర్,మిక్సర్,ఫుడ్ ప్రాసెసర్,మైక్రోవేవ్,గ్రిల్,టోస్టర్,కాఫీ మేకర్"
 }

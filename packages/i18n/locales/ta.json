@@ -1319,5 +1319,10 @@
   "med_widget_week_event_discreet": "நிகழ்வு · {{day}} {{time}}",
   "med_widget_low_stock_footer": "குறைந்த இருப்பு: {{name}} ({{count}})",
   "ciclo_widget_header": "சுழற்சி",
-  "ciclo_widget_empty_sub": "தொடங்க தட்டவும்"
+  "ciclo_widget_empty_sub": "தொடங்க தட்டவும்",
+  "rec_utensils_quick_select": "விரைவு பட்டியல்",
+  "rec_utensils_group_basic": "அடிப்படை பாத்திரங்கள்",
+  "rec_utensils_group_appliances": "சாதனங்கள்",
+  "rec_utensils_presets_basic": "வாணலி,பாத்திரம்,பிரஷர் குக்கர்,பேக்கிங் டிஷ்,பேக்கிங் ட்ரே,கட்டிங் போர்டு & கத்தி,வடிகட்டி,உருட்டுக்கட்டை,விஸ்க்,கரண்டி,ஷேக்கர்",
+  "rec_utensils_presets_appliances": "அவன்,ஏர் ஃபிரையர்,பிளெண்டர்,மிக்ஸர்,புட் பிராசஸர்,மைக்ரோவேவ்,கிரில்,டோஸ்டர்,காபி மேக்கர்"
 }

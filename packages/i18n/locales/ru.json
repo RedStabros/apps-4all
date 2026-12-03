@@ -1319,5 +1319,10 @@
   "med_widget_week_event_discreet": "Событие · {{day}} {{time}}",
   "med_widget_low_stock_footer": "Мало в запасе: {{name}} ({{count}})",
   "ciclo_widget_header": "Цикл",
-  "ciclo_widget_empty_sub": "Нажмите для старта"
+  "ciclo_widget_empty_sub": "Нажмите для старта",
+  "rec_utensils_quick_select": "Быстрый список",
+  "rec_utensils_group_basic": "Базовая утварь",
+  "rec_utensils_group_appliances": "Техника",
+  "rec_utensils_presets_basic": "Сковорода,Кастрюля,Скороварка,Форма для запекания,Противень,Доска и нож,Сито,Скалка,Венчик,Лопатка,Шейкер",
+  "rec_utensils_presets_appliances": "Духовка,Аэрогриль,Блендер,Миксер,Кухонный комбайн,Микроволновка,Гриль,Тостер,Кофеварка"
 }

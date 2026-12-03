@@ -1319,5 +1319,10 @@
   "med_widget_week_event_discreet": "予定 · {{day}} {{time}}",
   "med_widget_low_stock_footer": "残量少: {{name}} ({{count}})",
   "ciclo_widget_header": "サイクル",
-  "ciclo_widget_empty_sub": "タップして開始"
+  "ciclo_widget_empty_sub": "タップして開始",
+  "rec_utensils_quick_select": "クイック選択",
+  "rec_utensils_group_basic": "基本の調理器具",
+  "rec_utensils_group_appliances": "キッチン家電",
+  "rec_utensils_presets_basic": "フライパン,鍋,圧力鍋,耐熱皿,焼き型,まな板と包丁,ざる,麺棒,泡立て器,ヘラ,シェイカー",
+  "rec_utensils_presets_appliances": "オーブン,エアフライヤー,ミキサー,ハンドミキサー,フードプロセッサー,電子レンジ,グリル,トースター,コーヒーメーカー"
 }

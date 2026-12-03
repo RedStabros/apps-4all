@@ -101,7 +101,10 @@ class PhotoStudioGpuModule(reactContext: ReactApplicationContext) :
             }
 
             float randNoise(vec2 co) {
-                return fract(sin(dot(co, vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
+                // Keep all intermediate products strictly below 16-bit mediump limit (65504)
+                vec2 p = fract(co * vec2(123.34, 456.21));
+                p += dot(p, p + 45.32);
+                return fract(p.x * p.y) - 0.5;
             }
 
             void main() {
@@ -170,8 +173,10 @@ class PhotoStudioGpuModule(reactContext: ReactApplicationContext) :
                 float vig = smoothstep(0.28, 0.85, length(distVec));
                 col *= (1.0 - vig * uVignette * 0.68);
 
-                // 10. Fine Analog Grain
-                col += vec3(randNoise(vTexCoord * 900.0) * uGrain * 0.45);
+                // 10. Fine Analog Grain (only applied when uGrain > 0, mediump-safe)
+                if (uGrain > 0.001) {
+                    col += vec3(randNoise(vTexCoord * 64.0) * uGrain * 0.45);
+                }
 
                 gl_FragColor = vec4(clamp(col, 0.0, 1.0), src.a);
             }
@@ -214,7 +219,7 @@ class PhotoStudioGpuModule(reactContext: ReactApplicationContext) :
         val height = src.height
         val display: EGLDisplay = EGL14.eglGetDisplay(EGL14.EGL_DEFAULT_DISPLAY)
         val version = IntArray(2)
-        EGL14.eglInitialize(display, version, 0, version, 1)
+        if (!EGL14.eglInitialize(display, version, 0, version, 1)) return src
 
         val attribList = intArrayOf(
             EGL14.EGL_RED_SIZE, 8,
@@ -232,27 +237,77 @@ class PhotoStudioGpuModule(reactContext: ReactApplicationContext) :
 
         val ctxAttribs = intArrayOf(EGL14.EGL_CONTEXT_CLIENT_VERSION, 2, EGL14.EGL_NONE)
         val context: EGLContext = EGL14.eglCreateContext(display, config, EGL14.EGL_NO_CONTEXT, ctxAttribs, 0)
-        val surfAttribs = intArrayOf(EGL14.EGL_WIDTH, width, EGL14.EGL_HEIGHT, height, EGL14.EGL_NONE)
+        if (context == EGL14.EGL_NO_CONTEXT) return src
+
+        // Use a tiny 1x1 PBuffer for context binding + real FBO texture for any resolution up to 4096px
+        val surfAttribs = intArrayOf(EGL14.EGL_WIDTH, 1, EGL14.EGL_HEIGHT, 1, EGL14.EGL_NONE)
         val surface: EGLSurface = EGL14.eglCreatePbufferSurface(display, config, surfAttribs, 0)
-        EGL14.eglMakeCurrent(display, surface, surface, context)
+        if (surface == EGL14.EGL_NO_SURFACE) {
+            EGL14.eglDestroyContext(display, context)
+            return src
+        }
+        if (!EGL14.eglMakeCurrent(display, surface, surface, context)) {
+            EGL14.eglDestroySurface(display, surface)
+            EGL14.eglDestroyContext(display, context)
+            return src
+        }
+
+        val texIds = IntArray(2)
+        val fboIds = IntArray(1)
+        var program = 0
+        var vShader = 0
+        var fShader = 0
 
         try {
-            val vShader = compileShader(GLES20.GL_VERTEX_SHADER, VERTEX_SHADER)
-            val fShader = compileShader(GLES20.GL_FRAGMENT_SHADER, FRAGMENT_SHADER)
-            val program = GLES20.glCreateProgram()
+            vShader = compileShader(GLES20.GL_VERTEX_SHADER, VERTEX_SHADER)
+            fShader = compileShader(GLES20.GL_FRAGMENT_SHADER, FRAGMENT_SHADER)
+            if (vShader == 0 || fShader == 0) return src
+
+            program = GLES20.glCreateProgram()
             GLES20.glAttachShader(program, vShader)
             GLES20.glAttachShader(program, fShader)
             GLES20.glLinkProgram(program)
-            GLES20.glUseProgram(program)
+            val linkStatus = IntArray(1)
+            GLES20.glGetProgramiv(program, GLES20.GL_LINK_STATUS, linkStatus, 0)
+            if (linkStatus[0] == 0) return src
 
-            val texIds = IntArray(1)
-            GLES20.glGenTextures(1, texIds, 0)
-            GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, texIds[0])
+            GLES20.glGenTextures(2, texIds, 0)
+            val srcTex = texIds[0]
+            val dstTex = texIds[1]
+
+            // Upload source bitmap to texture unit 0
+            GLES20.glActiveTexture(GLES20.GL_TEXTURE0)
+            GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, srcTex)
             GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_MIN_FILTER, GLES20.GL_LINEAR)
             GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_MAG_FILTER, GLES20.GL_LINEAR)
             GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_WRAP_S, GLES20.GL_CLAMP_TO_EDGE)
             GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_WRAP_T, GLES20.GL_CLAMP_TO_EDGE)
             GLUtils.texImage2D(GLES20.GL_TEXTURE_2D, 0, src, 0)
+
+            // Create offscreen FBO + destination RGBA texture
+            GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, dstTex)
+            GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_MIN_FILTER, GLES20.GL_LINEAR)
+            GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_MAG_FILTER, GLES20.GL_LINEAR)
+            GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_WRAP_S, GLES20.GL_CLAMP_TO_EDGE)
+            GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_WRAP_T, GLES20.GL_CLAMP_TO_EDGE)
+            GLES20.glTexImage2D(
+                GLES20.GL_TEXTURE_2D, 0, GLES20.GL_RGBA,
+                width, height, 0, GLES20.GL_RGBA, GLES20.GL_UNSIGNED_BYTE, null
+            )
+
+            GLES20.glGenFramebuffers(1, fboIds, 0)
+            GLES20.glBindFramebuffer(GLES20.GL_FRAMEBUFFER, fboIds[0])
+            GLES20.glFramebufferTexture2D(
+                GLES20.GL_FRAMEBUFFER, GLES20.GL_COLOR_ATTACHMENT0,
+                GLES20.GL_TEXTURE_2D, dstTex, 0
+            )
+            if (GLES20.glCheckFramebufferStatus(GLES20.GL_FRAMEBUFFER) != GLES20.GL_FRAMEBUFFER_COMPLETE) {
+                return src
+            }
+
+            GLES20.glUseProgram(program)
+            GLES20.glActiveTexture(GLES20.GL_TEXTURE0)
+            GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, srcTex)
 
             val verts = floatArrayOf(
                 -1f, -1f, 0f, 0f,
@@ -300,25 +355,29 @@ class PhotoStudioGpuModule(reactContext: ReactApplicationContext) :
             setU("uBwMix", "bwMix")
 
             GLES20.glViewport(0, 0, width, height)
+            GLES20.glClearColor(0f, 0f, 0f, 1f)
+            GLES20.glClear(GLES20.GL_COLOR_BUFFER_BIT)
             GLES20.glDrawArrays(GLES20.GL_TRIANGLE_STRIP, 0, 4)
+            GLES20.glFinish()
 
             val buf = ByteBuffer.allocateDirect(width * height * 4).order(ByteOrder.nativeOrder())
+            GLES20.glPixelStorei(GLES20.GL_PACK_ALIGNMENT, 1)
             GLES20.glReadPixels(0, 0, width, height, GLES20.GL_RGBA, GLES20.GL_UNSIGNED_BYTE, buf)
             buf.rewind()
 
             val outBmp = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
             outBmp.copyPixelsFromBuffer(buf)
-
-            GLES20.glDeleteTextures(1, texIds, 0)
-            GLES20.glDeleteProgram(program)
-            GLES20.glDeleteShader(vShader)
-            GLES20.glDeleteShader(fShader)
             return outBmp
         } finally {
+            if (fboIds[0] != 0) GLES20.glDeleteFramebuffers(1, fboIds, 0)
+            if (texIds[0] != 0 || texIds[1] != 0) GLES20.glDeleteTextures(2, texIds, 0)
+            if (program != 0) GLES20.glDeleteProgram(program)
+            if (vShader != 0) GLES20.glDeleteShader(vShader)
+            if (fShader != 0) GLES20.glDeleteShader(fShader)
             EGL14.eglMakeCurrent(display, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_CONTEXT)
             EGL14.eglDestroySurface(display, surface)
             EGL14.eglDestroyContext(display, context)
-            EGL14.eglTerminate(display)
+            // IMPORTANT: Never call eglTerminate(display) on EGL_DEFAULT_DISPLAY (shared with Android UI)
         }
     }
 
@@ -326,6 +385,12 @@ class PhotoStudioGpuModule(reactContext: ReactApplicationContext) :
         val shader = GLES20.glCreateShader(type)
         GLES20.glShaderSource(shader, src)
         GLES20.glCompileShader(shader)
+        val compiled = IntArray(1)
+        GLES20.glGetShaderiv(shader, GLES20.GL_COMPILE_STATUS, compiled, 0)
+        if (compiled[0] == 0) {
+            GLES20.glDeleteShader(shader)
+            return 0
+        }
         return shader
     }
 

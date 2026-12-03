@@ -1319,5 +1319,10 @@
   "med_widget_week_event_discreet": "Événement · {{day}} {{time}}",
   "med_widget_low_stock_footer": "Stock faible : {{name}} ({{count}})",
   "ciclo_widget_header": "Cycle",
-  "ciclo_widget_empty_sub": "Appuyez pour démarrer"
+  "ciclo_widget_empty_sub": "Appuyez pour démarrer",
+  "rec_utensils_quick_select": "Liste rapide",
+  "rec_utensils_group_basic": "Ustensiles de base",
+  "rec_utensils_group_appliances": "Électroménager",
+  "rec_utensils_presets_basic": "Poêle,Casserole,Cocotte-minute,Plat à gratin,Moule à gâteau,Planche et couteau,Passoire,Rouleau,Fouet,Spatule,Shaker",
+  "rec_utensils_presets_appliances": "Four,Air Fryer,Mixeur,Batteur,Robot culinaire,Micro-ondes,Gril,Grille-pain,Cafetière"
 }
