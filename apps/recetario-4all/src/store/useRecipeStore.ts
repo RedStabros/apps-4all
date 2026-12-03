@@ -390,7 +390,9 @@ export const useRecipeStore = create<RecipeStoreState>((set, get) => ({
             prepMinutes: 0,
             cookMinutes: 0,
             photoUris: [],
-            voiceNoteUri: audioBySafeTitle?.[normalizeSlug(title)],
+            voiceNoteUri:
+            audioBySafeTitle?.[normalizeSlug(title)] ||
+            (rawList.length === 1 ? audioBySafeTitle?.__single__ : undefined),
             utensils: [],
             ingredients: rawIngs
               .filter(Boolean)
@@ -420,7 +422,9 @@ export const useRecipeStore = create<RecipeStoreState>((set, get) => ({
           cookMinutes: Math.max(0, Number(r.cookMinutes) || 0),
           photoUri: undefined,
           photoUris: [],
-          voiceNoteUri: audioBySafeTitle?.[normalizeSlug(title)],
+          voiceNoteUri:
+            audioBySafeTitle?.[normalizeSlug(title)] ||
+            (rawList.length === 1 ? audioBySafeTitle?.__single__ : undefined),
           utensils: Array.isArray(r.utensils) ? r.utensils : [],
           ingredients: Array.isArray(r.ingredients) ? r.ingredients : [],
           steps: Array.isArray(r.steps) ? r.steps : [],

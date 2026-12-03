@@ -177,6 +177,7 @@ export default function MainScreen() {
 
       // 1. Copy any paired *_audio.m4a / audio files into local recipe-audio/ vault
       const audioBySafeTitle: Record<string, string> = {};
+      const importedAudioUris: string[] = [];
       const audioDir = `${FileSystem.documentDirectory}recipe-audio/`;
       for (const asset of picked.assets) {
         const nameLower = (asset.name || "").toLowerCase();
@@ -184,7 +185,9 @@ export default function MainScreen() {
         if (
           mimeLower.startsWith("audio/") ||
           nameLower.endsWith(".m4a") ||
-          nameLower.endsWith(".mp3")
+          nameLower.endsWith(".mp3") ||
+          nameLower.endsWith(".opus") ||
+          nameLower.endsWith(".ogg")
         ) {
           const info = await FileSystem.getInfoAsync(audioDir);
           if (!info.exists) {
@@ -194,8 +197,9 @@ export default function MainScreen() {
             .toString(36)
             .slice(2, 6)}.m4a`;
           await FileSystem.copyAsync({ from: asset.uri, to: dest });
+          importedAudioUris.push(dest);
           const baseKey = (asset.name || "")
-            .replace(/\.(m4a|mp3|wav)$/i, "")
+            .replace(/\.(m4a|mp3|wav|opus|ogg)$/i, "")
             .replace(/_audio$/i, "")
             .replace(/[^a-zA-Z0-9_\-\s]/g, "")
             .trim()
@@ -203,6 +207,10 @@ export default function MainScreen() {
             .toLowerCase();
           if (baseKey) audioBySafeTitle[baseKey] = dest;
         }
+      }
+      // WhatsApp fallback: if user selected 1 recipe PDF + 1 audio (even renamed to AUD-... or UUID), pair them automatically
+      if (importedAudioUris.length === 1) {
+        audioBySafeTitle.__single__ = importedAudioUris[0];
       }
 
       // 2. Import PDF Smart Recipes & JSON backups
@@ -213,7 +221,9 @@ export default function MainScreen() {
         if (
           mimeLower.startsWith("audio/") ||
           nameLower.endsWith(".m4a") ||
-          nameLower.endsWith(".mp3")
+          nameLower.endsWith(".mp3") ||
+          nameLower.endsWith(".opus") ||
+          nameLower.endsWith(".ogg")
         ) {
           continue;
         }
