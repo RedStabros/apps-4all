@@ -671,9 +671,11 @@ export default function MainScreen() {
                       >
                         <Check size={senior ? 22 : 16} color="#ffffff" />
                         <Text
+                          numberOfLines={1}
+                          adjustsFontSizeToFit
                           className={`${
                             senior ? "text-base" : "text-xs"
-                          } font-black text-white ms-1.5`}
+                          } font-black text-white ms-1.5 shrink`}
                         >
                           {taken ? t("med_taken_done") : t("med_btn_taken")}
                         </Text>
@@ -688,9 +690,11 @@ export default function MainScreen() {
                         >
                           <Clock size={senior ? 20 : 15} color="#71717a" />
                           <Text
+                            numberOfLines={1}
+                            adjustsFontSizeToFit
                             className={`${
                               senior ? "text-base" : "text-xs"
-                            } font-black text-zinc-800 dark:text-zinc-200 ms-1.5`}
+                            } font-black text-zinc-800 dark:text-zinc-200 ms-1.5 shrink`}
                           >
                             {t("med_btn_snooze_15")}
                           </Text>

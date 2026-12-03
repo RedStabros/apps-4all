@@ -189,7 +189,7 @@ export function buildMedWidgetPayload(params: {
     discreet,
     emptyTitle,
     emptySub,
-    doses: pendingDoses.slice(0, 6),
+    doses: pendingDoses.slice(0, 20),
     footerText,
     footerTab,
   };
@@ -242,3 +242,4 @@ export async function consumeMedWidgetInitialTab(): Promise<"today" | "appts" | 
     return null;
   }
 }
+
