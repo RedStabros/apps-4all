@@ -312,7 +312,7 @@ export function CookbookBuilderTab({
                   {rec.title}
                 </Text>
                 <Text className="text-xs text-zinc-500 dark:text-zinc-400 text-start">
-                  {t(`rec_cat_${rec.category}`)} · {rec.servings}{" "}
+                  {pdfLabels.categories[rec.category] || rec.category} · {rec.servings}{" "}
                   {t("rec_servings")}
                 </Text>
               </View>

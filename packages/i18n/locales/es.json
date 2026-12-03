@@ -1002,5 +1002,8 @@
   "rec_photos_label": "Fotos de la receta (optimizadas al subir)",
   "rec_paste_import_btn": "Pegar receta de WhatsApp / Notas",
   "rec_paste_placeholder": "Pega aquí el texto de la receta (título, ingredientes, pasos)...",
-  "rec_paste_apply": "Rellenar receta automáticamente"
+  "rec_paste_apply": "Rellenar receta automáticamente",
+  "rec_cat_cocktails": "Cócteles",
+  "rec_new_cat_placeholder": "Nueva categoría (ej. Asados, Salsas, Navidad)...",
+  "rec_manage_categories": "Capítulos y Categorías del Libro"
 }

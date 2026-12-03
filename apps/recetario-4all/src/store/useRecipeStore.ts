@@ -1,13 +1,23 @@
 import { create } from "zustand";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
-export type RecipeCategory =
-  | "starters"
-  | "mains"
-  | "desserts"
-  | "drinks"
-  | "bakery"
-  | "other";
+export type RecipeCategory = string;
+
+export interface RecipeCategoryItem {
+  id: string;
+  name: string;
+  defaultKey?: string;
+}
+
+export const DEFAULT_CATEGORY_KEYS = [
+  "starters",
+  "mains",
+  "bakery",
+  "desserts",
+  "drinks",
+  "cocktails",
+  "other",
+] as const;
 
 export type RecipeDifficulty = "easy" | "medium" | "hard";
 
@@ -79,25 +89,46 @@ export function createDefaultCookbookConfig(defaultTitle: string): CookbookConfi
 
 interface RecipeStoreState {
   recipes: Recipe[];
+  categories: RecipeCategoryItem[];
   cookbook: CookbookConfig;
   hydrated: boolean;
-  hydrate: (defaultBookTitle: string) => Promise<void>;
+  hydrate: (
+    defaultBookTitle: string,
+    defaultCategoryNames?: Record<string, string>
+  ) => Promise<void>;
   upsertRecipe: (
     data: Omit<Recipe, "id" | "createdAt" | "updatedAt"> & { id?: string }
   ) => Recipe;
   deleteRecipe: (id: string) => void;
   toggleFavorite: (id: string) => void;
+  addCategory: (name: string) => RecipeCategoryItem;
+  renameCategory: (id: string, name: string) => void;
+  deleteCategory: (id: string) => void;
   updateCookbook: (patch: Partial<CookbookConfig>) => void;
   toggleRecipeInBook: (id: string) => void;
   selectAllInBook: (selectAll: boolean) => void;
   importJson: (raw: string) => { ok: boolean; count: number };
 }
 
-async function persist(recipes: Recipe[], cookbook: CookbookConfig) {
+function buildDefaultCategories(
+  names?: Record<string, string>
+): RecipeCategoryItem[] {
+  return DEFAULT_CATEGORY_KEYS.map((key) => ({
+    id: key,
+    name: names?.[key] || key,
+    defaultKey: key,
+  }));
+}
+
+async function persist(
+  recipes: Recipe[],
+  categories: RecipeCategoryItem[],
+  cookbook: CookbookConfig
+) {
   try {
     await AsyncStorage.setItem(
       STORAGE_KEY,
-      JSON.stringify({ recipes, cookbook })
+      JSON.stringify({ recipes, categories, cookbook })
     );
   } catch {
     // Non-fatal local storage error
@@ -106,10 +137,12 @@ async function persist(recipes: Recipe[], cookbook: CookbookConfig) {
 
 export const useRecipeStore = create<RecipeStoreState>((set, get) => ({
   recipes: [],
+  categories: buildDefaultCategories(),
   cookbook: createDefaultCookbookConfig("Recetario Familiar"),
   hydrated: false,
 
-  hydrate: async (defaultBookTitle: string) => {
+  hydrate: async (defaultBookTitle, defaultCategoryNames) => {
+    const defaults = buildDefaultCategories(defaultCategoryNames);
     try {
       const raw = await AsyncStorage.getItem(STORAGE_KEY);
       if (raw) {
@@ -125,23 +158,27 @@ export const useRecipeStore = create<RecipeStoreState>((set, get) => ({
               utensils: Array.isArray(r.utensils) ? r.utensils : [],
             }))
           : [];
+        const categories: RecipeCategoryItem[] =
+          Array.isArray(parsed?.categories) && parsed.categories.length > 0
+            ? parsed.categories
+            : defaults;
         const cookbook: CookbookConfig = {
           ...createDefaultCookbookConfig(defaultBookTitle),
           ...(parsed?.cookbook || {}),
         };
-        set({ recipes, cookbook, hydrated: true });
+        set({ recipes, categories, cookbook, hydrated: true });
         return;
       }
     } catch {
       // Fallback
     }
     const freshBook = createDefaultCookbookConfig(defaultBookTitle);
-    set({ recipes: [], cookbook: freshBook, hydrated: true });
+    set({ recipes: [], categories: defaults, cookbook: freshBook, hydrated: true });
   },
 
   upsertRecipe: (data) => {
     const now = Date.now();
-    const { recipes, cookbook } = get();
+    const { recipes, categories, cookbook } = get();
     if (data.id) {
       let updated!: Recipe;
       const next = recipes.map((r) => {
@@ -152,7 +189,7 @@ export const useRecipeStore = create<RecipeStoreState>((set, get) => ({
         return r;
       });
       set({ recipes: next });
-      persist(next, cookbook);
+      persist(next, categories, cookbook);
       return updated;
     }
     const created: Recipe = {
@@ -167,56 +204,90 @@ export const useRecipeStore = create<RecipeStoreState>((set, get) => ({
       selectedRecipeIds: [...cookbook.selectedRecipeIds, created.id],
     };
     set({ recipes: next, cookbook: nextBook });
-    persist(next, nextBook);
+    persist(next, categories, nextBook);
     return created;
   },
 
   deleteRecipe: (id: string) => {
-    const { recipes, cookbook } = get();
+    const { recipes, categories, cookbook } = get();
     const next = recipes.filter((r) => r.id !== id);
     const nextBook: CookbookConfig = {
       ...cookbook,
       selectedRecipeIds: cookbook.selectedRecipeIds.filter((x) => x !== id),
     };
     set({ recipes: next, cookbook: nextBook });
-    persist(next, nextBook);
+    persist(next, categories, nextBook);
   },
 
   toggleFavorite: (id: string) => {
-    const { recipes, cookbook } = get();
+    const { recipes, categories, cookbook } = get();
     const next = recipes.map((r) =>
       r.id === id ? { ...r, favorite: !r.favorite } : r
     );
     set({ recipes: next });
-    persist(next, cookbook);
+    persist(next, categories, cookbook);
+  },
+
+  addCategory: (name: string) => {
+    const { recipes, categories, cookbook } = get();
+    const created: RecipeCategoryItem = {
+      id: makeId("cat"),
+      name: name.trim(),
+    };
+    const nextCats = [...categories, created];
+    set({ categories: nextCats });
+    persist(recipes, nextCats, cookbook);
+    return created;
+  },
+
+  renameCategory: (id: string, name: string) => {
+    const clean = name.trim();
+    if (!clean) return;
+    const { recipes, categories, cookbook } = get();
+    const nextCats = categories.map((c) =>
+      c.id === id ? { ...c, name: clean, defaultKey: undefined } : c
+    );
+    set({ categories: nextCats });
+    persist(recipes, nextCats, cookbook);
+  },
+
+  deleteCategory: (id: string) => {
+    if (id === "other") return;
+    const { recipes, categories, cookbook } = get();
+    const nextCats = categories.filter((c) => c.id !== id);
+    const nextRecipes = recipes.map((r) =>
+      r.category === id ? { ...r, category: "other" } : r
+    );
+    set({ categories: nextCats, recipes: nextRecipes });
+    persist(nextRecipes, nextCats, cookbook);
   },
 
   updateCookbook: (patch) => {
-    const { recipes, cookbook } = get();
+    const { recipes, categories, cookbook } = get();
     const nextBook = { ...cookbook, ...patch };
     set({ cookbook: nextBook });
-    persist(recipes, nextBook);
+    persist(recipes, categories, nextBook);
   },
 
   toggleRecipeInBook: (id: string) => {
-    const { recipes, cookbook } = get();
+    const { recipes, categories, cookbook } = get();
     const exists = cookbook.selectedRecipeIds.includes(id);
     const nextIds = exists
       ? cookbook.selectedRecipeIds.filter((x) => x !== id)
       : [...cookbook.selectedRecipeIds, id];
     const nextBook = { ...cookbook, selectedRecipeIds: nextIds };
     set({ cookbook: nextBook });
-    persist(recipes, nextBook);
+    persist(recipes, categories, nextBook);
   },
 
   selectAllInBook: (selectAll: boolean) => {
-    const { recipes, cookbook } = get();
+    const { recipes, categories, cookbook } = get();
     const nextBook = {
       ...cookbook,
       selectedRecipeIds: selectAll ? recipes.map((r) => r.id) : [],
     };
     set({ cookbook: nextBook });
-    persist(recipes, nextBook);
+    persist(recipes, categories, nextBook);
   },
 
   importJson: (raw: string) => {
@@ -297,7 +368,7 @@ export const useRecipeStore = create<RecipeStoreState>((set, get) => ({
           updatedAt: now,
         };
       });
-      const { recipes, cookbook } = get();
+      const { recipes, categories, cookbook } = get();
       const next = [...imported, ...recipes];
       const nextBook = {
         ...cookbook,
@@ -307,7 +378,7 @@ export const useRecipeStore = create<RecipeStoreState>((set, get) => ({
         ],
       };
       set({ recipes: next, cookbook: nextBook });
-      persist(next, nextBook);
+      persist(next, categories, nextBook);
       return { ok: true, count: imported.length };
     } catch {
       return { ok: false, count: 0 };

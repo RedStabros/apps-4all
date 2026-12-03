@@ -7,6 +7,7 @@ import {
   TextInput,
   Image,
   Alert,
+  Modal,
   useColorScheme,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -28,11 +29,13 @@ import {
   Trash2,
   Download,
   Upload,
+  Tags,
+  X,
 } from "lucide-react-native";
 import {
   useRecipeStore,
   Recipe,
-  RecipeCategory,
+  RecipeCategoryItem,
 } from "../store/useRecipeStore";
 import { CookbookPdfLabels } from "../utils/cookbookPdfGenerator";
 import { CookingModeModal } from "../components/CookingModeModal";
@@ -40,16 +43,6 @@ import { RecipeEditorModal } from "../components/RecipeEditorModal";
 import { CookbookBuilderTab } from "../components/CookbookBuilderTab";
 
 type ActiveTab = "recipes" | "book";
-const ALL_CATEGORIES: ("all" | "favorites" | RecipeCategory)[] = [
-  "all",
-  "favorites",
-  "starters",
-  "mains",
-  "bakery",
-  "desserts",
-  "drinks",
-  "other",
-];
 
 export default function MainScreen() {
   const { t } = useTranslation();
@@ -58,12 +51,16 @@ export default function MainScreen() {
 
   const {
     recipes,
+    categories,
     cookbook,
     hydrated,
     hydrate,
     upsertRecipe,
     deleteRecipe,
     toggleFavorite,
+    addCategory,
+    renameCategory,
+    deleteCategory,
     updateCookbook,
     toggleRecipeInBook,
     selectAllInBook,
@@ -72,15 +69,40 @@ export default function MainScreen() {
 
   const [activeTab, setActiveTab] = useState<ActiveTab>("recipes");
   const [search, setSearch] = useState("");
-  const [filterCat, setFilterCat] = useState<"all" | "favorites" | RecipeCategory>("all");
+  const [filterCat, setFilterCat] = useState<string>("all");
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [catsModalOpen, setCatsModalOpen] = useState(false);
+  const [newCatInput, setNewCatInput] = useState("");
   const [editorOpen, setEditorOpen] = useState(false);
   const [editingRecipe, setEditingRecipe] = useState<Recipe | null>(null);
   const [cookingRecipe, setCookingRecipe] = useState<Recipe | null>(null);
 
+  const getCategoryLabel = (cat: RecipeCategoryItem): string => {
+    if (cat.defaultKey) {
+      return t(`rec_cat_${cat.defaultKey}`);
+    }
+    return cat.name;
+  };
+
   useEffect(() => {
-    hydrate(t("rec_default_book_title"));
+    hydrate(t("rec_default_book_title"), {
+      starters: t("rec_cat_starters"),
+      mains: t("rec_cat_mains"),
+      bakery: t("rec_cat_bakery"),
+      desserts: t("rec_cat_desserts"),
+      drinks: t("rec_cat_drinks"),
+      cocktails: t("rec_cat_cocktails"),
+      other: t("rec_cat_other"),
+    });
   }, [hydrate, t]);
+
+  const categoryMap = useMemo(() => {
+    const map: Record<string, string> = {};
+    for (const c of categories) {
+      map[c.id] = c.defaultKey ? t(`rec_cat_${c.defaultKey}`) : c.name;
+    }
+    return map;
+  }, [categories, t]);
 
   const pdfLabels: CookbookPdfLabels = useMemo(
     () => ({
@@ -93,21 +115,15 @@ export default function MainScreen() {
       ingredients: t("rec_ingredients"),
       steps: t("rec_steps"),
       notes: t("rec_family_notes"),
-      categories: {
-        starters: t("rec_cat_starters"),
-        mains: t("rec_cat_mains"),
-        bakery: t("rec_cat_bakery"),
-        desserts: t("rec_cat_desserts"),
-        drinks: t("rec_cat_drinks"),
-        other: t("rec_cat_other"),
-      },
+      categories: categoryMap,
+      categoryOrder: categories.map((c) => c.id),
       difficulties: {
         easy: t("rec_diff_easy"),
         medium: t("rec_diff_medium"),
         hard: t("rec_diff_hard"),
       },
     }),
-    [t]
+    [t, categoryMap, categories]
   );
 
   const filtered = useMemo(() => {
@@ -270,14 +286,21 @@ export default function MainScreen() {
             <ScrollView
               horizontal
               showsHorizontalScrollIndicator={false}
-              contentContainerStyle={{ gap: 6 }}
+              contentContainerStyle={{ gap: 6, alignItems: "center" }}
             >
-              {ALL_CATEGORIES.map((cat) => {
-                const active = filterCat === cat;
+              {[
+                { id: "all", label: t("rec_cat_all") },
+                { id: "favorites", label: t("rec_cat_favorites") },
+                ...categories.map((c) => ({
+                  id: c.id,
+                  label: getCategoryLabel(c),
+                })),
+              ].map((cat) => {
+                const active = filterCat === cat.id;
                 return (
                   <TouchableOpacity
-                    key={cat}
-                    onPress={() => setFilterCat(cat)}
+                    key={cat.id}
+                    onPress={() => setFilterCat(cat.id)}
                     className={`px-3 py-1.5 rounded-full border ${
                       active
                         ? "bg-blue-600 border-blue-600"
@@ -291,11 +314,20 @@ export default function MainScreen() {
                           : "text-zinc-600 dark:text-zinc-300"
                       }`}
                     >
-                      {t(`rec_cat_${cat}`)}
+                      {cat.label}
                     </Text>
                   </TouchableOpacity>
                 );
               })}
+              <TouchableOpacity
+                onPress={() => setCatsModalOpen(true)}
+                className="px-2.5 py-1.5 rounded-full bg-zinc-200/80 dark:bg-zinc-800 flex-row items-center"
+              >
+                <Tags size={13} color={accentColor} />
+                <Text className="text-xs font-bold text-blue-600 dark:text-blue-400 ms-1">
+                  +
+                </Text>
+              </TouchableOpacity>
             </ScrollView>
           </View>
 
@@ -335,7 +367,7 @@ export default function MainScreen() {
                         <View className="flex-row items-start justify-between">
                           <View className="flex-1 me-2">
                             <Text className="text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 text-start">
-                              {t(`rec_cat_${rec.category}`)} ·{" "}
+                              {categoryMap[rec.category] || rec.category} ·{" "}
                               {t(`rec_diff_${rec.difficulty}`)}
                             </Text>
                             <Text className="text-base font-black text-zinc-900 dark:text-white mt-0.5 text-start">
@@ -421,10 +453,78 @@ export default function MainScreen() {
       <RecipeEditorModal
         visible={editorOpen}
         editing={editingRecipe}
+        categories={categories}
+        getCategoryLabel={getCategoryLabel}
+        onAddCategory={addCategory}
         accentColor={accentColor}
         onClose={() => setEditorOpen(false)}
         onSave={upsertRecipe}
       />
+
+      {/* Manage Editable Categories Modal */}
+      <Modal
+        visible={catsModalOpen}
+        animationType="slide"
+        transparent
+        onRequestClose={() => setCatsModalOpen(false)}
+      >
+        <View className="flex-1 justify-end bg-black/50">
+          <View className="bg-white dark:bg-zinc-900 rounded-t-3xl p-5 pb-14 max-h-[80%]">
+            <View className="flex-row items-center justify-between mb-4">
+              <Text className="text-base font-black text-zinc-900 dark:text-white">
+                {t("rec_manage_categories")}
+              </Text>
+              <TouchableOpacity
+                onPress={() => setCatsModalOpen(false)}
+                className="w-8 h-8 rounded-full bg-zinc-100 dark:bg-zinc-800 items-center justify-center"
+              >
+                <X size={16} color="#71717a" />
+              </TouchableOpacity>
+            </View>
+            <View className="flex-row gap-2 mb-4">
+              <TextInput
+                value={newCatInput}
+                onChangeText={setNewCatInput}
+                placeholder={t("rec_new_cat_placeholder")}
+                placeholderTextColor="#a1a1aa"
+                className="flex-1 bg-zinc-50 dark:bg-zinc-800 rounded-xl px-3.5 py-2.5 text-sm text-zinc-900 dark:text-white border border-zinc-200 dark:border-zinc-700 text-start"
+              />
+              <TouchableOpacity
+                onPress={() => {
+                  if (!newCatInput.trim()) return;
+                  addCategory(newCatInput);
+                  setNewCatInput("");
+                }}
+                className="px-4 rounded-xl bg-blue-600 dark:bg-blue-500 items-center justify-center"
+              >
+                <Plus size={18} color="#ffffff" />
+              </TouchableOpacity>
+            </View>
+            <ScrollView className="max-h-72">
+              {categories.map((cat) => (
+                <View
+                  key={cat.id}
+                  className="flex-row items-center gap-2 mb-2 bg-zinc-50 dark:bg-zinc-800/70 rounded-xl px-3 py-2 border border-zinc-200 dark:border-zinc-700"
+                >
+                  <TextInput
+                    value={getCategoryLabel(cat)}
+                    onChangeText={(v) => renameCategory(cat.id, v)}
+                    className="flex-1 text-sm font-semibold text-zinc-900 dark:text-white text-start"
+                  />
+                  {cat.id !== "other" && (
+                    <TouchableOpacity
+                      onPress={() => deleteCategory(cat.id)}
+                      className="p-1.5"
+                    >
+                      <Trash2 size={15} color="#ef4444" />
+                    </TouchableOpacity>
+                  )}
+                </View>
+              ))}
+            </ScrollView>
+          </View>
+        </View>
+      </Modal>
 
       <SettingsModal4All
         visible={settingsOpen}

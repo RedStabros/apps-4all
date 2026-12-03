@@ -15,7 +15,8 @@ export interface CookbookPdfLabels {
   ingredients: string;
   steps: string;
   notes: string;
-  categories: Record<RecipeCategory, string>;
+  categories: Record<string, string>;
+  categoryOrder: string[];
   difficulties: Record<Recipe["difficulty"], string>;
 }
 
@@ -62,7 +63,7 @@ function renderRecipeCardHtml(
   return `<article class="recipe-page">
     <div class="recipe-top">
       <div class="recipe-meta-badge">${esc(
-        labels.categories[recipe.category]
+        labels.categories[recipe.category] || recipe.category
       )} · ${esc(labels.difficulties[recipe.difficulty])}</div>
       <h2 class="recipe-title">${esc(recipe.title)}</h2>
       <div class="recipe-stats">
@@ -257,14 +258,12 @@ export function generateCookbookHtml(
   lang: string
 ): string {
   const dir = isRtl(lang) ? "rtl" : "ltr";
-  const categoryOrder: RecipeCategory[] = [
-    "starters",
-    "mains",
-    "bakery",
-    "desserts",
-    "drinks",
-    "other",
-  ];
+  const categoryOrder: string[] = Array.from(
+    new Set([
+      ...(labels.categoryOrder || []),
+      ...recipes.map((r) => r.category),
+    ])
+  );
 
   const grouped = categoryOrder
     .map((cat) => ({
@@ -275,7 +274,7 @@ export function generateCookbookHtml(
 
   const tocHtml = grouped
     .map(
-      (g) => `<h3 class="toc-cat">${esc(labels.categories[g.cat])}</h3>
+      (g) => `<h3 class="toc-cat">${esc(labels.categories[g.cat] || g.cat)}</h3>
         <ul class="toc-list">${g.items
           .map((r) => `<li>${esc(r.title)}</li>`)
           .join("")}</ul>`

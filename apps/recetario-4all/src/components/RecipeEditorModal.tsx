@@ -18,6 +18,7 @@ import { X, Plus, Trash2, Camera, Check, ClipboardPaste } from "lucide-react-nat
 import {
   Recipe,
   RecipeCategory,
+  RecipeCategoryItem,
   RecipeDifficulty,
   RecipeIngredient,
 } from "../store/useRecipeStore";
@@ -29,6 +30,9 @@ import {
 interface RecipeEditorModalProps {
   visible: boolean;
   editing: Recipe | null;
+  categories: RecipeCategoryItem[];
+  getCategoryLabel: (cat: RecipeCategoryItem) => string;
+  onAddCategory: (name: string) => RecipeCategoryItem;
   accentColor: string;
   onClose: () => void;
   onSave: (
@@ -36,20 +40,14 @@ interface RecipeEditorModalProps {
   ) => void;
 }
 
-const CATEGORIES: RecipeCategory[] = [
-  "starters",
-  "mains",
-  "bakery",
-  "desserts",
-  "drinks",
-  "other",
-];
-
 const DIFFICULTIES: RecipeDifficulty[] = ["easy", "medium", "hard"];
 
 export function RecipeEditorModal({
   visible,
   editing,
+  categories,
+  getCategoryLabel,
+  onAddCategory,
   accentColor,
   onClose,
   onSave,
@@ -57,6 +55,7 @@ export function RecipeEditorModal({
   const { t } = useTranslation();
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState<RecipeCategory>("mains");
+  const [newCatName, setNewCatName] = useState("");
   const [difficulty, setDifficulty] = useState<RecipeDifficulty>("easy");
   const [servings, setServings] = useState("4");
   const [prepMinutes, setPrepMinutes] = useState("15");
@@ -325,17 +324,17 @@ export function RecipeEditorModal({
               className="bg-white dark:bg-zinc-900 rounded-xl px-3.5 py-3 text-base font-bold text-zinc-900 dark:text-white border border-zinc-200 dark:border-zinc-800 mb-3 text-start"
             />
 
-            {/* Category */}
+            {/* Category (default + custom editable) */}
             <Text className="text-xs font-bold text-zinc-500 dark:text-zinc-400 mb-1.5 text-start">
               {t("rec_category")}
             </Text>
-            <View className="flex-row flex-wrap gap-1.5 mb-3">
-              {CATEGORIES.map((cat) => {
-                const active = category === cat;
+            <View className="flex-row flex-wrap gap-1.5 mb-2">
+              {categories.map((cat) => {
+                const active = category === cat.id;
                 return (
                   <TouchableOpacity
-                    key={cat}
-                    onPress={() => setCategory(cat)}
+                    key={cat.id}
+                    onPress={() => setCategory(cat.id)}
                     className={`px-3 py-1.5 rounded-xl border ${
                       active
                         ? "bg-blue-600 border-blue-600"
@@ -347,11 +346,34 @@ export function RecipeEditorModal({
                         active ? "text-white" : "text-zinc-700 dark:text-zinc-300"
                       }`}
                     >
-                      {t(`rec_cat_${cat}`)}
+                      {getCategoryLabel(cat)}
                     </Text>
                   </TouchableOpacity>
                 );
               })}
+            </View>
+            <View className="flex-row gap-2 mb-3">
+              <TextInput
+                value={newCatName}
+                onChangeText={setNewCatName}
+                placeholder={t("rec_new_cat_placeholder")}
+                placeholderTextColor="#a1a1aa"
+                className="flex-1 bg-white dark:bg-zinc-900 rounded-xl px-3 py-2 text-xs text-zinc-900 dark:text-white border border-zinc-200 dark:border-zinc-800 text-start"
+              />
+              <TouchableOpacity
+                onPress={() => {
+                  if (!newCatName.trim()) return;
+                  const created = onAddCategory(newCatName);
+                  setCategory(created.id);
+                  setNewCatName("");
+                }}
+                className="px-3.5 rounded-xl bg-zinc-200 dark:bg-zinc-800 items-center justify-center flex-row"
+              >
+                <Plus size={14} color={accentColor} />
+                <Text className="text-xs font-bold text-blue-600 dark:text-blue-400 ms-1">
+                  {t("rec_add_short")}
+                </Text>
+              </TouchableOpacity>
             </View>
 
             {/* Difficulty + Numbers */}

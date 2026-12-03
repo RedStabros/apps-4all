@@ -1002,5 +1002,8 @@
   "rec_photos_label": "Recipe photos (auto-optimized)",
   "rec_paste_import_btn": "Paste recipe from WhatsApp / Notes",
   "rec_paste_placeholder": "Paste a recipe text here (title, ingredients, steps)...",
-  "rec_paste_apply": "Fill recipe automatically"
+  "rec_paste_apply": "Fill recipe automatically",
+  "rec_cat_cocktails": "Cocktails",
+  "rec_new_cat_placeholder": "New category (e.g. BBQ, Sauces, Vegan)...",
+  "rec_manage_categories": "Book Chapters & Categories"
 }
