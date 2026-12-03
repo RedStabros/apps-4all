@@ -1,0 +1,52 @@
+{
+  "expo": {
+    "name": "Medicinas 4All",
+    "slug": "medicinas-4all",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.apps4all.medicinas4all",
+      "infoPlist": {
+        "NSFaceIDUsageDescription": "Protege localmente los perfiles médicos y documentos de tu familia.",
+        "NSPhotoLibraryUsageDescription": "Selecciona una foto opcional para el perfil médico del paciente."
+      }
+    },
+    "android": {
+      "package": "com.apps4all.medicinas4all",
+      "allowBackup": false,
+      "adaptiveIcon": {
+        "backgroundColor": "#09090b",
+        "foregroundImage": "./assets/android-icon-foreground.png"
+      },
+      "versionCode": 1,
+      "blockedPermissions": [
+        "android.permission.INTERNET"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "splash": {
+      "image": "./assets/icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#09090b"
+    },
+    "plugins": [
+      "./plugins/withMedAlarmsAndShare.js",
+      [
+        "../../packages/ui-components/plugins/withLocalizedAppName.js",
+        {
+          "es": "Medicinas 4All",
+          "en": "Meds 4All",
+          "pt": "Remédios 4All",
+          "fr": "Médicaments 4All",
+          "de": "Medizin 4All",
+          "it": "Medicine 4All"
+        }
+      ]
+    ]
+  }
+}
