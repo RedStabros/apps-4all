@@ -1123,5 +1123,9 @@
   "ciclo_wipe_confirm": "This will permanently erase all cycle logs and settings from this device. Continue?",
   "ciclo_wipe_btn": "Erase All Data (Emergency)",
   "ciclo_wipe_done": "All local data has been erased.",
-  "ciclo_cancel": "Cancel"
+  "ciclo_cancel": "Cancel",
+  "ciclo_rem_enable": "Discreet local reminder",
+  "ciclo_rem_days_before": "{{days}}d before",
+  "ciclo_rem_default_title": "Reminder",
+  "ciclo_rem_default_text": "Calendar reminder"
 }

@@ -39,6 +39,8 @@ import {
   SYMPTOM_CATALOG,
   SymptomGroup,
   todayKey,
+  addDays,
+  parseDateKey,
 } from "../utils/cycleMath";
 import { encryptCycleBackup, decryptCycleBackup } from "../utils/cycleCrypto";
 import { CalendarTab } from "../components/CalendarTab";
@@ -137,6 +139,32 @@ export default function MainScreen() {
       ),
     [dayLogs, excludedCycleStarts, settings, today]
   );
+
+  useEffect(() => {
+    if (!hydrated || Platform.OS !== "android") return;
+    const mod = NativeModules.CycleReminder4All;
+    if (!mod) return;
+    if (!settings.reminderEnabled || !stats.nextPeriodMinDate) {
+      mod.cancelReminder?.();
+      return;
+    }
+    const targetDay = addDays(
+      stats.nextPeriodMinDate,
+      -Math.max(1, settings.reminderDaysBefore || 2)
+    );
+    const dt = parseDateKey(targetDay);
+    dt.setHours(9, 0, 0, 0);
+    const body =
+      settings.reminderText.trim() || t("ciclo_rem_default_text");
+    mod.scheduleReminder?.(dt.getTime(), t("ciclo_rem_default_title"), body);
+  }, [
+    hydrated,
+    settings.reminderEnabled,
+    settings.reminderDaysBefore,
+    settings.reminderText,
+    stats.nextPeriodMinDate,
+    t,
+  ]);
 
   const todayLog = dayLogs[today] || {
     date: today,
@@ -596,6 +624,59 @@ export default function MainScreen() {
               />
             </View>
 
+            {/* Optional Discreet Local Reminder */}
+            <View className="px-4 py-3 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 gap-2.5">
+              <View className="flex-row items-center justify-between">
+                <Text className="text-sm font-semibold text-zinc-900 dark:text-white flex-1 me-2 text-start">
+                  {t("ciclo_rem_enable")}
+                </Text>
+                <Switch
+                  value={settings.reminderEnabled}
+                  onValueChange={(v) => updateSettings({ reminderEnabled: v })}
+                  trackColor={{ false: "#d4d4d8", true: accentColor }}
+                />
+              </View>
+              {settings.reminderEnabled && (
+                <>
+                  <View className="flex-row items-center gap-2">
+                    {[1, 2, 3].map((d) => {
+                      const active = settings.reminderDaysBefore === d;
+                      return (
+                        <TouchableOpacity
+                          key={d}
+                          onPress={() =>
+                            updateSettings({ reminderDaysBefore: d })
+                          }
+                          className={`flex-1 py-1.5 rounded-lg border items-center ${
+                            active
+                              ? "bg-teal-700 border-teal-700"
+                              : "bg-zinc-50 dark:bg-zinc-800 border-zinc-200 dark:border-zinc-700"
+                          }`}
+                        >
+                          <Text
+                            className={`text-xs font-bold ${
+                              active
+                                ? "text-white"
+                                : "text-zinc-700 dark:text-zinc-300"
+                            }`}
+                          >
+                            {t("ciclo_rem_days_before", { days: d })}
+                          </Text>
+                        </TouchableOpacity>
+                      );
+                    })}
+                  </View>
+                  <TextInput
+                    value={settings.reminderText}
+                    onChangeText={(v) => updateSettings({ reminderText: v })}
+                    placeholder={t("ciclo_rem_default_text")}
+                    placeholderTextColor="#a1a1aa"
+                    className="bg-zinc-50 dark:bg-zinc-800 rounded-lg px-3 py-2 text-xs text-zinc-900 dark:text-white border border-zinc-200 dark:border-zinc-700 text-start"
+                  />
+                </>
+              )}
+            </View>
+
             {/* Hideable symptom categories */}
             <View className="px-4 py-3 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800">
               <Text className="text-xs font-bold text-zinc-500 dark:text-zinc-400 mb-2 text-start">
@@ -667,3 +748,4 @@ export default function MainScreen() {
     </SafeAreaView>
   );
 }
+

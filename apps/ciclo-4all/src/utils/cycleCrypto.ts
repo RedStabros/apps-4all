@@ -111,3 +111,4 @@ export async function decryptCycleBackup(
   const plainBytes = gcm(key, nonce).decrypt(ciphertext);
   return JSON.parse(utf8Decode(plainBytes));
 }
+

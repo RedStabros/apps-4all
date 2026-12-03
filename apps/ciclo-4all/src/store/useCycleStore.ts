@@ -12,6 +12,9 @@ export interface CycleSettings {
   showFertileWindow: boolean;
   biometricLock: boolean;
   flagSecure: boolean;
+  reminderEnabled: boolean;
+  reminderDaysBefore: number;
+  reminderText: string;
   hiddenSymptomGroups: SymptomGroup[];
   defaultCycleLength: number;
   defaultPeriodLength: number;
@@ -21,6 +24,9 @@ const DEFAULT_SETTINGS: CycleSettings = {
   showFertileWindow: false,
   biometricLock: false,
   flagSecure: true,
+  reminderEnabled: false,
+  reminderDaysBefore: 2,
+  reminderText: "",
   hiddenSymptomGroups: [],
   defaultCycleLength: 28,
   defaultPeriodLength: 5,
@@ -216,3 +222,4 @@ export const useCycleStore = create<CycleStoreState>((set, get) => ({
     }
   },
 }));
+

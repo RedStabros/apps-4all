@@ -320,3 +320,4 @@ export function CalendarTab({
     </ScrollView>
   );
 }
+

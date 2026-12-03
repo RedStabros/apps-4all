@@ -35,6 +35,7 @@
     },
     "plugins": [
       "./plugins/withFlagSecure.js",
+      "./plugins/withDiscreetReminder.js",
       [
         "../../packages/ui-components/plugins/withLocalizedAppName.js",
         {
@@ -49,3 +50,4 @@
     ]
   }
 }
+

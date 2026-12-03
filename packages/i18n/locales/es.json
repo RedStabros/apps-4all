@@ -1123,5 +1123,9 @@
   "ciclo_wipe_confirm": "Esto eliminará permanentemente todos tus registros y ajustes de este dispositivo. ¿Continuar?",
   "ciclo_wipe_btn": "Borrar Todos los Datos (Emergencia)",
   "ciclo_wipe_done": "Todos los datos locales fueron eliminados.",
-  "ciclo_cancel": "Cancelar"
+  "ciclo_cancel": "Cancelar",
+  "ciclo_rem_enable": "Recordatorio local discreto",
+  "ciclo_rem_days_before": "{{days}}d antes",
+  "ciclo_rem_default_title": "Recordatorio",
+  "ciclo_rem_default_text": "Recordatorio de calendario"
 }
