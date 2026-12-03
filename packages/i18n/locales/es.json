@@ -1014,5 +1014,12 @@
   "rec_voice_stop": "Detener",
   "rec_voice_perm_denied": "Se necesita permiso de micrófono para grabar.",
   "rec_voice_error": "No se pudo grabar el audio.",
-  "rec_book_saved_shelf": "Alacena de Libros PDF Guardados"
+  "rec_book_saved_shelf": "Alacena de Libros PDF Guardados",
+  "rec_cancel": "Cancelar",
+  "rec_voice_overwrite_title": "¿Sobrescribir nota de voz?",
+  "rec_voice_overwrite_msg": "Esta receta ya tiene una nota de voz guardada. Grabar una nueva la reemplazará.",
+  "rec_share_pdf_title": "Compartir Receta",
+  "rec_share_pdf_choose": "Esta receta incluye una nota de voz. ¿Cómo deseas compartirla?",
+  "rec_share_pdf_only": "Solo PDF",
+  "rec_share_pdf_audio": "PDF + Audio"
 }

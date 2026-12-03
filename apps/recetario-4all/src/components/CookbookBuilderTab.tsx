@@ -139,6 +139,13 @@ export function CookbookBuilderTab({
         recipeCount: selectedRecipes.length,
         createdAt: Date.now(),
       });
+      onAddSavedBook({
+        id: `book_${Date.now()}`,
+        title: cookbook.title || t("rec_default_book_title"),
+        localUri: target,
+        recipeCount: selectedRecipes.length,
+        createdAt: Date.now(),
+      });
       await Sharing.shareAsync(target, {
         mimeType: "application/pdf",
         dialogTitle: cookbook.title || t("rec_book_generate_btn"),

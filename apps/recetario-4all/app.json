@@ -36,6 +36,7 @@
     },
     "plugins": [
       "expo-audio",
+      "./plugins/withMultiFileShare.js",
       [
         "../../packages/ui-components/plugins/withLocalizedAppName.js",
         {

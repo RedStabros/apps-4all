@@ -169,31 +169,70 @@ export default function MainScreen() {
   const handleRestore = async () => {
     try {
       const picked = await DocumentPicker.getDocumentAsync({
-        type: ["application/json", "application/pdf", "text/plain"],
+        type: ["application/json", "application/pdf", "audio/*", "text/plain"],
         copyToCacheDirectory: true,
+        multiple: true,
       });
-      if (picked.canceled || !picked.assets[0]?.uri) return;
-      const asset = picked.assets[0];
-      const isPdf =
-        (asset.mimeType || "").toLowerCase().includes("pdf") ||
-        (asset.name || "").toLowerCase().endsWith(".pdf");
-      let raw: string | null = null;
-      if (isPdf) {
-        raw = await extractRecipesJsonFromSmartPdf(asset.uri);
-      } else {
-        raw = await FileSystem.readAsStringAsync(asset.uri, {
-          encoding: FileSystem.EncodingType.UTF8,
-        });
+      if (picked.canceled || !picked.assets?.length) return;
+
+      // 1. Copy any paired *_audio.m4a / audio files into local recipe-audio/ vault
+      const audioBySafeTitle: Record<string, string> = {};
+      const audioDir = `${FileSystem.documentDirectory}recipe-audio/`;
+      for (const asset of picked.assets) {
+        const nameLower = (asset.name || "").toLowerCase();
+        const mimeLower = (asset.mimeType || "").toLowerCase();
+        if (
+          mimeLower.startsWith("audio/") ||
+          nameLower.endsWith(".m4a") ||
+          nameLower.endsWith(".mp3")
+        ) {
+          const info = await FileSystem.getInfoAsync(audioDir);
+          if (!info.exists) {
+            await FileSystem.makeDirectoryAsync(audioDir, { intermediates: true });
+          }
+          const dest = `${audioDir}imp_${Date.now()}_${Math.random()
+            .toString(36)
+            .slice(2, 6)}.m4a`;
+          await FileSystem.copyAsync({ from: asset.uri, to: dest });
+          const baseKey = (asset.name || "")
+            .replace(/\.(m4a|mp3|wav)$/i, "")
+            .replace(/_audio$/i, "")
+            .replace(/[^a-zA-Z0-9_\-\s]/g, "")
+            .trim()
+            .replace(/\s+/g, "_")
+            .toLowerCase();
+          if (baseKey) audioBySafeTitle[baseKey] = dest;
+        }
       }
-      if (!raw) {
-        Alert.alert(t("rec_app_name"), t("rec_restore_invalid"));
-        return;
+
+      // 2. Import PDF Smart Recipes & JSON backups
+      let totalImported = 0;
+      for (const asset of picked.assets) {
+        const nameLower = (asset.name || "").toLowerCase();
+        const mimeLower = (asset.mimeType || "").toLowerCase();
+        if (
+          mimeLower.startsWith("audio/") ||
+          nameLower.endsWith(".m4a") ||
+          nameLower.endsWith(".mp3")
+        ) {
+          continue;
+        }
+        const isPdf = mimeLower.includes("pdf") || nameLower.endsWith(".pdf");
+        const raw = isPdf
+          ? await extractRecipesJsonFromSmartPdf(asset.uri)
+          : await FileSystem.readAsStringAsync(asset.uri, {
+              encoding: FileSystem.EncodingType.UTF8,
+            });
+        if (raw) {
+          const res = importJson(raw, audioBySafeTitle);
+          if (res.ok) totalImported += res.count;
+        }
       }
-      const res = importJson(raw);
+
       Alert.alert(
         t("rec_app_name"),
-        res.ok
-          ? t("rec_restore_ok", { count: res.count })
+        totalImported > 0
+          ? t("rec_restore_ok", { count: totalImported })
           : t("rec_restore_invalid")
       );
     } catch {

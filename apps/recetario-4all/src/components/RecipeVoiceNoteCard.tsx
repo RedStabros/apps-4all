@@ -33,13 +33,14 @@ export function RecipeVoiceNoteCard({
   const player = useAudioPlayer(voiceNoteUri || null);
   const playerStatus = useAudioPlayerStatus(player);
 
-  const handleStartRecording = async () => {
+  const beginRecording = async () => {
     try {
       const perm = await requestRecordingPermissionsAsync();
       if (!perm.granted) {
         Alert.alert(t("rec_app_name"), t("rec_voice_perm_denied"));
         return;
       }
+      if (playerStatus.playing) player.pause();
       await setAudioModeAsync({
         allowsRecording: true,
         playsInSilentMode: true,
@@ -51,6 +52,23 @@ export function RecipeVoiceNoteCard({
       setIsRecording(false);
       Alert.alert(t("rec_app_name"), t("rec_voice_error"));
     }
+  };
+
+  const handleStartRecording = () => {
+    if (voiceNoteUri) {
+      Alert.alert(t("rec_voice_overwrite_title"), t("rec_voice_overwrite_msg"), [
+        { text: t("rec_cancel"), style: "cancel" },
+        {
+          text: t("rec_voice_record"),
+          style: "destructive",
+          onPress: () => {
+            beginRecording();
+          },
+        },
+      ]);
+      return;
+    }
+    beginRecording();
   };
 
   const handleStopRecording = async () => {
@@ -70,6 +88,9 @@ export function RecipeVoiceNoteCard({
       }
       const dest = `${audioDir}voice_${Date.now()}.m4a`;
       await FileSystem.copyAsync({ from: tempUri, to: dest });
+      if (voiceNoteUri && voiceNoteUri !== dest) {
+        FileSystem.deleteAsync(voiceNoteUri, { idempotent: true }).catch(() => {});
+      }
       onChangeUri?.(dest);
     } catch {
       setIsRecording(false);
@@ -199,3 +220,4 @@ export function RecipeVoiceNoteCard({
     </View>
   );
 }
+

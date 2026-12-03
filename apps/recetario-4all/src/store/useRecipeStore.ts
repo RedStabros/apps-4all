@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import * as FileSystem from "expo-file-system/legacy";
 
 export type RecipeCategory = string;
 
@@ -119,7 +120,10 @@ interface RecipeStoreState {
   selectAllInBook: (selectAll: boolean) => void;
   addSavedBook: (book: SavedCookbookPdf) => void;
   deleteSavedBook: (id: string) => void;
-  importJson: (raw: string) => { ok: boolean; count: number };
+  importJson: (
+    raw: string,
+    audioBySafeTitle?: Record<string, string>
+  ) => { ok: boolean; count: number };
 }
 
 function buildDefaultCategories(
@@ -232,14 +236,25 @@ export const useRecipeStore = create<RecipeStoreState>((set, get) => ({
   },
 
   deleteRecipe: (id: string) => {
-    const { recipes, categories, cookbook } = get();
+    const { recipes, categories, cookbook, savedBooks } = get();
+    const target = recipes.find((r) => r.id === id);
+    if (target) {
+      const filesToClean = [
+        ...(target.photoUris || []),
+        ...(target.photoUri ? [target.photoUri] : []),
+        ...(target.voiceNoteUri ? [target.voiceNoteUri] : []),
+      ];
+      for (const uri of new Set(filesToClean)) {
+        FileSystem.deleteAsync(uri, { idempotent: true }).catch(() => {});
+      }
+    }
     const next = recipes.filter((r) => r.id !== id);
     const nextBook: CookbookConfig = {
       ...cookbook,
       selectedRecipeIds: cookbook.selectedRecipeIds.filter((x) => x !== id),
     };
     set({ recipes: next, cookbook: nextBook });
-    persist(next, categories, nextBook);
+    persist(next, categories, nextBook, savedBooks);
   },
 
   toggleFavorite: (id: string) => {
@@ -327,7 +342,7 @@ export const useRecipeStore = create<RecipeStoreState>((set, get) => ({
     persist(recipes, categories, cookbook, nextBooks);
   },
 
-  importJson: (raw: string) => {
+  importJson: (raw: string, audioBySafeTitle?: Record<string, string>) => {
     try {
       const parsed = JSON.parse(raw);
       const rawList = Array.isArray(parsed)
@@ -339,6 +354,12 @@ export const useRecipeStore = create<RecipeStoreState>((set, get) => ({
             : [];
       if (rawList.length === 0) return { ok: false, count: 0 };
       const now = Date.now();
+      const normalizeSlug = (s: string) =>
+        (s || "")
+          .replace(/[^a-zA-Z0-9_\-\s]/g, "")
+          .trim()
+          .replace(/\s+/g, "_")
+          .toLowerCase();
       const imported: Recipe[] = rawList.map((item: Record<string, unknown>) => {
         // Support Schema.org Recipe JSON-LD (Broccoli, Mealie, Tandoor, Nextcloud)
         const isSchemaOrg =
@@ -356,9 +377,10 @@ export const useRecipeStore = create<RecipeStoreState>((set, get) => ({
             : typeof item.recipeInstructions === "string"
               ? item.recipeInstructions.split(/\r?\n/)
               : [];
+          const title = String(item.name || "Receta");
           return {
             id: makeId("rec"),
-            title: String(item.name || "Receta"),
+            title,
             category: "other",
             difficulty: "easy",
             servings: Math.max(
@@ -368,6 +390,7 @@ export const useRecipeStore = create<RecipeStoreState>((set, get) => ({
             prepMinutes: 0,
             cookMinutes: 0,
             photoUris: [],
+            voiceNoteUri: audioBySafeTitle?.[normalizeSlug(title)],
             utensils: [],
             ingredients: rawIngs
               .filter(Boolean)
@@ -386,9 +409,10 @@ export const useRecipeStore = create<RecipeStoreState>((set, get) => ({
         }
 
         const r = item as Partial<Recipe>;
+        const title = r.title || "Receta";
         return {
           id: makeId("rec"),
-          title: r.title || "Receta",
+          title,
           category: r.category || "other",
           difficulty: r.difficulty || "easy",
           servings: Math.max(1, Number(r.servings) || 2),
@@ -396,6 +420,7 @@ export const useRecipeStore = create<RecipeStoreState>((set, get) => ({
           cookMinutes: Math.max(0, Number(r.cookMinutes) || 0),
           photoUri: undefined,
           photoUris: [],
+          voiceNoteUri: audioBySafeTitle?.[normalizeSlug(title)],
           utensils: Array.isArray(r.utensils) ? r.utensils : [],
           ingredients: Array.isArray(r.ingredients) ? r.ingredients : [],
           steps: Array.isArray(r.steps) ? r.steps : [],

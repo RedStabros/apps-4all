@@ -1014,5 +1014,12 @@
   "rec_voice_stop": "Stop",
   "rec_voice_perm_denied": "Microphone permission is required to record.",
   "rec_voice_error": "Could not record audio.",
-  "rec_book_saved_shelf": "Saved PDF Cookbooks"
+  "rec_book_saved_shelf": "Saved PDF Cookbooks",
+  "rec_cancel": "Cancel",
+  "rec_voice_overwrite_title": "Overwrite voice note?",
+  "rec_voice_overwrite_msg": "This recipe already has a voice note. Recording a new one will replace it.",
+  "rec_share_pdf_title": "Share Recipe",
+  "rec_share_pdf_choose": "This recipe includes a voice note. How would you like to share it?",
+  "rec_share_pdf_only": "PDF Only",
+  "rec_share_pdf_audio": "PDF + Audio"
 }

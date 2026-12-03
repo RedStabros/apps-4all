@@ -9,6 +9,8 @@ import {
   Share,
   Alert,
   Vibration,
+  NativeModules,
+  Platform,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useKeepAwake } from "expo-keep-awake";
@@ -116,7 +118,7 @@ export function CookingModeModal({
     await Share.share({ message: text });
   };
 
-  const handleExportPdf = async () => {
+  const runExportPdf = async (includeAudio: boolean) => {
     setExporting(true);
     try {
       const allUris = recipe.photoUris?.length
@@ -140,20 +142,50 @@ export function CookingModeModal({
       const safe = (recipe.title || "Receta")
         .replace(/[^a-zA-Z0-9_\-\s]/g, "")
         .trim()
-        .replace(/\s+/g, "_");
-      const target = `${FileSystem.cacheDirectory}${safe || "Receta"}.pdf`;
-      await FileSystem.copyAsync({ from: uri, to: target });
-      await embedRecipesInPdf(target, [recipe]);
-      await Sharing.shareAsync(target, {
-        mimeType: "application/pdf",
-        dialogTitle: recipe.title,
-        UTI: "com.adobe.pdf",
-      });
+        .replace(/\s+/g, "_") || "Receta";
+      const pdfTarget = `${FileSystem.cacheDirectory}${safe}.pdf`;
+      await FileSystem.copyAsync({ from: uri, to: pdfTarget });
+      await embedRecipesInPdf(pdfTarget, [recipe]);
+
+      if (
+        includeAudio &&
+        recipe.voiceNoteUri &&
+        Platform.OS === "android" &&
+        NativeModules.RecetarioShare4All?.shareMultiple
+      ) {
+        const audioTarget = `${FileSystem.cacheDirectory}${safe}_audio.m4a`;
+        await FileSystem.copyAsync({
+          from: recipe.voiceNoteUri,
+          to: audioTarget,
+        });
+        await NativeModules.RecetarioShare4All.shareMultiple(
+          [pdfTarget, audioTarget],
+          recipe.title
+        );
+      } else {
+        await Sharing.shareAsync(pdfTarget, {
+          mimeType: "application/pdf",
+          dialogTitle: recipe.title,
+          UTI: "com.adobe.pdf",
+        });
+      }
     } catch {
       Alert.alert(t("rec_app_name"), t("rec_export_error"));
     } finally {
       setExporting(false);
     }
+  };
+
+  const handleExportPdf = () => {
+    if (recipe.voiceNoteUri) {
+      Alert.alert(t("rec_share_pdf_title"), t("rec_share_pdf_choose"), [
+        { text: t("rec_cancel"), style: "cancel" },
+        { text: t("rec_share_pdf_only"), onPress: () => runExportPdf(false) },
+        { text: t("rec_share_pdf_audio"), onPress: () => runExportPdf(true) },
+      ]);
+      return;
+    }
+    runExportPdf(false);
   };
 
   return (
