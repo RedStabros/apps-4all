@@ -121,7 +121,7 @@ export const WaveformVisualizer: React.FC<WaveformVisualizerProps> = ({
         <View className="flex-row items-center">
           <Activity color={accentHex} size={14} />
           <Text className="text-[10px] font-mono font-black text-teal-700 dark:text-teal-400 tracking-wider uppercase ml-1.5">
-            {t("reproductor_waveform", "Onda Real")} • Oboe PCM
+            {t("reproductor_waveform", "Onda Real")} • PCM
           </Text>
         </View>
         <Text className="text-[10px] font-mono text-zinc-500 font-bold">

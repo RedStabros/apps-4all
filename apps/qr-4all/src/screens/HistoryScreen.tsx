@@ -15,7 +15,7 @@ import { useTranslation } from "react-i18next";
 import * as FileSystem from "expo-file-system/legacy";
 import * as Sharing from "expo-sharing";
 import * as DocumentPicker from "expo-document-picker";
-import * as MediaLibrary from "expo-media-library";
+import * as MediaLibrary from "expo-media-library/legacy";
 import * as Clipboard from "expo-clipboard";
 import { useQRStore, QRRecord } from "../store/useQRStore";
 import { parseQrPayload } from "../utils/qrParser";

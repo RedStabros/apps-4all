@@ -946,16 +946,16 @@ const homeJsonLd = [
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: isEs ? "4All · Para Todos" : "4All Ecosystem",
-    url: `https://apps-4all.pages.dev/${lang}/`,
+    url: `https://apps4all.mauriciosg.com/${lang}/`,
     description: t.meta_desc,
     inLanguage: lang,
     publisher: {
       "@type": "Person",
       name: "Mauricio Saldarriaga",
-      url: "https://mauricio-portfolio-z11.pages.dev/",
+      url: "https://mauriciosg.com/",
       sameAs: [
         "https://github.com/RedStabros/apps-4all",
-        "https://mauricio-portfolio-z11.pages.dev/",
+        "https://mauriciosg.com/",
       ],
     },
   },
@@ -968,7 +968,7 @@ const homeJsonLd = [
       "@type": "ListItem",
       position: index + 1,
       name: getLocalizedAppName(app, lang),
-      url: `https://apps-4all.pages.dev/${isEs ? "es" : "en"}/apps/${app.slug}/`,
+      url: `https://apps4all.mauriciosg.com/${isEs ? "es" : "en"}/apps/${app.slug}/`,
     })),
   },
   {
@@ -1124,17 +1124,17 @@ const homeJsonLd = [
       </div>
 
       <!-- Stats bar -->
-      <div class="mt-16 reveal grid grid-cols-3 gap-4 p-6 rounded-3xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
-        <div class="text-center">
-          <div class="text-3xl font-extrabold text-primary dark:text-primary-dark mb-1">{t.stats_apps}</div>
+      <div class="mt-16 reveal grid grid-cols-1 sm:grid-cols-3 gap-4 p-5 sm:p-6 rounded-3xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+        <div class="text-center py-2 sm:py-0">
+          <div class="text-2xl sm:text-3xl font-extrabold text-primary dark:text-primary-dark mb-1">{t.stats_apps}</div>
           <div class="text-xs text-zinc-500 dark:text-zinc-400 font-medium uppercase tracking-widest">Apps</div>
         </div>
-        <div class="text-center border-x border-zinc-200 dark:border-zinc-800">
-          <div class="text-3xl font-extrabold text-teal-600 dark:text-teal-400 mb-1">{t.stats_languages}</div>
+        <div class="text-center border-y sm:border-y-0 sm:border-x border-zinc-200 dark:border-zinc-800 py-4 sm:py-0">
+          <div class="text-2xl sm:text-3xl font-extrabold text-teal-600 dark:text-teal-400 mb-1">{t.stats_languages}</div>
           <div class="text-xs text-zinc-500 dark:text-zinc-400 font-medium uppercase tracking-widest">Languages</div>
         </div>
-        <div class="text-center">
-          <div class="text-3xl font-extrabold text-amber-600 dark:text-amber-400 mb-1">{t.stats_offline}</div>
+        <div class="text-center py-2 sm:py-0">
+          <div class="text-2xl sm:text-3xl font-extrabold text-amber-600 dark:text-amber-400 mb-1">{t.stats_offline}</div>
           <div class="text-xs text-zinc-500 dark:text-zinc-400 font-medium uppercase tracking-widest">Offline</div>
         </div>
       </div>

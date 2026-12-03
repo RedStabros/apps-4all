@@ -1,4 +1,5 @@
 import { Linking, Platform } from "react-native";
+import i18n from "@apps4all/i18n";
 
 export type ParsedQrKind =
   | "wifi"
@@ -26,10 +27,18 @@ export interface ParsedQrResult {
   onPrimaryAction?: () => Promise<void>;
 }
 
+type TranslateFn = (key: string, defaultValue: string) => string;
+
+const defaultTranslate: TranslateFn = (key, defaultValue) =>
+  String(i18n.t(key, { defaultValue }));
+
 const unescapeQrField = (val: string) =>
   val.replace(/\\([\\;,:"])/g, "$1").trim();
 
-export function parseQrPayload(raw: string): ParsedQrResult {
+export function parseQrPayload(
+  raw: string,
+  tr: TranslateFn = defaultTranslate,
+): ParsedQrResult {
   const data = raw.trim();
 
   // 1. Wi-Fi (WIFI:S:<ssid>;T:<WPA|WEP|nopass>;P:<pass>;H:<true|false>;;)
@@ -45,21 +54,31 @@ export function parseQrPayload(raw: string): ParsedQrResult {
     const hidden = getField("H").toLowerCase() === "true";
 
     const fields: ParsedQrField[] = [];
-    if (ssid) fields.push({ label: "Red Wi-Fi", value: ssid });
+    if (ssid) fields.push({ label: tr("qr_parsed_wifi_network", "Red Wi-Fi"), value: ssid });
     fields.push({
-      label: "Seguridad",
-      value: security === "nopass" ? "Abierta" : security.toUpperCase(),
+      label: tr("qr_parsed_security", "Seguridad"),
+      value:
+        security === "nopass"
+          ? tr("qr_parsed_open_network", "Abierta")
+          : security.toUpperCase(),
     });
-    if (password) fields.push({ label: "Contraseña", value: password });
-    if (hidden) fields.push({ label: "Red oculta", value: "Sí" });
+    if (password) fields.push({ label: tr("qr_parsed_password", "Contraseña"), value: password });
+    if (hidden) {
+      fields.push({
+        label: tr("qr_parsed_hidden_network", "Red oculta"),
+        value: tr("qr_parsed_yes", "Sí"),
+      });
+    }
 
     return {
       kind: "wifi",
       badgeLabel: "Wi-Fi",
       fields,
       copyValue: password || ssid || data,
-      copyLabel: password ? "Copiar clave" : "Copiar red",
-      primaryActionLabel: "Abrir Wi-Fi",
+      copyLabel: password
+        ? tr("qr_parsed_copy_password", "Copiar clave")
+        : tr("qr_parsed_copy_network", "Copiar red"),
+      primaryActionLabel: tr("qr_parsed_open_wifi", "Abrir Wi-Fi"),
       onPrimaryAction: async () => {
         if (Platform.OS === "android") {
           try {
@@ -82,7 +101,10 @@ export function parseQrPayload(raw: string): ParsedQrResult {
     if (phoneMatch) fields.push({ label: "WhatsApp", value: phoneMatch[1] });
     if (textMatch) {
       try {
-        fields.push({ label: "Mensaje", value: decodeURIComponent(textMatch[1].replace(/\+/g, " ")) });
+        fields.push({
+          label: tr("qr_parsed_message", "Mensaje"),
+          value: decodeURIComponent(textMatch[1].replace(/\+/g, " ")),
+        });
       } catch {}
     }
     if (fields.length === 0) fields.push({ label: "WhatsApp", value: data });
@@ -92,8 +114,8 @@ export function parseQrPayload(raw: string): ParsedQrResult {
       badgeLabel: "WhatsApp",
       fields,
       copyValue: phoneMatch ? phoneMatch[1] : data,
-      copyLabel: "Copiar",
-      primaryActionLabel: "Abrir WhatsApp",
+      copyLabel: tr("qr_copy", "Copiar"),
+      primaryActionLabel: tr("qr_parsed_open_whatsapp", "Abrir WhatsApp"),
       onPrimaryAction: async () => {
         await Linking.openURL(data).catch(() => {});
       },
@@ -105,11 +127,11 @@ export function parseQrPayload(raw: string): ParsedQrResult {
     const url = /^https?:\/\//i.test(data) ? data : `https://${data}`;
     return {
       kind: "url",
-      badgeLabel: "Enlace Web",
+      badgeLabel: tr("qr_parsed_web_link", "Enlace Web"),
       fields: [{ label: "URL", value: data }],
       copyValue: url,
-      copyLabel: "Copiar",
-      primaryActionLabel: "Abrir enlace",
+      copyLabel: tr("qr_copy", "Copiar"),
+      primaryActionLabel: tr("qr_parsed_open_link", "Abrir enlace"),
       onPrimaryAction: async () => {
         await Linking.openURL(url).catch(() => {});
       },
@@ -121,11 +143,11 @@ export function parseQrPayload(raw: string): ParsedQrResult {
     const phone = data.replace(/^tel:/i, "").trim();
     return {
       kind: "phone",
-      badgeLabel: "Teléfono",
-      fields: [{ label: "Número", value: phone }],
+      badgeLabel: tr("qr_parsed_phone", "Teléfono"),
+      fields: [{ label: tr("qr_parsed_number", "Número"), value: phone }],
       copyValue: phone,
-      copyLabel: "Copiar",
-      primaryActionLabel: "Llamar",
+      copyLabel: tr("qr_copy", "Copiar"),
+      primaryActionLabel: tr("qr_parsed_call", "Llamar"),
       onPrimaryAction: async () => {
         await Linking.openURL(`tel:${phone}`).catch(() => {});
       },
@@ -152,18 +174,18 @@ export function parseQrPayload(raw: string): ParsedQrResult {
       body = (data.match(/BODY:([^;]*)/i)?.[1] || "").trim();
     }
     const fields: ParsedQrField[] = [];
-    if (to) fields.push({ label: "Para", value: to });
-    if (subject) fields.push({ label: "Asunto", value: subject });
-    if (body) fields.push({ label: "Mensaje", value: body });
+    if (to) fields.push({ label: tr("qr_parsed_to", "Para"), value: to });
+    if (subject) fields.push({ label: tr("qr_parsed_subject", "Asunto"), value: subject });
+    if (body) fields.push({ label: tr("qr_parsed_message", "Mensaje"), value: body });
     const mailUrl = `mailto:${to}${subject || body ? `?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}` : ""}`;
 
     return {
       kind: "email",
-      badgeLabel: "Correo",
-      fields: fields.length ? fields : [{ label: "Correo", value: data }],
+      badgeLabel: tr("qr_parsed_email", "Correo"),
+      fields: fields.length ? fields : [{ label: tr("qr_parsed_email", "Correo"), value: data }],
       copyValue: to || data,
-      copyLabel: "Copiar",
-      primaryActionLabel: "Enviar correo",
+      copyLabel: tr("qr_copy", "Copiar"),
+      primaryActionLabel: tr("qr_parsed_send_email", "Enviar correo"),
       onPrimaryAction: async () => {
         await Linking.openURL(mailUrl).catch(() => {});
       },
@@ -175,16 +197,16 @@ export function parseQrPayload(raw: string): ParsedQrResult {
     const rest = data.replace(/^smsto?:/i, "");
     const [phone, ...msgParts] = rest.split(":");
     const msg = msgParts.join(":").trim();
-    const fields: ParsedQrField[] = [{ label: "Número", value: phone.trim() }];
-    if (msg) fields.push({ label: "Mensaje", value: msg });
+    const fields: ParsedQrField[] = [{ label: tr("qr_parsed_number", "Número"), value: phone.trim() }];
+    if (msg) fields.push({ label: tr("qr_parsed_message", "Mensaje"), value: msg });
     const smsUrl = `sms:${phone.trim()}${msg ? `?body=${encodeURIComponent(msg)}` : ""}`;
     return {
       kind: "sms",
       badgeLabel: "SMS",
       fields,
       copyValue: phone.trim() || data,
-      copyLabel: "Copiar",
-      primaryActionLabel: "Enviar SMS",
+      copyLabel: tr("qr_copy", "Copiar"),
+      primaryActionLabel: tr("qr_parsed_send_sms", "Enviar SMS"),
       onPrimaryAction: async () => {
         await Linking.openURL(smsUrl).catch(() => {});
       },
@@ -208,18 +230,22 @@ export function parseQrPayload(raw: string): ParsedQrResult {
       : "";
 
     const fields: ParsedQrField[] = [];
-    if (name) fields.push({ label: "Nombre", value: name });
-    if (phone) fields.push({ label: "Teléfono", value: phone });
-    if (email) fields.push({ label: "Correo", value: email });
-    if (org) fields.push({ label: "Empresa", value: org });
+    if (name) fields.push({ label: tr("qr_parsed_name", "Nombre"), value: name });
+    if (phone) fields.push({ label: tr("qr_parsed_phone", "Teléfono"), value: phone });
+    if (email) fields.push({ label: tr("qr_parsed_email", "Correo"), value: email });
+    if (org) fields.push({ label: tr("qr_parsed_company", "Empresa"), value: org });
 
     return {
       kind: "contact",
-      badgeLabel: "Contacto",
-      fields: fields.length ? fields : [{ label: "Contacto", value: data }],
+      badgeLabel: tr("qr_parsed_contact", "Contacto"),
+      fields: fields.length ? fields : [{ label: tr("qr_parsed_contact", "Contacto"), value: data }],
       copyValue: [name, phone, email].filter(Boolean).join(" · ") || data,
-      copyLabel: "Copiar",
-      primaryActionLabel: phone ? "Llamar" : email ? "Enviar correo" : undefined,
+      copyLabel: tr("qr_copy", "Copiar"),
+      primaryActionLabel: phone
+        ? tr("qr_parsed_call", "Llamar")
+        : email
+          ? tr("qr_parsed_send_email", "Enviar correo")
+          : undefined,
       onPrimaryAction: phone
         ? async () => {
             await Linking.openURL(`tel:${phone}`).catch(() => {});
@@ -237,11 +263,11 @@ export function parseQrPayload(raw: string): ParsedQrResult {
     const coords = data.slice(4).split("?")[0].trim();
     return {
       kind: "geo",
-      badgeLabel: "Ubicación",
-      fields: [{ label: "Coordenadas", value: coords }],
+      badgeLabel: tr("qr_parsed_location", "Ubicación"),
+      fields: [{ label: tr("qr_parsed_coordinates", "Coordenadas"), value: coords }],
       copyValue: coords,
-      copyLabel: "Copiar",
-      primaryActionLabel: "Abrir Mapas",
+      copyLabel: tr("qr_copy", "Copiar"),
+      primaryActionLabel: tr("qr_parsed_open_maps", "Abrir Mapas"),
       onPrimaryAction: async () => {
         await Linking.openURL(data).catch(() => {});
       },
@@ -251,9 +277,9 @@ export function parseQrPayload(raw: string): ParsedQrResult {
   // 9. Plain text / barcode
   return {
     kind: "text",
-    badgeLabel: "Texto",
-    fields: [{ label: "Contenido", value: data }],
+    badgeLabel: tr("qr_parsed_text", "Texto"),
+    fields: [{ label: tr("qr_parsed_content", "Contenido"), value: data }],
     copyValue: data,
-    copyLabel: "Copiar",
+    copyLabel: tr("qr_copy", "Copiar"),
   };
 }

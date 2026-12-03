@@ -2,7 +2,7 @@
   "expo": {
     "name": "Medidas 4All",
     "slug": "medidas-4all",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -16,7 +16,7 @@
         "backgroundColor": "#09090b",
         "foregroundImage": "./assets/android-icon-foreground.png"
       },
-      "versionCode": 4,
+      "versionCode": 5,
       "blockedPermissions": [
         "android.permission.INTERNET"
       ]

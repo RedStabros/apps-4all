@@ -190,6 +190,7 @@ export const FileExplorerModal: React.FC<FileExplorerModalProps> = ({
         durationMs: item.durationMs || 0,
         format: item.format || "MP3",
         folder: item.folder || picked.folderName || "Carpeta",
+        lrcUri: item.lrcUri,
       }));
 
       if (tracks.length === 0) {

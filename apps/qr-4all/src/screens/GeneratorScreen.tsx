@@ -35,7 +35,7 @@ import FramedQRCode, { FramedQRCodeRef } from "../components/FramedQRCode";
 import QRStyleSelector from "../components/QRStyleSelector";
 import * as FileSystem from "expo-file-system/legacy";
 import * as Sharing from "expo-sharing";
-import * as MediaLibrary from "expo-media-library";
+import * as MediaLibrary from "expo-media-library/legacy";
 
 type QRType =
   | "url"

@@ -11,6 +11,7 @@ export interface Track {
   durationMs: number;
   format: "FLAC" | "MP3" | "M4A" | "WAV" | "AAC";
   folder?: string;
+  lrcUri?: string;
 }
 
 export interface SavedPlaylist {
@@ -93,6 +94,7 @@ function syncNativeQueue(tracks: Track[]) {
       artist: t.artist,
       durationMs: t.durationMs,
       folder: t.folder || "Music",
+      uri: t.uri || "",
     })),
   );
 }
@@ -104,6 +106,7 @@ interface AudioPlayerState {
   isPlaying: boolean;
   positionMs: number;
   durationMs: number;
+  currentSampleRateHz: number;
   bands: EQBand[];
   currentProfileId: string;
   bluetoothProfiles: Record<string, string>;
@@ -172,6 +175,7 @@ export const useAudioPlayerStore = create<AudioPlayerState>()(
       isPlaying: false,
       positionMs: 0,
       durationMs: 0,
+      currentSampleRateHz: 0,
       bands: INITIAL_BANDS,
       currentProfileId: "flat",
       bluetoothProfiles: {},
@@ -337,9 +341,13 @@ export const useAudioPlayerStore = create<AudioPlayerState>()(
         try {
           const res = await AudioEngine.openFile(track.uri);
           opened = true;
+          const nextSampleRate =
+            res?.sampleRateHz && res.sampleRateHz > 0 ? res.sampleRateHz : 0;
           if (res?.durationMs && res.durationMs > 0) {
             finalDuration = res.durationMs;
-            set({ durationMs: finalDuration });
+            set({ durationMs: finalDuration, currentSampleRateHz: nextSampleRate });
+          } else {
+            set({ currentSampleRateHz: nextSampleRate });
           }
         } catch {
           opened = false;
@@ -700,6 +708,9 @@ export const useAudioPlayerStore = create<AudioPlayerState>()(
         if (state) {
           AudioEngine.setNormalizationEnabled(!!state.normalizationEnabled);
           AudioEngine.setMixerFadeSeconds(state.mixerFadeSeconds || 0);
+          if (state.playlist && state.playlist.length > 0) {
+            syncNativeQueue(state.playlist);
+          }
         }
       },
     },

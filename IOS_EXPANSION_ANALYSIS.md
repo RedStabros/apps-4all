@@ -73,3 +73,4 @@ Plugins actuales escritos en Kotlin que necesitan equivalente nativo iOS (sin de
    - Validar métricas reales de descargas y aprobación de Apple antes de invertir en las 12 restantes.
 3. **Fase 3 (Largo plazo — Suite completa iOS + CarPlay + WidgetKit):**
    - Portar el resto de apps (usando `Vision` para `QR 4All`), adaptar el motor C++ de `Reproductor 4All` a `CoreAudio/AVAudioEngine`, solicitar entitlement de **CarPlay** y migrar los widgets clave a **SwiftUI WidgetKit**.
+

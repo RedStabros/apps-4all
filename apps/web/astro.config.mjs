@@ -3,7 +3,7 @@ import tailwind from '@astrojs/tailwind';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://apps-4all.pages.dev',
+  site: 'https://apps4all.mauriciosg.com',
   integrations: [tailwind()],
   i18n: {
     defaultLocale: "en",

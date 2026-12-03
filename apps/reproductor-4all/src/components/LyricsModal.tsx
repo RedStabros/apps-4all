@@ -12,7 +12,8 @@ import {
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as FileSystem from "expo-file-system/legacy";
 import { useTranslation } from "react-i18next";
-import { AlignLeft, X, Pencil, Check, Trash2 } from "lucide-react-native";
+import { AlignLeft, X, Pencil, Check, Trash2, FolderOpen } from "lucide-react-native";
+import { AudioEngine } from "../../modules/audio-engine";
 
 const LYRICS_STORAGE_KEY = "4all_reproductor_lyrics_v1";
 
@@ -65,6 +66,7 @@ interface LyricsModalProps {
   trackKey: string;
   trackTitle: string;
   trackUri?: string;
+  lrcUri?: string;
   positionMs: number;
   onSeek: (positionMs: number) => void;
 }
@@ -75,6 +77,7 @@ export const LyricsModal: React.FC<LyricsModalProps> = ({
   trackKey,
   trackTitle,
   trackUri,
+  lrcUri,
   positionMs,
   onSeek,
 }) => {
@@ -101,7 +104,18 @@ export const LyricsModal: React.FC<LyricsModalProps> = ({
           return;
         }
 
-        // Auto-detect matching .lrc file next to local file:// audio track
+        // 1. Auto-detect matching .lrc file discovered in the same SAF folder
+        if (lrcUri) {
+          const content = await AudioEngine.readTextUri(lrcUri).catch(() => "");
+          if (!cancelled && content.trim()) {
+            setRawLyrics(content);
+            setDraft(content);
+            setEditing(false);
+            return;
+          }
+        }
+
+        // 2. Auto-detect matching .lrc file next to local file:// audio track
         if (trackUri && trackUri.startsWith("file://")) {
           const lrcUri = trackUri.replace(/\.[^/.]+$/, ".lrc");
           const info = await FileSystem.getInfoAsync(lrcUri).catch(() => null);
@@ -152,6 +166,22 @@ export const LyricsModal: React.FC<LyricsModalProps> = ({
       animated: true,
     });
   }, [activeIndex, visible, editing]);
+
+  const importLrcFile = async () => {
+    try {
+      const content = await AudioEngine.pickTextFile();
+      if (!content) return;
+      const cleaned = content.trim();
+      if (!cleaned) return;
+      const stored = await AsyncStorage.getItem(LYRICS_STORAGE_KEY);
+      const map: Record<string, string> = stored ? JSON.parse(stored) : {};
+      map[trackKey] = cleaned;
+      await AsyncStorage.setItem(LYRICS_STORAGE_KEY, JSON.stringify(map));
+      setRawLyrics(cleaned);
+      setDraft(cleaned);
+      setEditing(false);
+    } catch {}
+  };
 
   const saveLyrics = async () => {
     try {
@@ -207,6 +237,15 @@ export const LyricsModal: React.FC<LyricsModalProps> = ({
             </View>
 
             <View className="flex-row items-center gap-2">
+              {!editing && (
+                <TouchableOpacity
+                  onPress={importLrcFile}
+                  accessibilityLabel={t("reproductor_import_lrc", "Importar .lrc")}
+                  className="p-2 rounded-full bg-zinc-800"
+                >
+                  <FolderOpen color="#2DD4BF" size={16} />
+                </TouchableOpacity>
+              )}
               {!editing ? (
                 <TouchableOpacity
                   onPress={() => {

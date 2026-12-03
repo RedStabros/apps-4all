@@ -69,3 +69,4 @@ Archivo principal a intervenir:
 - [ ] Verificar que una pista MP3/FLAC con cover art muestra su carátula real en el carro y una sin cover art muestra el ícono de `Reproductor 4All`.
 - [ ] Probar comando de voz *"Ok Google, pon [canción/artista] en Reproductor 4All"*.
 - [ ] Verificar que pausar manualmente, recibir una indicación de Google Maps/Waze o llamada telefónica respeta el `AudioFocus` sin auto-reanudar si estaba pausado.
+

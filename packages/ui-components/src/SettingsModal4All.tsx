@@ -22,6 +22,7 @@ import {
   FileText,
   Scale,
   RefreshCw,
+  MessageSquarePlus,
   Code2,
   Terminal,
   X,
@@ -164,7 +165,7 @@ export function SettingsModal4All({
   const [checkingUpdate, setCheckingUpdate] = useState(false);
 
   const resolvedVersion =
-    appVersion || Constants.expoConfig?.version || "1.0.3";
+    appVersion || Constants.expoConfig?.version || "1.0.4";
 
   const tr = (key: string, fallback: string) => {
     if (i18nInstance && typeof i18nInstance.t === "function") {
@@ -173,33 +174,37 @@ export function SettingsModal4All({
     return fallback;
   };
 
+  const resolveCandidateSlug = () => {
+    const configSlug = (appSlug || Constants.expoConfig?.slug || "")
+      .trim()
+      .toLowerCase();
+    const rawSlug = appName
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/\s+/g, "-");
+    const SLUG_ALIASES: Record<string, string> = {
+      "notas-de-voz-4all": "notas-voz-4all",
+      "lupa-y-linterna-4all": "lupa-4all",
+      "festivos-colombia-4all": "festivos-4all",
+    };
+    return VALID_APP_SLUGS.has(configSlug)
+      ? configSlug
+      : SLUG_ALIASES[rawSlug] || rawSlug;
+  };
+
   const handleCheckUpdates = async () => {
     setCheckingUpdate(true);
     try {
-      const configSlug = (appSlug || Constants.expoConfig?.slug || "")
-        .trim()
-        .toLowerCase();
-      const rawSlug = appName
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .replace(/\s+/g, "-");
-      const SLUG_ALIASES: Record<string, string> = {
-        "notas-de-voz-4all": "notas-voz-4all",
-        "lupa-y-linterna-4all": "lupa-4all",
-        "festivos-colombia-4all": "festivos-4all",
-      };
-      const candidateSlug = VALID_APP_SLUGS.has(configSlug)
-        ? configSlug
-        : SLUG_ALIASES[rawSlug] || rawSlug;
+      const candidateSlug = resolveCandidateSlug();
       const activeLang = language || "en";
       const portalBase = ECOSYSTEM_CONFIG.PORTAL_BASE_URL.replace(/\/+$/, "");
       const candidateUrl = VALID_APP_SLUGS.has(candidateSlug)
-        ? `${portalBase}/${activeLang}/apps/${candidateSlug}/`
+        ? `${portalBase}/${activeLang}/apps/${candidateSlug}/?installed=${encodeURIComponent(resolvedVersion)}`
         : ECOSYSTEM_CONFIG.GITHUB_RELEASES_URL;
       const isTrustedUrl =
         candidateUrl.startsWith("https://apps-4all.pages.dev/") ||
-        candidateUrl.startsWith("https://apps.mauriciosg.com/") ||
+        candidateUrl.startsWith("https://apps4all.mauriciosg.com/") ||
         candidateUrl.startsWith("https://github.com/RedStabros/apps-4all/");
       const targetUrl = isTrustedUrl
         ? candidateUrl
@@ -216,6 +221,25 @@ export function SettingsModal4All({
       );
     } finally {
       setCheckingUpdate(false);
+    }
+  };
+
+  const handleOpenFeedback = async () => {
+    try {
+      const candidateSlug = resolveCandidateSlug();
+      const activeLang = language || "en";
+      const portalBase = ECOSYSTEM_CONFIG.PORTAL_BASE_URL.replace(/\/+$/, "");
+      const appParam = VALID_APP_SLUGS.has(candidateSlug) ? candidateSlug : "ecosystem";
+      const url = `${portalBase}/${activeLang}/feedback/?app=${encodeURIComponent(appParam)}&v=${encodeURIComponent(resolvedVersion)}`;
+      await Linking.openURL(url);
+    } catch {
+      Alert.alert(
+        appName,
+        tr(
+          "settings_update_offline",
+          "Sin conexión a internet. La app sigue funcionando 100% offline.",
+        ),
+      );
     }
   };
 
@@ -447,6 +471,16 @@ export function SettingsModal4All({
                       }
                     />
                   )}
+                  <SettingsRow
+                    icon={<MessageSquarePlus size={16} color={accentColor} />}
+                    label={tr("settings_feedback", "Reportar error o sugerir mejora")}
+                    sublabel={tr(
+                      "settings_feedback_sub",
+                      "Sin cuenta · Abre el formulario oficial en tu navegador",
+                    )}
+                    onPress={handleOpenFeedback}
+                    right={<ExternalLink size={15} color="#a1a1aa" />}
+                  />
                   <SettingsRow
                     icon={<Code2 size={16} color={accentColor} />}
                     label={tr("settings_source_code", "Código Fuente Público")}

@@ -2,7 +2,7 @@
 
 **15 lightweight, 100% offline, privacy-first Android apps — built for everyday life with zero ads, zero subscriptions, and zero tracking.**
 
-🌐 **Official Web Portal:** [https://apps-4all.pages.dev/](https://apps-4all.pages.dev/)  
+🌐 **Official Web Portal:** [https://apps4all.mauriciosg.com/](https://apps4all.mauriciosg.com/)  
 📦 **Releases & Direct APKs:** [GitHub Releases](https://github.com/RedStabros/apps-4all/releases)  
 ⚖️ **License:** [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0/)
 
@@ -118,7 +118,7 @@ powershell -ExecutionPolicy Bypass -File scripts\build-all-apks.ps1 -Version "1.
 
 ## Security & Integrity
 - Every release APK is signed with its own dedicated **RSA-4096** production keystore.
-- Official **SHA-256** checksums for all 15 APKs are published in [`apps/web/public/versions.json`](apps/web/public/versions.json) and verifiable on [https://apps-4all.pages.dev/versions.json](https://apps-4all.pages.dev/versions.json).
+- Official **SHA-256** checksums for all 15 APKs are published in [`apps/web/public/versions.json`](apps/web/public/versions.json) and verifiable on [https://apps4all.mauriciosg.com/versions.json](https://apps4all.mauriciosg.com/versions.json).
 
 ---
 

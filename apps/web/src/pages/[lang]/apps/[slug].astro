@@ -2,6 +2,7 @@
 // [slug].astro — Ficha técnica y manual detallado de cada app del ecosistema 4All
 import Layout from '../../../layouts/Layout.astro';
 import { APPS_DATA, getLocalizedAppName, type AppData } from '../../../data/appsData';
+import { APP_SEO_DATA } from '../../../data/appSeoData';
 import { getWidgetsForApp } from '../../../data/widgetsData';
 import {
   DETAIL_PAGE_UI,
@@ -133,9 +134,25 @@ const permissions = isSpanish ? app.permissions.es : app.permissions.en;
 // Apps relacionadas de la misma categoría
 const relatedApps = APPS_DATA.filter(a => a.category === app.category && a.slug !== app.slug);
 const displayName = extraCopy?.name ?? getLocalizedAppName(app, lang);
-const SITE_URL = import.meta.env.PUBLIC_SITE_URL || 'https://apps-4all.pages.dev';
+const reportLabels: Record<string, string> = {
+  es: 'Reportar / Sugerir',
+  en: 'Report / Suggest',
+  pt: 'Relatar / Sugerir',
+  fr: 'Signaler / Suggérer',
+  de: 'Melden / Vorschlagen',
+  it: 'Segnala / Suggerisci',
+  hi: 'रिपोर्ट / सुझाव',
+  id: 'Laporkan / Saran',
+};
+const reportBtnLabel = reportLabels[lang] ?? reportLabels.en;
 
-const pageTitle = `${displayName} — ${t.titleSuffix}`;
+const SITE_URL = import.meta.env.PUBLIC_SITE_URL || 'https://apps4all.mauriciosg.com';
+const seoLang: 'es' | 'en' = isSpanish ? 'es' : 'en';
+const seoEntry = APP_SEO_DATA[app.slug];
+const seoFaqs = seoEntry?.faqs[seoLang] ?? [];
+
+const pageTitle = seoEntry?.seoTitle[seoLang] ?? `${displayName} — ${t.titleSuffix}`;
+const pageDescription = seoEntry?.seoDescription[seoLang] ?? `${tagline} ${summary}`;
 
 const canonicalLang = isPriorityLocale(lang) ? lang : 'en';
 const canonicalPath = `/${canonicalLang}/apps/${app.slug}/`;
@@ -168,7 +185,7 @@ const appJsonLd = [
     author: {
       '@type': 'Person',
       name: 'Mauricio Saldarriaga',
-      url: 'https://mauricio-portfolio-z11.pages.dev/',
+      url: 'https://mauriciosg.com/',
     },
   },
   {
@@ -207,12 +224,28 @@ const appJsonLd = [
       text: s.description,
     })),
   },
+  ...(seoFaqs.length > 0
+    ? [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: seoFaqs.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: faq.answer,
+            },
+          })),
+        },
+      ]
+    : []),
 ];
 ---
 
 <Layout
   title={pageTitle}
-  description={`${tagline} ${summary}`}
+  description={pageDescription}
   lang={lang}
   canonicalPath={canonicalPath}
   ogImage={app.iconUrl}
@@ -283,7 +316,7 @@ const appJsonLd = [
                 ⚡ {t.offlineBadge}
               </span>
 
-              <span class="inline-flex items-center gap-1 text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-zinc-900">
+              <span class="inline-flex items-center font-mono text-xs font-semibold px-2.5 py-1 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700">
                 v{appVersion}
               </span>
             </div>
@@ -300,6 +333,14 @@ const appJsonLd = [
             </p>
 
             <!-- Botones de Acción -->
+            <div
+              id="update-status-banner"
+              class="hidden mb-4 px-4 py-2.5 rounded-2xl text-xs font-semibold border"
+              role="status"
+              data-latest={appVersion}
+              data-is-es={String(isSpanish)}
+            ></div>
+
             <div class="flex flex-wrap items-center justify-center md:justify-start gap-4">
               <a
                 href={app.apkUrl}
@@ -323,6 +364,12 @@ const appJsonLd = [
                 class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700 transition-all duration-200 active:scale-95"
               >
                 {t.obtainiumBtn}
+              </a>
+              <a
+                href={`/${lang}/feedback/?app=${app.slug}&v=${appVersion}`}
+                class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl text-sm font-semibold bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700 transition-all duration-200 active:scale-95"
+              >
+                {reportBtnLabel}
               </a>
               <a
                 href={`/${lang}/#apps`}
@@ -577,6 +624,73 @@ const appJsonLd = [
       <!-- ═══════════════════════════════════════════ -->
       <!-- APPS RELACIONADAS                           -->
       <!-- ═══════════════════════════════════════════ -->
+      {seoFaqs.length > 0 && (
+        <section class="mb-14 space-y-6" aria-labelledby="faq-heading">
+          <!-- Honest comparison table -->
+          <div class="rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 overflow-hidden">
+            <div class="px-6 py-4 border-b border-zinc-200 dark:border-zinc-800">
+              <h2 class="text-lg sm:text-xl font-extrabold text-zinc-900 dark:text-white">
+                {isSpanish
+                  ? `¿Por qué elegir ${displayName}? (Comparativa honesta)`
+                  : `Why choose ${displayName}? (Honest comparison)`}
+              </h2>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs sm:text-sm">
+                <thead class="bg-zinc-50 dark:bg-zinc-800/60 text-zinc-500 dark:text-zinc-400 uppercase text-[11px] font-bold">
+                  <tr>
+                    <th class="px-5 py-3">{isSpanish ? 'Criterio' : 'Criteria'}</th>
+                    <th class="px-5 py-3 text-emerald-700 dark:text-emerald-400">{displayName}</th>
+                    <th class="px-5 py-3">{isSpanish ? 'Apps típicas con anuncios' : 'Typical ad-supported apps'}</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                  <tr>
+                    <td class="px-5 py-3 font-semibold text-zinc-800 dark:text-zinc-200">{isSpanish ? 'Anuncios' : 'Ads'}</td>
+                    <td class="px-5 py-3 font-bold text-emerald-600 dark:text-emerald-400">{isSpanish ? '0 anuncios' : 'Zero ads'}</td>
+                    <td class="px-5 py-3 text-zinc-500 dark:text-zinc-400">{isSpanish ? 'Banners y videos obligatorios' : 'Forced banners & video ads'}</td>
+                  </tr>
+                  <tr>
+                    <td class="px-5 py-3 font-semibold text-zinc-800 dark:text-zinc-200">{isSpanish ? 'Marcas de agua y límites' : 'Watermarks & caps'}</td>
+                    <td class="px-5 py-3 font-bold text-emerald-600 dark:text-emerald-400">{isSpanish ? 'Ninguno' : 'None'}</td>
+                    <td class="px-5 py-3 text-zinc-500 dark:text-zinc-400">{isSpanish ? 'Límite diario o marca de agua' : 'Daily limits or watermarks'}</td>
+                  </tr>
+                  <tr>
+                    <td class="px-5 py-3 font-semibold text-zinc-800 dark:text-zinc-200">{isSpanish ? 'Privacidad e internet' : 'Privacy & network'}</td>
+                    <td class="px-5 py-3 font-bold text-emerald-600 dark:text-emerald-400">{isSpanish ? '100% offline · 0 permisos de red' : '100% offline · 0 network permissions'}</td>
+                    <td class="px-5 py-3 text-zinc-500 dark:text-zinc-400">{isSpanish ? 'Rastreadores y subida a nube' : 'Trackers & cloud uploads'}</td>
+                  </tr>
+                  <tr>
+                    <td class="px-5 py-3 font-semibold text-zinc-800 dark:text-zinc-200">{isSpanish ? 'Precio' : 'Pricing'}</td>
+                    <td class="px-5 py-3 font-bold text-emerald-600 dark:text-emerald-400">{isSpanish ? 'Gratis siempre · Sin cuenta' : 'Always free · No account'}</td>
+                    <td class="px-5 py-3 text-zinc-500 dark:text-zinc-400">{isSpanish ? 'Suscripción semanal o mensual' : 'Weekly or monthly paywall'}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+            <h2 id="faq-heading" class="text-xl sm:text-2xl font-extrabold text-zinc-900 dark:text-white mb-5">
+              {isSpanish ? `Preguntas frecuentes sobre ${displayName}` : `Frequently Asked Questions about ${displayName}`}
+            </h2>
+            <div class="divide-y divide-zinc-200 dark:divide-zinc-800">
+              {seoFaqs.map((faq, idx) => (
+                <details class="group py-4" open={idx === 0}>
+                  <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-sm sm:text-base text-zinc-900 dark:text-zinc-100 hover:text-primary dark:hover:text-primary-dark transition-colors">
+                    <span>{faq.question}</span>
+                    <span class="shrink-0 text-zinc-400 group-open:rotate-180 transition-transform">▾</span>
+                  </summary>
+                  <p class="mt-2.5 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                    {faq.answer}
+                  </p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {relatedApps.length > 0 && (
         <section class="pt-8 border-t border-zinc-200 dark:border-zinc-800">
           <div class="flex items-center justify-between mb-6">
@@ -591,7 +705,8 @@ const appJsonLd = [
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
             {relatedApps.slice(0, 4).map((rel) => (
               <a
-                href={`/${lang}/apps/${rel.slug}`}
+                href={`/${lang}/apps/${rel.slug}/`}
+                title={APP_SEO_DATA[rel.slug]?.anchorText[seoLang] ?? getLocalizedAppName(rel, lang)}
                 class="p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-primary/50 transition-all text-center group"
               >
                 <img
@@ -604,8 +719,8 @@ const appJsonLd = [
                   loading="lazy"
                 />
                 <div class="text-xs font-bold text-zinc-900 dark:text-white truncate">{getLocalizedAppName(rel, lang)}</div>
-                <div class="text-[10px] text-zinc-500 dark:text-zinc-400 mt-1">
-                  {rel.hasAccountOption ? (isEn ? 'Optional Account' : 'Cuenta Opcional') : (isEn ? 'No Account' : 'Sin Cuenta')}
+                <div class="text-[10px] text-zinc-500 dark:text-zinc-400 mt-1 line-clamp-2">
+                  {APP_SEO_DATA[rel.slug]?.anchorText[seoLang] ?? (isEn ? '100% Offline' : '100% Sin Conexión')}
                 </div>
               </a>
             ))}
@@ -615,4 +730,34 @@ const appJsonLd = [
 
     </div>
   </div>
+
+  <script is:inline>
+    (function () {
+      const banner = document.getElementById('update-status-banner');
+      if (!banner) return;
+      const installed = (new URLSearchParams(window.location.search).get('installed') || '').trim();
+      const latest = (banner.dataset.latest || '').trim();
+      if (!installed || !latest || !/^\d+(\.\d+){1,2}$/.test(installed)) return;
+      const isEs = banner.dataset.isEs === 'true';
+      const parse = (v) => v.split('.').map((n) => parseInt(n, 10) || 0);
+      const a = parse(installed);
+      const b = parse(latest);
+      let cmp = 0;
+      for (let i = 0; i < Math.max(a.length, b.length); i++) {
+        if ((a[i] || 0) < (b[i] || 0)) { cmp = -1; break; }
+        if ((a[i] || 0) > (b[i] || 0)) { cmp = 1; break; }
+      }
+      if (cmp < 0) {
+        banner.className = 'mb-4 px-4 py-2.5 rounded-2xl text-xs font-semibold border bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-200 border-amber-300 dark:border-amber-700';
+        banner.textContent = isEs
+          ? `⬆ Nueva versión disponible: v${latest} (tienes instalada v${installed})`
+          : `⬆ New version available: v${latest} (you have v${installed})`;
+      } else {
+        banner.className = 'mb-4 px-4 py-2.5 rounded-2xl text-xs font-semibold border bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-200 border-emerald-300 dark:border-emerald-700';
+        banner.textContent = isEs
+          ? `✓ Ya tienes la última versión disponible (v${installed})`
+          : `✓ You already have the latest version (v${installed})`;
+      }
+    })();
+  </script>
 </Layout>

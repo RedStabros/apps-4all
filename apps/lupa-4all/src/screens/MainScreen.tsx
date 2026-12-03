@@ -26,7 +26,7 @@ import {
   Check,
   Settings,
 } from "lucide-react-native";
-import * as MediaLibrary from "expo-media-library";
+import * as MediaLibrary from "expo-media-library/legacy";
 
 type AccessFilter = "normal" | "invert" | "yellow" | "mono";
 
@@ -201,7 +201,7 @@ export default function MainScreen() {
       return (
         <View
           pointerEvents="none"
-          style={StyleSheet.absoluteFillObject}
+          style={StyleSheet.absoluteFill}
           className="bg-white/40"
         />
       );
@@ -211,7 +211,7 @@ export default function MainScreen() {
       return (
         <View
           pointerEvents="none"
-          style={StyleSheet.absoluteFillObject}
+          style={StyleSheet.absoluteFill}
           className="bg-yellow-400/35"
         />
       );
@@ -221,7 +221,7 @@ export default function MainScreen() {
       return (
         <View
           pointerEvents="none"
-          style={StyleSheet.absoluteFillObject}
+          style={StyleSheet.absoluteFill}
           className="bg-black/25"
         />
       );
@@ -247,7 +247,7 @@ export default function MainScreen() {
       {isFrozen && frozenUri && (
         <Image
           source={{ uri: frozenUri }}
-          style={StyleSheet.absoluteFillObject}
+          style={StyleSheet.absoluteFill}
           resizeMode="cover"
         />
       )}

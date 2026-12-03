@@ -23,6 +23,9 @@ class ReproductorWidgetProvider : AppWidgetProvider() {
         @Volatile
         private var repeatModeIdx: Int = 0  // 0=off, 1=all, 2=one
 
+        fun getShuffleMode(): Int = shuffleModeIdx
+        fun getRepeatMode(): Int = repeatModeIdx
+
         fun cycleShuffleState(context: Context) {
             shuffleModeIdx = (shuffleModeIdx + 1) % 3
             refreshAll(context)

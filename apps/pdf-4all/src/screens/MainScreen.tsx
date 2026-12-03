@@ -16,7 +16,7 @@ import {
   NativeModules,
   Dimensions,
   AppState,
-  PanResponder,
+  Animated,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -63,6 +63,11 @@ interface PdfHistoryItem {
 import { PDFDocument, degrees, rgb, StandardFonts } from "pdf-lib";
 import DocumentScanner from "react-native-document-scanner-plugin";
 
+const AnimatedViewerContainer = Animated.View as unknown as React.ComponentType<{
+  style?: unknown;
+  children?: React.ReactNode;
+}>;
+
 export default function MainScreen() {
   const { t } = useTranslation();
   const isDark = useColorScheme() === "dark";
@@ -108,58 +113,89 @@ export default function MainScreen() {
   const pinchStartDistRef = useRef<number | null>(null);
   const pinchStartZoomRef = useRef<number>(1);
   const screenWidth = Dimensions.get("window").width;
+  const livePinchScale = useRef(new Animated.Value(1)).current;
+  const pendingZoomRef = useRef(1);
+  const lastTapRef = useRef(0);
+  const pdfListRef = useRef<FlatList<string>>(null);
+  const viewerScrollYRef = useRef(0);
+
+  const getPageStride = (z: number) =>
+    Math.round((screenWidth - 24) * 1.414 * z) + 24 + 14;
 
   const updateViewerZoom = (next: number) => {
     const clamped = Math.max(1, Math.min(3, Math.round(next * 20) / 20));
+    const oldStride = getPageStride(viewerZoomRef.current);
+    const pageFloat =
+      oldStride > 0 ? Math.max(0, viewerScrollYRef.current) / oldStride : 0;
     viewerZoomRef.current = clamped;
+    pendingZoomRef.current = clamped;
+    livePinchScale.setValue(1);
     setViewerZoom(clamped);
+    const nextOffset = Math.round(pageFloat * getPageStride(clamped));
+    viewerScrollYRef.current = nextOffset;
+    requestAnimationFrame(() => {
+      pdfListRef.current?.scrollToOffset({ offset: nextOffset, animated: false });
+    });
   };
 
-  const pdfPinchResponder = useRef(
-    PanResponder.create({
-      onStartShouldSetPanResponderCapture: (evt) => evt.nativeEvent.touches.length >= 2,
-      onMoveShouldSetPanResponderCapture: (evt) => evt.nativeEvent.touches.length >= 2,
-      onStartShouldSetPanResponder: (evt) => evt.nativeEvent.touches.length >= 2,
-      onMoveShouldSetPanResponder: (evt) => evt.nativeEvent.touches.length >= 2,
-      onPanResponderTerminationRequest: () => false,
-      onPanResponderGrant: (evt) => {
-        const touches = evt.nativeEvent.touches;
-        if (touches.length >= 2) {
-          setIsPinching(true);
-          pinchStartDistRef.current = Math.hypot(
-            touches[0].pageX - touches[1].pageX,
-            touches[0].pageY - touches[1].pageY,
-          );
-          pinchStartZoomRef.current = viewerZoomRef.current;
-        }
-      },
-      onPanResponderMove: (evt) => {
-        const touches = evt.nativeEvent.touches;
-        if (touches.length >= 2) {
-          const dist = Math.hypot(
-            touches[0].pageX - touches[1].pageX,
-            touches[0].pageY - touches[1].pageY,
-          );
-          if (pinchStartDistRef.current == null || pinchStartDistRef.current < 10) {
-            setIsPinching(true);
-            pinchStartDistRef.current = dist;
-            pinchStartZoomRef.current = viewerZoomRef.current;
-            return;
-          }
-          const ratio = dist / pinchStartDistRef.current;
-          updateViewerZoom(pinchStartZoomRef.current * ratio);
-        }
-      },
-      onPanResponderRelease: () => {
-        setIsPinching(false);
-        pinchStartDistRef.current = null;
-      },
-      onPanResponderTerminate: () => {
-        setIsPinching(false);
-        pinchStartDistRef.current = null;
-      },
-    }),
-  ).current;
+  const handlePdfTouchStart = (evt: any) => {
+    const touches = evt.nativeEvent.touches;
+    if (touches && touches.length >= 2) {
+      setIsPinching(true);
+      pinchStartDistRef.current = Math.hypot(
+        touches[0].pageX - touches[1].pageX,
+        touches[0].pageY - touches[1].pageY,
+      );
+      pinchStartZoomRef.current = viewerZoomRef.current;
+      pendingZoomRef.current = viewerZoomRef.current;
+    } else if (touches && touches.length === 1) {
+      const now = Date.now();
+      if (now - lastTapRef.current < 280) {
+        lastTapRef.current = 0;
+        const target = viewerZoomRef.current > 1.25 ? 1 : 2.2;
+        Animated.spring(livePinchScale, {
+          toValue: target / viewerZoomRef.current,
+          useNativeDriver: true,
+          speed: 24,
+          bounciness: 0,
+        }).start(() => updateViewerZoom(target));
+      } else {
+        lastTapRef.current = now;
+      }
+    }
+  };
+
+  const handlePdfTouchMove = (evt: any) => {
+    const touches = evt.nativeEvent.touches;
+    if (touches && touches.length >= 2) {
+      const dist = Math.hypot(
+        touches[0].pageX - touches[1].pageX,
+        touches[0].pageY - touches[1].pageY,
+      );
+      if (pinchStartDistRef.current == null || pinchStartDistRef.current < 10) {
+        setIsPinching(true);
+        pinchStartDistRef.current = dist;
+        pinchStartZoomRef.current = viewerZoomRef.current;
+        return;
+      }
+      const ratio = dist / pinchStartDistRef.current;
+      const targetZoom = Math.max(1, Math.min(3, pinchStartZoomRef.current * ratio));
+      pendingZoomRef.current = targetZoom;
+      // 60-120 FPS GPU transform: ZERO React setState / FlatList relayout during pinch!
+      livePinchScale.setValue(targetZoom / viewerZoomRef.current);
+    }
+  };
+
+  const handlePdfTouchEnd = (evt: any) => {
+    const touches = evt.nativeEvent.touches;
+    if (!touches || touches.length < 2) {
+      if (pinchStartDistRef.current !== null) {
+        updateViewerZoom(pendingZoomRef.current);
+      }
+      setIsPinching(false);
+      pinchStartDistRef.current = null;
+    }
+  };
 
   const formatKB = (bytes: number) =>
     bytes >= 1024 * 1024
@@ -1605,17 +1641,35 @@ export default function MainScreen() {
               </View>
             </View>
 
-            <View className="flex-1" {...pdfPinchResponder.panHandlers}>
+            <View
+              className="flex-1 overflow-hidden"
+              onTouchStart={handlePdfTouchStart}
+              onTouchMove={handlePdfTouchMove}
+              onTouchEnd={handlePdfTouchEnd}
+              onTouchCancel={handlePdfTouchEnd}
+            >
+              <AnimatedViewerContainer
+                style={{ flex: 1, transform: [{ scale: livePinchScale }] }}
+              >
               <FlatList
+                ref={pdfListRef}
                 data={viewerPages}
                 extraData={viewerZoom}
                 keyExtractor={(uri, idx) => `${uri}-${idx}`}
                 scrollEnabled={!isPinching}
+                onScroll={(e) => {
+                  viewerScrollYRef.current = e.nativeEvent.contentOffset.y;
+                }}
+                scrollEventThrottle={32}
+                getItemLayout={(_, index) => {
+                  const stride = getPageStride(viewerZoom);
+                  return { length: stride, offset: stride * index + 12, index };
+                }}
                 initialNumToRender={5}
                 maxToRenderPerBatch={4}
                 windowSize={9}
                 removeClippedSubviews={false}
-                contentContainerStyle={{ padding: 12, gap: 14, alignItems: "center" }}
+                contentContainerStyle={{ padding: 12, alignItems: "center" }}
                 renderItem={({ item, index }) => {
                   const pageW = Math.round((screenWidth - 24) * viewerZoom);
                   const pageH = Math.round((screenWidth - 24) * 1.414 * viewerZoom);
@@ -1634,7 +1688,7 @@ export default function MainScreen() {
                   return (
                     <View
                       className="bg-white rounded-xl overflow-hidden shadow-md"
-                      style={{ width: screenWidth - 24 }}
+                      style={{ width: screenWidth - 24, marginBottom: 14 }}
                     >
                       {viewerZoom > 1.01 ? (
                         <ScrollView
@@ -1648,7 +1702,10 @@ export default function MainScreen() {
                       ) : (
                         pageImg
                       )}
-                      <View className="bg-zinc-900/90 py-1 px-3 items-center">
+                      <View
+                        style={{ height: 24 }}
+                        className="bg-zinc-900/90 px-3 items-center justify-center"
+                      >
                         <Text className="text-zinc-300 text-[11px] font-bold">
                           {index + 1} / {viewerTotalPages}
                         </Text>
@@ -1657,6 +1714,7 @@ export default function MainScreen() {
                   );
                 }}
               />
+              </AnimatedViewerContainer>
             </View>
           </SafeAreaView>
         </Modal>
