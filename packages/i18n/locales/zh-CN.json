@@ -1282,7 +1282,7 @@
   "est_adj_vignette": "暗角",
   "est_adj_grain": "胶片颗粒",
   "est_adj_sharpen": "锐度",
-  "est_longpress_remove": "提示：长按照片上的任意贴纸或文字即可删除。",
+  "est_longpress_remove": "Tap to select, drag to move, drag corner to resize, or tap × to delete.",
   "est_text_placeholder": "在照片上输入文字...",
   "est_add_text": "添加",
   "est_tstyle_pill": "胶囊底",
@@ -1324,5 +1324,7 @@
   "rec_utensils_group_basic": "常用厨具",
   "rec_utensils_group_appliances": "厨房电器",
   "rec_utensils_presets_basic": "平底锅,汤锅,高压锅,烤碗,烤盘,砧板与菜刀,滤网,擀面杖,打蛋器,锅铲,调酒壶",
-  "rec_utensils_presets_appliances": "烤箱,空气炸锅,搅拌机,打蛋机,料理机,微波炉,烤架,烤面包机,咖啡机"
+  "rec_utensils_presets_appliances": "烤箱,空气炸锅,搅拌机,打蛋机,料理机,微波炉,烤架,烤面包机,咖啡机",
+  "est_beauty_blemish": "Smooth blemishes & pores",
+  "est_beauty_brighten": "Brighten face & under-eyes"
 }

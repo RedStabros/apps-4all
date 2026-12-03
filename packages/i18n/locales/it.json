@@ -1282,7 +1282,7 @@
   "est_adj_vignette": "Vignettatura",
   "est_adj_grain": "Grana Pellicola",
   "est_adj_sharpen": "Nitidezza",
-  "est_longpress_remove": "Consiglio: Tieni premuto su qualsiasi adesivo o testo nella foto per rimuoverlo.",
+  "est_longpress_remove": "Tocca per spostare, trascina angolo per ridimensionare o × per eliminare.",
   "est_text_placeholder": "Scrivi testo sulla foto...",
   "est_add_text": "Aggiungi",
   "est_tstyle_pill": "Pillola",
@@ -1324,5 +1324,7 @@
   "rec_utensils_group_basic": "Utensili base",
   "rec_utensils_group_appliances": "Elettrodomestici",
   "rec_utensils_presets_basic": "Padella,Pentola,Pentola a pressione,Pirofila,Teglia da forno,Tagliere e coltello,Colino,Mattarello,Frusta,Spatola,Shaker",
-  "rec_utensils_presets_appliances": "Forno,Friggitrice ad aria,Frullatore,Sbattitore,Robot da cucina,Microonde,Griglia,Tostapane,Caffettiera"
+  "rec_utensils_presets_appliances": "Forno,Friggitrice ad aria,Frullatore,Sbattitore,Robot da cucina,Microonde,Griglia,Tostapane,Caffettiera",
+  "est_beauty_blemish": "Riduci imperfezioni e pori",
+  "est_beauty_brighten": "Illumina viso e occhiaie"
 }

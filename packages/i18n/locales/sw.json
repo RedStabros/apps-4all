@@ -1282,7 +1282,7 @@
   "est_adj_vignette": "Kivuli cha Pembeni",
   "est_adj_grain": "Chembechembe za Filamu",
   "est_adj_sharpen": "Ukali",
-  "est_longpress_remove": "Kidokezo: Bonyeza kwa muda mrefu kibandiko au maandishi yoyote kwenye picha ili kukiondoa.",
+  "est_longpress_remove": "Buruta kuhamisha, vuta kona kubadili ukubwa, au gusa × kufuta.",
   "est_text_placeholder": "Andika maandishi kwenye picha...",
   "est_add_text": "Ongeza",
   "est_tstyle_pill": "Kidonge",
@@ -1324,5 +1324,7 @@
   "rec_utensils_group_basic": "Vyombo vya msingi",
   "rec_utensils_group_appliances": "Vifaa vya umeme",
   "rec_utensils_presets_basic": "Kikaangio,Sufuria,Sufuria ya presha,Chombo cha kuokea,Trei ya kuokea,Ubao na kisu,Chujio,Mpini wa kusukuma,Mchapo,Mwiko,Shaker",
-  "rec_utensils_presets_appliances": "Oveni,Air Fryer,Blenda,Miksa,Kichakata chakula,Mikrowevu,Jiko la kuchoma,Tosta,Mashine ya kahawa"
+  "rec_utensils_presets_appliances": "Oveni,Air Fryer,Blenda,Miksa,Kichakata chakula,Mikrowevu,Jiko la kuchoma,Tosta,Mashine ya kahawa",
+  "est_beauty_blemish": "Lainisha madoa na vinyweleo",
+  "est_beauty_brighten": "Angaza uso na chini ya macho"
 }

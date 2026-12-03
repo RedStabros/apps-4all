@@ -1282,7 +1282,7 @@
   "est_adj_vignette": "Vignette",
   "est_adj_grain": "Filmkorn",
   "est_adj_sharpen": "Schärfe",
-  "est_longpress_remove": "Tipp: Halten Sie einen Sticker oder Text auf dem Foto gedrückt, um ihn zu entfernen.",
+  "est_longpress_remove": "Tippen zum Bewegen, Ecke ziehen zum Skalieren oder × zum Löschen.",
   "est_text_placeholder": "Text auf das Foto schreiben...",
   "est_add_text": "Hinzufügen",
   "est_tstyle_pill": "Kapsel",
@@ -1324,5 +1324,7 @@
   "rec_utensils_group_basic": "Grundausstattung",
   "rec_utensils_group_appliances": "Küchengeräte",
   "rec_utensils_presets_basic": "Pfanne,Topf,Schnellkochtopf,Auflaufform,Backform,Brett & Messer,Sieb,Nudelholz,Schneebesen,Pfannenwender,Shaker",
-  "rec_utensils_presets_appliances": "Backofen,Heißluftfritteuse,Standmixer,Handrührgerät,Küchenmaschine,Mikrowelle,Grill,Toaster,Kaffeemaschine"
+  "rec_utensils_presets_appliances": "Backofen,Heißluftfritteuse,Standmixer,Handrührgerät,Küchenmaschine,Mikrowelle,Grill,Toaster,Kaffeemaschine",
+  "est_beauty_blemish": "Unreinheiten & Poren glätten",
+  "est_beauty_brighten": "Gesicht & Augenpartie aufhellen"
 }

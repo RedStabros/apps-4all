@@ -1282,7 +1282,7 @@
   "est_adj_vignette": "Vinyet",
   "est_adj_grain": "Film Greni",
   "est_adj_sharpen": "Keskinlik",
-  "est_longpress_remove": "İpucu: Kaldırmak için fotoğraftaki herhangi bir çıkartmaya veya metne basılı tutun.",
+  "est_longpress_remove": "Taşımak için sürükleyin, boyut için köşeyi çekin veya silmek için × dokunun.",
   "est_text_placeholder": "Fotoğrafın üzerine metin yazın...",
   "est_add_text": "Ekle",
   "est_tstyle_pill": "Kapsül",
@@ -1324,5 +1324,7 @@
   "rec_utensils_group_basic": "Temel gereçler",
   "rec_utensils_group_appliances": "Mutfak aletleri",
   "rec_utensils_presets_basic": "Tava,Tencere,Düdüklü tencere,Fırın kabı,Kek kalıbı,Kesme tahtası ve bıçak,Süzgeç,Oklava,Çırpıcı,Spatula,Shaker",
-  "rec_utensils_presets_appliances": "Fırın,Air Fryer,Blender,Mikser,Mutfak robotu,Mikrodalga,Izgara,Ekmek kızartma,Kahve makinesi"
+  "rec_utensils_presets_appliances": "Fırın,Air Fryer,Blender,Mikser,Mutfak robotu,Mikrodalga,Izgara,Ekmek kızartma,Kahve makinesi",
+  "est_beauty_blemish": "Lekeleri ve gözenekleri yumuşat",
+  "est_beauty_brighten": "Yüzü ve göz altını aydınlat"
 }

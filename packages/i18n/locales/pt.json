@@ -1282,7 +1282,7 @@
   "est_adj_vignette": "Vinheta",
   "est_adj_grain": "Granulação de Filme",
   "est_adj_sharpen": "Nitidez",
-  "est_longpress_remove": "Dica: Pressione e segure qualquer adesivo ou texto na foto para remover.",
+  "est_longpress_remove": "Toque para mover, arraste o canto para redimensionar ou toque em × para apagar.",
   "est_text_placeholder": "Escreva um texto na foto...",
   "est_add_text": "Adicionar",
   "est_tstyle_pill": "Pílula",
@@ -1324,5 +1324,7 @@
   "rec_utensils_group_basic": "Utensílios básicos",
   "rec_utensils_group_appliances": "Eletrodomésticos",
   "rec_utensils_presets_basic": "Frigideira,Panela,Panela de pressão,Refratário,Forma de assar,Tábua e faca,Peneira,Rolo,Batedor manual,Espátula,Coqueteleira",
-  "rec_utensils_presets_appliances": "Forno,Air Fryer,Liquidificador,Batedeira,Processador,Micro-ondas,Churrasqueira,Torradeira,Cafeteira"
+  "rec_utensils_presets_appliances": "Forno,Air Fryer,Liquidificador,Batedeira,Processador,Micro-ondas,Churrasqueira,Torradeira,Cafeteira",
+  "est_beauty_blemish": "Remover imperfeições e poros",
+  "est_beauty_brighten": "Iluminar rosto e olheiras"
 }

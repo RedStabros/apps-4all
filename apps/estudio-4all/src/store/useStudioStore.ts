@@ -63,8 +63,10 @@ interface StudioStoreState {
   setFrame: (frame: FrameStyle) => void;
   toggleMosaic: () => void;
   addText: (text: string, color: string, style: TextOverlayStyle) => void;
+  updateText: (id: string, patch: Partial<Omit<TextOverlayItem, "id">>) => void;
   removeText: (id: string) => void;
   addSticker: (stickerId: string) => void;
+  updateSticker: (id: string, patch: Partial<Omit<StickerOverlayItem, "id">>) => void;
   removeSticker: (id: string) => void;
   undo: () => void;
   redo: () => void;
@@ -208,6 +210,11 @@ export const useStudioStore = create<StudioStoreState>((set, get) => ({
     }));
   },
 
+  updateText: (id, patch) =>
+    set((s) => ({
+      texts: s.texts.map((item) => (item.id === id ? { ...item, ...patch } : item)),
+    })),
+
   removeText: (id) =>
     set((s) => ({ texts: s.texts.filter((t) => t.id !== id) })),
 
@@ -218,11 +225,18 @@ export const useStudioStore = create<StudioStoreState>((set, get) => ({
         {
           id: `stk_${Date.now()}`,
           stickerId,
-          x: 0.25 + ((s.stickers.length * 0.18) % 0.5),
-          y: 0.25 + ((s.stickers.length * 0.16) % 0.5),
+          x: 0.35 + ((s.stickers.length * 0.14) % 0.35),
+          y: 0.35 + ((s.stickers.length * 0.14) % 0.35),
           scale: 1,
         },
       ],
+    })),
+
+  updateSticker: (id, patch) =>
+    set((s) => ({
+      stickers: s.stickers.map((item) =>
+        item.id === id ? { ...item, ...patch } : item
+      ),
     })),
 
   removeSticker: (id) =>

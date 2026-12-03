@@ -1282,7 +1282,7 @@
   "est_adj_vignette": "व्हिनेट",
   "est_adj_grain": "फिल्म ग्रेन",
   "est_adj_sharpen": "तीक्ष्णता",
-  "est_longpress_remove": "टीप: फोटोवरून कोणतेही स्टिकर किंवा मजकूर काढण्यासाठी त्यावर दाबून ठेवा.",
+  "est_longpress_remove": "Tap to select, drag to move, drag corner to resize, or tap × to delete.",
   "est_text_placeholder": "फोटोवर मजकूर लिहा...",
   "est_add_text": "जोडा",
   "est_tstyle_pill": "पिल",
@@ -1324,5 +1324,7 @@
   "rec_utensils_group_basic": "मूळ भांडी",
   "rec_utensils_group_appliances": "उपकरणे",
   "rec_utensils_presets_basic": "कढई,पातेले,प्रेशर कुकर,बेकिंग डिश,बेकिंग ट्रे,चॉपिंग बोर्ड व चाकू,चाळणी,लाटणे,व्हिस्क,स्पॅचुला,शेकर",
-  "rec_utensils_presets_appliances": "ओव्हन,एअर फ्रायर,ब्लेंडर,मिक्सर,फूड प्रोसेसर,मायक्रोवेव्ह,ग्रिल,टोस्टर,कॉफी मेकर"
+  "rec_utensils_presets_appliances": "ओव्हन,एअर फ्रायर,ब्लेंडर,मिक्सर,फूड प्रोसेसर,मायक्रोवेव्ह,ग्रिल,टोस्टर,कॉफी मेकर",
+  "est_beauty_blemish": "Smooth blemishes & pores",
+  "est_beauty_brighten": "Brighten face & under-eyes"
 }

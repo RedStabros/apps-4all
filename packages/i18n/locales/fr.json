@@ -1282,7 +1282,7 @@
   "est_adj_vignette": "Vignettage",
   "est_adj_grain": "Grain Argentique",
   "est_adj_sharpen": "Netteté",
-  "est_longpress_remove": "Astuce : Appuyez longuement sur un sticker ou texte sur la photo pour le supprimer.",
+  "est_longpress_remove": "Touchez pour déplacer, tirez le coin pour redimensionner ou × pour supprimer.",
   "est_text_placeholder": "Écrire du texte sur la photo...",
   "est_add_text": "Ajouter",
   "est_tstyle_pill": "Pastille",
@@ -1324,5 +1324,7 @@
   "rec_utensils_group_basic": "Ustensiles de base",
   "rec_utensils_group_appliances": "Électroménager",
   "rec_utensils_presets_basic": "Poêle,Casserole,Cocotte-minute,Plat à gratin,Moule à gâteau,Planche et couteau,Passoire,Rouleau,Fouet,Spatule,Shaker",
-  "rec_utensils_presets_appliances": "Four,Air Fryer,Mixeur,Batteur,Robot culinaire,Micro-ondes,Gril,Grille-pain,Cafetière"
+  "rec_utensils_presets_appliances": "Four,Air Fryer,Mixeur,Batteur,Robot culinaire,Micro-ondes,Gril,Grille-pain,Cafetière",
+  "est_beauty_blemish": "Atténuer imperfections et pores",
+  "est_beauty_brighten": "Illuminer le visage et les cernes"
 }

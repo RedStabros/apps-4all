@@ -1282,7 +1282,7 @@
   "est_adj_vignette": "Viñeta",
   "est_adj_grain": "Grano Analógico",
   "est_adj_sharpen": "Nitidez",
-  "est_longpress_remove": "Tip: Mantén presionado un sticker o texto sobre la foto para quitarlo.",
+  "est_longpress_remove": "Toca para mover, arrastra la esquina para escalar o toca × para borrar.",
   "est_text_placeholder": "Escribe un texto sobre la foto...",
   "est_add_text": "Agregar",
   "est_tstyle_pill": "Pastilla",
@@ -1324,5 +1324,7 @@
   "rec_utensils_group_basic": "Utensilios básicos",
   "rec_utensils_group_appliances": "Electrodomésticos",
   "rec_utensils_presets_basic": "Sartén,Olla,Olla a presión,Refractaria,Molde para hornear,Tabla y cuchillo,Colador,Rodillo,Batidor manual,Espátula,Coctelera",
-  "rec_utensils_presets_appliances": "Horno,Air Fryer,Licuadora,Batidora,Procesador,Microondas,Parrilla,Tostadora,Cafetera"
+  "rec_utensils_presets_appliances": "Horno,Air Fryer,Licuadora,Batidora,Procesador,Microondas,Parrilla,Tostadora,Cafetera",
+  "est_beauty_blemish": "Quitar imperfecciones y poros",
+  "est_beauty_brighten": "Iluminar rostro y ojeras"
 }

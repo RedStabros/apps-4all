@@ -1282,7 +1282,7 @@
   "est_adj_vignette": "Vinyet",
   "est_adj_grain": "Butiran Filem",
   "est_adj_sharpen": "Ketajaman",
-  "est_longpress_remove": "Petua: Tekan lama mana-mana pelekat atau teks pada foto untuk membuangnya.",
+  "est_longpress_remove": "Tap to select, drag to move, drag corner to resize, or tap × to delete.",
   "est_text_placeholder": "Tulis teks pada foto...",
   "est_add_text": "Tambah",
   "est_tstyle_pill": "Pil",
@@ -1324,5 +1324,7 @@
   "rec_utensils_group_basic": "Alatan asas",
   "rec_utensils_group_appliances": "Perkakas elektrik",
   "rec_utensils_presets_basic": "Kuali,Periuk,Periuk tekanan,Bekas pembakar,Loyang,Papan pemotong & pisau,Penapis,Penggelek,Pemukul,Spatula,Shaker",
-  "rec_utensils_presets_appliances": "Ketuhar,Air Fryer,Pengisar,Pengadun,Pemproses makanan,Ketuhar gelombang mikro,Gril,Pembakar roti,Pembuat kopi"
+  "rec_utensils_presets_appliances": "Ketuhar,Air Fryer,Pengisar,Pengadun,Pemproses makanan,Ketuhar gelombang mikro,Gril,Pembakar roti,Pembuat kopi",
+  "est_beauty_blemish": "Smooth blemishes & pores",
+  "est_beauty_brighten": "Brighten face & under-eyes"
 }

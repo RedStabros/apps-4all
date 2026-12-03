@@ -1282,7 +1282,7 @@
   "est_adj_vignette": "విగ్నెట్",
   "est_adj_grain": "ఫిల్మ్ గ్రెయిన్",
   "est_adj_sharpen": "పదును",
-  "est_longpress_remove": "చిట్కా: ఫోటో నుండి ఏదైనా స్టిక్కర్ లేదా టెక్స్ట్‌ను తీసివేయడానికి దానిని నొక్కి పట్టుకోండి.",
+  "est_longpress_remove": "Tap to select, drag to move, drag corner to resize, or tap × to delete.",
   "est_text_placeholder": "ఫోటోపై టెక్స్ట్ రాయండి...",
   "est_add_text": "జోడించు",
   "est_tstyle_pill": "పిల్",
@@ -1324,5 +1324,7 @@
   "rec_utensils_group_basic": "ప్రాథమిక పాత్రలు",
   "rec_utensils_group_appliances": "పరికరాలు",
   "rec_utensils_presets_basic": "పాన్,గిన్నె,ప్రెషర్ కుక్కర్,బేకింగ్ డిష్,బేకింగ్ ట్రే,కటింగ్ బోర్డ్ & కత్తి,జల్లెడ,రోలింగ్ పిన్,విస్క్,గరిటె,షేకర్",
-  "rec_utensils_presets_appliances": "ఓవెన్,ఎయిర్ ఫ్రైయర్,బ్లెండర్,మిక్సర్,ఫుడ్ ప్రాసెసర్,మైక్రోవేవ్,గ్రిల్,టోస్టర్,కాఫీ మేకర్"
+  "rec_utensils_presets_appliances": "ఓవెన్,ఎయిర్ ఫ్రైయర్,బ్లెండర్,మిక్సర్,ఫుడ్ ప్రాసెసర్,మైక్రోవేవ్,గ్రిల్,టోస్టర్,కాఫీ మేకర్",
+  "est_beauty_blemish": "Smooth blemishes & pores",
+  "est_beauty_brighten": "Brighten face & under-eyes"
 }

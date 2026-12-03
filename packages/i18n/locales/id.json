@@ -1282,7 +1282,7 @@
   "est_adj_vignette": "Vignette",
   "est_adj_grain": "Butiran Film",
   "est_adj_sharpen": "Ketajaman",
-  "est_longpress_remove": "Tips: Tekan lama stiker atau teks apa pun di foto untuk menghapusnya.",
+  "est_longpress_remove": "Seret untuk memindah, tarik sudut untuk ubah ukuran, atau ketuk × untuk hapus.",
   "est_text_placeholder": "Tulis teks di foto...",
   "est_add_text": "Tambah",
   "est_tstyle_pill": "Kapsul",
@@ -1324,5 +1324,7 @@
   "rec_utensils_group_basic": "Peralatan dasar",
   "rec_utensils_group_appliances": "Elektronik dapur",
   "rec_utensils_presets_basic": "Wajan,Panci,Panci presto,Loyang kaca,Loyang panggang,Talenan & pisau,Saringan,Penggilas adonan,Kocokan,Spatula,Shaker",
-  "rec_utensils_presets_appliances": "Oven,Air Fryer,Blender,Mixer,Food processor,Microwave,Panggangan,Pemanggang roti,Pembuat kopi"
+  "rec_utensils_presets_appliances": "Oven,Air Fryer,Blender,Mixer,Food processor,Microwave,Panggangan,Pemanggang roti,Pembuat kopi",
+  "est_beauty_blemish": "Haluskan noda & pori-pori",
+  "est_beauty_brighten": "Cerahkan wajah & bawah mata"
 }

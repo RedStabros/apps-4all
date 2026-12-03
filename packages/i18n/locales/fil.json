@@ -1282,7 +1282,7 @@
   "est_adj_vignette": "Vignette",
   "est_adj_grain": "Film Grain",
   "est_adj_sharpen": "Talis / Sharpness",
-  "est_longpress_remove": "Tip: Pindutin nang matagal ang anumang sticker o teksto sa larawan upang alisin ito.",
+  "est_longpress_remove": "Tap to select, drag to move, drag corner to resize, or tap × to delete.",
   "est_text_placeholder": "Sumulat ng teksto sa larawan...",
   "est_add_text": "Idagdag",
   "est_tstyle_pill": "Pill",
@@ -1324,5 +1324,7 @@
   "rec_utensils_group_basic": "Mga pangunahing gamit",
   "rec_utensils_group_appliances": "Mga appliance",
   "rec_utensils_presets_basic": "Kawali,Kaldero,Pressure cooker,Baking dish,Baking pan,Sangkalan at kutsilyo,Salain,Rolling pin,Whisk,Spatula,Shaker",
-  "rec_utensils_presets_appliances": "Oven,Air Fryer,Blender,Mixer,Food processor,Microwave,Ihawan,Toaster,Coffee maker"
+  "rec_utensils_presets_appliances": "Oven,Air Fryer,Blender,Mixer,Food processor,Microwave,Ihawan,Toaster,Coffee maker",
+  "est_beauty_blemish": "Smooth blemishes & pores",
+  "est_beauty_brighten": "Brighten face & under-eyes"
 }

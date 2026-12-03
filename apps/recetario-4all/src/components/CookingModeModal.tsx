@@ -33,6 +33,7 @@ import {
   Flame,
 } from "lucide-react-native";
 import { Recipe } from "../store/useRecipeStore";
+import { prepareTaggedRecipeAudio } from "../utils/m4aTitleTagger";
 import {
   scaleAmount,
   formatRecipeAsText,
@@ -153,13 +154,10 @@ export function CookingModeModal({
         Platform.OS === "android" &&
         NativeModules.RecetarioShare4All?.shareMultiple
       ) {
-        const safeAudio = (safe || "Receta").replace(/[^a-zA-Z0-9_\-]/g, "");
-        const audioTarget = `${FileSystem.cacheDirectory}${safeAudio}_Audio.m4a`;
-        await FileSystem.deleteAsync(audioTarget, { idempotent: true });
-        await FileSystem.copyAsync({
-          from: recipe.voiceNoteUri,
-          to: audioTarget,
-        });
+        const audioTarget = await prepareTaggedRecipeAudio(
+          recipe.voiceNoteUri,
+          recipe.title || "Receta"
+        );
         await NativeModules.RecetarioShare4All.shareMultiple(
           [pdfTarget, audioTarget],
           recipe.title

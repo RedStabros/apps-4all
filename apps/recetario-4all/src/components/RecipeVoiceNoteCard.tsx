@@ -12,6 +12,7 @@ import {
 import * as FileSystem from "expo-file-system/legacy";
 import * as Sharing from "expo-sharing";
 import { Mic, Square, Play, Pause, Share2, Trash2 } from "lucide-react-native";
+import { prepareTaggedRecipeAudio } from "../utils/m4aTitleTagger";
 
 interface RecipeVoiceNoteCardProps {
   voiceNoteUri?: string;
@@ -147,15 +148,10 @@ export function RecipeVoiceNoteCard({
   const handleShareAudio = async () => {
     if (!voiceNoteUri) return;
     try {
-      const safeName = (recipeTitle || "Receta")
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .replace(/[^a-zA-Z0-9_\-\s]/g, "")
-        .trim()
-        .replace(/\s+/g, "_") || "Receta";
-      const namedTarget = `${FileSystem.cacheDirectory}${safeName}_Audio.m4a`;
-      await FileSystem.deleteAsync(namedTarget, { idempotent: true });
-      await FileSystem.copyAsync({ from: voiceNoteUri, to: namedTarget });
+      const namedTarget = await prepareTaggedRecipeAudio(
+        voiceNoteUri,
+        recipeTitle || t("rec_voice_title")
+      );
       await Sharing.shareAsync(namedTarget, {
         mimeType: "audio/mp4",
         dialogTitle: `${recipeTitle || t("rec_voice_title")} (Audio)`,

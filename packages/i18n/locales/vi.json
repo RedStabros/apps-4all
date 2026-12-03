@@ -1282,7 +1282,7 @@
   "est_adj_vignette": "Làm tối góc",
   "est_adj_grain": "Hạt phim",
   "est_adj_sharpen": "Độ sắc nét",
-  "est_longpress_remove": "Mẹo: Nhấn giữ bất kỳ nhãn dán hoặc văn bản nào trên ảnh để xóa.",
+  "est_longpress_remove": "Kéo để di chuyển, kéo góc để đổi kích thước hoặc nhấn × để xóa.",
   "est_text_placeholder": "Viết chữ lên ảnh...",
   "est_add_text": "Thêm",
   "est_tstyle_pill": "Viên thuốc",
@@ -1324,5 +1324,7 @@
   "rec_utensils_group_basic": "Dụng cụ cơ bản",
   "rec_utensils_group_appliances": "Thiết bị bếp",
   "rec_utensils_presets_basic": "Chảo,Nồi,Nồi áp suất,Khay thủy tinh,Khuôn nướng,Thớt & dao,Rây lọc,Cây cán bột,Phới lồng,Xẻng lật,Bình lắc",
-  "rec_utensils_presets_appliances": "Lò nướng,Nồi chiên không dầu,Máy xay sinh tố,Máy đánh trứng,Máy xay thực phẩm,Lò vi sóng,Bếp nướng,Máy nướng bánh,Máy pha cà phê"
+  "rec_utensils_presets_appliances": "Lò nướng,Nồi chiên không dầu,Máy xay sinh tố,Máy đánh trứng,Máy xay thực phẩm,Lò vi sóng,Bếp nướng,Máy nướng bánh,Máy pha cà phê",
+  "est_beauty_blemish": "Làm mờ khuyết điểm & lỗ chân lông",
+  "est_beauty_brighten": "Làm sáng da mặt & quầng thâm"
 }

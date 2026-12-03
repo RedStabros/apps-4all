@@ -1282,7 +1282,7 @@
   "est_adj_vignette": "Winieta",
   "est_adj_grain": "Ziarno filmu",
   "est_adj_sharpen": "Ostrość",
-  "est_longpress_remove": "Wskazówka: Przytrzymaj dowolną naklejkę lub tekst na zdjęciu, aby je usunąć.",
+  "est_longpress_remove": "Dotknij, aby przesunąć, przeciągnij róg, aby zmienić rozmiar, lub ×, aby usunąć.",
   "est_text_placeholder": "Napisz tekst na zdjęciu...",
   "est_add_text": "Dodaj",
   "est_tstyle_pill": "Kapsułka",
@@ -1324,5 +1324,7 @@
   "rec_utensils_group_basic": "Podstawowe przybory",
   "rec_utensils_group_appliances": "Sprzęt kuchenny",
   "rec_utensils_presets_basic": "Patelnia,Garnek,Szybkowar,Naczynie żaroodporne,Forma do pieczenia,Deska i nóż,Sitko,Wałek,Trzepaczka,Łopatka,Shaker",
-  "rec_utensils_presets_appliances": "Piekarnik,Air Fryer,Blender,Mikser,Malakser,Mikrofalówka,Grill,Toster,Ekspres do kawy"
+  "rec_utensils_presets_appliances": "Piekarnik,Air Fryer,Blender,Mikser,Malakser,Mikrofalówka,Grill,Toster,Ekspres do kawy",
+  "est_beauty_blemish": "Wygładź niedoskonałości i pory",
+  "est_beauty_brighten": "Rozjaśnij twarz i cienie"
 }

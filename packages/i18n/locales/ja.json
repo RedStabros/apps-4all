@@ -1282,7 +1282,7 @@
   "est_adj_vignette": "ビネット",
   "est_adj_grain": "フィルム粒子",
   "est_adj_sharpen": "シャープ",
-  "est_longpress_remove": "ヒント：写真上のスタンプやテキストを長押しすると削除できます。",
+  "est_longpress_remove": "ドラッグで移動、角をドラッグで拡大縮小、×で削除できます。",
   "est_text_placeholder": "写真に入れる文字を入力...",
   "est_add_text": "追加",
   "est_tstyle_pill": "ピル",
@@ -1324,5 +1324,7 @@
   "rec_utensils_group_basic": "基本の調理器具",
   "rec_utensils_group_appliances": "キッチン家電",
   "rec_utensils_presets_basic": "フライパン,鍋,圧力鍋,耐熱皿,焼き型,まな板と包丁,ざる,麺棒,泡立て器,ヘラ,シェイカー",
-  "rec_utensils_presets_appliances": "オーブン,エアフライヤー,ミキサー,ハンドミキサー,フードプロセッサー,電子レンジ,グリル,トースター,コーヒーメーカー"
+  "rec_utensils_presets_appliances": "オーブン,エアフライヤー,ミキサー,ハンドミキサー,フードプロセッサー,電子レンジ,グリル,トースター,コーヒーメーカー",
+  "est_beauty_blemish": "肌荒れ・毛穴をなめらかに",
+  "est_beauty_brighten": "顔と目元を明るく補正"
 }

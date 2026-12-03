@@ -1282,7 +1282,7 @@
   "est_adj_vignette": "비네팅",
   "est_adj_grain": "필름 그레인",
   "est_adj_sharpen": "선명도",
-  "est_longpress_remove": "팁: 사진 위의 스티커나 텍스트를 길게 누르면 삭제됩니다.",
+  "est_longpress_remove": "드래그하여 이동, 모서리를 끌어 크기 조절, × 버튼으로 삭제하세요.",
   "est_text_placeholder": "사진에 넣을 텍스트 입력...",
   "est_add_text": "추가",
   "est_tstyle_pill": "알약형",
@@ -1324,5 +1324,7 @@
   "rec_utensils_group_basic": "기본 조리도구",
   "rec_utensils_group_appliances": "주방가전",
   "rec_utensils_presets_basic": "프라이팬,냄비,압력솥,오븐용기,베이킹팬,도마와 칼,체,밀대,거품기,뒤집개,셰이커",
-  "rec_utensils_presets_appliances": "오븐,에어프라이어,블렌더,핸드믹서,푸드프로세서,전자레인지,그릴,토스터,커피메이커"
+  "rec_utensils_presets_appliances": "오븐,에어프라이어,블렌더,핸드믹서,푸드프로세서,전자레인지,그릴,토스터,커피메이커",
+  "est_beauty_blemish": "잡티 및 모공 매끈하게",
+  "est_beauty_brighten": "얼굴과 눈가 환하게 보정"
 }

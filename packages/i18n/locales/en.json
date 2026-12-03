@@ -1282,7 +1282,7 @@
   "est_adj_vignette": "Vignette",
   "est_adj_grain": "Film Grain",
   "est_adj_sharpen": "Sharpness",
-  "est_longpress_remove": "Tip: Long-press any sticker or text on the photo to remove it.",
+  "est_longpress_remove": "Tap to select, drag to move, drag corner to resize, or tap × to delete.",
   "est_text_placeholder": "Write text on photo...",
   "est_add_text": "Add",
   "est_tstyle_pill": "Pill",
@@ -1324,5 +1324,7 @@
   "rec_utensils_group_basic": "Basic utensils",
   "rec_utensils_group_appliances": "Appliances",
   "rec_utensils_presets_basic": "Skillet,Pot,Pressure cooker,Baking dish,Baking pan,Cutting board & knife,Strainer,Rolling pin,Whisk,Spatula,Shaker",
-  "rec_utensils_presets_appliances": "Oven,Air Fryer,Blender,Mixer,Food processor,Microwave,Grill,Toaster,Coffee maker"
+  "rec_utensils_presets_appliances": "Oven,Air Fryer,Blender,Mixer,Food processor,Microwave,Grill,Toaster,Coffee maker",
+  "est_beauty_blemish": "Smooth blemishes & pores",
+  "est_beauty_brighten": "Brighten face & under-eyes"
 }

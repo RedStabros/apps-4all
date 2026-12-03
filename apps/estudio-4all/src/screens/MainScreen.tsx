@@ -4,6 +4,7 @@ import {
   Text,
   ScrollView,
   TouchableOpacity,
+  Pressable,
   TextInput,
   Image,
   Alert,
@@ -41,6 +42,8 @@ import {
   Bookmark,
   Trash2,
   X,
+  Minus,
+  Plus,
 } from "lucide-react-native";
 import {
   FILTERS_CATALOG,
@@ -55,6 +58,7 @@ import {
   TextOverlayStyle,
 } from "../store/useStudioStore";
 import { StudioSlider } from "../components/StudioSlider";
+import { DraggableOverlay } from "../components/DraggableOverlay";
 
 type ToolTab = "filters" | "beauty" | "adjust" | "stickers" | "text" | "extras";
 
@@ -70,7 +74,30 @@ const FILTER_CATEGORIES: ("favorites" | FilterCategoryId)[] = [
   "favorites",
 ];
 
-const TEXT_COLORS = ["#FFFFFF", "#09090B", "#2DD4BF", "#FBBF24", "#FB7185", "#60A5FA"];
+const TEXT_COLORS = [
+  "#FFFFFF",
+  "#09090B",
+  "#2DD4BF",
+  "#FBBF24",
+  "#FB7185",
+  "#60A5FA",
+  "#A78BFA",
+  "#34D399",
+];
+
+const BEAUTY_QUICK_PRESETS: {
+  id: string;
+  labelKey: string;
+  skinSmooth: number;
+  blemishSoft: number;
+  skinBrighten: number;
+  sharpen: number;
+}[] = [
+  { id: "off", labelKey: "est_original", skinSmooth: 0, blemishSoft: 0, skinBrighten: 0, sharpen: 0 },
+  { id: "natural", labelKey: "est_fcat_portrait", skinSmooth: 0.45, blemishSoft: 0.3, skinBrighten: 0.25, sharpen: 0.25 },
+  { id: "soft", labelKey: "est_tstyle_clean", skinSmooth: 0.72, blemishSoft: 0.6, skinBrighten: 0.4, sharpen: 0.3 },
+  { id: "porcelain", labelKey: "est_tab_beauty", skinSmooth: 0.9, blemishSoft: 0.85, skinBrighten: 0.55, sharpen: 0.35 },
+];
 
 export default function MainScreen() {
   const { t } = useTranslation();
@@ -99,8 +126,10 @@ export default function MainScreen() {
     setFrame,
     toggleMosaic,
     addText,
+    updateText,
     removeText,
     addSticker,
+    updateSticker,
     removeSticker,
     undo,
     redo,
@@ -113,7 +142,9 @@ export default function MainScreen() {
 
   const [toolTab, setToolTab] = useState<ToolTab>("filters");
   const [filterCat, setFilterCat] = useState<"favorites" | FilterCategoryId>("portrait");
+  // Double-buffered preview URIs to eliminate any white/black flicker on frame swap
   const [previewUri, setPreviewUri] = useState<string | null>(null);
+  const [stablePreviewUri, setStablePreviewUri] = useState<string | null>(null);
   const [rendering, setRendering] = useState(false);
   const [exporting, setExporting] = useState(false);
   const [compareBefore, setCompareBefore] = useState(false);
@@ -122,6 +153,11 @@ export default function MainScreen() {
   const [textColor, setTextColor] = useState("#FFFFFF");
   const [textStyle, setTextStyle] = useState<TextOverlayStyle>("pill");
   const [recipeNameDraft, setRecipeNameDraft] = useState("");
+  const [canvasBox, setCanvasBox] = useState({ w: 320, h: 420 });
+  const [selectedOverlay, setSelectedOverlay] = useState<{
+    kind: "sticker" | "text";
+    id: string;
+  } | null>(null);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -138,14 +174,16 @@ export default function MainScreen() {
     [activePreset, filterIntensity, adjustments]
   );
 
-  // Debounced GPU OpenGL ES preview (max 1080px for 60fps low-RAM responsiveness)
+  // Fast 45ms debounced GPU OpenGL ES preview (720px warm-cached -> ~20ms, zero flicker)
   useEffect(() => {
     if (!sourceUri) {
       setPreviewUri(null);
+      setStablePreviewUri(null);
       return;
     }
     if (Platform.OS !== "android" || !NativeModules.PhotoStudioGpu4All?.renderPreview) {
       setPreviewUri(sourceUri);
+      setStablePreviewUri(sourceUri);
       return;
     }
     if (debounceRef.current) clearTimeout(debounceRef.current);
@@ -155,15 +193,18 @@ export default function MainScreen() {
         const outUri: string = await NativeModules.PhotoStudioGpu4All.renderPreview(
           sourceUri,
           JSON.stringify(combinedParams),
-          1080
+          720
         );
-        setPreviewUri(outUri);
+        // Empty string means native side coalesced an obsolete frame
+        if (outUri) {
+          setPreviewUri(outUri);
+        }
       } catch {
         setPreviewUri(sourceUri);
       } finally {
         setRendering(false);
       }
-    }, 90);
+    }, 45);
     return () => {
       if (debounceRef.current) clearTimeout(debounceRef.current);
     };
@@ -174,8 +215,11 @@ export default function MainScreen() {
       ? await ImagePicker.launchCameraAsync({ mediaTypes: ["images"], quality: 0.95 })
       : await ImagePicker.launchImageLibraryAsync({ mediaTypes: ["images"], quality: 0.95 });
     if (!res.canceled && res.assets[0]?.uri) {
-      setSourceUri(res.assets[0].uri);
-      setPreviewUri(res.assets[0].uri);
+      const uri = res.assets[0].uri;
+      setSourceUri(uri);
+      setPreviewUri(uri);
+      setStablePreviewUri(uri);
+      setSelectedOverlay(null);
     }
   };
 
@@ -192,6 +236,7 @@ export default function MainScreen() {
       });
       setSourceUri(out.uri);
       setPreviewUri(out.uri);
+      setStablePreviewUri(out.uri);
     } catch {
       // Ignore
     }
@@ -199,8 +244,28 @@ export default function MainScreen() {
 
   const handleExport = async () => {
     if (!sourceUri) return;
+    setSelectedOverlay(null);
     setExporting(true);
     try {
+      // Resolve vector SVG paths for native full-res sticker rendering
+      const resolvedStickers = stickers
+        .map((s) => {
+          const def = STICKERS_CATALOG.find((x) => x.id === s.stickerId);
+          if (!def) return null;
+          const vbParts = def.viewBox.split(/\s+/).map(Number);
+          const vbW = vbParts[2] || 64;
+          const vbH = vbParts[3] || 64;
+          return {
+            x: s.x,
+            y: s.y,
+            scale: s.scale,
+            vbW,
+            vbH,
+            paths: def.paths,
+          };
+        })
+        .filter(Boolean);
+
       if (Platform.OS === "android" && NativeModules.PhotoStudioGpu4All?.exportFullResolution) {
         await NativeModules.PhotoStudioGpu4All.exportFullResolution(
           sourceUri,
@@ -209,6 +274,7 @@ export default function MainScreen() {
             frame,
             mosaicEnabled,
             texts,
+            stickers: resolvedStickers,
           }),
           94
         );
@@ -223,12 +289,29 @@ export default function MainScreen() {
     }
   };
 
+  const applyBeautyQuick = (p: (typeof BEAUTY_QUICK_PRESETS)[number]) => {
+    setAdjustment("skinSmooth", p.skinSmooth);
+    setAdjustment("blemishSoft", p.blemishSoft);
+    setAdjustment("skinBrighten", p.skinBrighten);
+    setAdjustment("sharpen", p.sharpen);
+  };
+
   const visibleFilters = useMemo(() => {
     if (filterCat === "favorites") {
       return FILTERS_CATALOG.filter((f) => favoriteFilterIds.includes(f.id));
     }
     return FILTERS_CATALOG.filter((f) => f.category === filterCat);
   }, [filterCat, favoriteFilterIds]);
+
+  const selectedSticker =
+    selectedOverlay?.kind === "sticker"
+      ? stickers.find((s) => s.id === selectedOverlay.id) || null
+      : null;
+
+  const selectedText =
+    selectedOverlay?.kind === "text"
+      ? texts.find((x) => x.id === selectedOverlay.id) || null
+      : null;
 
   if (!hydrated) {
     return (
@@ -279,9 +362,13 @@ export default function MainScreen() {
               <TouchableOpacity
                 onPressIn={() => setCompareBefore(true)}
                 onPressOut={() => setCompareBefore(false)}
-                className="w-8 h-8 rounded-lg bg-zinc-100 dark:bg-zinc-800 items-center justify-center"
+                className={`w-8 h-8 rounded-lg items-center justify-center ${
+                  compareBefore
+                    ? "bg-teal-700 dark:bg-teal-500"
+                    : "bg-zinc-100 dark:bg-zinc-800"
+                }`}
               >
-                <Eye size={16} color={compareBefore ? accentColor : "#71717a"} />
+                <Eye size={16} color={compareBefore ? "#ffffff" : "#71717a"} />
               </TouchableOpacity>
               <TouchableOpacity
                 disabled={exporting}
@@ -340,10 +427,17 @@ export default function MainScreen() {
         </View>
       ) : (
         <View className="flex-1">
-          {/* Preview Canvas */}
+          {/* Preview Canvas (Zero-Flicker 3-Layer Stack) */}
           <View className="flex-1 items-center justify-center p-3 bg-zinc-950 relative">
-            <View
-              className={`w-full h-full items-center justify-center overflow-hidden ${
+            <Pressable
+              onPress={() => setSelectedOverlay(null)}
+              onLayout={(e) => {
+                const { width, height } = e.nativeEvent.layout;
+                if (width > 10 && height > 10) {
+                  setCanvasBox({ w: width, h: height });
+                }
+              }}
+              className={`w-full h-full items-center justify-center overflow-hidden relative ${
                 frame === "polaroid"
                   ? "bg-white p-3 pb-10 rounded-md"
                   : frame === "film35"
@@ -353,11 +447,42 @@ export default function MainScreen() {
                       : ""
               }`}
             >
+              {/* Layer 1: Original image ALWAYS resident in memory (0ms Before/After) */}
               <Image
-                source={{ uri: compareBefore ? sourceUri : previewUri || sourceUri }}
-                className="w-full h-full"
+                source={{ uri: sourceUri }}
+                fadeDuration={0}
+                style={{ position: "absolute", width: "100%", height: "100%" }}
                 resizeMode="contain"
               />
+
+              {/* Layers 2 & 3: Double-buffered filtered preview (toggled via opacity = 0ms, 0 flash) */}
+              <View
+                pointerEvents="none"
+                style={{
+                  position: "absolute",
+                  width: "100%",
+                  height: "100%",
+                  opacity: compareBefore ? 0 : 1,
+                }}
+              >
+                {stablePreviewUri && (
+                  <Image
+                    source={{ uri: stablePreviewUri }}
+                    fadeDuration={0}
+                    style={{ position: "absolute", width: "100%", height: "100%" }}
+                    resizeMode="contain"
+                  />
+                )}
+                {previewUri && previewUri !== stablePreviewUri && (
+                  <Image
+                    source={{ uri: previewUri }}
+                    fadeDuration={0}
+                    onLoadEnd={() => setStablePreviewUri(previewUri)}
+                    style={{ position: "absolute", width: "100%", height: "100%" }}
+                    resizeMode="contain"
+                  />
+                )}
+              </View>
 
               {/* Live Mosaic Indicator */}
               {!compareBefore && mosaicEnabled && (
@@ -368,57 +493,109 @@ export default function MainScreen() {
                 </View>
               )}
 
-              {/* Live Text Overlays */}
+              {/* Interactive Draggable & Resizable Text Overlays */}
               {!compareBefore &&
-                texts.map((item) => (
-                  <TouchableOpacity
-                    key={item.id}
-                    onLongPress={() => removeText(item.id)}
-                    style={{ top: `${Math.round(item.y * 80)}%` }}
-                    className={`absolute px-3 py-1 rounded-lg ${
-                      item.style === "pill" ? "bg-zinc-950/75" : ""
-                    }`}
-                  >
-                    <Text
-                      style={{ color: item.color }}
-                      className="text-base font-black text-center"
-                    >
-                      {item.text}
-                    </Text>
-                  </TouchableOpacity>
-                ))}
+                texts.map((item) => {
+                  const isSel =
+                    selectedOverlay?.kind === "text" && selectedOverlay.id === item.id;
+                  const fontPx = Math.max(12, Math.round(item.size * Math.min(canvasBox.w, canvasBox.h)));
+                  return (
+                    <React.Fragment key={item.id}>
+                      <DraggableOverlay
+                        x={item.x}
+                        y={item.y}
+                        scale={item.size / 0.055}
+                        minScale={0.5}
+                        maxScale={2.6}
+                        canvasWidth={canvasBox.w}
+                        canvasHeight={canvasBox.h}
+                        selected={isSel}
+                        onSelect={() => setSelectedOverlay({ kind: "text", id: item.id })}
+                        onMove={(nx, ny) => updateText(item.id, { x: nx, y: ny })}
+                        onScale={(sc) =>
+                          updateText(item.id, {
+                            size: Math.max(0.025, Math.min(0.15, Number((0.055 * sc).toFixed(4)))),
+                          })
+                        }
+                        onDelete={() => {
+                          removeText(item.id);
+                          setSelectedOverlay(null);
+                        }}
+                      >
+                        <View
+                          className={`px-3 py-1 rounded-lg ${
+                            item.style === "pill" ? "bg-zinc-950/75" : ""
+                          }`}
+                        >
+                          <Text
+                            style={{
+                              color: item.color,
+                              fontSize: fontPx,
+                              textShadowColor:
+                                item.style === "shadow" ? "rgba(0,0,0,0.9)" : "transparent",
+                              textShadowOffset: { width: 0, height: 2 },
+                              textShadowRadius: item.style === "shadow" ? 5 : 0,
+                            }}
+                            className="font-bold text-center"
+                          >
+                            {item.text}
+                          </Text>
+                        </View>
+                      </DraggableOverlay>
+                    </React.Fragment>
+                  );
+                })}
 
-              {/* Live Vector SVG Stickers */}
+              {/* Interactive Draggable & Resizable Vector SVG Stickers */}
               {!compareBefore &&
                 stickers.map((s) => {
                   const def = STICKERS_CATALOG.find((x) => x.id === s.stickerId);
                   if (!def) return null;
+                  const isSel =
+                    selectedOverlay?.kind === "sticker" && selectedOverlay.id === s.id;
+                  const vbParts = def.viewBox.split(/\s+/).map(Number);
+                  const vbW = vbParts[2] || 64;
+                  const vbH = vbParts[3] || 64;
+                  const baseSize = Math.min(canvasBox.w, canvasBox.h) * 0.18 * s.scale;
+                  const ratio = baseSize / Math.max(vbW, vbH);
+                  const w = Math.max(24, Math.round(vbW * ratio));
+                  const h = Math.max(24, Math.round(vbH * ratio));
                   return (
-                    <TouchableOpacity
-                      key={s.id}
-                      onLongPress={() => removeSticker(s.id)}
-                      style={{
-                        position: "absolute",
-                        top: `${Math.round(s.y * 75)}%`,
-                        start: `${Math.round(s.x * 75)}%`,
-                      }}
-                    >
-                      <Svg width={54} height={54} viewBox={def.viewBox}>
-                        {def.paths.map((p, idx) => (
-                          <React.Fragment key={idx}>
-                            <Path
-                              d={p.d}
-                              fill={p.fill || "none"}
-                              stroke={p.stroke}
-                              strokeWidth={p.strokeWidth}
-                            />
-                          </React.Fragment>
-                        ))}
-                      </Svg>
-                    </TouchableOpacity>
+                    <React.Fragment key={s.id}>
+                      <DraggableOverlay
+                        x={s.x}
+                        y={s.y}
+                        scale={s.scale}
+                        minScale={0.45}
+                        maxScale={2.8}
+                        canvasWidth={canvasBox.w}
+                        canvasHeight={canvasBox.h}
+                        selected={isSel}
+                        onSelect={() => setSelectedOverlay({ kind: "sticker", id: s.id })}
+                        onMove={(nx, ny) => updateSticker(s.id, { x: nx, y: ny })}
+                        onScale={(sc) => updateSticker(s.id, { scale: sc })}
+                        onDelete={() => {
+                          removeSticker(s.id);
+                          setSelectedOverlay(null);
+                        }}
+                      >
+                        <Svg width={w} height={h} viewBox={def.viewBox}>
+                          {def.paths.map((p, idx) => (
+                            <React.Fragment key={idx}>
+                              <Path
+                                d={p.d}
+                                fill={p.fill || "none"}
+                                stroke={p.stroke}
+                                strokeWidth={p.strokeWidth}
+                              />
+                            </React.Fragment>
+                          ))}
+                        </Svg>
+                      </DraggableOverlay>
+                    </React.Fragment>
                   );
                 })}
-            </View>
+            </Pressable>
 
             {rendering && (
               <View className="absolute top-4 end-4 bg-black/70 px-2.5 py-1 rounded-full flex-row items-center">
@@ -447,7 +624,10 @@ export default function MainScreen() {
                 <FlipHorizontal size={13} color="#ffffff" />
               </TouchableOpacity>
               <TouchableOpacity
-                onPress={resetEdits}
+                onPress={() => {
+                  resetEdits();
+                  setSelectedOverlay(null);
+                }}
                 className="px-2.5 py-1.5 rounded-lg bg-black/70"
               >
                 <Text className="text-[11px] font-bold text-white">
@@ -458,20 +638,20 @@ export default function MainScreen() {
           </View>
 
           {/* Bottom Editor Panel */}
-          <View className="bg-white dark:bg-zinc-900 border-t border-zinc-200 dark:border-zinc-800 max-h-[44%]">
+          <View className="bg-white dark:bg-zinc-900 border-t border-zinc-200 dark:border-zinc-800 max-h-[45%]">
             <ScrollView
               className="px-4 pt-3"
               contentContainerStyle={{ paddingBottom: 14 }}
               keyboardShouldPersistTaps="handled"
             >
-              {/* TAB 1: 80 FILTERS */}
+              {/* TAB 1: 92 CALIBRATED FILTERS */}
               {toolTab === "filters" && (
                 <View>
                   <ScrollView
                     horizontal
                     showsHorizontalScrollIndicator={false}
                     className="mb-2.5"
-                    contentContainerStyle={{ gap: 6 }}
+                    contentContainerStyle={{ gap: 6, paddingRight: 16 }}
                   >
                     {FILTER_CATEGORIES.map((cat) => {
                       const active = filterCat === cat;
@@ -503,7 +683,7 @@ export default function MainScreen() {
                     horizontal
                     showsHorizontalScrollIndicator={false}
                     className="mb-3"
-                    contentContainerStyle={{ gap: 8 }}
+                    contentContainerStyle={{ gap: 8, paddingRight: 16 }}
                   >
                     <TouchableOpacity
                       onPress={() => selectFilter(null)}
@@ -566,9 +746,43 @@ export default function MainScreen() {
                 </View>
               )}
 
-              {/* TAB 2: NATURAL BEAUTY (0% Distortion) */}
+              {/* TAB 2: PRO SKIN-AWARE BEAUTY MODE */}
               {toolTab === "beauty" && (
                 <View>
+                  <ScrollView
+                    horizontal
+                    showsHorizontalScrollIndicator={false}
+                    className="mb-3"
+                    contentContainerStyle={{ gap: 6, paddingRight: 16 }}
+                  >
+                    {BEAUTY_QUICK_PRESETS.map((bp) => {
+                      const active =
+                        Math.abs(adjustments.skinSmooth - bp.skinSmooth) < 0.04 &&
+                        Math.abs(adjustments.blemishSoft - bp.blemishSoft) < 0.04;
+                      return (
+                        <TouchableOpacity
+                          key={bp.id}
+                          onPress={() => applyBeautyQuick(bp)}
+                          className={`px-3 py-1.5 rounded-full border ${
+                            active
+                              ? "bg-teal-700 border-teal-700"
+                              : "bg-zinc-50 dark:bg-zinc-800 border-zinc-200 dark:border-zinc-700"
+                          }`}
+                        >
+                          <Text
+                            className={`text-xs font-bold ${
+                              active
+                                ? "text-white"
+                                : "text-zinc-700 dark:text-zinc-300"
+                            }`}
+                          >
+                            {t(bp.labelKey)}
+                          </Text>
+                        </TouchableOpacity>
+                      );
+                    })}
+                  </ScrollView>
+
                   <StudioSlider
                     label={t("est_beauty_smooth")}
                     value={adjustments.skinSmooth}
@@ -579,13 +793,22 @@ export default function MainScreen() {
                     onChange={(v) => setAdjustment("skinSmooth", v)}
                   />
                   <StudioSlider
-                    label={t("est_beauty_light")}
-                    value={adjustments.shadows}
-                    min={-0.5}
-                    max={0.8}
+                    label={t("est_beauty_blemish")}
+                    value={adjustments.blemishSoft}
+                    min={0}
+                    max={1}
                     step={0.05}
                     accentColor={accentColor}
-                    onChange={(v) => setAdjustment("shadows", v)}
+                    onChange={(v) => setAdjustment("blemishSoft", v)}
+                  />
+                  <StudioSlider
+                    label={t("est_beauty_brighten")}
+                    value={adjustments.skinBrighten}
+                    min={0}
+                    max={1}
+                    step={0.05}
+                    accentColor={accentColor}
+                    onChange={(v) => setAdjustment("skinBrighten", v)}
                   />
                   <StudioSlider
                     label={t("est_adj_sharpen")}
@@ -612,7 +835,7 @@ export default function MainScreen() {
                       ["tint", -1, 1],
                       ["vibrance", -1, 1],
                       ["saturation", -1, 1],
-                      ["fade", 0, 0.35],
+                      ["fade", 0, 0.4],
                       ["vignette", 0, 1],
                       ["grain", 0, 0.35],
                     ] as [keyof GpuFilterParams, number, number][]
@@ -631,14 +854,25 @@ export default function MainScreen() {
                 </View>
               )}
 
-              {/* TAB 4: VECTOR SVG STICKERS */}
+              {/* TAB 4: VECTOR SVG STICKERS (Scrollable + Quick Size/Delete Controls) */}
               {toolTab === "stickers" && (
-                <View>
-                  <View className="flex-row flex-wrap gap-2 mb-2">
+                <View className="gap-2.5">
+                  <ScrollView
+                    horizontal
+                    showsHorizontalScrollIndicator={false}
+                    contentContainerStyle={{ gap: 8, paddingRight: 16 }}
+                  >
                     {STICKERS_CATALOG.map((st) => (
                       <TouchableOpacity
                         key={st.id}
-                        onPress={() => addSticker(st.id)}
+                        onPress={() => {
+                          addSticker(st.id);
+                          setTimeout(() => {
+                            const list = useStudioStore.getState().stickers;
+                            const last = list[list.length - 1];
+                            if (last) setSelectedOverlay({ kind: "sticker", id: last.id });
+                          }, 0);
+                        }}
                         className="w-16 h-16 rounded-xl bg-zinc-900 border border-zinc-700 items-center justify-center"
                       >
                         <Svg width={36} height={36} viewBox={st.viewBox}>
@@ -655,7 +889,47 @@ export default function MainScreen() {
                         </Svg>
                       </TouchableOpacity>
                     ))}
-                  </View>
+                  </ScrollView>
+
+                  {selectedSticker && (
+                    <View className="flex-row items-center justify-between bg-zinc-50 dark:bg-zinc-800 rounded-xl px-3 py-2 border border-zinc-200 dark:border-zinc-700">
+                      <View className="flex-row items-center gap-2">
+                        <TouchableOpacity
+                          onPress={() =>
+                            updateSticker(selectedSticker.id, {
+                              scale: Math.max(0.45, Number((selectedSticker.scale - 0.15).toFixed(2))),
+                            })
+                          }
+                          className="w-8 h-8 rounded-lg bg-zinc-200 dark:bg-zinc-700 items-center justify-center"
+                        >
+                          <Minus size={14} color={accentColor} />
+                        </TouchableOpacity>
+                        <Text className="text-xs font-bold text-zinc-800 dark:text-zinc-200 w-10 text-center">
+                          {Math.round(selectedSticker.scale * 100)}%
+                        </Text>
+                        <TouchableOpacity
+                          onPress={() =>
+                            updateSticker(selectedSticker.id, {
+                              scale: Math.min(2.8, Number((selectedSticker.scale + 0.15).toFixed(2))),
+                            })
+                          }
+                          className="w-8 h-8 rounded-lg bg-zinc-200 dark:bg-zinc-700 items-center justify-center"
+                        >
+                          <Plus size={14} color={accentColor} />
+                        </TouchableOpacity>
+                      </View>
+                      <TouchableOpacity
+                        onPress={() => {
+                          removeSticker(selectedSticker.id);
+                          setSelectedOverlay(null);
+                        }}
+                        className="px-2.5 py-1.5 rounded-lg bg-red-500/15 flex-row items-center gap-1"
+                      >
+                        <Trash2 size={13} color="#ef4444" />
+                      </TouchableOpacity>
+                    </View>
+                  )}
+
                   {stickers.length > 0 && (
                     <Text className="text-[11px] text-zinc-500 text-start">
                       {t("est_longpress_remove")}
@@ -664,7 +938,7 @@ export default function MainScreen() {
                 </View>
               )}
 
-              {/* TAB 5: TEXT OVERLAYS */}
+              {/* TAB 5: INTERACTIVE TEXT OVERLAYS */}
               {toolTab === "text" && (
                 <View className="gap-2.5">
                   <View className="flex-row gap-2">
@@ -677,8 +951,14 @@ export default function MainScreen() {
                     />
                     <TouchableOpacity
                       onPress={() => {
+                        if (!textDraft.trim()) return;
                         addText(textDraft, textColor, textStyle);
                         setTextDraft("");
+                        setTimeout(() => {
+                          const list = useStudioStore.getState().texts;
+                          const last = list[list.length - 1];
+                          if (last) setSelectedOverlay({ kind: "text", id: last.id });
+                        }, 0);
                       }}
                       className="px-4 rounded-xl bg-teal-700 dark:bg-teal-500 items-center justify-center"
                     >
@@ -687,11 +967,19 @@ export default function MainScreen() {
                       </Text>
                     </TouchableOpacity>
                   </View>
-                  <View className="flex-row items-center gap-2">
+
+                  <ScrollView
+                    horizontal
+                    showsHorizontalScrollIndicator={false}
+                    contentContainerStyle={{ gap: 8, paddingRight: 16 }}
+                  >
                     {(["pill", "shadow", "clean"] as TextOverlayStyle[]).map((st) => (
                       <TouchableOpacity
                         key={st}
-                        onPress={() => setTextStyle(st)}
+                        onPress={() => {
+                          setTextStyle(st);
+                          if (selectedText) updateText(selectedText.id, { style: st });
+                        }}
                         className={`px-3 py-1.5 rounded-lg border ${
                           textStyle === st
                             ? "bg-teal-700 border-teal-700"
@@ -707,26 +995,88 @@ export default function MainScreen() {
                         </Text>
                       </TouchableOpacity>
                     ))}
-                  </View>
-                  <View className="flex-row gap-2">
+                  </ScrollView>
+
+                  <ScrollView
+                    horizontal
+                    showsHorizontalScrollIndicator={false}
+                    contentContainerStyle={{ gap: 8, paddingRight: 16 }}
+                  >
                     {TEXT_COLORS.map((hex) => (
                       <TouchableOpacity
                         key={hex}
-                        onPress={() => setTextColor(hex)}
-                        style={{ backgroundColor: hex }}
-                        className="w-7 h-7 rounded-full border border-zinc-400"
+                        onPress={() => {
+                          setTextColor(hex);
+                          if (selectedText) updateText(selectedText.id, { color: hex });
+                        }}
+                        style={{
+                          backgroundColor: hex,
+                          borderWidth: textColor === hex ? 2.5 : 1,
+                          borderColor: textColor === hex ? accentColor : "#a1a1aa",
+                        }}
+                        className="w-7 h-7 rounded-full"
                       />
                     ))}
-                  </View>
+                  </ScrollView>
+
+                  {selectedText && (
+                    <View className="flex-row items-center justify-between bg-zinc-50 dark:bg-zinc-800 rounded-xl px-3 py-2 border border-zinc-200 dark:border-zinc-700">
+                      <View className="flex-row items-center gap-2">
+                        <TouchableOpacity
+                          onPress={() =>
+                            updateText(selectedText.id, {
+                              size: Math.max(0.025, Number((selectedText.size - 0.008).toFixed(4))),
+                            })
+                          }
+                          className="w-8 h-8 rounded-lg bg-zinc-200 dark:bg-zinc-700 items-center justify-center"
+                        >
+                          <Minus size={14} color={accentColor} />
+                        </TouchableOpacity>
+                        <Text className="text-xs font-bold text-zinc-800 dark:text-zinc-200 w-10 text-center">
+                          {Math.round((selectedText.size / 0.055) * 100)}%
+                        </Text>
+                        <TouchableOpacity
+                          onPress={() =>
+                            updateText(selectedText.id, {
+                              size: Math.min(0.15, Number((selectedText.size + 0.008).toFixed(4))),
+                            })
+                          }
+                          className="w-8 h-8 rounded-lg bg-zinc-200 dark:bg-zinc-700 items-center justify-center"
+                        >
+                          <Plus size={14} color={accentColor} />
+                        </TouchableOpacity>
+                      </View>
+                      <TouchableOpacity
+                        onPress={() => {
+                          removeText(selectedText.id);
+                          setSelectedOverlay(null);
+                        }}
+                        className="px-2.5 py-1.5 rounded-lg bg-red-500/15 flex-row items-center gap-1"
+                      >
+                        <Trash2 size={13} color="#ef4444" />
+                      </TouchableOpacity>
+                    </View>
+                  )}
+
                   {texts.map((item) => (
                     <View
                       key={item.id}
                       className="flex-row items-center justify-between bg-zinc-50 dark:bg-zinc-800 rounded-lg px-3 py-1.5"
                     >
-                      <Text className="text-xs text-zinc-800 dark:text-zinc-200">
-                        {item.text}
-                      </Text>
-                      <TouchableOpacity onPress={() => removeText(item.id)}>
+                      <TouchableOpacity
+                        onPress={() => setSelectedOverlay({ kind: "text", id: item.id })}
+                        className="flex-1 me-2"
+                      >
+                        <Text className="text-xs text-zinc-800 dark:text-zinc-200 text-start">
+                          {item.text}
+                        </Text>
+                      </TouchableOpacity>
+                      <TouchableOpacity
+                        onPress={() => {
+                          removeText(item.id);
+                          if (selectedOverlay?.id === item.id) setSelectedOverlay(null);
+                        }}
+                      >
                         <X size={14} color="#ef4444" />
                       </TouchableOpacity>
                     </View>
@@ -737,12 +1087,16 @@ export default function MainScreen() {
               {/* TAB 6: FRAMES, PRIVACY MOSAIC & MY RECIPES */}
               {toolTab === "extras" && (
                 <View className="gap-3">
-                  <View className="flex-row gap-1.5">
+                  <ScrollView
+                    horizontal
+                    showsHorizontalScrollIndicator={false}
+                    contentContainerStyle={{ gap: 6, paddingRight: 16 }}
+                  >
                     {(["none", "polaroid", "film35", "minimal"] as FrameStyle[]).map((fr) => (
                       <TouchableOpacity
                         key={fr}
                         onPress={() => setFrame(fr)}
-                        className={`flex-1 py-2 rounded-xl border items-center ${
+                        className={`px-4 py-2 rounded-xl border items-center ${
                           frame === fr
                             ? "bg-teal-700 border-teal-700"
                             : "bg-zinc-50 dark:bg-zinc-800 border-zinc-200 dark:border-zinc-700"
@@ -757,7 +1111,7 @@ export default function MainScreen() {
                         </Text>
                       </TouchableOpacity>
                     ))}
-                  </View>
+                  </ScrollView>
 
                   <TouchableOpacity
                     onPress={toggleMosaic}
@@ -820,8 +1174,18 @@ export default function MainScreen() {
               )}
             </ScrollView>
 
-            {/* Bottom Tool Selector Bar */}
-            <View className="flex-row border-t border-zinc-200 dark:border-zinc-800 px-2 py-2 bg-zinc-50 dark:bg-zinc-950">
+            {/* Bottom Tool Selector Bar (Scrollable for small screens / long labels) */}
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              className="border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950"
+              contentContainerStyle={{
+                flexGrow: 1,
+                paddingHorizontal: 8,
+                paddingVertical: 8,
+                justifyContent: "space-between",
+              }}
+            >
               {(
                 [
                   { id: "filters", icon: Sparkles, label: t("est_tab_filters") },
@@ -838,7 +1202,7 @@ export default function MainScreen() {
                   <TouchableOpacity
                     key={item.id}
                     onPress={() => setToolTab(item.id)}
-                    className="flex-1 items-center py-1"
+                    className="min-w-[60px] items-center py-1 px-1.5"
                   >
                     <Icon size={17} color={active ? accentColor : "#71717a"} />
                     <Text
@@ -854,7 +1218,7 @@ export default function MainScreen() {
                   </TouchableOpacity>
                 );
               })}
-            </View>
+            </ScrollView>
           </View>
         </View>
       )}
