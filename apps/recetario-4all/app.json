@@ -1,0 +1,50 @@
+{
+  "expo": {
+    "name": "Recetario 4All",
+    "slug": "recetario-4all",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.apps4all.recetario4all",
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "Selecciona fotos locales para tus recetas y la portada de tu libro de cocina."
+      }
+    },
+    "android": {
+      "package": "com.apps4all.recetario4all",
+      "allowBackup": false,
+      "adaptiveIcon": {
+        "backgroundColor": "#09090b",
+        "foregroundImage": "./assets/android-icon-foreground.png"
+      },
+      "versionCode": 1,
+      "blockedPermissions": [
+        "android.permission.INTERNET"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "splash": {
+      "image": "./assets/icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#09090b"
+    },
+    "plugins": [
+      [
+        "../../packages/ui-components/plugins/withLocalizedAppName.js",
+        {
+          "es": "Recetario 4All",
+          "en": "Cookbook 4All",
+          "pt": "Receitas 4All",
+          "fr": "Recettes 4All",
+          "de": "Kochbuch 4All",
+          "it": "Ricettario 4All"
+        }
+      ]
+    ]
+  }
+}
