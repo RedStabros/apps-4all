@@ -550,6 +550,7 @@ class PhotoStudioGpuModule(reactContext: ReactApplicationContext) :
                 val cx = item.optDouble("x", 0.5).toFloat() * working.width
                 val cy = item.optDouble("y", 0.5).toFloat() * working.height
                 val scale = item.optDouble("scale", 1.0).toFloat().coerceIn(0.4f, 3.0f)
+                val rotation = item.optDouble("rotation", 0.0).toFloat()
                 val vbW = item.optDouble("vbW", 64.0).toFloat().coerceAtLeast(1f)
                 val vbH = item.optDouble("vbH", 64.0).toFloat().coerceAtLeast(1f)
                 val paths = item.optJSONArray("paths") ?: continue
@@ -561,7 +562,9 @@ class PhotoStudioGpuModule(reactContext: ReactApplicationContext) :
                 val drawH = vbH * sFactor
 
                 c.save()
-                c.translate(cx - drawW / 2f, cy - drawH / 2f)
+                c.translate(cx, cy)
+                if (rotation != 0f) c.rotate(rotation)
+                c.translate(-drawW / 2f, -drawH / 2f)
                 c.scale(sFactor, sFactor)
 
                 for (pIdx in 0 until paths.length()) {
@@ -607,6 +610,7 @@ class PhotoStudioGpuModule(reactContext: ReactApplicationContext) :
                 val cx = item.optDouble("x", 0.5).toFloat() * working.width
                 val cy = item.optDouble("y", 0.5).toFloat() * working.height
                 val sizeRatio = item.optDouble("size", 0.055).toFloat().coerceIn(0.025f, 0.16f)
+                val rotation = item.optDouble("rotation", 0.0).toFloat()
                 val colorStr = item.optString("color", "#FFFFFF")
                 val style = item.optString("style", "pill")
 
@@ -618,25 +622,30 @@ class PhotoStudioGpuModule(reactContext: ReactApplicationContext) :
                 }
                 val bounds = Rect()
                 paint.getTextBounds(txt, 0, txt.length, bounds)
-                val baselineY = cy + bounds.height() / 2f
+                val fm = paint.fontMetrics
+                val baselineY = cy - (fm.ascent + fm.descent) / 2f
 
+                c.save()
+                if (rotation != 0f) c.rotate(rotation, cx, cy)
                 if (style == "pill") {
                     val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                        color = Color.argb(185, 9, 9, 11)
+                        color = Color.argb(190, 9, 9, 11)
                     }
                     val padX = paint.textSize * 0.45f
                     val padY = paint.textSize * 0.28f
+                    val halfH = (fm.descent - fm.ascent) / 2f
                     val rf = RectF(
                         cx - bounds.width() / 2f - padX,
-                        cy - bounds.height() / 2f - padY,
+                        cy - halfH - padY,
                         cx + bounds.width() / 2f + padX,
-                        cy + bounds.height() / 2f + padY
+                        cy + halfH + padY
                     )
                     c.drawRoundRect(rf, paint.textSize * 0.35f, paint.textSize * 0.35f, bgPaint)
                 } else if (style == "shadow") {
                     paint.setShadowLayer(10f, 0f, 4f, Color.BLACK)
                 }
                 c.drawText(txt, cx, baselineY, paint)
+                c.restore()
             }
         }
 

@@ -13,6 +13,7 @@ export interface TextOverlayItem {
   color: string;
   style: TextOverlayStyle;
   size: number; // ratio e.g. 0.055
+  rotation: number; // degrees
 }
 
 export interface StickerOverlayItem {
@@ -21,6 +22,7 @@ export interface StickerOverlayItem {
   x: number; // 0..1
   y: number; // 0..1
   scale: number;
+  rotation: number; // degrees
 }
 
 export interface SavedRecipePreset {
@@ -205,6 +207,7 @@ export const useStudioStore = create<StudioStoreState>((set, get) => ({
           color,
           style,
           size: 0.055,
+          rotation: 0,
         },
       ],
     }));
@@ -228,6 +231,7 @@ export const useStudioStore = create<StudioStoreState>((set, get) => ({
           x: 0.35 + ((s.stickers.length * 0.14) % 0.35),
           y: 0.35 + ((s.stickers.length * 0.14) % 0.35),
           scale: 1,
+          rotation: 0,
         },
       ],
     })),

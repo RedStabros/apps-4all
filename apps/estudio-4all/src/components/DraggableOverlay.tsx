@@ -1,14 +1,16 @@
 import React, { useRef, useState } from "react";
 import { View, TouchableOpacity, PanResponder } from "react-native";
-import { X, Maximize2 } from "lucide-react-native";
+import { X, Maximize2, RotateCw } from "lucide-react-native";
 
 interface DraggableOverlayProps {
-  /** Normalized center X (0..1) inside canvas */
+  /** Normalized center X (0..1) inside the EXACT rendered photo rectangle */
   x: number;
-  /** Normalized center Y (0..1) inside canvas */
+  /** Normalized center Y (0..1) inside the EXACT rendered photo rectangle */
   y: number;
   /** Current scale multiplier (e.g. 0.5..2.6) */
   scale: number;
+  /** Current rotation angle in degrees */
+  rotation: number;
   minScale?: number;
   maxScale?: number;
   canvasWidth: number;
@@ -17,6 +19,7 @@ interface DraggableOverlayProps {
   onSelect: () => void;
   onMove: (nx: number, ny: number) => void;
   onScale: (nextScale: number) => void;
+  onRotate: (nextDeg: number) => void;
   onDelete: () => void;
   children: React.ReactNode;
 }
@@ -25,30 +28,33 @@ export function DraggableOverlay({
   x,
   y,
   scale,
-  minScale = 0.5,
-  maxScale = 2.6,
+  rotation,
+  minScale = 0.45,
+  maxScale = 2.8,
   canvasWidth,
   canvasHeight,
   selected,
   onSelect,
   onMove,
   onScale,
+  onRotate,
   onDelete,
   children,
 }: DraggableOverlayProps) {
   const [boxSize, setBoxSize] = useState({ w: 80, h: 48 });
 
-  // Live refs so PanResponder always reads fresh coordinates without recreating responders
-  const posRef = useRef({ x, y, scale, cw: canvasWidth, ch: canvasHeight });
-  posRef.current = { x, y, scale, cw: canvasWidth, ch: canvasHeight };
+  const posRef = useRef({ x, y, scale, rotation, cw: canvasWidth, ch: canvasHeight });
+  posRef.current = { x, y, scale, rotation, cw: canvasWidth, ch: canvasHeight };
 
   const startPosRef = useRef({ x: 0.5, y: 0.5 });
   const startScaleRef = useRef(1);
+  const startRotRef = useRef(0);
 
   const dragResponder = useRef(
     PanResponder.create({
       onStartShouldSetPanResponder: () => true,
       onMoveShouldSetPanResponder: (_, g) => Math.abs(g.dx) > 2 || Math.abs(g.dy) > 2,
+      onPanResponderTerminationRequest: () => false,
       onPanResponderGrant: () => {
         onSelect();
         startPosRef.current = { x: posRef.current.x, y: posRef.current.y };
@@ -56,8 +62,8 @@ export function DraggableOverlay({
       onPanResponderMove: (_, g) => {
         const cw = Math.max(1, posRef.current.cw);
         const ch = Math.max(1, posRef.current.ch);
-        const nx = Math.max(0.06, Math.min(0.94, startPosRef.current.x + g.dx / cw));
-        const ny = Math.max(0.06, Math.min(0.94, startPosRef.current.y + g.dy / ch));
+        const nx = Math.max(0.04, Math.min(0.96, startPosRef.current.x + g.dx / cw));
+        const ny = Math.max(0.04, Math.min(0.96, startPosRef.current.y + g.dy / ch));
         onMove(nx, ny);
       },
     })
@@ -76,6 +82,25 @@ export function DraggableOverlay({
         const delta = (g.dx + g.dy) / 110;
         const next = Math.max(minScale, Math.min(maxScale, startScaleRef.current + delta));
         onScale(Number(next.toFixed(2)));
+      },
+    })
+  ).current;
+
+  const rotateResponder = useRef(
+    PanResponder.create({
+      onStartShouldSetPanResponder: () => true,
+      onMoveShouldSetPanResponder: () => true,
+      onPanResponderTerminationRequest: () => false,
+      onPanResponderGrant: () => {
+        onSelect();
+        startRotRef.current = posRef.current.rotation;
+      },
+      onPanResponderMove: (_, g) => {
+        // Horizontal or vertical drag rotates smoothly (1px ≈ 1.4 deg)
+        const next = Math.round(startRotRef.current + (g.dx - g.dy) * 1.35);
+        // Normalize to -180..180
+        const norm = ((((next + 180) % 360) + 360) % 360) - 180;
+        onRotate(norm);
       },
     })
   ).current;
@@ -107,6 +132,7 @@ export function DraggableOverlay({
           borderColor: selected ? "#2DD4BF" : "transparent",
           borderRadius: 10,
           backgroundColor: selected ? "rgba(15, 118, 110, 0.14)" : "transparent",
+          transform: [{ rotate: `${rotation}deg` }],
         }}
       >
         {children}
@@ -114,7 +140,7 @@ export function DraggableOverlay({
 
       {selected && (
         <>
-          {/* Intuitive 1-tap Delete Button (top-right) */}
+          {/* Top-right: 1-tap Delete (Red ×) */}
           <TouchableOpacity
             onPress={onDelete}
             hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
@@ -134,7 +160,28 @@ export function DraggableOverlay({
             <X size={13} color="#FFFFFF" />
           </TouchableOpacity>
 
-          {/* Drag-to-Resize Handle (bottom-right) */}
+          {/* Bottom-left: Drag-to-Rotate Handle */}
+          <View
+            {...rotateResponder.panHandlers}
+            style={{
+              position: "absolute",
+              bottom: -11,
+              left: -11,
+              width: 24,
+              height: 24,
+              borderRadius: 12,
+              backgroundColor: "#D97706",
+              borderWidth: 1.5,
+              borderColor: "#FFFFFF",
+              alignItems: "center",
+              justifyContent: "center",
+              elevation: 4,
+            }}
+          >
+            <RotateCw size={11} color="#FFFFFF" />
+          </View>
+
+          {/* Bottom-right: Drag-to-Resize Handle */}
           <View
             {...resizeResponder.panHandlers}
             style={{

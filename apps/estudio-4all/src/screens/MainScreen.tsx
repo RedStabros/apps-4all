@@ -154,11 +154,46 @@ export default function MainScreen() {
   const [textStyle, setTextStyle] = useState<TextOverlayStyle>("pill");
   const [recipeNameDraft, setRecipeNameDraft] = useState("");
   const [canvasBox, setCanvasBox] = useState({ w: 320, h: 420 });
+  const [imgNatural, setImgNatural] = useState({ w: 1000, h: 1000 });
   const [selectedOverlay, setSelectedOverlay] = useState<{
     kind: "sticker" | "text";
     id: string;
   } | null>(null);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    if (!sourceUri) return;
+    Image.getSize(
+      sourceUri,
+      (w, h) => {
+        if (w > 0 && h > 0) setImgNatural({ w, h });
+      },
+      () => {}
+    );
+  }, [sourceUri]);
+
+  // Exact rendered photo rectangle inside canvasBox (excludes black letterbox bars -> 1:1 export match)
+  const imgRect = useMemo(() => {
+    const cw = Math.max(1, canvasBox.w);
+    const ch = Math.max(1, canvasBox.h);
+    const aspect = imgNatural.w / Math.max(1, imgNatural.h);
+    const boxAspect = cw / ch;
+    let w = cw;
+    let h = ch;
+    if (aspect > boxAspect) {
+      w = cw;
+      h = cw / aspect;
+    } else {
+      h = ch;
+      w = ch * aspect;
+    }
+    return {
+      w,
+      h,
+      left: (cw - w) / 2,
+      top: (ch - h) / 2,
+    };
+  }, [canvasBox, imgNatural]);
 
   useEffect(() => {
     hydrate();
@@ -215,7 +250,11 @@ export default function MainScreen() {
       ? await ImagePicker.launchCameraAsync({ mediaTypes: ["images"], quality: 0.95 })
       : await ImagePicker.launchImageLibraryAsync({ mediaTypes: ["images"], quality: 0.95 });
     if (!res.canceled && res.assets[0]?.uri) {
-      const uri = res.assets[0].uri;
+      const asset = res.assets[0];
+      const uri = asset.uri;
+      if (asset.width && asset.height) {
+        setImgNatural({ w: asset.width, h: asset.height });
+      }
       setSourceUri(uri);
       setPreviewUri(uri);
       setStablePreviewUri(uri);
@@ -259,6 +298,7 @@ export default function MainScreen() {
             x: s.x,
             y: s.y,
             scale: s.scale,
+            rotation: s.rotation || 0,
             vbW,
             vbH,
             paths: def.paths,
@@ -484,117 +524,148 @@ export default function MainScreen() {
                 )}
               </View>
 
-              {/* Live Mosaic Indicator */}
-              {!compareBefore && mosaicEnabled && (
-                <View className="absolute px-3 py-1.5 rounded-lg bg-zinc-900/80 border border-teal-400">
-                  <Text className="text-[11px] font-bold text-teal-300">
-                    {t("est_mosaic_active")}
-                  </Text>
-                </View>
-              )}
+              {/* Overlays anchored 1:1 to exact rendered photo rectangle (matches export pixel-for-pixel) */}
+              <View
+                pointerEvents="box-none"
+                style={{
+                  position: "absolute",
+                  left: imgRect.left,
+                  top: imgRect.top,
+                  width: imgRect.w,
+                  height: imgRect.h,
+                  overflow: "hidden",
+                }}
+              >
+                {/* Live Mosaic Indicator */}
+                {!compareBefore && mosaicEnabled && (
+                  <View
+                    style={{
+                      position: "absolute",
+                      left: imgRect.w * 0.35,
+                      top: imgRect.h * 0.35,
+                      width: imgRect.w * 0.3,
+                      height: imgRect.h * 0.2,
+                    }}
+                    className="items-center justify-center rounded-lg bg-zinc-900/75 border border-teal-400"
+                  >
+                    <Text className="text-[10px] font-bold text-teal-300 text-center px-1">
+                      {t("est_mosaic_active")}
+                    </Text>
+                  </View>
+                )}
 
-              {/* Interactive Draggable & Resizable Text Overlays */}
-              {!compareBefore &&
-                texts.map((item) => {
-                  const isSel =
-                    selectedOverlay?.kind === "text" && selectedOverlay.id === item.id;
-                  const fontPx = Math.max(12, Math.round(item.size * Math.min(canvasBox.w, canvasBox.h)));
-                  return (
-                    <React.Fragment key={item.id}>
-                      <DraggableOverlay
-                        x={item.x}
-                        y={item.y}
-                        scale={item.size / 0.055}
-                        minScale={0.5}
-                        maxScale={2.6}
-                        canvasWidth={canvasBox.w}
-                        canvasHeight={canvasBox.h}
-                        selected={isSel}
-                        onSelect={() => setSelectedOverlay({ kind: "text", id: item.id })}
-                        onMove={(nx, ny) => updateText(item.id, { x: nx, y: ny })}
-                        onScale={(sc) =>
-                          updateText(item.id, {
-                            size: Math.max(0.025, Math.min(0.15, Number((0.055 * sc).toFixed(4)))),
-                          })
-                        }
-                        onDelete={() => {
-                          removeText(item.id);
-                          setSelectedOverlay(null);
-                        }}
-                      >
-                        <View
-                          className={`px-3 py-1 rounded-lg ${
-                            item.style === "pill" ? "bg-zinc-950/75" : ""
-                          }`}
+                {/* Interactive Draggable, Resizable & Rotatable Text Overlays */}
+                {!compareBefore &&
+                  texts.map((item) => {
+                    const isSel =
+                      selectedOverlay?.kind === "text" && selectedOverlay.id === item.id;
+                    const baseMin = Math.min(imgRect.w, imgRect.h);
+                    const fontPx = Math.max(10, Math.round(item.size * baseMin));
+                    return (
+                      <React.Fragment key={item.id}>
+                        <DraggableOverlay
+                          x={item.x}
+                          y={item.y}
+                          scale={item.size / 0.055}
+                          rotation={item.rotation || 0}
+                          minScale={0.45}
+                          maxScale={2.6}
+                          canvasWidth={imgRect.w}
+                          canvasHeight={imgRect.h}
+                          selected={isSel}
+                          onSelect={() => setSelectedOverlay({ kind: "text", id: item.id })}
+                          onMove={(nx, ny) => updateText(item.id, { x: nx, y: ny })}
+                          onScale={(sc) =>
+                            updateText(item.id, {
+                              size: Math.max(0.025, Math.min(0.15, Number((0.055 * sc).toFixed(4)))),
+                            })
+                          }
+                          onRotate={(deg) => updateText(item.id, { rotation: deg })}
+                          onDelete={() => {
+                            removeText(item.id);
+                            setSelectedOverlay(null);
+                          }}
                         >
-                          <Text
+                          <View
                             style={{
-                              color: item.color,
-                              fontSize: fontPx,
-                              textShadowColor:
-                                item.style === "shadow" ? "rgba(0,0,0,0.9)" : "transparent",
-                              textShadowOffset: { width: 0, height: 2 },
-                              textShadowRadius: item.style === "shadow" ? 5 : 0,
+                              paddingHorizontal: Math.round(fontPx * 0.45),
+                              paddingVertical: Math.round(fontPx * 0.22),
+                              borderRadius: Math.round(fontPx * 0.35),
+                              backgroundColor:
+                                item.style === "pill" ? "rgba(9, 9, 11, 0.75)" : "transparent",
                             }}
-                            className="font-bold text-center"
                           >
-                            {item.text}
-                          </Text>
-                        </View>
-                      </DraggableOverlay>
-                    </React.Fragment>
-                  );
-                })}
+                            <Text
+                              style={{
+                                color: item.color,
+                                fontSize: fontPx,
+                                textShadowColor:
+                                  item.style === "shadow" ? "rgba(0,0,0,0.9)" : "transparent",
+                                textShadowOffset: { width: 0, height: 2 },
+                                textShadowRadius: item.style === "shadow" ? 5 : 0,
+                              }}
+                              className="font-bold text-center"
+                            >
+                              {item.text}
+                            </Text>
+                          </View>
+                        </DraggableOverlay>
+                      </React.Fragment>
+                    );
+                  })}
 
-              {/* Interactive Draggable & Resizable Vector SVG Stickers */}
-              {!compareBefore &&
-                stickers.map((s) => {
-                  const def = STICKERS_CATALOG.find((x) => x.id === s.stickerId);
-                  if (!def) return null;
-                  const isSel =
-                    selectedOverlay?.kind === "sticker" && selectedOverlay.id === s.id;
-                  const vbParts = def.viewBox.split(/\s+/).map(Number);
-                  const vbW = vbParts[2] || 64;
-                  const vbH = vbParts[3] || 64;
-                  const baseSize = Math.min(canvasBox.w, canvasBox.h) * 0.18 * s.scale;
-                  const ratio = baseSize / Math.max(vbW, vbH);
-                  const w = Math.max(24, Math.round(vbW * ratio));
-                  const h = Math.max(24, Math.round(vbH * ratio));
-                  return (
-                    <React.Fragment key={s.id}>
-                      <DraggableOverlay
-                        x={s.x}
-                        y={s.y}
-                        scale={s.scale}
-                        minScale={0.45}
-                        maxScale={2.8}
-                        canvasWidth={canvasBox.w}
-                        canvasHeight={canvasBox.h}
-                        selected={isSel}
-                        onSelect={() => setSelectedOverlay({ kind: "sticker", id: s.id })}
-                        onMove={(nx, ny) => updateSticker(s.id, { x: nx, y: ny })}
-                        onScale={(sc) => updateSticker(s.id, { scale: sc })}
-                        onDelete={() => {
-                          removeSticker(s.id);
-                          setSelectedOverlay(null);
-                        }}
-                      >
-                        <Svg width={w} height={h} viewBox={def.viewBox}>
-                          {def.paths.map((p, idx) => (
-                            <React.Fragment key={idx}>
-                              <Path
-                                d={p.d}
-                                fill={p.fill || "none"}
-                                stroke={p.stroke}
-                                strokeWidth={p.strokeWidth}
-                              />
-                            </React.Fragment>
-                          ))}
-                        </Svg>
-                      </DraggableOverlay>
-                    </React.Fragment>
-                  );
-                })}
+                {/* Interactive Draggable, Resizable & Rotatable Vector SVG Stickers */}
+                {!compareBefore &&
+                  stickers.map((s) => {
+                    const def = STICKERS_CATALOG.find((x) => x.id === s.stickerId);
+                    if (!def) return null;
+                    const isSel =
+                      selectedOverlay?.kind === "sticker" && selectedOverlay.id === s.id;
+                    const vbParts = def.viewBox.split(/\s+/).map(Number);
+                    const vbW = vbParts[2] || 64;
+                    const vbH = vbParts[3] || 64;
+                    const baseSize = Math.min(imgRect.w, imgRect.h) * 0.18 * s.scale;
+                    const ratio = baseSize / Math.max(vbW, vbH);
+                    const w = Math.max(20, Math.round(vbW * ratio));
+                    const h = Math.max(20, Math.round(vbH * ratio));
+                    return (
+                      <React.Fragment key={s.id}>
+                        <DraggableOverlay
+                          x={s.x}
+                          y={s.y}
+                          scale={s.scale}
+                          rotation={s.rotation || 0}
+                          minScale={0.45}
+                          maxScale={2.8}
+                          canvasWidth={imgRect.w}
+                          canvasHeight={imgRect.h}
+                          selected={isSel}
+                          onSelect={() => setSelectedOverlay({ kind: "sticker", id: s.id })}
+                          onMove={(nx, ny) => updateSticker(s.id, { x: nx, y: ny })}
+                          onScale={(sc) => updateSticker(s.id, { scale: sc })}
+                          onRotate={(deg) => updateSticker(s.id, { rotation: deg })}
+                          onDelete={() => {
+                            removeSticker(s.id);
+                            setSelectedOverlay(null);
+                          }}
+                        >
+                          <Svg width={w} height={h} viewBox={def.viewBox}>
+                            {def.paths.map((p, idx) => (
+                              <React.Fragment key={idx}>
+                                <Path
+                                  d={p.d}
+                                  fill={p.fill || "none"}
+                                  stroke={p.stroke}
+                                  strokeWidth={p.strokeWidth}
+                                />
+                              </React.Fragment>
+                            ))}
+                          </Svg>
+                        </DraggableOverlay>
+                      </React.Fragment>
+                    );
+                  })}
+              </View>
             </Pressable>
 
             {rendering && (
