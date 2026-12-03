@@ -4,7 +4,7 @@
     "releaseTag":  "v1.0.4",
     "latest_release":  "v1.0.4",
     "updated_at":  "2026-12-02",
-    "updatedAt":  "2026-12-03T05:14:39Z",
+    "updatedAt":  "2026-12-03T16:44:21Z",
     "portalUrl":  "https://apps4all.mauriciosg.com",
     "releasesUrl":  "https://github.com/RedStabros/apps-4all/releases/latest",
     "apps":  {
@@ -117,14 +117,14 @@
                                  "version":  "1.0.0",
                                  "versionCode":  1,
                                  "downloadUrl":  "https://github.com/RedStabros/apps-4all/releases/download/cv-4all-v1.0.0/cv-4all-v1.0.0.apk",
-                                 "sha256":  "181a620eee2222a7e7bf8e271f0037f86fe8a9e3fb1f05436877309298c088e9",
+                                 "sha256":  "8d58301af55c4b48f8c8d58626e01dc9df954410002e7f499e187c6fb98a8f00",
                                  "sizeMB":  48.95
                              },
                  "recetario-4all":  {
                                         "version":  "1.0.0",
                                         "versionCode":  1,
                                         "downloadUrl":  "https://github.com/RedStabros/apps-4all/releases/download/recetario-4all-v1.0.0/recetario-4all-v1.0.0.apk",
-                                        "sha256":  "601e4724193b84ee920bbd1a3956a8bc15e33d5a94ca877252ff6f3ab2d2928d",
+                                        "sha256":  "dc9d5de7a899e9ac8a172cee780e0bcb77d9a03285edd78566d28e72d55e6334",
                                         "sizeMB":  52.09
                                     },
                  "ciclo-4all":  {
@@ -138,14 +138,14 @@
                                         "version":  "1.0.0",
                                         "versionCode":  1,
                                         "downloadUrl":  "https://github.com/RedStabros/apps-4all/releases/download/medicinas-4all-v1.0.0/medicinas-4all-v1.0.0.apk",
-                                        "sha256":  "e48d13eaa80e812647dbf6ec313f3c12073e2abcf55f658232784f37a2e12c36",
+                                        "sha256":  "01dee47dd6ae1692d5afa14279e97d5ef1d5330ea8bcf9fb967bfd26beabcd59",
                                         "sizeMB":  48.78
                                     },
                  "estudio-4all":  {
                                       "version":  "1.0.0",
                                       "versionCode":  1,
                                       "downloadUrl":  "https://github.com/RedStabros/apps-4all/releases/download/estudio-4all-v1.0.0/estudio-4all-v1.0.0.apk",
-                                      "sha256":  "eefd56809ba503ca4225a239126da141091272309b0b387e87dd64413e3bfa11",
+                                      "sha256":  "1bba87d3cfef9db0855c4b5498b898fd1f1b7c25733b0e0dfad21a0803be3ba2",
                                       "sizeMB":  48.33
                                   }
              }
