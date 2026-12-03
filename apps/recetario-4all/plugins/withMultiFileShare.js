@@ -7,6 +7,7 @@ const {
 
 const SHARE_MODULE_KT = `package com.apps4all.recetario4all
 
+import android.content.ClipData
 import android.content.Intent
 import android.net.Uri
 import androidx.core.content.FileProvider
@@ -56,6 +57,11 @@ class RecetarioShareModule(reactContext: ReactApplicationContext) :
                 putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris)
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
+            val clipData = ClipData.newRawUri(title, uris[0])
+            for (j in 1 until uris.size) {
+                clipData.addItem(ClipData.Item(uris[j]))
+            }
+            intent.clipData = clipData
             val chooser = Intent.createChooser(intent, title).apply {
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }

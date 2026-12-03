@@ -140,7 +140,7 @@ async function persist(
   recipes: Recipe[],
   categories: RecipeCategoryItem[],
   cookbook: CookbookConfig,
-  savedBooks: SavedCookbookPdf[] = []
+  savedBooks: SavedCookbookPdf[]
 ) {
   try {
     await AsyncStorage.setItem(
@@ -205,7 +205,7 @@ export const useRecipeStore = create<RecipeStoreState>((set, get) => ({
 
   upsertRecipe: (data) => {
     const now = Date.now();
-    const { recipes, categories, cookbook } = get();
+    const { recipes, categories, cookbook, savedBooks } = get();
     if (data.id) {
       let updated!: Recipe;
       const next = recipes.map((r) => {
@@ -216,7 +216,7 @@ export const useRecipeStore = create<RecipeStoreState>((set, get) => ({
         return r;
       });
       set({ recipes: next });
-      persist(next, categories, cookbook);
+      persist(next, categories, cookbook, savedBooks);
       return updated;
     }
     const created: Recipe = {
@@ -231,7 +231,7 @@ export const useRecipeStore = create<RecipeStoreState>((set, get) => ({
       selectedRecipeIds: [...cookbook.selectedRecipeIds, created.id],
     };
     set({ recipes: next, cookbook: nextBook });
-    persist(next, categories, nextBook);
+    persist(next, categories, nextBook, savedBooks);
     return created;
   },
 
@@ -258,64 +258,64 @@ export const useRecipeStore = create<RecipeStoreState>((set, get) => ({
   },
 
   toggleFavorite: (id: string) => {
-    const { recipes, categories, cookbook } = get();
+    const { recipes, categories, cookbook, savedBooks } = get();
     const next = recipes.map((r) =>
       r.id === id ? { ...r, favorite: !r.favorite } : r
     );
     set({ recipes: next });
-    persist(next, categories, cookbook);
+    persist(next, categories, cookbook, savedBooks);
   },
 
   addCategory: (name: string) => {
-    const { recipes, categories, cookbook } = get();
+    const { recipes, categories, cookbook, savedBooks } = get();
     const created: RecipeCategoryItem = {
       id: makeId("cat"),
       name: name.trim(),
     };
     const nextCats = [...categories, created];
     set({ categories: nextCats });
-    persist(recipes, nextCats, cookbook);
+    persist(recipes, nextCats, cookbook, savedBooks);
     return created;
   },
 
   renameCategory: (id: string, name: string) => {
     const clean = name.trim();
     if (!clean) return;
-    const { recipes, categories, cookbook } = get();
+    const { recipes, categories, cookbook, savedBooks } = get();
     const nextCats = categories.map((c) =>
       c.id === id ? { ...c, name: clean, defaultKey: undefined } : c
     );
     set({ categories: nextCats });
-    persist(recipes, nextCats, cookbook);
+    persist(recipes, nextCats, cookbook, savedBooks);
   },
 
   deleteCategory: (id: string) => {
     if (id === "other") return;
-    const { recipes, categories, cookbook } = get();
+    const { recipes, categories, cookbook, savedBooks } = get();
     const nextCats = categories.filter((c) => c.id !== id);
     const nextRecipes = recipes.map((r) =>
       r.category === id ? { ...r, category: "other" } : r
     );
     set({ categories: nextCats, recipes: nextRecipes });
-    persist(nextRecipes, nextCats, cookbook);
+    persist(nextRecipes, nextCats, cookbook, savedBooks);
   },
 
   updateCookbook: (patch) => {
-    const { recipes, categories, cookbook } = get();
+    const { recipes, categories, cookbook, savedBooks } = get();
     const nextBook = { ...cookbook, ...patch };
     set({ cookbook: nextBook });
-    persist(recipes, categories, nextBook);
+    persist(recipes, categories, nextBook, savedBooks);
   },
 
   toggleRecipeInBook: (id: string) => {
-    const { recipes, categories, cookbook } = get();
+    const { recipes, categories, cookbook, savedBooks } = get();
     const exists = cookbook.selectedRecipeIds.includes(id);
     const nextIds = exists
       ? cookbook.selectedRecipeIds.filter((x) => x !== id)
       : [...cookbook.selectedRecipeIds, id];
     const nextBook = { ...cookbook, selectedRecipeIds: nextIds };
     set({ cookbook: nextBook });
-    persist(recipes, categories, nextBook);
+    persist(recipes, categories, nextBook, savedBooks);
   },
 
   selectAllInBook: (selectAll: boolean) => {
@@ -430,7 +430,7 @@ export const useRecipeStore = create<RecipeStoreState>((set, get) => ({
           updatedAt: now,
         };
       });
-      const { recipes, categories, cookbook } = get();
+      const { recipes, categories, cookbook, savedBooks } = get();
       const next = [...imported, ...recipes];
       const nextBook = {
         ...cookbook,
@@ -440,7 +440,7 @@ export const useRecipeStore = create<RecipeStoreState>((set, get) => ({
         ],
       };
       set({ recipes: next, cookbook: nextBook });
-      persist(next, categories, nextBook);
+      persist(next, categories, nextBook, savedBooks);
       return { ok: true, count: imported.length };
     } catch {
       return { ok: false, count: 0 };

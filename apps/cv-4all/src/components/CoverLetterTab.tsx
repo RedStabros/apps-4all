@@ -47,11 +47,12 @@ export function CoverLetterTab({
   };
 
   const applyPreset = (style: CoverLetterStyle) => {
+    const keyStyle = style === "career-change" ? "career" : style;
     updateCl({
       style,
-      opening: t(`cv_cl_preset_${style}_opening`),
-      body: t(`cv_cl_preset_${style}_body`),
-      closing: t(`cv_cl_preset_${style}_closing`),
+      opening: t(`cv_cl_preset_${keyStyle}_opening`),
+      body: t(`cv_cl_preset_${keyStyle}_body`),
+      closing: t(`cv_cl_preset_${keyStyle}_closing`),
     });
   };
 
