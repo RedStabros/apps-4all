@@ -86,7 +86,7 @@ export function analyzeAtsReadiness(
   const isAtsTemplate = isAtsVerifiedTemplate(profile.templateId);
   const hasContact = Boolean(
     profile.personal.fullName.trim() &&
-      (profile.personal.email.trim() || profile.personal.phone.trim())
+    (profile.personal.email.trim() || profile.personal.phone.trim())
   );
   const hasSummary = profile.summary.trim().length >= 30;
   const hasExperience = profile.experience.length > 0;
@@ -256,14 +256,12 @@ function renderSectionHtml(
             : "";
         return `<article class="entry">
           <div class="entry-head">
-            <div><strong class="role">${escapeHtml(exp.role)}</strong>${
-              exp.company.trim()
-                ? ` <span class="org">· ${escapeHtml(exp.company)}</span>`
-                : ""
-            }</div>
-            <div class="meta"><bdi>${escapeHtml(range)}</bdi>${
-              exp.location.trim() ? ` · ${escapeHtml(exp.location)}` : ""
-            }</div>
+            <div><strong class="role">${escapeHtml(exp.role)}</strong>${exp.company.trim()
+            ? ` <span class="org">· ${escapeHtml(exp.company)}</span>`
+            : ""
+          }</div>
+            <div class="meta"><bdi>${escapeHtml(range)}</bdi>${exp.location.trim() ? ` · ${escapeHtml(exp.location)}` : ""
+          }</div>
           </div>
           ${ul}
         </article>`;
@@ -281,19 +279,16 @@ function renderSectionHtml(
           .join(" – ");
         return `<article class="entry">
           <div class="entry-head">
-            <div><strong class="role">${escapeHtml(edu.degree)}</strong>${
-              edu.institution.trim()
-                ? ` <span class="org">· ${escapeHtml(edu.institution)}</span>`
-                : ""
-            }</div>
-            <div class="meta"><bdi>${escapeHtml(range)}</bdi>${
-              edu.location.trim() ? ` · ${escapeHtml(edu.location)}` : ""
-            }</div>
+            <div><strong class="role">${escapeHtml(edu.degree)}</strong>${edu.institution.trim()
+            ? ` <span class="org">· ${escapeHtml(edu.institution)}</span>`
+            : ""
+          }</div>
+            <div class="meta"><bdi>${escapeHtml(range)}</bdi>${edu.location.trim() ? ` · ${escapeHtml(edu.location)}` : ""
+          }</div>
           </div>
-          ${
-            edu.details.trim()
-              ? `<p class="details">${escapeHtml(edu.details.trim())}</p>`
-              : ""
+          ${edu.details.trim()
+            ? `<p class="details">${escapeHtml(edu.details.trim())}</p>`
+            : ""
           }
         </article>`;
       })
@@ -321,21 +316,19 @@ function renderSectionHtml(
         const href = normalizeUrl(proj.url);
         const link = href
           ? ` — <a href="${escapeHtml(href)}"><bdi>${escapeHtml(
-              proj.url.trim()
-            )}</bdi></a>`
+            proj.url.trim()
+          )}</bdi></a>`
           : "";
         return `<article class="entry">
           <div class="entry-head">
-            <div><strong class="role">${escapeHtml(proj.name)}</strong>${
-              proj.role.trim()
-                ? ` <span class="org">· ${escapeHtml(proj.role)}</span>`
-                : ""
-            }${link}</div>
+            <div><strong class="role">${escapeHtml(proj.name)}</strong>${proj.role.trim()
+            ? ` <span class="org">· ${escapeHtml(proj.role)}</span>`
+            : ""
+          }${link}</div>
           </div>
-          ${
-            proj.description.trim()
-              ? `<p class="details">${escapeHtml(proj.description.trim())}</p>`
-              : ""
+          ${proj.description.trim()
+            ? `<p class="details">${escapeHtml(proj.description.trim())}</p>`
+            : ""
           }
         </article>`;
       })
@@ -348,8 +341,7 @@ function renderSectionHtml(
     const items = profile.certifications
       .map(
         (c) =>
-          `<li><strong>${escapeHtml(c.name)}</strong>${
-            c.issuer.trim() ? ` — ${escapeHtml(c.issuer)}` : ""
+          `<li><strong>${escapeHtml(c.name)}</strong>${c.issuer.trim() ? ` — ${escapeHtml(c.issuer)}` : ""
           }${c.date.trim() ? ` (<bdi>${escapeHtml(c.date)}</bdi>)` : ""}</li>`
       )
       .join("");
@@ -361,8 +353,7 @@ function renderSectionHtml(
     const text = profile.languages
       .map(
         (l) =>
-          `<strong>${escapeHtml(l.name)}</strong>${
-            l.level.trim() ? `: ${escapeHtml(l.level)}` : ""
+          `<strong>${escapeHtml(l.name)}</strong>${l.level.trim() ? `: ${escapeHtml(l.level)}` : ""
           }`
       )
       .join(" · ");
@@ -460,13 +451,12 @@ export function generateCvHtml(
         <aside class="side-col">
           ${photoHtml}
           <h1 class="side-name">${escapeHtml(profile.personal.fullName)}</h1>
-          ${
-            profile.personal.headline.trim()
-              ? `<p class="side-headline">${escapeHtml(
-                  profile.personal.headline
-                )}</p>`
-              : ""
-          }
+          ${profile.personal.headline.trim()
+        ? `<p class="side-headline">${escapeHtml(
+          profile.personal.headline
+        )}</p>`
+        : ""
+      }
           <div class="side-contact">${contactHtml}</div>
           ${sideHtml}
         </aside>
@@ -480,13 +470,12 @@ export function generateCvHtml(
       <header class="cv-header ${profile.templateId}">
         <div class="header-text">
           <h1>${escapeHtml(profile.personal.fullName)}</h1>
-          ${
-            profile.personal.headline.trim()
-              ? `<p class="headline">${escapeHtml(
-                  profile.personal.headline
-                )}</p>`
-              : ""
-          }
+          ${profile.personal.headline.trim()
+        ? `<p class="headline">${escapeHtml(
+          profile.personal.headline
+        )}</p>`
+        : ""
+      }
           <div class="contact">${contactHtml}</div>
         </div>
         ${photoHtml}
@@ -496,7 +485,7 @@ export function generateCvHtml(
 
   const fontStack =
     profile.templateId === "ats-harvard" ||
-    profile.templateId === "visual-editorial"
+      profile.templateId === "visual-editorial"
       ? "Georgia, 'Times New Roman', serif"
       : "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
 
@@ -524,9 +513,8 @@ export function generateCvHtml(
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: ${accent};
-      border-bottom: 1.5px solid ${
-        profile.templateId === "ats-executive" ? "#18181b" : accent
-      };
+      border-bottom: 1.5px solid ${profile.templateId === "ats-executive" ? "#18181b" : accent
+    };
       padding-bottom: 3px;
     }
     p { margin: 0 0 6px 0; }
@@ -615,3 +603,182 @@ export function generateCvHtml(
 </body>
 </html>`;
 }
+
+export interface KeywordMatchResult {
+  matchPercent: number;
+  matched: string[];
+  missing: string[];
+}
+
+const STOPWORDS = new Set([
+  "para", "como", "pero", "este", "esta", "estos", "estas", "sobre", "entre",
+  "desde", "hasta", "donde", "cuando", "quien", "cual", "porque", "tambien",
+  "puede", "pueden", "debe", "deben", "tener", "hacer", "ser", "estar", "con",
+  "sin", "por", "los", "las", "una", "uno", "unos", "unas", "del", "que",
+  "sus", "mas", "muy", "cada", "todo", "toda", "todos", "todas", "nuestro",
+  "nuestra", "buscamos", "empresa", "equipo", "trabajo", "cargo", "perfil",
+  "experiencia", "anos", "años", "habilidades", "conocimientos", "requisitos",
+  "with", "from", "that", "this", "have", "will", "your", "their", "about",
+  "into", "more", "than", "other", "such", "some", "them", "they", "been",
+  "were", "what", "when", "where", "which", "while", "must", "should", "would",
+  "could", "able", "work", "working", "team", "role", "position", "company",
+  "looking", "experience", "years", "skills", "requirements", "strong", "good",
+  "great", "plus", "preferred", "required", "responsibilities", "including",
+  "across", "using", "build", "building", "develop", "developing", "support",
+]);
+
+function normalizeToken(raw: string): string {
+  return raw
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+}
+
+export function analyzeJobKeywords(
+  cvPlainText: string,
+  jobDescription: string
+): KeywordMatchResult {
+  const cleanJob = (jobDescription || "").trim();
+  if (!cleanJob) return { matchPercent: 0, matched: [], missing: [] };
+
+  const cvNorm = normalizeToken(cvPlainText || "");
+  const freq = new Map<string, { display: string; count: number }>();
+
+  const matches = cleanJob.match(/[A-Za-zÀ-ÿ0-9+#.-]{3,}/g) || [];
+  for (const rawWord of matches) {
+    const cleaned = rawWord.replace(/^[.-]+|[.-]+$/g, "");
+    if (cleaned.length < 3 || /^\d+$/.test(cleaned)) continue;
+    const norm = normalizeToken(cleaned);
+    if (norm.length < 3 || STOPWORDS.has(norm)) continue;
+    const prev = freq.get(norm);
+    if (prev) {
+      prev.count += 1;
+    } else {
+      freq.set(norm, { display: cleaned, count: 1 });
+    }
+  }
+
+  const ranked = [...freq.entries()]
+    .sort((a, b) => b[1].count - a[1].count)
+    .slice(0, 28);
+
+  if (ranked.length === 0) return { matchPercent: 0, matched: [], missing: [] };
+
+  const matched: string[] = [];
+  const missing: string[] = [];
+
+  for (const [norm, info] of ranked) {
+    if (cvNorm.includes(norm)) {
+      matched.push(info.display);
+    } else {
+      missing.push(info.display);
+    }
+  }
+
+  const matchPercent = Math.round((matched.length / ranked.length) * 100);
+  return { matchPercent, matched, missing };
+}
+
+export function generateCoverLetterHtml(
+  profile: CvProfile,
+  labels: CvPdfLabels,
+  lang: string,
+  dearPrefix: string,
+  rePrefix: string
+): string {
+  const dir = isRtlLang(lang) ? "rtl" : "ltr";
+  const isVisual = !isAtsVerifiedTemplate(profile.templateId);
+  const accent = isVisual ? profile.accentColor || "#2563EB" : "#111827";
+  const cl = profile.coverLetter;
+  const contactHtml = buildContactHtml(profile, labels);
+
+  const fontStack =
+    profile.templateId === "ats-harvard" ||
+    profile.templateId === "visual-editorial"
+      ? "Georgia, 'Times New Roman', serif"
+      : "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
+
+  const paragraphs = [cl.opening, cl.body, cl.closing]
+    .filter((s) => s && s.trim())
+    .map((block) =>
+      block
+        .trim()
+        .split(/\r?\n\r?\n/)
+        .map(
+          (p) =>
+            `<p class="letter-p">${escapeHtml(p.trim()).replace(
+              /\r?\n/g,
+              "<br/>"
+            )}</p>`
+        )
+        .join("")
+    )
+    .join("");
+
+  return `<!DOCTYPE html>
+<html lang="${escapeHtml(lang || "en")}" dir="${dir}">
+<head>
+  <meta charset="utf-8" />
+  <style>
+    @page { size: A4; margin: 18mm; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: ${fontStack};
+      color: #18181b;
+      font-size: 10.6pt;
+      line-height: 1.58;
+      text-align: start;
+    }
+    a { color: ${accent}; text-decoration: none; }
+    header {
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+      border-bottom: 2px solid ${accent};
+    }
+    h1 { margin: 0 0 4px 0; font-size: 19pt; color: #09090b; }
+    .headline { margin: 0 0 6px 0; font-size: 10.8pt; color: #3f3f46; font-weight: 600; }
+    .contact { font-size: 9pt; color: #52525b; }
+    .sep { opacity: 0.5; margin: 0 4px; }
+    .meta-block { margin-bottom: 18px; font-size: 10pt; color: #3f3f46; }
+    .subject { font-weight: 700; color: #09090b; margin-top: 6px; }
+    .salutation { font-weight: 600; margin-bottom: 12px; color: #09090b; }
+    .letter-p { margin: 0 0 12px 0; }
+    .signature { margin-top: 24px; font-weight: 700; color: #09090b; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>${escapeHtml(profile.personal.fullName)}</h1>
+    ${
+      profile.personal.headline.trim()
+        ? `<p class="headline">${escapeHtml(profile.personal.headline)}</p>`
+        : ""
+    }
+    <div class="contact">${contactHtml}</div>
+  </header>
+  <div class="meta-block">
+    ${cl.date.trim() ? `<div><bdi>${escapeHtml(cl.date.trim())}</bdi></div>` : ""}
+    ${cl.companyName.trim() ? `<div><strong>${escapeHtml(cl.companyName.trim())}</strong></div>` : ""}
+    ${
+      cl.roleTitle.trim()
+        ? `<div class="subject">${escapeHtml(rePrefix)}: ${escapeHtml(
+            cl.roleTitle.trim()
+          )}</div>`
+        : ""
+    }
+  </div>
+  ${
+    cl.recipientName.trim()
+      ? `<p class="salutation">${escapeHtml(dearPrefix)} ${escapeHtml(
+          cl.recipientName.trim()
+        )},</p>`
+      : ""
+  }
+  <main>${paragraphs}</main>
+  <div class="signature">${escapeHtml(profile.personal.fullName)}</div>
+</body>
+</html>`;
+}
+

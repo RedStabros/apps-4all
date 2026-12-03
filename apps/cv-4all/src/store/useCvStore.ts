@@ -72,6 +72,46 @@ export interface CvLanguageItem {
   level: string;
 }
 
+export type CoverLetterStyle = "classic" | "tech" | "career-change";
+
+export interface CvCoverLetter {
+  style: CoverLetterStyle;
+  recipientName: string;
+  companyName: string;
+  roleTitle: string;
+  date: string;
+  opening: string;
+  body: string;
+  closing: string;
+}
+
+export type SupportDocCategory =
+  | "diploma"
+  | "work"
+  | "certification"
+  | "recommendation"
+  | "other";
+
+export interface CvSupportDoc {
+  id: string;
+  name: string;
+  category: SupportDocCategory;
+  localUri: string;
+  mimeType: string;
+  sizeBytes: number;
+  addedAt: number;
+  includeInMerge: boolean;
+}
+
+export interface CvSavedPacket {
+  id: string;
+  name: string;
+  localUri: string;
+  sizeBytes: number;
+  createdAt: number;
+  supportsCount: number;
+}
+
 export interface CvProfile {
   id: string;
   profileName: string;
@@ -88,6 +128,9 @@ export interface CvProfile {
   projects: CvProjectItem[];
   certifications: CvCertificationItem[];
   languages: CvLanguageItem[];
+  coverLetter: CvCoverLetter;
+  supportDocs: CvSupportDoc[];
+  savedPackets: CvSavedPacket[];
 }
 
 export const DEFAULT_SECTION_ORDER: CvSectionKey[] = [
@@ -141,6 +184,18 @@ export function createEmptyProfile(profileName: string): CvProfile {
     projects: [],
     certifications: [],
     languages: [],
+    coverLetter: {
+      style: "classic",
+      recipientName: "",
+      companyName: "",
+      roleTitle: "",
+      date: new Date().toISOString().slice(0, 10),
+      opening: "",
+      body: "",
+      closing: "",
+    },
+    supportDocs: [],
+    savedPackets: [],
   };
 }
 
@@ -155,6 +210,7 @@ interface CvStoreState {
   deleteProfile: (id: string, fallbackName: string) => void;
   updateActiveProfile: (updater: (p: CvProfile) => CvProfile) => void;
   moveSection: (key: CvSectionKey, direction: -1 | 1) => void;
+  moveSupportDoc: (docId: string, direction: -1 | 1) => void;
   importProfilesJson: (raw: string) => { ok: boolean; count: number };
 }
 
@@ -180,13 +236,23 @@ export const useCvStore = create<CvStoreState>((set, get) => ({
       if (raw) {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed?.profiles) && parsed.profiles.length > 0) {
-          const validId = parsed.profiles.some(
-            (p: CvProfile) => p.id === parsed.activeProfileId
+          const normalized: CvProfile[] = parsed.profiles.map((p: CvProfile) => ({
+            ...createEmptyProfile(p.profileName || defaultName),
+            ...p,
+            coverLetter: {
+              ...createEmptyProfile(defaultName).coverLetter,
+              ...(p.coverLetter || {}),
+            },
+            supportDocs: Array.isArray(p.supportDocs) ? p.supportDocs : [],
+            savedPackets: Array.isArray(p.savedPackets) ? p.savedPackets : [],
+          }));
+          const validId = normalized.some(
+            (p) => p.id === parsed.activeProfileId
           )
             ? parsed.activeProfileId
-            : parsed.profiles[0].id;
+            : normalized[0].id;
           set({
-            profiles: parsed.profiles,
+            profiles: normalized,
             activeProfileId: validId,
             hydrated: true,
           });
@@ -271,6 +337,19 @@ export const useCvStore = create<CvStoreState>((set, get) => ({
     });
   },
 
+  moveSupportDoc: (docId, direction) => {
+    get().updateActiveProfile((p) => {
+      const list = [...(p.supportDocs || [])];
+      const idx = list.findIndex((d) => d.id === docId);
+      const target = idx + direction;
+      if (idx < 0 || target < 0 || target >= list.length) return p;
+      const tmp = list[idx];
+      list[idx] = list[target];
+      list[target] = tmp;
+      return { ...p, supportDocs: list };
+    });
+  },
+
   importProfilesJson: (raw: string) => {
     try {
       const parsed = JSON.parse(raw);
@@ -297,3 +376,4 @@ export const useCvStore = create<CvStoreState>((set, get) => ({
     }
   },
 }));
+

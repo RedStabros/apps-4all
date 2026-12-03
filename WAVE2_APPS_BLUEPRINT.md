@@ -25,7 +25,7 @@
 | **1** | `cv-4all` | CV 4All / Resume 4All | Productividad · Azul `#2563EB`/`#60A5FA` | Baja–Media | `feat/wave2-cv-4all` |
 | **2** | `recetario-4all` | Recetario 4All / Cookbook 4All | Productividad · Azul `#2563EB`/`#60A5FA` | Media | `feat/wave2-recetario-4all` |
 | **3** | `ciclo-4all` | Ciclo 4All / Cycle 4All | Utilidades · Teal `#0F766E`/`#2DD4BF` | Media–Alta | `feat/wave2-ciclo-4all` |
-| **4** | `dosis-4all` | Dosis 4All / Meds 4All | Utilidades · Teal `#0F766E`/`#2DD4BF` | Alta | `feat/wave2-dosis-4all` |
+| **4** | `medicinas-4all` | Medicinas 4All / Meds 4All | Utilidades · Teal `#0F766E`/`#2DD4BF` | Alta | `feat/wave2-medicinas-4all` |
 | **5** | `estudio-4all` | Estudio 4All / Photo Studio 4All | Utilidades · Teal `#0F766E`/`#2DD4BF` | Muy Alta (GPU) | `feat/wave2-estudio-4all` |
 
 ---
@@ -73,8 +73,9 @@
 
 ---
 
-## 4. `dosis-4all` (Dosis 4All / Meds 4All) — App #19
-- **Package Android:** `com.apps4all.dosis4all`
+## 4. `medicinas-4all` (Medicinas 4All / Meds 4All) — App #19
+- **Package Android:** `com.apps4all.medicinas4all`
+- **Localización (`withLocalizedAppName.js`):** `es: "Medicinas 4All"`, `en: "Meds 4All"`, `pt: "Remédios 4All"`, `fr: "Médicaments 4All"`, `it: "Medicine 4All"`, `de: "Medizin 4All"`.
 - **Investigación de Mercado (Hueco Real):**
   - *Medisafe* limitó su plan gratis a solo 2 medicamentos y tiene UI saturada con letras pequeñas difíciles para adultos mayores.
   - *MyTherapy* es pesada y recopila datos médicos con cuenta obligatoria.
@@ -114,3 +115,4 @@
   - **Por qué:** Evita el cuello de botella de 121 lecturas del *Bilateral Filter* clásico en GPUs Mali/Adreno económicas, suma **0 KB** de librerías pesadas (vs ~10 MB de Skia), previsualiza a máx. `1280 px` (< 6 MB VRAM) y exporta en resolución original vía `NativeGallerySaver` sin marca de agua.
   - **Reutilización directa en `Video 4All` (#21, repo separado):** El mismo JSON de 80 filtros y los mismos shaders GLSL se conectan directamente a **Jetpack Media3 Transformer (`BaseGlShaderProgram` / `GlEffect`, Apache 2.0)** sin FFmpeg GPL.
 - **Copyright e IP:** Cero nombres comerciales registrados (*Kodak/Portra/Fuji/Polaroid/VSCO/Clarendon*), cero LUTs descargados, stickers SVG 100% propios, fuentes solo SIL OFL 1.1 / Apache 2.0.
+

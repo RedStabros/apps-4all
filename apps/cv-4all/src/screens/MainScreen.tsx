@@ -63,8 +63,10 @@ import {
   CvPdfLabels,
 } from "../utils/cvPdfGenerator";
 import { AtsPreviewModal } from "../components/AtsPreviewModal";
+import { CoverLetterTab } from "../components/CoverLetterTab";
+import { SupportsTab } from "../components/SupportsTab";
 
-type ActiveTab = "editor" | "templates" | "export";
+type ActiveTab = "editor" | "cover" | "supports" | "templates" | "export";
 
 const TEMPLATE_META: {
   id: CvTemplateId;
@@ -72,43 +74,43 @@ const TEMPLATE_META: {
   nameKey: string;
   descKey: string;
 }[] = [
-  {
-    id: "ats-harvard",
-    ats: true,
-    nameKey: "cv_tpl_ats_harvard",
-    descKey: "cv_tpl_ats_harvard_desc",
-  },
-  {
-    id: "ats-tech",
-    ats: true,
-    nameKey: "cv_tpl_ats_tech",
-    descKey: "cv_tpl_ats_tech_desc",
-  },
-  {
-    id: "ats-executive",
-    ats: true,
-    nameKey: "cv_tpl_ats_executive",
-    descKey: "cv_tpl_ats_executive_desc",
-  },
-  {
-    id: "visual-modern",
-    ats: false,
-    nameKey: "cv_tpl_visual_modern",
-    descKey: "cv_tpl_visual_modern_desc",
-  },
-  {
-    id: "visual-editorial",
-    ats: false,
-    nameKey: "cv_tpl_visual_editorial",
-    descKey: "cv_tpl_visual_editorial_desc",
-  },
-  {
-    id: "visual-sidebar",
-    ats: false,
-    nameKey: "cv_tpl_visual_sidebar",
-    descKey: "cv_tpl_visual_sidebar_desc",
-  },
-];
+    {
+      id: "ats-harvard",
+      ats: true,
+      nameKey: "cv_tpl_ats_harvard",
+      descKey: "cv_tpl_ats_harvard_desc",
+    },
+    {
+      id: "ats-tech",
+      ats: true,
+      nameKey: "cv_tpl_ats_tech",
+      descKey: "cv_tpl_ats_tech_desc",
+    },
+    {
+      id: "ats-executive",
+      ats: true,
+      nameKey: "cv_tpl_ats_executive",
+      descKey: "cv_tpl_ats_executive_desc",
+    },
+    {
+      id: "visual-modern",
+      ats: false,
+      nameKey: "cv_tpl_visual_modern",
+      descKey: "cv_tpl_visual_modern_desc",
+    },
+    {
+      id: "visual-editorial",
+      ats: false,
+      nameKey: "cv_tpl_visual_editorial",
+      descKey: "cv_tpl_visual_editorial_desc",
+    },
+    {
+      id: "visual-sidebar",
+      ats: false,
+      nameKey: "cv_tpl_visual_sidebar",
+      descKey: "cv_tpl_visual_sidebar_desc",
+    },
+  ];
 
 export default function MainScreen() {
   const { t } = useTranslation();
@@ -126,6 +128,7 @@ export default function MainScreen() {
     deleteProfile,
     updateActiveProfile,
     moveSection,
+    moveSupportDoc,
     importProfilesJson,
   } = useCvStore();
 
@@ -389,11 +392,18 @@ export default function MainScreen() {
           </View>
         </View>
 
-        {/* 3 Main Tabs */}
-        <View className="flex-row bg-zinc-100 dark:bg-zinc-800 p-1 rounded-xl">
+        {/* 5 Main Tabs */}
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          className="bg-zinc-100 dark:bg-zinc-800 p-1 rounded-xl"
+          contentContainerStyle={{ flexGrow: 1 }}
+        >
           {(
             [
               { id: "editor", label: t("cv_tab_editor") },
+              { id: "cover", label: t("cv_tab_cover") },
+              { id: "supports", label: t("cv_tab_supports") },
               { id: "templates", label: t("cv_tab_templates") },
               { id: "export", label: t("cv_tab_export") },
             ] as { id: ActiveTab; label: string }[]
@@ -403,25 +413,24 @@ export default function MainScreen() {
               <TouchableOpacity
                 key={tab.id}
                 onPress={() => setActiveTab(tab.id)}
-                className={`flex-1 py-2 rounded-lg items-center ${
-                  active
+                className={`flex-1 px-3 py-2 rounded-lg items-center ${active
                     ? "bg-white dark:bg-zinc-900 shadow-sm"
                     : "bg-transparent"
-                }`}
+                  }`}
               >
                 <Text
-                  className={`text-xs font-bold ${
-                    active
+                  numberOfLines={1}
+                  className={`text-xs font-bold ${active
                       ? "text-blue-600 dark:text-blue-400"
                       : "text-zinc-500 dark:text-zinc-400"
-                  }`}
+                    }`}
                 >
                   {tab.label}
                 </Text>
               </TouchableOpacity>
             );
           })}
-        </View>
+        </ScrollView>
       </View>
 
       <KeyboardAvoidingView
@@ -1331,6 +1340,27 @@ export default function MainScreen() {
           </ScrollView>
         )}
 
+        {/* TAB: COVER LETTER */}
+        {activeTab === "cover" && (
+          <CoverLetterTab
+            profile={activeProfile}
+            accentColor={accentColor}
+            pdfLabels={pdfLabels}
+            onUpdate={updateActiveProfile}
+          />
+        )}
+
+        {/* TAB: SUPPORTS */}
+        {activeTab === "supports" && (
+          <SupportsTab
+            profile={activeProfile}
+            accentColor={accentColor}
+            pdfLabels={pdfLabels}
+            onUpdate={updateActiveProfile}
+            onMoveDoc={moveSupportDoc}
+          />
+        )}
+
         {/* TAB 2: TEMPLATES */}
         {activeTab === "templates" && (
           <ScrollView
@@ -1352,11 +1382,10 @@ export default function MainScreen() {
                     onPress={() =>
                       updateActiveProfile((p) => ({ ...p, templateId: tpl.id }))
                     }
-                    className={`p-4 rounded-2xl border ${
-                      selected
+                    className={`p-4 rounded-2xl border ${selected
                         ? "bg-blue-50/70 dark:bg-blue-950/40 border-blue-600 dark:border-blue-400"
                         : "bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800"
-                    }`}
+                      }`}
                   >
                     <View className="flex-row items-center justify-between mb-1">
                       <Text className="text-sm font-bold text-zinc-900 dark:text-white text-start">
@@ -1387,11 +1416,10 @@ export default function MainScreen() {
                     onPress={() =>
                       updateActiveProfile((p) => ({ ...p, templateId: tpl.id }))
                     }
-                    className={`p-4 rounded-2xl border ${
-                      selected
+                    className={`p-4 rounded-2xl border ${selected
                         ? "bg-blue-50/70 dark:bg-blue-950/40 border-blue-600 dark:border-blue-400"
                         : "bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800"
-                    }`}
+                      }`}
                   >
                     <View className="flex-row items-center justify-between mb-1">
                       <Text className="text-sm font-bold text-zinc-900 dark:text-white text-start">
@@ -1551,11 +1579,10 @@ export default function MainScreen() {
                 return (
                   <View
                     key={p.id}
-                    className={`flex-row items-center justify-between p-3 rounded-xl mb-2 border ${
-                      isCurrent
+                    className={`flex-row items-center justify-between p-3 rounded-xl mb-2 border ${isCurrent
                         ? "bg-blue-50 dark:bg-blue-950/40 border-blue-500"
                         : "bg-zinc-50 dark:bg-zinc-800/60 border-zinc-200 dark:border-zinc-700"
-                    }`}
+                      }`}
                   >
                     <TouchableOpacity
                       onPress={() => {
@@ -1617,3 +1644,4 @@ export default function MainScreen() {
     </SafeAreaView>
   );
 }
+
