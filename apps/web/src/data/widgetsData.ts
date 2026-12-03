@@ -145,10 +145,21 @@ export const APP_WIDGETS: AppWidgetInfo[] = [
     slug: 'medicinas-4all',
     size: '4×2',
     image: '/widgets/medicinas-4x2.webp',
-    name: { es: 'Medicinas Hoy y Citas de la Semana', en: 'Today’s Meds & Weekly Appointments' },
+    name: { es: 'Medicinas 4All (4×2 Compacto)', en: 'Meds 4All (4×2 Compact)' },
     desc: {
-      es: 'Próximas tomas de hoy con botón rápido "✓ Tomada", Modo Mayor, citas/exámenes de esta semana y modo discreto automático si hay bloqueo biométrico.',
-      en: 'Today’s upcoming doses with quick "✓ Taken" button, Senior Mode, this week’s appointments/exams, and automatic discreet mode when biometric lock is on.',
+      es: 'Lista scrolleable con todas las tomas de hoy, botón "✓", formato 12h/24h, citas de la semana y modo discreto automático.',
+      en: 'Scrollable list of today’s doses with "✓" quick check, 12h/24h format, weekly appointments footer, and automatic discreet mode.',
+    },
+  },
+  {
+    id: 'medicinas-5x3',
+    slug: 'medicinas-4all',
+    size: '5×3',
+    image: '/widgets/medicinas-4x2.webp',
+    name: { es: 'Medicinas 4All Grande (5×3)', en: 'Meds 4All Large (5×3)' },
+    desc: {
+      es: 'Versión expandida de ancho completo con scroll, tomas en horario 12h/24h, botón "✓" y citas médicas fijas abajo.',
+      en: 'Full-width expanded scrollable card with 12h/24h times, quick "✓" check, and pinned weekly appointments footer.',
     },
   },
   {

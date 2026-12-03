@@ -124,6 +124,11 @@ Plan operativo paso a paso ($0/mes en infraestructura) para posicionar **`apps4a
 | `medidas-4all` | `Medidas 4All: Conversor` | Conversor de unidades instantáneo 100% offline, gratis y sin anuncios. |
 | `azar-4all` | `Azar 4All: Ruleta y Sorteos` | Ruleta personalizable, sorteos, dados RPG y creador de equipos sin anuncios. |
 | `festivos-4all` | `Festivos 4All: Días Feriados` | Calendario de festivos offline con cuenta regresiva y widget nativo. |
+| `cv-4all` | `CV 4All: Hoja de Vida ATS PDF` | Crea tu currículum ATS en 6 plantillas, carta y une soportes en 1 PDF offline. |
+| `recetario-4all` | `Recetario 4All: Libro Cocina` | Guarda recetas familiares con fotos, voz M4A, modo cocina y libros PDF offline. |
+| `ciclo-4all` | `Ciclo 4All: Calendario Privado` | Control menstrual 100% offline, sin nube, biometría, FLAG_SECURE y widget 2×2. |
+| `medicinas-4all` | `Medicinas 4All: Alarma Dosis` | Recordatorio familiar de medicinas, Modo Mayor, 12h/24h y 2 widgets scrolleables. |
+| `estudio-4all` | `Estudio 4All: Editor Fotos GPU` | 92 filtros GPU, Modo Belleza bilateral, stickers girables y 0 marcas de agua. |
 
 ---
 

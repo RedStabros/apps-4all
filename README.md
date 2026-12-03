@@ -1,6 +1,6 @@
 # Para Todos (4All) Ecosystem
 
-**15 lightweight, 100% offline, privacy-first Android apps — built for everyday life with zero ads, zero subscriptions, and zero tracking.**
+**20 lightweight, 100% offline, privacy-first Android apps — built for everyday life with zero ads, zero subscriptions, zero `INTERNET` permission, and zero tracking.**
 
 🌐 **Official Web Portal:** [https://apps4all.mauriciosg.com/](https://apps4all.mauriciosg.com/)  
 📦 **Releases & Direct APKs:** [GitHub Releases](https://github.com/RedStabros/apps-4all/releases)  
@@ -10,121 +10,73 @@
 
 ## Why 4All Exists
 
-Modern mobile app stores have turned the simplest everyday tools — a music player, a QR scanner, a PDF viewer, a voice recorder, a Pomodoro timer, a unit converter — into bloated, ad-riddled subscription traps that harvest personal data and stop working the moment you lose signal.
+Modern mobile app stores have turned the simplest everyday tools — a music player, a QR scanner, a PDF editor, a photo studio, a medication tracker, a recipe book — into bloated, ad-riddled subscription traps that harvest personal data and stop working the moment you lose signal.
 
-**Para Todos (4All)** was created out of frustration with that status quo and a clear belief: **essential daily utilities should belong to the user.**
+**Para Todos (4All)** was built on a clear conviction: **essential daily utilities should belong to the user.**
 
-- **Built for real daily use:** Every app in this suite was designed to solve a real, recurring personal need cleanly and reliably — starting with an audiophile-grade local music player (`Reproductor 4All`) that plays your folders and subfolders in your car without ads or paywalls.
-- **Offline-First by architecture:** Every single core feature runs 100% locally on your device CPU. No accounts, no cloud lock-in, no internet required.
-- **Privacy without compromise:** Zero third-party analytics SDKs (no Firebase, no Google Analytics, no ad networks), zero hidden telemetry, and zero background push notifications.
-- **Lightweight & native:** Instead of shipping 150 MB wrappers or heavy third-party binaries, 4All prioritizes native Android APIs (`Google Oboe C++20`, `AMediaCodec`, `android.graphics.pdf.PdfRenderer`, `MediaStore`, `Storage Access Framework`, native `AppWidgetProvider`, `MediaBrowserServiceCompat` for Android Auto).
-- **Accessible worldwide:** Full **26-language** localization (`@apps4all/i18n`), dynamic **Light & Dark mode** built on a unified Zinc design system, and crisp vector iconography (`lucide-react-native`).
+- **100% Offline-First by architecture:** Every single core feature runs locally on the device CPU/GPU. All 20 signed APKs ship with **zero `android.permission.INTERNET`** and **zero `LOCATION` permissions**.
+- **Privacy without compromise:** Zero third-party analytics SDKs (no Firebase, no Google Analytics, no ad networks), zero cloud lock-in, and zero background push notifications. Sensitive health/vault apps include **AES-256-GCM + PBKDF2** encrypted backups, biometric lock, and `FLAG_SECURE`.
+- **Lightweight & native:** Prioritizes native Android APIs (`Google Oboe C++20`, `OpenGL ES 2.0 GLSL`, `AMediaCodec`, `PdfRenderer`, `MediaStore`, `Storage Access Framework`, `AlarmManager`, `AppWidgetProvider`, `RemoteViewsService`, `MediaBrowserServiceCompat` for Android Auto).
+- **Accessible worldwide:** Full **26-language** localization (`@apps4all/i18n`, `1,329` keys with 100% parity), dynamic **Light & Dark mode** on a unified Zinc design system, and **15 native Android home-screen widgets**.
+- **Verified Developer Integrity:** All **20 / 20** apps are signed with dedicated **RSA-4096** production keystores and registered in **Google Android Developer Verification**.
 
 ---
 
-## The 15-App Suite (`v1.0.1`)
+## The 20-App Suite
 
-### Productivity (Accent: Blue)
+### Wave 1 — Core 15 Apps (`v1.0.4`)
+
+#### Productivity (Accent: Blue)
 | App | Package | Highlights |
 | :--- | :--- | :--- |
-| **Apuntes 4All** | `com.apps4all.apuntes4all` | Offline notes, checklists, tags, image attachments, export/import backup |
-| **Docs 4All** | `com.apps4all.docs4all` | Local viewer for `.docx`, `.xlsx`, `.csv`, `.md`, `.txt` with multi-sheet Excel, search, print-to-PDF & Android *"Open with"* |
-| **Enfoque 4All** | `com.apps4all.enfoque4all` | Pomodoro focus timer with local ambient soundscapes (`expo-audio`) & focus stats |
-| **Notas de Voz 4All** | `com.apps4all.notasvoz4all` | High-clarity local voice recorder, speed control (`1x`/`1.5x`/`2x`), non-destructive trim & instant share |
-| **PDF 4All** | `com.apps4all.pdf4all` | Zero-KB native `PdfRenderer` in-app reader, scan/images-to-PDF, merge, split, rotate, watermark, reorder & Android *"Open with"* |
+| **Apuntes 4All** | `com.apps4all.apuntes4all` | Offline notes, checklists, tags, private encrypted folders, 2 widgets (`4×2` list + `2×2` sticky) |
+| **Docs 4All** | `com.apps4all.docs4all` | Local viewer for `.docx`, `.xlsx`, `.csv`, `.md`, `.txt`, print-to-PDF & Android *"Open with"* |
+| **Enfoque 4All** | `com.apps4all.enfoque4all` | Pomodoro focus timer with local ambient audio (`expo-audio`) & interactive `4×1` widget |
+| **Notas de Voz 4All** | `com.apps4all.notasvoz4all` | High-clarity local voice recorder, speed control (`1x`/`1.5x`/`2x`), trim & `4×1` quick-record widget |
+| **PDF 4All** | `com.apps4all.pdf4all` | Native `PdfRenderer` reader, scan/images-to-PDF, merge, split, rotate, watermark & Android *"Open with"* |
 
-### Utilities (Accent: Teal)
+#### Utilities (Accent: Teal)
 | App | Package | Highlights |
 | :--- | :--- | :--- |
-| **Reproductor 4All** | `com.apps4all.reproductor4all` | **C++20 + Google Oboe** offline audiophile player: native `MediaStore` & recursive folder/subfolder picker, 5-band vertical Biquad EQ + Soft Limiter, real-time Loudness Normalizer, smooth Mixer Fade + Silence Skip, real PCM Spectrum/Waveform visualizer (with `Off` mode), Bluetooth EQ profiles, **Android Auto** (Queue + Folders), and native 4×1 Home-Screen Widget |
+| **Reproductor 4All** | `com.apps4all.reproductor4all` | **C++20 + Google Oboe** audiophile player: folders/subfolders, 5-band Biquad EQ, PCM visualizer, **Android Auto**, 2 widgets (`5×1` + `4×2`) |
 | **Fotos Ligeras 4All** | `com.apps4all.fotosligeras4all` | Batch offline image compressor & resizer with quality presets and instant gallery save |
-| **Lupa 4All** | `com.apps4all.lupa4all` | Digital magnifier with flashlight toggle, freeze-frame inspection & capture |
-| **QR 4All** | `com.apps4all.qr4all` | Live camera & gallery QR scanner, customizable QR generator (colors, frames, editable history) & PNG export/share |
-| **Seguridad 4All** | `com.apps4all.seguridad4all` | Offline password vault & strong password generator with local encryption & encrypted backup |
-| **ZIP 4All** | `com.apps4all.zip4all` | Compress/decompress `.zip` with optional AES password, selective file extraction, SAF save to Downloads/Documents & Android *"Open with"* |
+| **Lupa 4All** | `com.apps4all.lupa4all` | Digital magnifier with freeze-frame, LED flashlight & 2 widgets (`4×1` + `1×1` torch) |
+| **QR 4All** | `com.apps4all.qr` | Camera & gallery QR scanner, custom QR generator, history & `4×1` scan/create widget |
+| **Seguridad 4All** | `com.apps4all.seguridad4all` | Offline encrypted password vault (`AES-256-GCM`) & strong password generator |
+| **ZIP 4All** | `com.apps4all.zip4all` | Compress/decompress `.zip` with optional AES password, SAF export & Android *"Open with"* |
 
-### Time & Math (Accent: Amber)
+#### Time & Math (Accent: Amber)
 | App | Package | Highlights |
 | :--- | :--- | :--- |
-| **Azar 4All** | `com.apps4all.azar4all` | Dice, coin flip, roulette, random numbers & team/name picker |
-| **Cuentas 4All** | `com.apps4all.cuentas4all` | Fast bill splitter, tip calculator, discounts & everyday math |
-| **Festivos 4All** | `com.apps4all.festivos4all` | Offline public holidays calendar supporting **140+ countries** with live search |
-| **Medidas 4All** | `com.apps4all.medidas4all` | Offline unit converter across 10 categories (length, mass, temp, volume, speed, area, storage, time, pressure, energy) |
+| **Azar 4All** | `com.apps4all.azar4all` | Dice, coin flip, roulette, team picker & interactive `4×1` coin/dice widget |
+| **Cuentas 4All** | `com.apps4all.cuentas4all` | Bill splitter, tip calculator, discounts & everyday math |
+| **Festivos 4All** | `com.apps4all.festivos` | Offline public holidays across **140+ countries** + 2 widgets (`4×1` countdown + `4×3` calendar) |
+| **Medidas 4All** | `com.apps4all.medidas4all` | Offline unit converter across 10 categories |
+
+---
+
+### Wave 2 — 5 New Specialized Apps (`v1.0.0`)
+
+| App | Category | Package | Highlights |
+| :--- | :--- | :--- | :--- |
+| **CV 4All** | Productivity | `com.apps4all.cv4all` | 6 ATS-friendly templates (100% ATS check), cover letters, PDF supporting-docs vault & 1-tap unified PDF merge |
+| **Recetario 4All** | Productivity | `com.apps4all.recetario4all` | Multi-photo family recipes, quick utensils picker, M4A voice notes, keep-awake cooking mode + timer, 3 heirloom PDF book styles & Smart PDF/WhatsApp auto-paired import |
+| **Ciclo 4All** | Utilities | `com.apps4all.ciclo4all` | Extreme-privacy period tracker: separate spotting, median irregular-cycle math, biometrics + `FLAG_SECURE`, clinical PDF, AES-256-GCM backup & ultra-discreet `2×2` widget |
+| **Medicinas 4All** | Utilities | `com.apps4all.medicinas4all` | Multi-patient family meds, *"Start Now"* auto-scheduler, Senior Mode (`A+`), `12h/24h` clock, appointments/exams, medical PDF vault & **2 scrollable widgets (`4×2` + `5×3`)** |
+| **Estudio 4All** | Utilities | `com.apps4all.estudio4all` | **OpenGL ES 2.0 GPU** photo studio: 92 split-tone filters, 13-tap YCbCr bilateral beauty mode, touch sliders, draggable/resizable/rotatable SVG stickers & text with 1:1 export, full Undo/Redo & zero watermarks |
 
 ---
 
 ## Architecture & Tech Stack
 
-This repository is a **Turborepo + pnpm** monorepo containing all 15 independent Expo/React Native Android applications, 3 shared internal packages, and the static multilingual Astro web portal.
+**Turborepo + pnpm** monorepo containing all 20 independent Expo/React Native Android apps, 3 shared packages (`@apps4all/ui-components`, `@apps4all/i18n`, `@apps4all/supabase-client`), and the static Astro 5 web portal (`apps/web`, 677 static routes deployed on Cloudflare Pages).
 
-```text
-Apps_4all/
-├── apps/
-│   ├── reproductor-4all/     # Includes custom native C++20/Kotlin module (modules/audio-engine)
-│   ├── pdf-4all/             # Includes zero-KB native PdfRenderer + Open-With config plugin
-│   ├── docs-4all/            # Includes native Android Open-With config plugin
-│   ├── zip-4all/             # Includes native Android Open-With config plugin
-│   ├── ... (11 more apps)
-│   └── web/                  # Astro 5 + Tailwind multilingual web portal (Cloudflare Pages)
-├── packages/
-│   ├── ui-components/        # Shared SettingsModal4All, LegalModal4All, Update Checker
-│   ├── i18n/                 # Shared react-i18next engine + 26 locale JSON dictionaries
-│   └── supabase-client/      # Strictly opt-in client (never active without user consent)
-└── scripts/
-    ├── build-apk.ps1         # Single signed ARM-only APK builder + SHA-256 updater
-    └── build-all-apks.ps1    # Batch signed APK builder for all 15 apps
-```
-
-### Core Technologies
-- **Mobile:** Expo SDK 57, React Native 0.86 (New Architecture / Hermes), TypeScript, NativeWind v4 (Tailwind CSS), Zustand, `lucide-react-native`
-- **Native Android / DSP:** C++20, Android NDK (`r27`), CMake, Google Oboe (`1.9.3`), `AMediaExtractor` / `AMediaCodec`, `MediaBrowserServiceCompat` (Android Auto), `AppWidgetProvider`, `PdfRenderer`, Android SAF
-- **Web Portal:** Astro 5, Tailwind CSS, deployed automatically to Cloudflare Pages (`apps/web/public/versions.json` powers the in-app manual update checker)
-
----
-
-## Development & Local Builds
-
-### Prerequisites
-- **Node.js** `22+` & **pnpm** `9+`
-- **JDK 21** (`JAVA_HOME`)
-- **Android SDK** (API 35/36, Build-Tools 36, NDK `27.1.12297006`, CMake `3.22.1`)
-
-### Install Dependencies
-```bash
-pnpm install
-```
-
-### Run an Individual App
-```bash
-pnpm --filter reproductor-4all start
-```
-
-### Build the Web Portal
-```bash
-pnpm --filter web build
-```
-
-### Build Signed Release APKs (Windows / PowerShell)
-Signing keystores are stored outside the repository for security (`RELEASE_KEYSTORE_PATH` / `.env.signing`).
-```powershell
-# Single app
-powershell -ExecutionPolicy Bypass -File scripts\build-apk.ps1 -AppSlug "reproductor-4all" -Version "1.0.1"
-
-# All 15 apps (ARM-only: arm64-v8a + armeabi-v7a)
-powershell -ExecutionPolicy Bypass -File scripts\build-all-apks.ps1 -Version "1.0.1" -CleanIntermediates
-```
-
----
-
-## Security & Integrity
-- Every release APK is signed with its own dedicated **RSA-4096** production keystore.
-- Official **SHA-256** checksums for all 15 APKs are published in [`apps/web/public/versions.json`](apps/web/public/versions.json) and verifiable on [https://apps4all.mauriciosg.com/versions.json](https://apps4all.mauriciosg.com/versions.json).
+- **Mobile:** Expo SDK 57, React Native 0.86 (New Architecture / Bridgeless / Hermes), TypeScript, NativeWind v4, Zustand, `lucide-react-native`
+- **Native Android:** C++20 + Google Oboe (`1.9.3`), OpenGL ES 2.0 GLSL, AndroidX `PathParser`, `PdfRenderer`, `AlarmManager`, `AppWidgetProvider` + `RemoteViewsService`, `MediaBrowserServiceCompat` (Android Auto), Android SAF
+- **Security:** 20 dedicated RSA-4096 keystores (stored outside Git), published SHA-256 checksums in [`apps/web/public/versions.json`](apps/web/public/versions.json), and 20/20 Google Android Developer Verification registration.
 
 ---
 
 ## License
 
-This project is licensed under the **PolyForm Noncommercial License 1.0.0**.
-
-The source code is published openly for portfolio showcase, inspection, and personal noncommercial use. **Commercial use, monetization, or unauthorized paid redistribution is strictly prohibited.**
-
+Licensed under the **PolyForm Noncommercial License 1.0.0**. Public for portfolio showcase and personal noncommercial use; commercial use or paid redistribution is strictly prohibited.

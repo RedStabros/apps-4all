@@ -1176,17 +1176,17 @@ export const APPS_DATA: AppData[] = [
     },
     features: {
       es: [
-        { title: 'Recetas Completas + Nota de Voz Offline', description: 'Hasta 6 fotos auto-optimizadas, utensilios, capítulos personalizables (incluye Cócteles) y grabación de voz M4A.', icon: '🎙️' },
+        { title: 'Recetas Completas + Lista Rápida de Utensilios', description: 'Hasta 6 fotos auto-optimizadas, selector desplegable de utensilios y electrodomésticos (+ entrada manual), capítulos propios y nota de voz M4A.', icon: '🎙️' },
         { title: 'Escalador Inteligente de Porciones', description: 'Ajusta porciones y recalcula automáticamente cantidades y fracciones culinarias reales (¼, ½, ¾, ⅓, ⅔).', icon: '⚖️' },
-        { title: 'Modo Cocina (Pantalla Encendida)', description: 'Ingredientes marcables, pasos grandes legibles a distancia y temporizador integrado sin que se apague la pantalla.', icon: '👨‍🍳' },
-        { title: 'Libros PDF Inteligentes + Audio', description: 'Arma recetarios PDF con portada e índice; incrusta metadatos invisibles para reimportar la receta y su audio en 1 toque.', icon: '📖' },
+        { title: 'Modo Cocina (Pantalla Encendida)', description: 'Ingredientes marcables, pasos grandes legibles a distancia y temporizador de ancho completo sin que se apague la pantalla.', icon: '👨‍🍳' },
+        { title: 'Libros PDF Familiares (3 Estilos) + Audio', description: 'Genera recetarios PDF con portada ornamental (Clásico Familiar, Botánico, Editorial), índice y reimportación 1 toque que empareja PDF + audio incluso desde WhatsApp.', icon: '📖' },
         { title: 'Importador WhatsApp y Schema.org', description: 'Pega una receta enviada por chat o JSON estructurado y conviértela en ficha ordenada al instante.', icon: '📥' },
       ],
       en: [
-        { title: 'Rich Recipes + Offline Voice Notes', description: 'Up to 6 auto-optimized photos, utensils chips, custom chapters (including Cocktails), and M4A voice memos.', icon: '🎙️' },
+        { title: 'Rich Recipes + Quick Utensils Picker', description: 'Up to 6 auto-optimized photos, quick multi-select utensils & appliances list (+ manual entry), custom chapters, and M4A voice memos.', icon: '🎙️' },
         { title: 'Smart Culinary Portion Scaler', description: 'Scale servings up or down with automatic real cooking fractions (¼, ½, ¾, ⅓, ⅔).', icon: '⚖️' },
-        { title: 'Keep-Awake Cooking Mode', description: 'Checkable ingredients, large step-by-step instructions, and built-in timer while keeping the screen awake.', icon: '👨‍🍳' },
-        { title: 'Smart PDF Cookbooks + Audio Share', description: 'Build PDF cookbooks with cover and index; embeds invisible recipe data so recipients re-import recipe + audio in 1 tap.', icon: '📖' },
+        { title: 'Keep-Awake Cooking Mode', description: 'Checkable ingredients, large step-by-step instructions, and full-width built-in timer while keeping the screen awake.', icon: '👨‍🍳' },
+        { title: 'Heirloom PDF Cookbooks (3 Styles) + Audio', description: 'Build ornamental PDF cookbooks with cover and index; 1-tap re-import auto-pairs PDF + voice note even when shared via WhatsApp.', icon: '📖' },
         { title: 'WhatsApp & Schema.org Importer', description: 'Paste plain-text recipes from chats or structured JSON and turn them into clean recipe cards instantly.', icon: '📥' },
       ],
     },
@@ -1295,12 +1295,12 @@ export const APPS_DATA: AppData[] = [
     apkUrl: 'https://github.com/RedStabros/apps-4all/releases/download/medicinas-4all-v1.0.0/medicinas-4all-v1.0.0.apk',
     hasAccountOption: false,
     tagline: {
-      es: 'Control familiar de medicamentos, Modo Mayor, citas/exámenes, bóveda de recetas PDF y widget interactivo 4×2.',
-      en: 'Family medication tracker with Senior Mode, appointments/exams, medical PDF vault, and interactive 4×2 widget.',
+      es: 'Control familiar de medicamentos, Modo Mayor, formato 12h/24h, citas/exámenes, bóveda PDF y 2 widgets scrolleables (4×2 y 5×3).',
+      en: 'Family medication tracker with Senior Mode, 12h/24h time format, appointments/exams, medical PDF vault, and 2 scrollable widgets (4×2 & 5×3).',
     },
     summary: {
-      es: 'Organiza tomas de toda tu familia sin internet: calculadora "Comienza ya" (ej. 30 pastillas cada 4h), Modo Adulto Mayor con botones gigantes, citas médicas, archivo de recetas PDF y widget 4×2 con botón "Tomada".',
-      en: 'Manage medications for your whole family offline: "Start Now" interval auto-scheduler (e.g. 30 pills every 4h), giant-button Senior Mode, appointments & lab exams, medical PDF vault, and 4×2 interactive widget.',
+      es: 'Organiza tomas de toda tu familia sin internet: calculadora "Comienza ya" (ej. 30 pastillas cada 4h), Modo Adulto Mayor con botones gigantes, horario 12h AM/PM o 24h, citas médicas, archivo de recetas PDF y 2 widgets scrolleables (4×2 y 5×3).',
+      en: 'Manage medications for your whole family offline: "Start Now" interval auto-scheduler, giant-button Senior Mode, 12h AM/PM or 24h clock, appointments & lab exams, medical PDF vault, and 2 scrollable widgets (4×2 & 5×3).',
     },
     accountBadge: {
       es: '100% Offline • Salud Familiar Privada',
@@ -1314,14 +1314,14 @@ export const APPS_DATA: AppData[] = [
       es: [
         { title: 'Multipaís / Multi-Paciente + Hoja Clínica', description: 'Perfiles ilimitados con foto, RH, EPS/seguro, alergias, médico tratante, contacto de emergencia y Tarjeta PDF.', icon: '👨‍👩‍👧‍👦' },
         { title: 'Programador "Comienza Ya" + Inventario', description: 'Ingresa ej. 30 pastillas cada 4 horas y organiza automáticamente todos los horarios, alarmas locales y alerta de stock bajo.', icon: '⏰' },
-        { title: 'Modo Adulto Mayor (A+) y Widget 4×2', description: 'Botones gigantes (TOMADA / +15 MIN), guía visual de pastilla y widget 4×2 con dosis de hoy y citas de la semana.', icon: '💊' },
+        { title: 'Modo Adulto Mayor (A+), 12h/24h y 2 Widgets', description: 'Botones gigantes (YA LA TOMÉ / +15 MIN), horario 12h AM/PM o 24h, guía visual de pastilla y 2 widgets scrolleables (4×2 y 5×3) con citas de la semana.', icon: '💊' },
         { title: 'Citas Médicas y Exámenes con Alertas', description: 'Registra citas y laboratorios con notas de preparación (ej. ayuno) y recordatorios previos por AlarmManager.', icon: '📅' },
         { title: 'Bóveda de Recetas y Exámenes PDF', description: 'Comparte recetas desde WhatsApp/EPS directo a Medicinas 4All (carpeta general o por paciente) sin perderlas al limpiar Descargas.', icon: '📁' },
       ],
       en: [
         { title: 'Unlimited Family Profiles + Clinical Card', description: 'Optional photo, blood type, insurance, allergies, doctor, emergency contact, and printable Emergency PDF Card.', icon: '👨‍👩‍👧‍👦' },
         { title: '"Start Now" Auto-Scheduler + Stock Counter', description: 'Enter e.g. 30 pills every 4 hours to auto-build all times, local AlarmManager alerts, and low-stock warnings.', icon: '⏰' },
-        { title: 'Senior Mode (A+) & Interactive 4×2 Widget', description: 'Giant TAKEN / +15 MIN buttons, pill shape/color visual aid, and 4×2 home widget with today’s doses & weekly appointments.', icon: '💊' },
+        { title: 'Senior Mode (A+), 12h/24h & 2 Scrollable Widgets', description: 'Giant TAKEN / +15 MIN buttons, 12h AM/PM or 24h toggle, pill visual aid, and 2 scrollable home widgets (4×2 & 5×3) with weekly appointments.', icon: '💊' },
         { title: 'Appointments & Lab Exams with Alerts', description: 'Track visits and lab tests with prep notes (e.g. fasting) and local advance reminders.', icon: '📅' },
         { title: 'Medical Document Vault (Share-To PDF)', description: 'Share prescriptions and lab PDFs directly from WhatsApp/Files into Unassigned or a patient’s private local folder.', icon: '📁' },
       ],
@@ -1350,7 +1350,7 @@ export const APPS_DATA: AppData[] = [
     },
     technicalSpecs: [
       { label: 'Alarmas & Share', value: 'AlarmManager + ACTION_SEND nativo Kotlin' },
-      { label: 'Widget Nativo', value: '4×2 Interactivo (Dosis hoy + Citas semana)' },
+      { label: 'Widgets Nativos', value: '2 Scrolleables: 4×2 Compacto y 5×3 Grande (12h/24h)' },
       { label: 'Cifrado Backup', value: 'AES-256-GCM + PBKDF2-HMAC-SHA256 (120k)' },
       { label: 'Cuentas / Nube', value: 'Ninguna (100% Offline)' },
     ],
@@ -1363,12 +1363,12 @@ export const APPS_DATA: AppData[] = [
     apkUrl: 'https://github.com/RedStabros/apps-4all/releases/download/estudio-4all-v1.0.0/estudio-4all-v1.0.0.apk',
     hasAccountOption: false,
     tagline: {
-      es: 'Editor de fotos por GPU OpenGL ES 2.0: 80 filtros originales, retoque natural, stickers SVG y 0 marcas de agua.',
-      en: 'OpenGL ES 2.0 GPU photo editor: 80 original filters, natural beauty retouch, SVG stickers, and zero watermarks.',
+      es: 'Editor de fotos por GPU OpenGL ES 2.0: 92 filtros Split-Tone, Modo Belleza bilateral, stickers/textos girables y 0 marcas de agua.',
+      en: 'OpenGL ES 2.0 GPU photo editor: 92 split-tone filters, bilateral beauty mode, rotatable stickers/text, and zero watermarks.',
     },
     summary: {
-      es: 'Edita fotografías con fluidez en cualquier Android: motor GPU nativo en Kotlin/GLSL con separación de frecuencias en 9 taps, 80 filtros curados, 12 controles Pro, stickers vectoriales, marcos, texto y mosaico de privacidad.',
-      en: 'Edit photos smoothly on any Android device: native Kotlin/OpenGL ES 2.0 shader engine with 9-tap frequency-separation skin smoothing, 80 curated filters, 12 Pro sliders, SVG stickers, frames, text, and privacy mosaic.',
+      es: 'Edita fotografías con fluidez en cualquier Android: motor GPU nativo persistente en Kotlin/GLSL con 92 filtros recalibrados, Modo Belleza bilateral YCbCr (13 taps), sliders táctiles, stickers y textos arrastrables/escalables/girables con exportación 1:1 y cero parpadeo.',
+      en: 'Edit photos smoothly on any Android device: persistent Kotlin/OpenGL ES 2.0 shader engine with 92 split-tone filters, 13-tap YCbCr bilateral beauty mode, touch sliders, draggable/resizable/rotatable stickers & text with 1:1 export, and zero-flicker preview.',
     },
     accountBadge: {
       es: '100% Offline • Sin Marcas de Agua',
@@ -1380,18 +1380,18 @@ export const APPS_DATA: AppData[] = [
     },
     features: {
       es: [
-        { title: 'Motor GPU OpenGL ES 2.0 (60 FPS)', description: 'Shader GLSL single-pass optimizado para GPUs Mali y Adreno de gama baja/media con exportación hasta 4096 px.', icon: '⚡' },
-        { title: '80 Filtros Originales y Recetas', description: 'Colecciones Cine, Retrato, Vintage, B&N, Comida y Paisaje, más guardado de tus propias recetas de edición.', icon: '🎨' },
-        { title: 'Retoque Natural + 12 Controles Pro', description: 'Suavizado de piel por separación de frecuencias que conserva textura real, luz, contraste, HSL, viñeta y grano.', icon: '✨' },
-        { title: 'Stickers SVG, Texto, Marcos y Mosaico', description: '8 packs de stickers vectoriales propios, tipografías limpias, marcos de color y censura/mosaico de privacidad.', icon: '🖼️' },
-        { title: 'Antes/Después y Deshacer/Rehacer', description: 'Mantén presionado para comparar con la foto original y navega todo el historial de cambios sin pérdida.', icon: '🔄' },
+        { title: 'Motor GPU OpenGL ES 2.0 (Cero Parpadeo)', description: 'Contexto EGL persistente en hilo dedicado con doble buffer (antes/después instantáneo en 0 ms) y exportación hasta 4096 px.', icon: '⚡' },
+        { title: '92 Filtros Split-Tone y Mis Recetas', description: 'Colecciones Retrato, 35mm, Cine, Comida, Viajes, B&N, Pastel y Clásicos con split-toning real, curva S y recetas propias.', icon: '🎨' },
+        { title: 'Modo Belleza Bilateral + Sliders Táctiles', description: 'Detección de piel YCbCr y filtro bilateral de 13 taps para suavizar poros/imperfecciones e iluminar rostro sin borrar ojos ni cabello.', icon: '✨' },
+        { title: 'Stickers SVG y Texto Interactivos (1:1)', description: 'Mueve, agranda, gira y borra con × sobre la foto; exportación nativa por AndroidX PathParser con posición, tamaño y ángulo exactos.', icon: '🖼️' },
+        { title: 'Antes/Después y Deshacer/Rehacer Total', description: 'Comparación instantánea sin parpadeo e historial completo de Deshacer/Rehacer para filtros, ajustes, stickers y frases.', icon: '🔄' },
       ],
       en: [
-        { title: 'OpenGL ES 2.0 GPU Engine (60 FPS)', description: 'Single-pass GLSL shader tuned for budget Mali/Adreno GPUs with full-resolution export up to 4096 px.', icon: '⚡' },
-        { title: '80 Original Filters & Saved Recipes', description: 'Cinema, Portrait, Vintage, B&W, Food, and Landscape collections plus custom reusable edit recipes.', icon: '🎨' },
-        { title: 'Natural Retouch + 12 Pro Sliders', description: 'Edge-safe frequency-separation smoothing preserving natural texture alongside exposure, contrast, warmth, vignette, and grain.', icon: '✨' },
-        { title: 'SVG Stickers, Text, Frames & Privacy Mosaic', description: '8 original vector sticker packs, clean text overlays, color frames, and pixel-mosaic privacy blur.', icon: '🖼️' },
-        { title: 'Hold-to-Compare & Undo/Redo', description: 'Hold anywhere to compare Before/After and step freely through non-destructive edit history.', icon: '🔄' },
+        { title: 'OpenGL ES 2.0 GPU Engine (Zero Flicker)', description: 'Warm persistent EGL context with double-buffered 0 ms Before/After toggle and full-resolution export up to 4096 px.', icon: '⚡' },
+        { title: '92 Split-Tone Filters & Saved Recipes', description: 'Portrait, 35mm, Cinema, Food, Travel, B&W, Pastel, and Classic collections with true split-toning, film S-curve, and custom recipes.', icon: '🎨' },
+        { title: 'Bilateral Beauty Mode + Touch Sliders', description: '13-tap YCbCr skin-aware bilateral smoothing reduces blemishes/pores and brightens skin while keeping eyes and hair crisp.', icon: '✨' },
+        { title: 'Interactive SVG Stickers & Text (1:1 Export)', description: 'Drag, resize, rotate, and 1-tap × delete directly on the photo; native AndroidX PathParser export matches preview 1:1.', icon: '🖼️' },
+        { title: 'Instant Compare & Full Undo/Redo', description: 'Flicker-free Before/After compare and full Undo/Redo history covering filters, adjustments, stickers, and text.', icon: '🔄' },
       ],
     },
     manualSteps: {
@@ -1416,7 +1416,7 @@ export const APPS_DATA: AppData[] = [
     },
     technicalSpecs: [
       { label: 'Motor Gráfico', value: 'Kotlin + OpenGL ES 2.0 (GLSL single-pass)' },
-      { label: 'Catálogo', value: '80 filtros originales + 8 packs SVG' },
+      { label: 'Catálogo', value: '92 filtros Split-Tone + Belleza 13-tap + 8 packs SVG' },
       { label: 'Exportación', value: 'MediaStore hasta 4096 px · 0 marcas de agua' },
       { label: 'Cuentas / Nube', value: 'Ninguna (100% Offline)' },
     ],

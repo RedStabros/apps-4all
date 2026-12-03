@@ -402,3 +402,46 @@ A partir de septiembre de 2026, Google Play Protect introdujo bloqueos estrictos
 2. **Vinculación de Firmas:** En esta consola, se debe vincular la huella digital criptográfica (SHA-256 del `release.keystore` definitivo) a la identidad verificada.
 3. **Garantía de Supervivencia:** Al completar este proceso, Google Play Protect reconocerá los APKs descargados desde `apps4all.com` como seguros, evitando que el sistema operativo lance advertencias rojas de "App Peligrosa" o bloquee la instalación por completo en los teléfonos de los usuarios.
 - **Script de Verificación Criptográfica (`apksigner`):** Automatización de validación previa al despliegue que verifica la firma APK v2/v3/v4 y la huella digital SHA-256 de los binarios generados (`scripts/verify-keystore.ps1` para Windows y `scripts/verify-keystore.sh` para CI/CD).
+
+
+---
+
+## Inventario de Funcionalidades — Ola 2 (Apps #16–#20, `v1.0.0`, 3 dic 2026)
+
+Todas las aplicaciones de Ola 2 mantienen **0 permisos de `INTERNET`**, **0 permisos de `LOCATION`**, soporte completo en **26 idiomas (`1,329` claves en `@apps4all/i18n`)**, firmas **RSA-4096** individuales y registro verificado en **Google Android Developer Verification (20/20)**.
+
+### 16. CV 4All (`com.apps4all.cv4all`) — Productividad
+- **Múltiples perfiles de CV** en un solo dispositivo (modal con soporte completo de teclado `KeyboardAvoidingView`).
+- **6 plantillas profesionales ATS-friendly** (Harvard Clásico, Moderno Bicolor, Ejecutivo, Minimalista, Técnico, Creativo) con **verificador ATS en tiempo real (`100%`)**.
+- **Cartas de presentación** vinculables a cada perfil.
+- **Bóveda de soportes en PDF** (diplomas, certificados, cédula, referencias) con receptor nativo `ACTION_SEND` (`withCvShareSupport.js`) y **fusión en 1 solo PDF completo** (`pdf-lib`).
+- Exportación y respaldo local en JSON 100% offline.
+
+### 17. Recetario 4All (`com.apps4all.recetario4all`) — Productividad
+- **Fichas de recetas familiares** con hasta 6 fotos auto-optimizadas, capítulos personalizables (incluye Cócteles), **Lista rápida desplegable de utensilios y electrodomésticos** (+ entrada manual) y **nota de voz M4A** (`expo-audio`).
+- **Escalador inteligente de porciones** con fracciones culinarias reales (`¼`, `½`, `¾`, `⅓`, `⅔`).
+- **Modo Cocina (`useKeepAwake`)**: ingredientes marcables, pasos grandes legibles a distancia y **temporizador de ancho completo** con vibración.
+- **Generador de Libros PDF Familiares** con **3 estilos decorativos ornamentales** (Clásico Familiar, Botánico, Editorial), portada A4, índice automático y **Smart PDF** (JSON incrustado invisible para reimportación en 1 toque).
+- **Multi-compartir nativo PDF + Audio** (`withMultiFileShare.js`) con **emparejamiento automático de 1 PDF + 1 audio** al importar en otro celular incluso si WhatsApp renombra ambos archivos (`DOC-...pdf`, `AUD-...m4a`/`.opus`/UUID).
+
+### 18. Ciclo 4All (`com.apps4all.ciclo4all`) — Utilidades / Salud Íntima Privada
+- **Calendario menstrual 100% offline** con registro retroactivo, **manchado separado del flujo real** (nunca reinicia el ciclo por error) y cálculo robusto para **ciclos irregulares por mediana** con exclusión de ciclos atípicos.
+- **Privacidad extrema:** bloqueo biométrico/PIN, protección contra capturas (`FLAG_SECURE`), ventana fértil opcional (oculta por defecto), recordatorio local neutro (`withDiscreetReminder.js`) y borrado de emergencia.
+- **Widget nativo `2×2` ultra-discreto** (`withCycleWidget.js`: solo muestra `☾ CICLO`, día y contador neutro, o `•` con biometría activa).
+- **Informe clínico PDF para ginecología** y respaldo cifrado **AES-256-GCM + PBKDF2 (120k iteraciones)**.
+
+### 19. Medicinas 4All (`com.apps4all.medicinas4all`) — Utilidades / Salud Familiar
+- **Multi-paciente ilimitado** con hoja clínica completa (foto, RH, EPS/seguro, alergias, médico, contacto de emergencia) y **Ficha Médica PDF de emergencia**.
+- **Programador automático "Comienza Ya"** (cantidad + intervalo en horas), horarios fijos, dosis PRN ("si es necesario"), alarmas exactas locales (`AlarmManager`) y control de inventario con alertas de stock bajo.
+- **Modo Adulto Mayor (`A+`)** con botones grandes (`YA LA TOMÉ` / `+15 MIN`), guía visual de forma/color de pastilla y **selector de formato de hora `12h (AM/PM)` vs `24h (militar)`** en toda la app, PDF y widgets.
+- **Citas médicas y exámenes de laboratorio** con notas de preparación y recordatorios previos.
+- **Bóveda privada de recetas y exámenes PDF** con receptor nativo `ACTION_SEND` (`withMedAlarmsAndShare.js`) y respaldo cifrado **AES-256-GCM**.
+- **2 Widgets nativos scrolleables (`ListView` + `MedicinasWidgetService`)**: `4×2` Compacto y `5×3` Grande (ancho completo), con botón `[✓]`, horario `12h/24h`, pie fijo de citas de la semana (ocultando citas pasadas del día) y modo discreto automático con biometría.
+
+### 20. Estudio 4All (`com.apps4all.estudio4all`) — Utilidades / Edición Fotográfica GPU
+- **Motor GPU nativo OpenGL ES 2.0 en Kotlin (`withPhotoStudioGpu.js`)**: contexto EGL y programa GLSL persistentes en hilo dedicado + caché de vista previa `720 px` + descarte de frames obsoletos y lienzo de **3 capas con doble buffer** (comparación Antes/Después en `0 ms` sin parpadeo).
+- **92 filtros fotográficos recalibrados** en 8 categorías con **Split-Toning real** (tinte independiente en sombras y luces) y **curva S cinematográfica**, más guardado de **Mis Recetas** personalizadas.
+- **Modo Belleza bilateral YCbCr (13 taps)**: detección de piel que suaviza poros, granitos y rojeces e ilumina el rostro manteniendo ojos, pestañas y cabello nítidos, con presets de 1 toque.
+- **Sliders táctiles deslizables** (`StudioSlider`) con ajuste fino `−` / `+` para Belleza, Intensidad y 11 controles Pro.
+- **Stickers vectoriales SVG (8 packs) y Textos 100% interactivos (`DraggableOverlay`)**: arrastrar para mover, esquina para escalar, esquina ámbar para girar (`-180°..+180°`) y botón rojo `×` para borrar; **exportación nativa 1:1 exacta** (`AndroidX PathParser` + `fontMetrics`) hasta `4096 px` en `Pictures/Estudio 4All` sin marcas de agua.
+- **Deshacer / Rehacer completo** incluyendo filtros, ajustes, marcos, mosaico de privacidad, stickers y frases.
