@@ -1305,5 +1305,19 @@
   "med_cancel": "Cancelar",
   "med_delete_btn": "Eliminar",
   "med_delete_confirm_title": "¿Eliminar medicina?",
-  "med_delete_confirm_msg": "¿Quitar {{name}} de tus recordatorios?"
+  "med_delete_confirm_msg": "¿Quitar {{name}} de tus recordatorios?",
+  "med_widget_today_short": "Hoy",
+  "med_widget_tomorrow_short": "Mañana",
+  "med_widget_discreet_dose": "Recordatorio pendiente",
+  "med_widget_all_done_badge": "Al día ✓",
+  "med_widget_pending_badge": "{{count}} pendientes",
+  "med_widget_no_meds_title": "Sin tomas programadas",
+  "med_widget_no_meds_sub": "Toca para añadir tu primera medicina",
+  "med_widget_all_done_title": "✓ Todo tomado hoy",
+  "med_widget_next_tomorrow": "Mañana {{time}} · {{name}}",
+  "med_widget_next_tomorrow_discreet": "Próximo: mañana {{time}}",
+  "med_widget_week_event_discreet": "Evento · {{day}} {{time}}",
+  "med_widget_low_stock_footer": "Stock bajo: {{name}} ({{count}})",
+  "ciclo_widget_header": "Ciclo",
+  "ciclo_widget_empty_sub": "Toca para iniciar"
 }

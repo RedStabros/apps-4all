@@ -36,6 +36,7 @@
     },
     "plugins": [
       "./plugins/withMedAlarmsAndShare.js",
+      "./plugins/withMedWidget.js",
       [
         "../../packages/ui-components/plugins/withLocalizedAppName.js",
         {

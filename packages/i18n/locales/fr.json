@@ -1305,5 +1305,19 @@
   "med_cancel": "Annuler",
   "med_delete_btn": "Supprimer",
   "med_delete_confirm_title": "Supprimer le médicament ?",
-  "med_delete_confirm_msg": "Retirer {{name}} de votre planning ?"
+  "med_delete_confirm_msg": "Retirer {{name}} de votre planning ?",
+  "med_widget_today_short": "Auj.",
+  "med_widget_tomorrow_short": "Demain",
+  "med_widget_discreet_dose": "Rappel en attente",
+  "med_widget_all_done_badge": "À jour ✓",
+  "med_widget_pending_badge": "{{count}} restantes",
+  "med_widget_no_meds_title": "Aucune prise prévue",
+  "med_widget_no_meds_sub": "Appuyez pour ajouter un médicament",
+  "med_widget_all_done_title": "✓ Tout pris aujourd'hui",
+  "med_widget_next_tomorrow": "Demain {{time}} · {{name}}",
+  "med_widget_next_tomorrow_discreet": "Prochain : demain {{time}}",
+  "med_widget_week_event_discreet": "Événement · {{day}} {{time}}",
+  "med_widget_low_stock_footer": "Stock faible : {{name}} ({{count}})",
+  "ciclo_widget_header": "Cycle",
+  "ciclo_widget_empty_sub": "Appuyez pour démarrer"
 }

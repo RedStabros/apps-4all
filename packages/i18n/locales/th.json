@@ -1305,5 +1305,19 @@
   "med_cancel": "ยกเลิก",
   "med_delete_btn": "ลบ",
   "med_delete_confirm_title": "ลบยาหรือไม่?",
-  "med_delete_confirm_msg": "ลบ {{name}} ออกจากตารางยาของคุณหรือไม่?"
+  "med_delete_confirm_msg": "ลบ {{name}} ออกจากตารางยาของคุณหรือไม่?",
+  "med_widget_today_short": "วันนี้",
+  "med_widget_tomorrow_short": "พรุ่งนี้",
+  "med_widget_discreet_dose": "การแจ้งเตือนที่รอดำเนินการ",
+  "med_widget_all_done_badge": "ครบแล้ว ✓",
+  "med_widget_pending_badge": "เหลือ {{count}} มื้อ",
+  "med_widget_no_meds_title": "ไม่มีรายการยาที่ตั้งไว้",
+  "med_widget_no_meds_sub": "แตะเพื่อเพิ่มยาแรกของคุณ",
+  "med_widget_all_done_title": "✓ ทานครบแล้ววันนี้",
+  "med_widget_next_tomorrow": "พรุ่งนี้ {{time}} · {{name}}",
+  "med_widget_next_tomorrow_discreet": "ถัดไป: พรุ่งนี้ {{time}}",
+  "med_widget_week_event_discreet": "กิจกรรม · {{day}} {{time}}",
+  "med_widget_low_stock_footer": "ยาใกล้หมด: {{name}} ({{count}})",
+  "ciclo_widget_header": "รอบ",
+  "ciclo_widget_empty_sub": "แตะเพื่อเริ่มต้น"
 }

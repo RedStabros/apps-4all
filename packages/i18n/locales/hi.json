@@ -1305,5 +1305,19 @@
   "med_cancel": "रद्द करें",
   "med_delete_btn": "हटाएं",
   "med_delete_confirm_title": "दवाई हटाएं?",
-  "med_delete_confirm_msg": "क्या {{name}} को अपनी समय-सारणी से हटाएं?"
+  "med_delete_confirm_msg": "क्या {{name}} को अपनी समय-सारणी से हटाएं?",
+  "med_widget_today_short": "आज",
+  "med_widget_tomorrow_short": "कल",
+  "med_widget_discreet_dose": "लंबित रिमाइंडर",
+  "med_widget_all_done_badge": "पूर्ण ✓",
+  "med_widget_pending_badge": "{{count}} बाकी",
+  "med_widget_no_meds_title": "कोई निर्धारित खुराक नहीं",
+  "med_widget_no_meds_sub": "दवा जोड़ने के लिए टैप करें",
+  "med_widget_all_done_title": "✓ आज की सभी खुराक ली गईं",
+  "med_widget_next_tomorrow": "कल {{time}} · {{name}}",
+  "med_widget_next_tomorrow_discreet": "अगला: कल {{time}}",
+  "med_widget_week_event_discreet": "कार्यक्रम · {{day}} {{time}}",
+  "med_widget_low_stock_footer": "कम स्टॉक: {{name}} ({{count}})",
+  "ciclo_widget_header": "चक्र",
+  "ciclo_widget_empty_sub": "शुरू करने के लिए टैप करें"
 }

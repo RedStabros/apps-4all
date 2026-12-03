@@ -36,6 +36,7 @@
     "plugins": [
       "./plugins/withFlagSecure.js",
       "./plugins/withDiscreetReminder.js",
+      "./plugins/withCycleWidget.js",
       [
         "../../packages/ui-components/plugins/withLocalizedAppName.js",
         {

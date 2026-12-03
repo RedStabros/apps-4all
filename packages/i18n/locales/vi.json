@@ -1305,5 +1305,19 @@
   "med_cancel": "Hủy",
   "med_delete_btn": "Xóa",
   "med_delete_confirm_title": "Xóa thuốc?",
-  "med_delete_confirm_msg": "Xóa {{name}} khỏi lịch uống thuốc của bạn?"
+  "med_delete_confirm_msg": "Xóa {{name}} khỏi lịch uống thuốc của bạn?",
+  "med_widget_today_short": "Hôm nay",
+  "med_widget_tomorrow_short": "Ngày mai",
+  "med_widget_discreet_dose": "Nhắc nhở chờ xử lý",
+  "med_widget_all_done_badge": "Hoàn tất ✓",
+  "med_widget_pending_badge": "Còn {{count}} liều",
+  "med_widget_no_meds_title": "Chưa có lịch uống thuốc",
+  "med_widget_no_meds_sub": "Chạm để thêm thuốc đầu tiên",
+  "med_widget_all_done_title": "✓ Đã uống đủ hôm nay",
+  "med_widget_next_tomorrow": "Ngày mai {{time}} · {{name}}",
+  "med_widget_next_tomorrow_discreet": "Tiếp theo: ngày mai {{time}}",
+  "med_widget_week_event_discreet": "Sự kiện · {{day}} {{time}}",
+  "med_widget_low_stock_footer": "Sắp hết: {{name}} ({{count}})",
+  "ciclo_widget_header": "Chu kỳ",
+  "ciclo_widget_empty_sub": "Chạm để bắt đầu"
 }

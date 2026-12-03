@@ -1305,5 +1305,19 @@
   "med_cancel": "Soke",
   "med_delete_btn": "Goge",
   "med_delete_confirm_title": "A goge magani?",
-  "med_delete_confirm_msg": "A cire {{name}} daga jadawalinka?"
+  "med_delete_confirm_msg": "A cire {{name}} daga jadawalinka?",
+  "med_widget_today_short": "Yau",
+  "med_widget_tomorrow_short": "Gobe",
+  "med_widget_discreet_dose": "Tunatarwa mai jirana",
+  "med_widget_all_done_badge": "An gama ✓",
+  "med_widget_pending_badge": "Saura {{count}}",
+  "med_widget_no_meds_title": "Babu jadawalin magani",
+  "med_widget_no_meds_sub": "Taɓa don ƙara magani",
+  "med_widget_all_done_title": "✓ An sha duka na yau",
+  "med_widget_next_tomorrow": "Gobe {{time}} · {{name}}",
+  "med_widget_next_tomorrow_discreet": "Na gaba: gobe {{time}}",
+  "med_widget_week_event_discreet": "Lamarin · {{day}} {{time}}",
+  "med_widget_low_stock_footer": "Magani ya kusa ƙarewa: {{name}} ({{count}})",
+  "ciclo_widget_header": "Zagaye",
+  "ciclo_widget_empty_sub": "Taɓa don farawa"
 }

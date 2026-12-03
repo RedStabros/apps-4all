@@ -46,6 +46,7 @@ import { encryptCycleBackup, decryptCycleBackup } from "../utils/cycleCrypto";
 import { CalendarTab } from "../components/CalendarTab";
 import { HistoryMedicalTab } from "../components/HistoryMedicalTab";
 import { QuickHelpModal } from "../components/QuickHelpModal";
+import { buildCycleWidgetPayload, syncCycleWidget } from "../utils/widgetSync";
 
 type ActiveTab = "today" | "calendar" | "history";
 
@@ -139,6 +140,13 @@ export default function MainScreen() {
       ),
     [dayLogs, excludedCycleStarts, settings, today]
   );
+
+  // Keep discreet Android Home Screen Widget synced locally (zero explicit labels)
+  useEffect(() => {
+    if (!hydrated || Platform.OS !== "android") return;
+    const payload = buildCycleWidgetPayload({ stats, settings, t });
+    syncCycleWidget(payload);
+  }, [hydrated, stats, settings, t]);
 
   useEffect(() => {
     if (!hydrated || Platform.OS !== "android") return;

@@ -1305,5 +1305,19 @@
   "med_cancel": "రద్దు చేయండి",
   "med_delete_btn": "తొలగించు",
   "med_delete_confirm_title": "మందును తొలగించాలా?",
-  "med_delete_confirm_msg": "మీ షెడ్యూల్ నుండి {{name}}ను తీసివేయాలా?"
+  "med_delete_confirm_msg": "మీ షెడ్యూల్ నుండి {{name}}ను తీసివేయాలా?",
+  "med_widget_today_short": "ఈరోజు",
+  "med_widget_tomorrow_short": "రేపు",
+  "med_widget_discreet_dose": "పెండింగ్ రిమైండర్",
+  "med_widget_all_done_badge": "పూర్తి ✓",
+  "med_widget_pending_badge": "{{count}} మిగిలాయి",
+  "med_widget_no_meds_title": "షెడ్యూల్ డోసులు లేవు",
+  "med_widget_no_meds_sub": "మందు జోడించడానికి నొక్కండి",
+  "med_widget_all_done_title": "✓ ఈరోజు అన్నీ తీసుకున్నారు",
+  "med_widget_next_tomorrow": "రేపు {{time}} · {{name}}",
+  "med_widget_next_tomorrow_discreet": "తదుపరి: రేపు {{time}}",
+  "med_widget_week_event_discreet": "ఈవెంట్ · {{day}} {{time}}",
+  "med_widget_low_stock_footer": "తక్కువ స్టాక్: {{name}} ({{count}})",
+  "ciclo_widget_header": "సైకిల్",
+  "ciclo_widget_empty_sub": "ప్రారంభించడానికి నొక్కండి"
 }

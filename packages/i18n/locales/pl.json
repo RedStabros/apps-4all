@@ -1305,5 +1305,19 @@
   "med_cancel": "Anuluj",
   "med_delete_btn": "Usuń",
   "med_delete_confirm_title": "Usunąć lek?",
-  "med_delete_confirm_msg": "Usunąć {{name}} z harmonogramu?"
+  "med_delete_confirm_msg": "Usunąć {{name}} z harmonogramu?",
+  "med_widget_today_short": "Dziś",
+  "med_widget_tomorrow_short": "Jutro",
+  "med_widget_discreet_dose": "Oczekujące przypomnienie",
+  "med_widget_all_done_badge": "Gotowe ✓",
+  "med_widget_pending_badge": "Pozostało: {{count}}",
+  "med_widget_no_meds_title": "Brak zaplanowanych dawek",
+  "med_widget_no_meds_sub": "Dotknij, aby dodać lek",
+  "med_widget_all_done_title": "✓ Wszystko przyjęte dziś",
+  "med_widget_next_tomorrow": "Jutro {{time}} · {{name}}",
+  "med_widget_next_tomorrow_discreet": "Następne: jutro {{time}}",
+  "med_widget_week_event_discreet": "Wydarzenie · {{day}} {{time}}",
+  "med_widget_low_stock_footer": "Niski zapas: {{name}} ({{count}})",
+  "ciclo_widget_header": "Cykl",
+  "ciclo_widget_empty_sub": "Dotknij, aby zacząć"
 }

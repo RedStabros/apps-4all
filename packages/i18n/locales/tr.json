@@ -1305,5 +1305,19 @@
   "med_cancel": "İptal",
   "med_delete_btn": "Sil",
   "med_delete_confirm_title": "İlaç silinsin mi?",
-  "med_delete_confirm_msg": "{{name}} programınızdan kaldırılsın mı?"
+  "med_delete_confirm_msg": "{{name}} programınızdan kaldırılsın mı?",
+  "med_widget_today_short": "Bugün",
+  "med_widget_tomorrow_short": "Yarın",
+  "med_widget_discreet_dose": "Bekleyen hatırlatma",
+  "med_widget_all_done_badge": "Tamam ✓",
+  "med_widget_pending_badge": "{{count}} kaldı",
+  "med_widget_no_meds_title": "Planlı doz yok",
+  "med_widget_no_meds_sub": "İlk ilacı eklemek için dokun",
+  "med_widget_all_done_title": "✓ Bugün hepsi alındı",
+  "med_widget_next_tomorrow": "Yarın {{time}} · {{name}}",
+  "med_widget_next_tomorrow_discreet": "Sonraki: yarın {{time}}",
+  "med_widget_week_event_discreet": "Etkinlik · {{day}} {{time}}",
+  "med_widget_low_stock_footer": "Düşük stok: {{name}} ({{count}})",
+  "ciclo_widget_header": "Döngü",
+  "ciclo_widget_empty_sub": "Başlamak için dokun"
 }

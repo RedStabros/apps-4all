@@ -1305,5 +1305,19 @@
   "med_cancel": "취소",
   "med_delete_btn": "삭제",
   "med_delete_confirm_title": "약을 삭제할까요?",
-  "med_delete_confirm_msg": "일정에서 {{name}} 을(를) 제거하시겠습니까?"
+  "med_delete_confirm_msg": "일정에서 {{name}} 을(를) 제거하시겠습니까?",
+  "med_widget_today_short": "오늘",
+  "med_widget_tomorrow_short": "내일",
+  "med_widget_discreet_dose": "예정된 알림",
+  "med_widget_all_done_badge": "완료 ✓",
+  "med_widget_pending_badge": "{{count}}건 남음",
+  "med_widget_no_meds_title": "예정된 복용 없음",
+  "med_widget_no_meds_sub": "탭하여 약 추가",
+  "med_widget_all_done_title": "✓ 오늘 복용 완료",
+  "med_widget_next_tomorrow": "내일 {{time}} · {{name}}",
+  "med_widget_next_tomorrow_discreet": "다음: 내일 {{time}}",
+  "med_widget_week_event_discreet": "일정 · {{day}} {{time}}",
+  "med_widget_low_stock_footer": "재고 부족: {{name}} ({{count}})",
+  "ciclo_widget_header": "주기",
+  "ciclo_widget_empty_sub": "탭하여 시작"
 }

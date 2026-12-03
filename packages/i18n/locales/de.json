@@ -1305,5 +1305,19 @@
   "med_cancel": "Abbrechen",
   "med_delete_btn": "Löschen",
   "med_delete_confirm_title": "Medikament löschen?",
-  "med_delete_confirm_msg": "{{name}} aus Ihrem Zeitplan entfernen?"
+  "med_delete_confirm_msg": "{{name}} aus Ihrem Zeitplan entfernen?",
+  "med_widget_today_short": "Heute",
+  "med_widget_tomorrow_short": "Morgen",
+  "med_widget_discreet_dose": "Offene Erinnerung",
+  "med_widget_all_done_badge": "Erledigt ✓",
+  "med_widget_pending_badge": "{{count}} offen",
+  "med_widget_no_meds_title": "Keine geplanten Dosen",
+  "med_widget_no_meds_sub": "Tippen zum Hinzufügen",
+  "med_widget_all_done_title": "✓ Alles für heute eingenommen",
+  "med_widget_next_tomorrow": "Morgen {{time}} · {{name}}",
+  "med_widget_next_tomorrow_discreet": "Nächste: morgen {{time}}",
+  "med_widget_week_event_discreet": "Termin · {{day}} {{time}}",
+  "med_widget_low_stock_footer": "Wenig Vorrat: {{name}} ({{count}})",
+  "ciclo_widget_header": "Zyklus",
+  "ciclo_widget_empty_sub": "Zum Starten tippen"
 }

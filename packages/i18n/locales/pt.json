@@ -1305,5 +1305,19 @@
   "med_cancel": "Cancelar",
   "med_delete_btn": "Excluir",
   "med_delete_confirm_title": "Excluir medicamento?",
-  "med_delete_confirm_msg": "Remover {{name}} do seu cronograma?"
+  "med_delete_confirm_msg": "Remover {{name}} do seu cronograma?",
+  "med_widget_today_short": "Hoje",
+  "med_widget_tomorrow_short": "Amanhã",
+  "med_widget_discreet_dose": "Lembrete pendente",
+  "med_widget_all_done_badge": "Em dia ✓",
+  "med_widget_pending_badge": "{{count}} pendentes",
+  "med_widget_no_meds_title": "Sem doses agendadas",
+  "med_widget_no_meds_sub": "Toque para adicionar um remédio",
+  "med_widget_all_done_title": "✓ Tudo tomado hoje",
+  "med_widget_next_tomorrow": "Amanhã {{time}} · {{name}}",
+  "med_widget_next_tomorrow_discreet": "Próximo: amanhã {{time}}",
+  "med_widget_week_event_discreet": "Evento · {{day}} {{time}}",
+  "med_widget_low_stock_footer": "Estoque baixo: {{name}} ({{count}})",
+  "ciclo_widget_header": "Ciclo",
+  "ciclo_widget_empty_sub": "Toque para iniciar"
 }

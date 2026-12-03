@@ -1305,5 +1305,19 @@
   "med_cancel": "Annulla",
   "med_delete_btn": "Elimina",
   "med_delete_confirm_title": "Eliminare il farmaco?",
-  "med_delete_confirm_msg": "Rimuovere {{name}} dal tuo programma?"
+  "med_delete_confirm_msg": "Rimuovere {{name}} dal tuo programma?",
+  "med_widget_today_short": "Oggi",
+  "med_widget_tomorrow_short": "Domani",
+  "med_widget_discreet_dose": "Promemoria in attesa",
+  "med_widget_all_done_badge": "Completato ✓",
+  "med_widget_pending_badge": "{{count}} rimaste",
+  "med_widget_no_meds_title": "Nessuna dose programmata",
+  "med_widget_no_meds_sub": "Tocca per aggiungere un farmaco",
+  "med_widget_all_done_title": "✓ Tutto assunto oggi",
+  "med_widget_next_tomorrow": "Domani {{time}} · {{name}}",
+  "med_widget_next_tomorrow_discreet": "Prossimo: domani {{time}}",
+  "med_widget_week_event_discreet": "Evento · {{day}} {{time}}",
+  "med_widget_low_stock_footer": "Scorta bassa: {{name}} ({{count}})",
+  "ciclo_widget_header": "Ciclo",
+  "ciclo_widget_empty_sub": "Tocca per iniziare"
 }

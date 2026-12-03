@@ -1305,5 +1305,19 @@
   "med_cancel": "Cancel",
   "med_delete_btn": "Delete",
   "med_delete_confirm_title": "Delete medication?",
-  "med_delete_confirm_msg": "Remove {{name}} from your schedule?"
+  "med_delete_confirm_msg": "Remove {{name}} from your schedule?",
+  "med_widget_today_short": "Today",
+  "med_widget_tomorrow_short": "Tomorrow",
+  "med_widget_discreet_dose": "Pending reminder",
+  "med_widget_all_done_badge": "All done ✓",
+  "med_widget_pending_badge": "{{count}} left",
+  "med_widget_no_meds_title": "No scheduled doses",
+  "med_widget_no_meds_sub": "Tap to add your first medicine",
+  "med_widget_all_done_title": "✓ All taken today",
+  "med_widget_next_tomorrow": "Tomorrow {{time}} · {{name}}",
+  "med_widget_next_tomorrow_discreet": "Next: tomorrow {{time}}",
+  "med_widget_week_event_discreet": "Event · {{day}} {{time}}",
+  "med_widget_low_stock_footer": "Low stock: {{name}} ({{count}})",
+  "ciclo_widget_header": "Cycle",
+  "ciclo_widget_empty_sub": "Tap to start"
 }

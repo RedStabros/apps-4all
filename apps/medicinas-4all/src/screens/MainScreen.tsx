@@ -58,6 +58,12 @@ import { PatientProfileModal } from "../components/PatientProfileModal";
 import { MedEditorModal } from "../components/MedEditorModal";
 import { AppointmentsTab } from "../components/AppointmentsTab";
 import { MedicalDocsTab } from "../components/MedicalDocsTab";
+import {
+  buildMedWidgetPayload,
+  syncMedWidget,
+  consumeMedWidgetPendingTaken,
+  consumeMedWidgetInitialTab,
+} from "../utils/widgetSync";
 
 type ActiveTab = "today" | "meds" | "appts" | "docs";
 
@@ -179,11 +185,35 @@ export default function MainScreen() {
       }
     };
     checkShared();
+    const syncWidgetInteractions = async () => {
+      await consumeMedWidgetPendingTaken(logDose);
+      const initialTab = await consumeMedWidgetInitialTab();
+      if (initialTab) setActiveTab(initialTab);
+    };
+    syncWidgetInteractions();
     const sub = AppState.addEventListener("change", (s) => {
-      if (s === "active") checkShared();
+      if (s === "active") {
+        checkShared();
+        syncWidgetInteractions();
+      }
     });
     return () => sub.remove();
-  }, [hydrated, patients, addMedicalDocs, t]);
+  }, [hydrated, patients, addMedicalDocs, logDose, t]);
+
+  // Keep native Android Home Screen Widget synced with today's doses & this week's appointments
+  useEffect(() => {
+    if (!hydrated || Platform.OS !== "android") return;
+    const payload = buildMedWidgetPayload({
+      patients,
+      medications,
+      doseLogs,
+      appointments,
+      settings,
+      today,
+      t,
+    });
+    syncMedWidget(payload);
+  }, [hydrated, patients, medications, doseLogs, appointments, settings, today, t]);
 
   // Schedule native Android alarms for active medications & appointments
   useEffect(() => {

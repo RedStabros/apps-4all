@@ -1305,5 +1305,19 @@
   "med_cancel": "Kanselahin",
   "med_delete_btn": "Burahin",
   "med_delete_confirm_title": "Burahin ang gamot?",
-  "med_delete_confirm_msg": "Alisin ang {{name}} mula sa iyong iskedyul?"
+  "med_delete_confirm_msg": "Alisin ang {{name}} mula sa iyong iskedyul?",
+  "med_widget_today_short": "Ngayon",
+  "med_widget_tomorrow_short": "Bukas",
+  "med_widget_discreet_dose": "Nakahandang paalala",
+  "med_widget_all_done_badge": "Tapos na ✓",
+  "med_widget_pending_badge": "{{count}} natitira",
+  "med_widget_no_meds_title": "Walang naka-iskedyul na dosis",
+  "med_widget_no_meds_sub": "I-tap upang magdagdag ng gamot",
+  "med_widget_all_done_title": "✓ Nainom na lahat ngayon",
+  "med_widget_next_tomorrow": "Bukas {{time}} · {{name}}",
+  "med_widget_next_tomorrow_discreet": "Susunod: bukas {{time}}",
+  "med_widget_week_event_discreet": "Kaganapan · {{day}} {{time}}",
+  "med_widget_low_stock_footer": "Mababang stock: {{name}} ({{count}})",
+  "ciclo_widget_header": "Siklo",
+  "ciclo_widget_empty_sub": "I-tap upang magsimula"
 }

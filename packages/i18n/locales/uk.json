@@ -1305,5 +1305,19 @@
   "med_cancel": "Скасувати",
   "med_delete_btn": "Видалити",
   "med_delete_confirm_title": "Видалити препарат?",
-  "med_delete_confirm_msg": "Прибрати {{name}} з вашого розкладу?"
+  "med_delete_confirm_msg": "Прибрати {{name}} з вашого розкладу?",
+  "med_widget_today_short": "Сьогодні",
+  "med_widget_tomorrow_short": "Завтра",
+  "med_widget_discreet_dose": "Нагадування",
+  "med_widget_all_done_badge": "Готово ✓",
+  "med_widget_pending_badge": "Залишилось: {{count}}",
+  "med_widget_no_meds_title": "Немає запланованих доз",
+  "med_widget_no_meds_sub": "Торкніться, щоб додати ліки",
+  "med_widget_all_done_title": "✓ Усе прийнято сьогодні",
+  "med_widget_next_tomorrow": "Завтра {{time}} · {{name}}",
+  "med_widget_next_tomorrow_discreet": "Далі: завтра {{time}}",
+  "med_widget_week_event_discreet": "Подія · {{day}} {{time}}",
+  "med_widget_low_stock_footer": "Малий запас: {{name}} ({{count}})",
+  "ciclo_widget_header": "Цикл",
+  "ciclo_widget_empty_sub": "Торкніться для старту"
 }

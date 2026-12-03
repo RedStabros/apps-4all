@@ -1305,5 +1305,19 @@
   "med_cancel": "বাতিল",
   "med_delete_btn": "মুছুন",
   "med_delete_confirm_title": "ওষুধ মুছবেন?",
-  "med_delete_confirm_msg": "আপনার সময়সূচী থেকে {{name}} সরিয়ে ফেলবেন?"
+  "med_delete_confirm_msg": "আপনার সময়সূচী থেকে {{name}} সরিয়ে ফেলবেন?",
+  "med_widget_today_short": "আজ",
+  "med_widget_tomorrow_short": "আগামীকাল",
+  "med_widget_discreet_dose": "বাকি রিমাইন্ডার",
+  "med_widget_all_done_badge": "সম্পন্ন ✓",
+  "med_widget_pending_badge": "{{count}}টি বাকি",
+  "med_widget_no_meds_title": "কোনো নির্ধারিত ডোজ নেই",
+  "med_widget_no_meds_sub": "ওষুধ যোগ করতে ট্যাপ করুন",
+  "med_widget_all_done_title": "✓ আজকের সব ডোজ নেওয়া হয়েছে",
+  "med_widget_next_tomorrow": "আগামীকাল {{time}} · {{name}}",
+  "med_widget_next_tomorrow_discreet": "পরবর্তী: আগামীকাল {{time}}",
+  "med_widget_week_event_discreet": "ইভেন্ট · {{day}} {{time}}",
+  "med_widget_low_stock_footer": "কম স্টক: {{name}} ({{count}})",
+  "ciclo_widget_header": "চক্র",
+  "ciclo_widget_empty_sub": "শুরু করতে ট্যাপ করুন"
 }

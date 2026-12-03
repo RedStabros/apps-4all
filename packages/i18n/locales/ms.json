@@ -1305,5 +1305,19 @@
   "med_cancel": "Batal",
   "med_delete_btn": "Padam",
   "med_delete_confirm_title": "Padam ubat?",
-  "med_delete_confirm_msg": "Buang {{name}} daripada jadual anda?"
+  "med_delete_confirm_msg": "Buang {{name}} daripada jadual anda?",
+  "med_widget_today_short": "Hari ini",
+  "med_widget_tomorrow_short": "Esok",
+  "med_widget_discreet_dose": "Peringatan belum selesai",
+  "med_widget_all_done_badge": "Selesai ✓",
+  "med_widget_pending_badge": "{{count}} berbaki",
+  "med_widget_no_meds_title": "Tiada dos dijadualkan",
+  "med_widget_no_meds_sub": "Ketik untuk tambah ubat",
+  "med_widget_all_done_title": "✓ Semua diambil hari ini",
+  "med_widget_next_tomorrow": "Esok {{time}} · {{name}}",
+  "med_widget_next_tomorrow_discreet": "Seterusnya: esok {{time}}",
+  "med_widget_week_event_discreet": "Acara · {{day}} {{time}}",
+  "med_widget_low_stock_footer": "Stok rendah: {{name}} ({{count}})",
+  "ciclo_widget_header": "Kitaran",
+  "ciclo_widget_empty_sub": "Ketik untuk mula"
 }

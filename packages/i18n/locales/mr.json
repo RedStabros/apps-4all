@@ -1305,5 +1305,19 @@
   "med_cancel": "रद्द करा",
   "med_delete_btn": "हटवा",
   "med_delete_confirm_title": "औषध हटवायचे?",
-  "med_delete_confirm_msg": "तुमच्या वेळापत्रकातून {{name}} काढून टाकायचे का?"
+  "med_delete_confirm_msg": "तुमच्या वेळापत्रकातून {{name}} काढून टाकायचे का?",
+  "med_widget_today_short": "आज",
+  "med_widget_tomorrow_short": "उद्या",
+  "med_widget_discreet_dose": "प्रलंबित स्मरणपत्र",
+  "med_widget_all_done_badge": "पूर्ण ✓",
+  "med_widget_pending_badge": "{{count}} बाकी",
+  "med_widget_no_meds_title": "नियोजित डोस नाहीत",
+  "med_widget_no_meds_sub": "औषध जोडण्यासाठी टॅप करा",
+  "med_widget_all_done_title": "✓ आजचे सर्व डोस घेतले",
+  "med_widget_next_tomorrow": "उद्या {{time}} · {{name}}",
+  "med_widget_next_tomorrow_discreet": "पुढील: उद्या {{time}}",
+  "med_widget_week_event_discreet": "कार्यक्रम · {{day}} {{time}}",
+  "med_widget_low_stock_footer": "कमी साठा: {{name}} ({{count}})",
+  "ciclo_widget_header": "चक्र",
+  "ciclo_widget_empty_sub": "सुरू करण्यासाठी टॅप करा"
 }

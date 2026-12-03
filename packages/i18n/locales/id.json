@@ -1305,5 +1305,19 @@
   "med_cancel": "Batal",
   "med_delete_btn": "Hapus",
   "med_delete_confirm_title": "Hapus obat?",
-  "med_delete_confirm_msg": "Hapus {{name}} dari jadwal Anda?"
+  "med_delete_confirm_msg": "Hapus {{name}} dari jadwal Anda?",
+  "med_widget_today_short": "Hari ini",
+  "med_widget_tomorrow_short": "Besok",
+  "med_widget_discreet_dose": "Pengingat tertunda",
+  "med_widget_all_done_badge": "Selesai ✓",
+  "med_widget_pending_badge": "{{count}} tersisa",
+  "med_widget_no_meds_title": "Belum ada jadwal obat",
+  "med_widget_no_meds_sub": "Ketuk untuk menambah obat",
+  "med_widget_all_done_title": "✓ Semua diminum hari ini",
+  "med_widget_next_tomorrow": "Besok {{time}} · {{name}}",
+  "med_widget_next_tomorrow_discreet": "Berikutnya: besok {{time}}",
+  "med_widget_week_event_discreet": "Agenda · {{day}} {{time}}",
+  "med_widget_low_stock_footer": "Stok menipis: {{name}} ({{count}})",
+  "ciclo_widget_header": "Siklus",
+  "ciclo_widget_empty_sub": "Ketuk untuk mulai"
 }

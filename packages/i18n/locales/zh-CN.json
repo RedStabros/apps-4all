@@ -1305,5 +1305,19 @@
   "med_cancel": "取消",
   "med_delete_btn": "删除",
   "med_delete_confirm_title": "删除药品？",
-  "med_delete_confirm_msg": "确定要从用药计划中移除 {{name}} 吗？"
+  "med_delete_confirm_msg": "确定要从用药计划中移除 {{name}} 吗？",
+  "med_widget_today_short": "今天",
+  "med_widget_tomorrow_short": "明天",
+  "med_widget_discreet_dose": "待处理提醒",
+  "med_widget_all_done_badge": "已完成 ✓",
+  "med_widget_pending_badge": "剩余 {{count}} 次",
+  "med_widget_no_meds_title": "暂无服药计划",
+  "med_widget_no_meds_sub": "点击添加第一种药物",
+  "med_widget_all_done_title": "✓ 今日已全部服用",
+  "med_widget_next_tomorrow": "明天 {{time}} · {{name}}",
+  "med_widget_next_tomorrow_discreet": "下次：明天 {{time}}",
+  "med_widget_week_event_discreet": "日程 · {{day}} {{time}}",
+  "med_widget_low_stock_footer": "库存不足：{{name}} ({{count}})",
+  "ciclo_widget_header": "周期",
+  "ciclo_widget_empty_sub": "点击开始"
 }

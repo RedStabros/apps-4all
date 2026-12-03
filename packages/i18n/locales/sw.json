@@ -1305,5 +1305,19 @@
   "med_cancel": "Ghairi",
   "med_delete_btn": "Futa",
   "med_delete_confirm_title": "Futa dawa?",
-  "med_delete_confirm_msg": "Ondoa {{name}} kutoka kwenye ratiba yako?"
+  "med_delete_confirm_msg": "Ondoa {{name}} kutoka kwenye ratiba yako?",
+  "med_widget_today_short": "Leo",
+  "med_widget_tomorrow_short": "Kesho",
+  "med_widget_discreet_dose": "Kikumbusho kinachosubiri",
+  "med_widget_all_done_badge": "Sawa ✓",
+  "med_widget_pending_badge": "{{count}} zimebaki",
+  "med_widget_no_meds_title": "Hakuna dozi zilizopangwa",
+  "med_widget_no_meds_sub": "Gusa kuongeza dawa yako",
+  "med_widget_all_done_title": "✓ Dozi zote za leo zimetumika",
+  "med_widget_next_tomorrow": "Kesho {{time}} · {{name}}",
+  "med_widget_next_tomorrow_discreet": "Inayofuata: kesho {{time}}",
+  "med_widget_week_event_discreet": "Tukio · {{day}} {{time}}",
+  "med_widget_low_stock_footer": "Akiba ndogo: {{name}} ({{count}})",
+  "ciclo_widget_header": "Mzunguko",
+  "ciclo_widget_empty_sub": "Gusa kuanza"
 }

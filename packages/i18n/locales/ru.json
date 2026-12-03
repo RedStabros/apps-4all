@@ -1305,5 +1305,19 @@
   "med_cancel": "Отмена",
   "med_delete_btn": "Удалить",
   "med_delete_confirm_title": "Удалить препарат?",
-  "med_delete_confirm_msg": "Убрать {{name}} из вашего расписания?"
+  "med_delete_confirm_msg": "Убрать {{name}} из вашего расписания?",
+  "med_widget_today_short": "Сегодня",
+  "med_widget_tomorrow_short": "Завтра",
+  "med_widget_discreet_dose": "Напоминание",
+  "med_widget_all_done_badge": "Готово ✓",
+  "med_widget_pending_badge": "Осталось: {{count}}",
+  "med_widget_no_meds_title": "Нет запланированных приёмов",
+  "med_widget_no_meds_sub": "Нажмите, чтобы добавить лекарство",
+  "med_widget_all_done_title": "✓ Всё принято на сегодня",
+  "med_widget_next_tomorrow": "Завтра {{time}} · {{name}}",
+  "med_widget_next_tomorrow_discreet": "Далее: завтра {{time}}",
+  "med_widget_week_event_discreet": "Событие · {{day}} {{time}}",
+  "med_widget_low_stock_footer": "Мало в запасе: {{name}} ({{count}})",
+  "ciclo_widget_header": "Цикл",
+  "ciclo_widget_empty_sub": "Нажмите для старта"
 }

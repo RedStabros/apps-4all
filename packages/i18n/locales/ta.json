@@ -1305,5 +1305,19 @@
   "med_cancel": "ரத்து செய்",
   "med_delete_btn": "நீக்கு",
   "med_delete_confirm_title": "மருந்தை நீக்கவா?",
-  "med_delete_confirm_msg": "உங்கள் அட்டவணையிலிருந்து {{name}}-ஐ அகற்றவா?"
+  "med_delete_confirm_msg": "உங்கள் அட்டவணையிலிருந்து {{name}}-ஐ அகற்றவா?",
+  "med_widget_today_short": "இன்று",
+  "med_widget_tomorrow_short": "நாளை",
+  "med_widget_discreet_dose": "நிலுவை நினைவூட்டல்",
+  "med_widget_all_done_badge": "முடிந்தது ✓",
+  "med_widget_pending_badge": "{{count}} மீதம்",
+  "med_widget_no_meds_title": "திட்டமிட்ட மருந்து இல்லை",
+  "med_widget_no_meds_sub": "மருந்து சேர்க்க தட்டவும்",
+  "med_widget_all_done_title": "✓ இன்றைய அனைத்தும் எடுக்கப்பட்டன",
+  "med_widget_next_tomorrow": "நாளை {{time}} · {{name}}",
+  "med_widget_next_tomorrow_discreet": "அடுத்தது: நாளை {{time}}",
+  "med_widget_week_event_discreet": "நிகழ்வு · {{day}} {{time}}",
+  "med_widget_low_stock_footer": "குறைந்த இருப்பு: {{name}} ({{count}})",
+  "ciclo_widget_header": "சுழற்சி",
+  "ciclo_widget_empty_sub": "தொடங்க தட்டவும்"
 }

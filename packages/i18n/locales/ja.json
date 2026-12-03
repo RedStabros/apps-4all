@@ -1305,5 +1305,19 @@
   "med_cancel": "キャンセル",
   "med_delete_btn": "削除",
   "med_delete_confirm_title": "お薬を削除しますか？",
-  "med_delete_confirm_msg": "スケジュールから {{name}} を削除しますか？"
+  "med_delete_confirm_msg": "スケジュールから {{name}} を削除しますか？",
+  "med_widget_today_short": "今日",
+  "med_widget_tomorrow_short": "明日",
+  "med_widget_discreet_dose": "予定のリマインダー",
+  "med_widget_all_done_badge": "完了 ✓",
+  "med_widget_pending_badge": "残り{{count}}件",
+  "med_widget_no_meds_title": "予定された服用なし",
+  "med_widget_no_meds_sub": "タップして薬を追加",
+  "med_widget_all_done_title": "✓ 今日の服用は完了",
+  "med_widget_next_tomorrow": "明日 {{time}} · {{name}}",
+  "med_widget_next_tomorrow_discreet": "次回: 明日 {{time}}",
+  "med_widget_week_event_discreet": "予定 · {{day}} {{time}}",
+  "med_widget_low_stock_footer": "残量少: {{name}} ({{count}})",
+  "ciclo_widget_header": "サイクル",
+  "ciclo_widget_empty_sub": "タップして開始"
 }
