@@ -513,7 +513,7 @@ export const APP_SEO_DATA: Record<string, AppSeoEntry> = {
 
   'cuentas-4all': {
     seoTitle: {
-      es: 'Calculadora Científica y Propinas Gratis Sin Anuncios — Cuentas 4All',
+      es: 'Calculadora, Propinas y Divisor de Cuentas Gratis Sin Anuncios — Cuentas 4All',
       en: 'Free Scientific & Tip Calculator App No Ads — Calc 4All',
     },
     seoDescription: {
@@ -521,14 +521,14 @@ export const APP_SEO_DATA: Record<string, AppSeoEntry> = {
       en: 'Fast, ad-free Android calculator: scientific mode, bill & tip splitter, discount calculator, percentages, and local calculation history.',
     },
     anchorText: {
-      es: 'Calculadora científica y de propinas sin anuncios',
+      es: 'Calculadora, propinas y divisor de cuentas sin anuncios',
       en: 'Free scientific and tip calculator no ads',
     },
     faqs: {
       es: [
         {
           question: '¿Qué calculadoras incluye Cuentas 4All?',
-          answer: 'Incluye calculadora estándar y científica, divisor de cuentas y propinas, calculadora de descuentos/impuestos e historial reutilizable.',
+          answer: 'Incluye calculadora rápida, divisor de cuentas y propinas, calculadora de descuentos e impuestos e historial reutilizable.',
         },
         {
           question: '¿Tiene anuncios mientras haces cuentas?',

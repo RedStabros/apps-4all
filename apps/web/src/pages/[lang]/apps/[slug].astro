@@ -88,7 +88,8 @@ const extraCopy =
     ? EXTRA_APP_COPY[app.slug]?.[priorityLang]
     : undefined;
 const versionEntry = (versionsData as any)?.apps?.[app.slug];
-const appVersion = versionEntry?.version ?? '1.0.3';
+const appVersion = versionEntry?.version ?? '1.0.4';
+const appSizeMB: number | undefined = versionEntry?.sizeMB;
 const appSha256: string = versionEntry?.sha256 ?? '';
 const obtainiumUrl = getObtainiumAppUrl(app.slug);
 const appWidgets = getWidgetsForApp(app.slug);
@@ -378,6 +379,23 @@ const appJsonLd = [
                 ← {t.backToApps}
               </a>
             </div>
+
+            <!-- Aviso claro de instalación directa (Fuentes desconocidas mientras migramos a tiendas oficiales) -->
+            <details class="mt-4 max-w-2xl rounded-2xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/60 px-4 py-3 text-left">
+              <summary class="cursor-pointer list-none flex items-center justify-between gap-2 text-xs font-bold text-amber-900 dark:text-amber-200">
+                <span>
+                  {isSpanish
+                    ? `ℹ️ Cómo instalar en Android (Fuentes desconocidas) · Android 7.0+${appSizeMB ? ` · ${appSizeMB} MB` : ''}`
+                    : `ℹ️ How to install on Android (Unknown sources) · Android 7.0+${appSizeMB ? ` · ${appSizeMB} MB` : ''}`}
+                </span>
+                <span class="text-[11px] font-semibold opacity-80">▼</span>
+              </summary>
+              <p class="mt-2 text-xs text-amber-900/90 dark:text-amber-200/90 leading-relaxed">
+                {isSpanish
+                  ? 'Mientras completamos la migración a las tiendas oficiales (Google Play), las apps se distribuyen como APK oficial firmado (RSA-4096, 0 permisos de internet y hash SHA-256 verificable). Al abrir el archivo descargado, Android te pedirá activar "Permitir desde esta fuente / Fuentes desconocidas" en tu navegador o gestor de archivos para completar la instalación.'
+                  : 'While we complete our rollout to official stores (Google Play), apps are distributed as official RSA-4096 signed APKs (0 internet permission, verifiable SHA-256). When opening the downloaded APK, Android will ask you to enable "Allow from this source / Unknown sources" in your browser or file manager to finish installing.'}
+              </p>
+            </details>
 
             {appSha256 && (
               <div class="mt-4 inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-xl bg-zinc-100/90 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700 text-xs max-w-full">

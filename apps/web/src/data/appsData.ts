@@ -117,14 +117,14 @@ export const APPS_DATA: AppData[] = [
     },
     features: {
       es: [
-        { title: 'Bóveda Privada Cifrada (256-bit)', description: 'Protege notas confidenciales con cifrado local y desbloqueo por Huella Dactilar o Face ID.', icon: '🔒' },
+        { title: 'Bóveda Privada Cifrada (256-bit)', description: 'Protege notas confidenciales con cifrado local y desbloqueo por huella dactilar o reconocimiento facial.', icon: '🔒' },
         { title: 'Vista Previa Markdown e Imágenes', description: 'Escribe con encabezados, negritas y listas, y adjunta fotografías guardadas en tu dispositivo.', icon: '📝' },
         { title: 'Listas de Chequeo Interactivas', description: 'Crea tareas con casillas marcables, tachado dinámico y contador de progreso.', icon: '✅' },
         { title: 'Búsqueda Global y Notas Fijadas', description: 'Encuentra cualquier nota en milisegundos y fija tus apuntes prioritarios arriba.', icon: '🔍' },
         { title: 'Respaldo y Restauración JSON', description: 'Exporta e importa copias de seguridad portátiles sin depender de servidores externos.', icon: '📦' },
       ],
       en: [
-        { title: 'Encrypted Private Vault (256-bit)', description: 'Protect confidential notes with local encryption and Fingerprint or Face ID unlock.', icon: '🔒' },
+        { title: 'Encrypted Private Vault (256-bit)', description: 'Protect confidential notes with local encryption and fingerprint or face unlock.', icon: '🔒' },
         { title: 'Markdown Preview & Local Photos', description: 'Format headings, bold text, and lists, and attach images stored locally on your device.', icon: '📝' },
         { title: 'Interactive Checklists', description: 'Create tasks with checkboxes, dynamic strikethrough, and progress counter.', icon: '✅' },
         { title: 'Global Search & Pinned Notes', description: 'Find any note in milliseconds and pin priority notes at the top.', icon: '🔍' },
@@ -145,11 +145,11 @@ export const APPS_DATA: AppData[] = [
     },
     permissions: {
       es: [
-        { name: 'Biometría (Huella / Face ID)', usage: 'Acceso exclusivo y local para desbloquear la bóveda privada.' },
+        { name: 'Biometría (Huella / Rostro)', usage: 'Acceso exclusivo y local para desbloquear la bóveda privada.' },
         { name: 'Galería y Almacenamiento Local', usage: 'Adjuntar fotos a tus notas y exportar/importar respaldos JSON.' },
       ],
       en: [
-        { name: 'Biometrics (Fingerprint / Face ID)', usage: 'Exclusive local access to unlock the private vault.' },
+        { name: 'Biometrics (Fingerprint / Face)', usage: 'Exclusive local access to unlock the private vault.' },
         { name: 'Gallery & Local Storage', usage: 'Attach photos to notes and export/import JSON backups.' },
       ],
     },
@@ -186,13 +186,13 @@ export const APPS_DATA: AppData[] = [
     features: {
       es: [
         { title: 'Generador de Claves y Frases (Passphrase)', description: 'Crea claves aleatorias de alta entropía o frases memorables con diccionario de 128 palabras.', icon: '⚡' },
-        { title: 'Bóveda Ilimitada con MAC y Biometría', description: 'Almacena usuario, contraseña y notas cifradas sin límite de 2 KB, protegidas con huella/Face ID.', icon: '🛡️' },
+        { title: 'Bóveda Ilimitada con MAC y Biometría', description: 'Almacena usuario, contraseña y notas cifradas sin límite de 2 KB, protegidas con huella o reconocimiento facial.', icon: '🛡️' },
         { title: 'Limpieza Automática del Portapapeles', description: 'Borra la contraseña copiada del portapapeles tras 30 segundos para evitar fugas.', icon: '🧹' },
         { title: 'Respaldo Local Cifrado y Caducidad', description: 'Exporta e importa tu bóveda cifrada localmente y controla ciclos de renovación (30/90/180 días).', icon: '🔐' },
       ],
       en: [
         { title: 'Password & Passphrase Generator', description: 'Generate high-entropy random passwords or memorable passphrases from a 128-word dictionary.', icon: '⚡' },
-        { title: 'Unlimited MAC-Verified Biometric Vault', description: 'Store username, password, and notes with no 2 KB limit, locked via fingerprint/Face ID.', icon: '🛡️' },
+        { title: 'Unlimited MAC-Verified Biometric Vault', description: 'Store username, password, and notes with no 2 KB limit, locked via fingerprint or face unlock.', icon: '🛡️' },
         { title: '30-Second Clipboard Auto-Clear', description: 'Automatically wipes copied passwords from your clipboard after 30 seconds.', icon: '🧹' },
         { title: 'Encrypted Local Backup & Expiry Alerts', description: 'Export/import encrypted vault backups locally and track 30/90/180-day renewal cycles.', icon: '🔐' },
       ],
