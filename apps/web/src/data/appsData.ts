@@ -1224,15 +1224,15 @@ export const APPS_DATA: AppData[] = [
     name: 'Ciclo 4All',
     category: 'utilities',
     iconUrl: '/icons/ciclo-4all.png',
-    apkUrl: 'https://github.com/RedStabros/apps-4all/releases/download/ciclo-4all-v1.0.0/ciclo-4all-v1.0.0.apk',
+    apkUrl: 'https://github.com/RedStabros/apps-4all/releases/download/ciclo-4all-v1.1.0/ciclo-4all-v1.1.0.apk',
     hasAccountOption: false,
     tagline: {
-      es: 'Calendario menstrual 100% privado y discreto: cero nube, ciclos irregulares, informe ginecológico y widget 2×2.',
-      en: '100% private, discreet period tracker: zero cloud, irregular-cycle math, gynecologist PDF report, and 2×2 widget.',
+      es: 'Calendario menstrual 100% privado con simbología lunar, 9 temas inmersivos, gráficas de 6 ciclos, modo embarazo y widget 2×2.',
+      en: '100% private lunar period tracker with 9 immersive color themes, 6-cycle trend charts, pregnancy mode, and 2×2 widget.',
     },
     summary: {
-      es: 'Diseñada para máxima privacidad: sin cuentas, bloqueo biométrico + pantalla protegida (FLAG_SECURE), manchado separado del periodo real, ciclos irregulares por mediana, recordatorio neutro y respaldo cifrado AES-256-GCM.',
-      en: 'Engineered for absolute privacy: no accounts, biometric lock + FLAG_SECURE screenshot protection, spotting separated from true period flow, median irregular-cycle stats, neutral local reminders, and AES-256-GCM encrypted backups.',
+      es: 'Diseñada para máxima privacidad sin cuentas ni internet: onboarding de 4 pasos con proyecciones a 6 meses, 9 temas completos de color, auditoría rápida de días, hoja diaria con 25 síntomas ilustrados y 6 módulos opcionales, modo embarazo ligero, biometría + FLAG_SECURE, informe ginecológico PDF y respaldo cifrado AES-256-GCM.',
+      en: 'Engineered for absolute privacy with zero accounts or internet: 4-step onboarding with 6-month projections, 9 full-surface color themes, 1-tap period auditing, daily log with 25 iconized symptoms and 6 optional modules, lightweight pregnancy mode, biometric lock + FLAG_SECURE, gynecologist PDF report, and AES-256-GCM encrypted backups.',
     },
     accountBadge: {
       es: '100% Offline • Privacidad Extrema',
@@ -1244,30 +1244,30 @@ export const APPS_DATA: AppData[] = [
     },
     features: {
       es: [
-        { title: 'Manchado Separado y Ciclos Irregulares', description: 'El manchado leve nunca reinicia el ciclo por error; calcula mediana real, rango mín–máx y permite excluir ciclos atípicos.', icon: '🌙' },
-        { title: 'Privacidad Real (Biometría + FLAG_SECURE)', description: 'Bloquea la app con huella/PIN, impide capturas de pantalla y ofrece borrado instantáneo de emergencia.', icon: '🛡️' },
-        { title: 'Recordatorio Local Neutro + Widget 2×2', description: 'Aviso configurable (ej. 2 días antes) con texto discreto y widget 2×2 sin palabras explícitas.', icon: '🔔' },
-        { title: 'Informe Clínico PDF para Ginecología', description: 'Genera un resumen médico limpio con fechas, duraciones y síntomas frecuentes listo para consulta.', icon: '🩺' },
-        { title: 'Ventana Fértil Opcional (Oculta por Defecto)', description: 'Actívala solo si la deseas y oculta grupos de síntomas que no necesites ver.', icon: '⚙️' },
+        { title: 'Calendario Lunar a 6 Meses y Auditoría Rápida', description: 'Proyecta 6 meses con media luna fértil, luna llena en ovulación y día del ciclo en cada celda; ajusta días al pasado o futuro en 1 toque con "Cambiar".', icon: '🌙' },
+        { title: '9 Temas Inmersivos + Modo Embarazo Ligero', description: 'Personaliza fondo, tarjetas y acentos en 9 paletas completas (incluyendo Claro/Oscuro, Rosa, Lavanda y Ciruela) o activa Modo Embarazo (semanas, trimestre y FPP).', icon: '🎨' },
+        { title: 'Registro Diario Visual y Gráficas de 6 Ciclos', description: 'Tira semanal, 25 síntomas con íconos pastel, 6 módulos ocultables (agua, moco cervical, peso/temp, tests, vida sexual, autoexamen) y barras de tendencia con promedio.', icon: '📊' },
+        { title: 'Privacidad Real (Biometría + FLAG_SECURE + AES-256)', description: 'Bloqueo con huella/PIN, bloqueo de capturas, respaldo local cifrado AES-256-GCM y widget 2×2 100% discreto.', icon: '🛡️' },
+        { title: 'Informe Clínico PDF para Ginecología', description: 'Exporta un resumen médico limpio con ciclos, fase lútea, síntomas frecuentes, vitales y notas listo para consulta.', icon: '🩺' },
       ],
       en: [
-        { title: 'Separate Spotting & Irregular Cycle Math', description: 'Light spotting never resets your cycle; calculates true median, min–max range, and lets you exclude atypical cycles.', icon: '🌙' },
-        { title: 'True Privacy (Biometrics + FLAG_SECURE)', description: 'Lock with fingerprint/PIN, block screenshots/recents previews, and wipe all data instantly if needed.', icon: '🛡️' },
-        { title: 'Neutral Local Reminder + Discreet 2×2 Widget', description: 'Configurable local alert (e.g. 2 days before) with neutral wording plus a 2×2 widget with zero explicit labels.', icon: '🔔' },
-        { title: 'Clinical Gynecologist PDF Report', description: 'Export a clean medical summary of cycle lengths, dates, and top symptoms for doctor visits.', icon: '🩺' },
-        { title: 'Optional Fertile Window (Hidden by Default)', description: 'Toggle fertile window visibility anytime and hide symptom categories you prefer not to track.', icon: '⚙️' },
+        { title: '6-Month Lunar Calendar & 1-Tap Period Audit', description: 'Projects 6 months with crescent fertile markers, glowing full moon ovulation peak, and cycle-day numbers; adjust past or future days effortlessly.', icon: '🌙' },
+        { title: '9 Full-Surface Color Themes + Pregnancy Mode', description: 'Customize page background, cards, and accents across 9 complete themes (Light/Dark, Rose, Lavender, Plum, Sky, Coral, Sage) or switch to lightweight Pregnancy Mode.', icon: '🎨' },
+        { title: 'Visual Daily Log & 6-Cycle Trend Charts', description: 'Weekly strip, 25 iconized symptoms, 6 toggleable modules (water, cervical mucus, weight/temp, tests, intimacy, breast exam), and bar charts with average line.', icon: '📊' },
+        { title: 'True Privacy (Biometrics + FLAG_SECURE + AES-256)', description: 'Fingerprint/PIN lock, screenshot blocking, AES-256-GCM encrypted local backups, and a 100% discreet 2×2 widget.', icon: '🛡️' },
+        { title: 'Clinical Gynecologist PDF Report', description: 'Export a clean medical summary with cycle lengths, luteal phase, top symptoms, vitals, and notes for doctor visits.', icon: '🩺' },
       ],
     },
     manualSteps: {
       es: [
-        { step: 1, title: 'Registra Inicio o Manchado en 1 Toque', description: 'Marca inicio/fin del periodo o registra manchado leve y síntomas desde la pantalla principal o el calendario.' },
-        { step: 2, title: 'Configura Privacidad y Recordatorio Neutro', description: 'Activa huella/PIN, FLAG_SECURE y el aviso discreto local 2 días antes del estimado.' },
-        { step: 3, title: 'Exporta Informe PDF o Respaldo Cifrado', description: 'Genera tu informe ginecológico en PDF o guarda una copia cifrada AES-256-GCM en tu dispositivo.' },
+        { step: 1, title: 'Configura tu Ciclo en 4 Pasos', description: 'Indica duración habitual de período, ciclo y última fecha para ver el calendario proyectado a 6 meses al instante.' },
+        { step: 2, title: 'Personaliza Tema, Módulos y Registra tu Día', description: 'Elige tu paleta de color en Ajustes, usa "¿Cómo te sientes hoy?" o "Cambiar" para ajustar días con un toque.' },
+        { step: 3, title: 'Consulta Tendencias o Exporta tu Informe PDF', description: 'Revisa las gráficas de tus últimos 6 ciclos, activa Modo Embarazo si lo necesitas o exporta tu PDF médico / respaldo AES-256.' },
       ],
       en: [
-        { step: 1, title: 'Log Flow or Spotting in 1 Tap', description: 'Record period start/end, light spotting, and symptoms from Today or retroactively in the calendar.' },
-        { step: 2, title: 'Enable Privacy & Neutral Reminder', description: 'Turn on biometric lock, FLAG_SECURE, and the discreet local reminder before your estimated date.' },
-        { step: 3, title: 'Export Clinical PDF or Encrypted Backup', description: 'Generate a gynecologist summary PDF or export an AES-256-GCM encrypted backup file.' },
+        { step: 1, title: '4-Step Guided Onboarding', description: 'Set your typical period length, cycle length, and last start date to project the next 6 months immediately.' },
+        { step: 2, title: 'Pick Your Theme & Log Your Day', description: 'Choose from 9 full color themes in Settings, log symptoms/water/vitals in Today, or tap Edit to adjust period days.' },
+        { step: 3, title: 'Review Charts or Export Clinical PDF', description: 'Inspect 6-cycle bar charts, switch to Pregnancy Mode when needed, or export your gynecologist PDF / AES-256 backup.' },
       ],
     },
     permissions: {
@@ -1283,8 +1283,8 @@ export const APPS_DATA: AppData[] = [
     technicalSpecs: [
       { label: 'Cifrado Backup', value: 'AES-256-GCM + PBKDF2-HMAC-SHA256 (120k)' },
       { label: 'Widget Nativo', value: '2×2 Discreto (Kotlin 0-KB)' },
-      { label: 'Protección UI', value: 'Biometría + FLAG_SECURE + Wipe' },
-      { label: 'Cuentas / Nube', value: 'Ninguna (100% Offline)' },
+      { label: 'Personalización', value: '9 Temas Completos + Modo Embarazo' },
+      { label: 'Protección UI', value: 'Biometría + FLAG_SECURE + 0 INTERNET' },
     ],
   },
   {

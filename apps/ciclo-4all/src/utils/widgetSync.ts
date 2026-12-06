@@ -20,6 +20,14 @@ export function buildCycleWidgetPayload(params: {
   const { stats, settings, t } = params;
   const header = `☾ ${t("ciclo_widget_header")}`;
 
+  if (settings.pregnancyMode) {
+    return {
+      header,
+      dayLabel: "☾",
+      subLabel: "•",
+    };
+  }
+
   if (stats.currentCycleDay == null) {
     return {
       header,

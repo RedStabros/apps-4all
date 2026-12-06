@@ -7,6 +7,7 @@ export interface MedicalPdfLabels {
   medianCycle: string;
   cycleRange: string;
   avgPeriod: string;
+  lutealPhase?: string;
   daysUnit: string;
   cyclesHeading: string;
   colStart: string;
@@ -18,6 +19,7 @@ export interface MedicalPdfLabels {
   statusAtypical: string;
   statusOngoing: string;
   symptomsHeading: string;
+  vitalsHeading?: string;
   notesHeading: string;
   disclaimer: string;
   symptomLabel: (id: string) => string;
@@ -41,7 +43,8 @@ export function generateMedicalReportHtml(
   stats: CycleStats,
   dayLogs: Record<string, DayLog>,
   labels: MedicalPdfLabels,
-  lang: string
+  lang: string,
+  lutealPhaseLength = 14
 ): string {
   const dir = isRtl(lang) ? "rtl" : "ltr";
   const todayStr = new Date().toISOString().slice(0, 10);
@@ -81,6 +84,18 @@ export function generateMedicalReportHtml(
       (l) =>
         `<li><strong><bdi>${esc(l.date)}</bdi>:</strong> ${esc(l.note.trim())}</li>`
     )
+    .join("");
+
+  const recentVitals = Object.values(dayLogs)
+    .filter((l) => l.temperature != null || l.weight != null)
+    .sort((a, b) => (a.date < b.date ? 1 : -1))
+    .slice(0, 10)
+    .map((l) => {
+      const parts: string[] = [];
+      if (l.temperature != null) parts.push(`${l.temperature} °C`);
+      if (l.weight != null) parts.push(`${l.weight} kg`);
+      return `<li><strong><bdi>${esc(l.date)}</bdi>:</strong> <bdi>${esc(parts.join(" · "))}</bdi></li>`;
+    })
     .join("");
 
   return `<!DOCTYPE html>
@@ -153,7 +168,11 @@ export function generateMedicalReportHtml(
 <body>
   <header>
     <h1>${esc(labels.reportTitle)}</h1>
-    <div class="sub">${esc(labels.generatedOn)}: <bdi>${todayStr}</bdi> · Ciclo 4All (100% Offline)</div>
+    <div class="sub">${esc(labels.generatedOn)}: <bdi>${todayStr}</bdi> · Ciclo 4All (100% Offline)${
+      labels.lutealPhase
+        ? ` · ${esc(labels.lutealPhase)}: <bdi>${lutealPhaseLength} ${esc(labels.daysUnit)}</bdi>`
+        : ""
+    }</div>
   </header>
 
   <div class="kpi-grid">
@@ -188,6 +207,12 @@ export function generateMedicalReportHtml(
   ${
     symptomsHtml
       ? `<h2>${esc(labels.symptomsHeading)}</h2><div class="chips">${symptomsHtml}</div>`
+      : ""
+  }
+
+  ${
+    recentVitals && labels.vitalsHeading
+      ? `<h2>${esc(labels.vitalsHeading)}</h2><ul>${recentVitals}</ul>`
       : ""
   }
 

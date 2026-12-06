@@ -6,17 +6,17 @@ Plan operativo paso a paso ($0/mes en infraestructura) para posicionar **`apps4a
 
 ## Fase 0 — Pre-requisitos técnicos (Día 0, junto al lanzamiento de `v1.0.4`)
 
-- [ ] **Probar y validar las APKs `v1.0.4`** en dispositivo real (galería en `fotos-ligeras-4all`, `qr-4all`, `lupa-4all`; pinch-to-zoom en `pdf-4all`; ícono Teal y Android Auto en `reproductor-4all`).
-- [ ] **Publicar GitHub Release `v1.0.4`** con las 15 APKs firmadas + `SHA256SUMS.txt` + actualizar `versions.json`.
-- [ ] **Desplegar ambas webs en simultáneo (`git push`):**
+- [x] **Probar y validar las APKs `v1.0.4`** en dispositivo real (galería en `fotos-ligeras-4all`, `qr-4all`, `lupa-4all`; pinch-to-zoom en `pdf-4all`; ícono Teal y Android Auto en `reproductor-4all`).
+- [x] **Publicar GitHub Release `v1.0.4`** con las 15 APKs firmadas + `SHA256SUMS.txt` + actualizar `versions.json`.
+- [x] **Desplegar ambas webs en simultáneo (`git push`):**
   - `https://mauriciosg.com` (`Profile`)
   - `https://apps4all.mauriciosg.com` (`Apps_4all/apps/web`)
-- [ ] **Activar `/api/feedback` en Cloudflare Pages (`apps-4all`):**
+- [x] **Activar `/api/feedback` en Cloudflare Pages (`apps-4all`):**
   1. GitHub → *Settings → Developer settings → Fine-grained personal access tokens* → crear token solo para `RedStabros/apps-4all` con permiso **`Issues: Read and write`**.
   2. Cloudflare Pages → `apps-4all` → *Settings → Environment variables (Production)* → guardar secret **`GITHUB_FEEDBACK_TOKEN`**.
-- [ ] **Verificar correo `contact@mauriciosg.com` (Zoho + Cloudflare DNS):**
+- [x] **Verificar correo `contact@mauriciosg.com` (Zoho + Cloudflare DNS):**
   - Confirmar registros **MX, SPF, DKIM y DMARC** activos y probar envío/recepción hacia Gmail para evitar spam.
-- [ ] **Registrar las 5 nuevas llaves de firma (SHA-256) de la Ola 2 en la consola de Android Developer / Google (`https://developer.android.com/developer-verification` y Google Play Console):**
+- [x] **Registrar las 5 nuevas llaves de firma (SHA-256) de la Ola 2 en la consola de Android Developer / Google (`https://developer.android.com/developer-verification` y Google Play Console):**
   - `com.apps4all.cv4all` (`cv-4all`) → `D1:3D:F8:93:5C:9D:F6:44:32:2A:02:DD:02:BF:26:12:FB:D0:B4:E3:FA:48:11:35:72:F9:2D:BA:B7:94:9D:08`
   - `com.apps4all.recetario4all` (`recetario-4all`) → `06:43:F4:83:7E:24:13:E9:E5:FC:AD:75:70:E2:A1:B6:DD:C6:45:E2:63:51:B1:D6:DF:54:22:F1:55:B9:A7:5E`
   - `com.apps4all.ciclo4all` (`ciclo-4all`) → `6A:38:B4:AD:00:75:6C:45:31:90:2C:F5:A4:35:A8:82:64:1D:E3:1C:59:77:7B:28:B8:50:1E:08:B3:25:D7:FC`
@@ -28,7 +28,7 @@ Plan operativo paso a paso ($0/mes en infraestructura) para posicionar **`apps4a
 
 ## Fase 1 — Indexación y Redirecciones 301 (Día 1 — 20 min)
 
-- [ ] **Google Search Console (`https://search.google.com/search-console`):**
+- [x] **Google Search Console (`https://search.google.com/search-console`):**
   - Añadir propiedad de **Dominio**: `mauriciosg.com` (1 registro TXT en Cloudflare DNS cubre tanto `mauriciosg.com` como `apps4all.mauriciosg.com`).
   - Enviar sitemaps:
     - `https://mauriciosg.com/sitemap.xml`
@@ -40,9 +40,9 @@ Plan operativo paso a paso ($0/mes en infraestructura) para posicionar **`apps4a
     4. `https://apps4all.mauriciosg.com/es/apps/reproductor-4all/`
     5. `https://apps4all.mauriciosg.com/es/apps/qr-4all/`
     6. `https://apps4all.mauriciosg.com/es/apps/fotos-ligeras-4all/`
-- [ ] **Bing Webmaster Tools (`https://www.bing.com/webmasters`):**
+- [x] **Bing Webmaster Tools (`https://www.bing.com/webmasters`):**
   - Importar desde Google Search Console en 1 clic (indexa Bing, DuckDuckGo, Yahoo y ChatGPT Search / Copilot).
-- [ ] **Redirecciones 301 desde `*.pages.dev` (Cloudflare → Bulk Redirects):**
+- [x] **Redirecciones 301 desde `*.pages.dev` (Cloudflare → Bulk Redirects):**
   - `apps-4all.pages.dev/*` → `https://apps4all.mauriciosg.com/$1` (`301`)
   - `mauricio-portfolio-z11.pages.dev/*` → `https://mauriciosg.com/$1` (`301`)
 
@@ -53,16 +53,16 @@ Plan operativo paso a paso ($0/mes en infraestructura) para posicionar **`apps4a
 ### Canales Oficiales Elegidos ($0 · Firma RSA-4096 intacta)
 
 1. **GitHub Releases + Obtainium (Canal principal y actualizaciones directas):**
-   - Los 15 APKs firmados se publican en GitHub Releases y se enlazan desde `https://apps4all.mauriciosg.com`.
+   - [x] Los 20 APKs firmados se publican en GitHub Releases y se enlazan desde `https://apps4all.mauriciosg.com`.
    - Con **Obtainium**, los usuarios reciben actualizaciones directas desde la fuente sin intermediarios, sin tiendas con anuncios y sin alterar tu firma criptográfica.
 2. **Uptodown (`https://developers.uptodown.com/`) — Capa 2:**
    - [ ] Registrarse gratis como desarrollador individual (**$0**, sin comisiones, no obliga a integrar SDKs propios, respeta tus APKs firmados y aporta descubrimiento orgánico global en 17 idiomas + backlink `DR 90+`).
    - [ ] Reclamar/crear ficha de **Para Todos (4All) / Mauricio Saldarriaga** con enlace a `https://apps4all.mauriciosg.com/` y contacto `contact@mauriciosg.com`.
-   - [ ] Subir primero las **5 apps gancho** (`pdf-4all`, `reproductor-4all`, `qr-4all`, `fotos-ligeras-4all`, `zip-4all`) y luego el resto hasta completar las 15.
+   - [ ] Subir primero las **5 apps gancho** (`pdf-4all`, `reproductor-4all`, `qr-4all`, `fotos-ligeras-4all`, `zip-4all`) y luego el resto hasta completar las 20.
 3. **Huawei AppGallery (`https://developer.huawei.com/consumer/en/`) — Capa 2:**
-   - [ ] Crear cuenta como desarrollador individual (**$0**, cédula/pasaporte + documento bancario), no altera la firma de tus APKs y cubre dispositivos Huawei sin Google Play.
+   - [x] Crear cuenta como desarrollador individual (**$0**, cédula/pasaporte + documento bancario), no altera la firma de tus APKs y cubre dispositivos Huawei sin Google Play.
    - [ ] Configurar perfil apuntando a `https://apps4all.mauriciosg.com/` y `contact@mauriciosg.com`.
-   - [ ] Subir primero las 5 apps gancho y luego las 15 (al ser 100% offline y sin GMS, corren nativamente en Huawei sin cambios).
+   - [ ] Subir primero las 5 apps gancho y luego las 20 (al ser 100% offline y sin GMS, corren nativamente en Huawei sin cambios).
 
 ### Canales Descartados (y por qué)
 

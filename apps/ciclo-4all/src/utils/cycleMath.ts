@@ -8,11 +8,31 @@ export type FlowLevel =
 
 export type SymptomGroup = "pain" | "mood" | "energy" | "body";
 
+export type CervicalMucusType =
+  | "dry"
+  | "sticky"
+  | "creamy"
+  | "watery"
+  | "egg_white";
+
+export type OvulationTestResult = "positive" | "negative";
+export type PregnancyTestResult = "positive" | "faint" | "negative";
+export type SexualActivityType = "none" | "protected" | "unprotected";
+export type FertilityChance = "low" | "medium" | "high";
+
 export interface DayLog {
   date: string; // YYYY-MM-DD
   flow: FlowLevel;
   symptoms: string[];
   note: string;
+  cervicalMucus?: CervicalMucusType | null;
+  ovulationTest?: OvulationTestResult | null;
+  pregnancyTest?: PregnancyTestResult | null;
+  temperature?: number | null;
+  weight?: number | null;
+  waterMl?: number;
+  sexualActivity?: SexualActivityType | null;
+  breastExam?: string[];
 }
 
 export interface CycleRecord {
@@ -38,15 +58,115 @@ export interface CycleStats {
   daysUntilNextMin: number | null;
   fertileStartDate: string | null;
   fertileEndDate: string | null;
+  ovulationDate: string | null;
   topSymptoms: { id: string; count: number }[];
 }
 
+export interface ProjectedDayInfo {
+  cycleDay: number;
+  isPredictedPeriod: boolean;
+  isFertile: boolean;
+  isOvulation: boolean;
+}
+
 export const SYMPTOM_CATALOG: Record<SymptomGroup, string[]> = {
-  pain: ["cramps", "headache", "backache", "tender_breasts"],
-  mood: ["calm", "anxious", "irritable", "sensitive"],
-  energy: ["high_energy", "fatigue", "insomnia", "good_sleep"],
-  body: ["bloating", "acne", "nausea", "cravings"],
+  pain: [
+    "cramps",
+    "headache",
+    "migraine",
+    "backache",
+    "lower_back",
+    "tender_breasts",
+    "ovulation_pain",
+  ],
+  mood: [
+    "calm",
+    "happy",
+    "anxious",
+    "irritable",
+    "sensitive",
+    "mood_swings",
+    "stressed",
+  ],
+  energy: [
+    "high_energy",
+    "medium_energy",
+    "low_energy",
+    "fatigue",
+    "insomnia",
+    "good_sleep",
+  ],
+  body: ["bloating", "constipation", "acne", "nausea", "cravings"],
 };
+
+export const BREAST_EXAM_OPTIONS = [
+  "ok",
+  "swelling",
+  "tender",
+  "lump",
+  "skin_irritation",
+] as const;
+
+export const MUCUS_OPTIONS: CervicalMucusType[] = [
+  "dry",
+  "sticky",
+  "creamy",
+  "watery",
+  "egg_white",
+];
+
+export interface PregnancyProgress {
+  lmpDate: string;
+  dueDate: string;
+  gestationDays: number;
+  weeks: number;
+  extraDays: number;
+  daysRemaining: number;
+  trimester: 1 | 2 | 3;
+  progressPct: number;
+}
+
+export function computePregnancyProgress(
+  lmpDate: string | null,
+  referenceToday = todayKey()
+): PregnancyProgress | null {
+  if (!lmpDate) return null;
+  const gestationDays = Math.max(0, Math.min(294, diffDays(lmpDate, referenceToday)));
+  const weeks = Math.floor(gestationDays / 7);
+  const extraDays = gestationDays % 7;
+  const dueDate = addDays(lmpDate, 280);
+  const daysRemaining = Math.max(0, diffDays(referenceToday, dueDate));
+  const trimester: 1 | 2 | 3 = weeks < 13 ? 1 : weeks < 27 ? 2 : 3;
+  const progressPct = Math.max(2, Math.min(100, (gestationDays / 280) * 100));
+  return {
+    lmpDate,
+    dueDate,
+    gestationDays,
+    weeks,
+    extraDays,
+    daysRemaining,
+    trimester,
+    progressPct,
+  };
+}
+
+export function getFertilityChance(
+  stats: CycleStats,
+  referenceDate = todayKey()
+): FertilityChance | null {
+  if (!stats.ovulationDate || !stats.fertileStartDate || !stats.fertileEndDate) {
+    return null;
+  }
+  const distToOv = Math.abs(diffDays(referenceDate, stats.ovulationDate));
+  if (distToOv <= 1) return "high";
+  if (
+    referenceDate >= stats.fertileStartDate &&
+    referenceDate <= stats.fertileEndDate
+  ) {
+    return "medium";
+  }
+  return "low";
+}
 
 export function toDateKey(d: Date): string {
   const y = d.getFullYear();
@@ -102,7 +222,9 @@ export function computeCycleStats(
   excludedStarts: string[],
   defaultCycleLength = 28,
   defaultPeriodLength = 5,
-  referenceToday = todayKey()
+  referenceToday = todayKey(),
+  lutealPhaseLength = 14,
+  autoAdjustPrediction = true
 ): CycleStats {
   const excludedSet = new Set(excludedStarts);
   const flowDates = Object.values(dayLogs)
@@ -157,8 +279,11 @@ export function computeCycleStats(
     .slice(-6)
     .map((c) => c.periodLength);
 
-  const medianCycleLength =
+  const computedMedian =
     validLengths.length > 0 ? median(validLengths) : defaultCycleLength;
+  const medianCycleLength = autoAdjustPrediction
+    ? computedMedian
+    : defaultCycleLength;
   const minCycleLength =
     validLengths.length > 0
       ? Math.min(...validLengths)
@@ -167,16 +292,21 @@ export function computeCycleStats(
     validLengths.length > 0
       ? Math.max(...validLengths)
       : defaultCycleLength + 2;
-  const avgPeriodLength =
+  const computedAvgPeriod =
     validPeriodLengths.length > 0
       ? Math.round(
           validPeriodLengths.reduce((a, b) => a + b, 0) /
             validPeriodLengths.length
         )
       : defaultPeriodLength;
+  const avgPeriodLength = autoAdjustPrediction
+    ? computedAvgPeriod
+    : defaultPeriodLength;
 
   const isIrregular =
-    validLengths.length >= 2 && maxCycleLength - minCycleLength >= 5;
+    autoAdjustPrediction &&
+    validLengths.length >= 2 &&
+    maxCycleLength - minCycleLength >= 5;
 
   const latestCycle =
     cyclesAsc.length > 0 ? cyclesAsc[cyclesAsc.length - 1] : null;
@@ -190,6 +320,7 @@ export function computeCycleStats(
   let daysUntilNextMin: number | null = null;
   let fertileStartDate: string | null = null;
   let fertileEndDate: string | null = null;
+  let ovulationDate: string | null = null;
 
   if (latestCycle) {
     const spreadLow = isIrregular ? minCycleLength : medianCycleLength;
@@ -198,9 +329,11 @@ export function computeCycleStats(
     nextPeriodMaxDate = addDays(latestCycle.startDate, spreadHigh);
     daysUntilNextMin = diffDays(referenceToday, nextPeriodMinDate);
 
-    // Optional fertile estimate (median - 16 to median - 11)
-    fertileStartDate = addDays(latestCycle.startDate, medianCycleLength - 16);
-    fertileEndDate = addDays(latestCycle.startDate, medianCycleLength - 11);
+    const safeLuteal = Math.max(10, Math.min(18, lutealPhaseLength || 14));
+    const ovOffset = Math.max(8, medianCycleLength - safeLuteal);
+    ovulationDate = addDays(latestCycle.startDate, ovOffset);
+    fertileStartDate = addDays(ovulationDate, -5);
+    fertileEndDate = addDays(ovulationDate, 1);
   }
 
   // Top symptoms across all logs
@@ -230,7 +363,69 @@ export function computeCycleStats(
     daysUntilNextMin,
     fertileStartDate,
     fertileEndDate,
+    ovulationDate,
     topSymptoms,
   };
+}
+
+/**
+ * Builds a lookup map of cycleDay, predicted period days, fertile window, and ovulation
+ * across historical cycles and future projected cycles (~6 months ahead).
+ */
+export function buildCycleDayMap(
+  stats: CycleStats,
+  lutealPhaseLength = 14,
+  futureCyclesCount = 7
+): Record<string, ProjectedDayInfo> {
+  const map: Record<string, ProjectedDayInfo> = {};
+  if (stats.cycles.length === 0) return map;
+
+  const cyclesAsc = [...stats.cycles].reverse();
+  const cycleLen = Math.max(18, Math.min(60, stats.medianCycleLength || 28));
+  const periodLen = Math.max(1, Math.min(12, stats.avgPeriodLength || 5));
+  const safeLuteal = Math.max(10, Math.min(18, lutealPhaseLength || 14));
+  const ovOffset = Math.max(8, cycleLen - safeLuteal);
+
+  // 1. Historical & current cycle day numbers + current fertile/ovulation window
+  for (let i = 0; i < cyclesAsc.length; i++) {
+    const c = cyclesAsc[i];
+    const next = cyclesAsc[i + 1];
+    const span = next ? Math.min(90, diffDays(c.startDate, next.startDate)) : cycleLen;
+    const isLatest = i === cyclesAsc.length - 1;
+    const ovDate = addDays(c.startDate, ovOffset);
+    const fertStart = addDays(ovDate, -5);
+    const fertEnd = addDays(ovDate, 1);
+
+    for (let d = 0; d < span; d++) {
+      const key = addDays(c.startDate, d);
+      map[key] = {
+        cycleDay: d + 1,
+        isPredictedPeriod: false,
+        isFertile: isLatest ? key >= fertStart && key <= fertEnd : false,
+        isOvulation: isLatest ? key === ovDate : false,
+      };
+    }
+  }
+
+  // 2. Future projected cycles (6+ months ahead)
+  const latest = cyclesAsc[cyclesAsc.length - 1];
+  for (let k = 1; k <= futureCyclesCount; k++) {
+    const projStart = addDays(latest.startDate, k * cycleLen);
+    const ovDate = addDays(projStart, ovOffset);
+    const fertStart = addDays(ovDate, -5);
+    const fertEnd = addDays(ovDate, 1);
+
+    for (let d = 0; d < cycleLen; d++) {
+      const key = addDays(projStart, d);
+      map[key] = {
+        cycleDay: d + 1,
+        isPredictedPeriod: d < periodLen,
+        isFertile: key >= fertStart && key <= fertEnd,
+        isOvulation: key === ovDate,
+      };
+    }
+  }
+
+  return map;
 }
 
