@@ -1433,5 +1433,18 @@
   "ciclo_preg_week_days": "Tuần {{weeks}} + {{days}} ngày",
   "ciclo_preg_due_date": "Ngày dự sinh: {{date}}",
   "ciclo_preg_days_left": "Còn {{days}} ngày",
-  "ciclo_preg_paused_hint": "Dự đoán và nhắc nhở kỳ kinh đang tạm dừng."
+  "ciclo_preg_paused_hint": "Dự đoán và nhắc nhở kỳ kinh đang tạm dừng.",
+  "pdf_unlock": "Xóa mật khẩu",
+  "pdf_unlock_title": "Xóa mật khẩu PDF",
+  "pdf_unlock_disclaimer": "Chỉ hoạt động khi bạn biết mật khẩu hiện tại của tài liệu. Công cụ này không bẻ khóa hoặc vượt qua mật khẩu chưa biết.",
+  "pdf_unlock_cta": "Mở khóa và tạo bản sao",
+  "pdf_unlock_success_title": "Đã mở khóa PDF",
+  "pdf_unlock_success_desc": "Đã tạo bản sao không có mật khẩu, sẵn sàng để lưu hoặc chia sẻ.",
+  "pdf_unlock_err": "Không thể xóa mật khẩu PDF.",
+  "pdf_unlocked_badge": "Đã mở khóa",
+  "pdf_pwd_title": "PDF được bảo vệ bằng mật khẩu",
+  "pdf_pwd_placeholder": "Nhập mật khẩu...",
+  "pdf_pwd_open_cta": "Mở tài liệu",
+  "pdf_pwd_empty": "Vui lòng nhập mật khẩu của tài liệu.",
+  "pdf_pwd_wrong": "Mật khẩu không đúng. Vui lòng thử lại."
 }

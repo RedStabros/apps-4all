@@ -1433,5 +1433,18 @@
   "ciclo_preg_week_days": "Minggu {{weeks}} + {{days}}h",
   "ciclo_preg_due_date": "Perkiraan lahir: {{date}}",
   "ciclo_preg_days_left": "{{days}} hari lagi",
-  "ciclo_preg_paused_hint": "Prediksi dan pengingat haid dijeda sementara."
+  "ciclo_preg_paused_hint": "Prediksi dan pengingat haid dijeda sementara.",
+  "pdf_unlock": "Hapus Kata Sandi",
+  "pdf_unlock_title": "Hapus Kata Sandi PDF",
+  "pdf_unlock_disclaimer": "Hanya berfungsi jika Anda mengetahui kata sandi dokumen saat ini. Alat ini tidak membobol atau melewati kata sandi yang tidak diketahui.",
+  "pdf_unlock_cta": "Buka kunci dan buat salinan",
+  "pdf_unlock_success_title": "PDF tidak lagi terkunci",
+  "pdf_unlock_success_desc": "Salinan tanpa kata sandi telah dibuat, siap disimpan atau dibagikan.",
+  "pdf_unlock_err": "Tidak dapat menghapus kata sandi PDF.",
+  "pdf_unlocked_badge": "Terbuka",
+  "pdf_pwd_title": "PDF dilindungi kata sandi",
+  "pdf_pwd_placeholder": "Masukkan kata sandi...",
+  "pdf_pwd_open_cta": "Buka dokumen",
+  "pdf_pwd_empty": "Silakan masukkan kata sandi dokumen.",
+  "pdf_pwd_wrong": "Kata sandi salah. Silakan coba lagi."
 }

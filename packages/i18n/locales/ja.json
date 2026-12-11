@@ -1433,5 +1433,18 @@
   "ciclo_preg_week_days": "妊娠{{weeks}}週{{days}}日",
   "ciclo_preg_due_date": "出産予定日: {{date}}",
   "ciclo_preg_days_left": "あと{{days}}日",
-  "ciclo_preg_paused_hint": "生理予測と通知は一時停止されます。"
+  "ciclo_preg_paused_hint": "生理予測と通知は一時停止されます。",
+  "pdf_unlock": "パスワードを削除",
+  "pdf_unlock_title": "PDFのパスワードを削除",
+  "pdf_unlock_disclaimer": "現在のパスワードをご存知の場合のみ機能します。不明なパスワードの解除や回避には使用できません。",
+  "pdf_unlock_cta": "ロック解除してコピーを作成",
+  "pdf_unlock_success_title": "PDFのロックを解除しました",
+  "pdf_unlock_success_desc": "ロック解除済みのコピーを作成しました。保存または共有できます。",
+  "pdf_unlock_err": "PDFのパスワードを削除できませんでした。",
+  "pdf_unlocked_badge": "ロック解除済み",
+  "pdf_pwd_title": "パスワード保護されたPDF",
+  "pdf_pwd_placeholder": "パスワードを入力...",
+  "pdf_pwd_open_cta": "ドキュメントを開く",
+  "pdf_pwd_empty": "ドキュメントのパスワードを入力してください。",
+  "pdf_pwd_wrong": "パスワードが正しくありません。もう一度お試しください。"
 }

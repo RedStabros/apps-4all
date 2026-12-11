@@ -1433,5 +1433,18 @@
   "ciclo_preg_week_days": "Semana {{weeks}} + {{days}}d",
   "ciclo_preg_due_date": "Data provável: {{date}}",
   "ciclo_preg_days_left": "Faltam {{days}} dias",
-  "ciclo_preg_paused_hint": "Previsões e lembretes de menstruação estão pausados."
+  "ciclo_preg_paused_hint": "Previsões e lembretes de menstruação estão pausados.",
+  "pdf_unlock": "Remover Senha",
+  "pdf_unlock_title": "Remover Senha do PDF",
+  "pdf_unlock_disclaimer": "Funciona apenas se você souber a senha atual do documento. Esta ferramenta não quebra nem ignora senhas desconhecidas.",
+  "pdf_unlock_cta": "Desbloquear e criar cópia",
+  "pdf_unlock_success_title": "PDF desbloqueado",
+  "pdf_unlock_success_desc": "Uma cópia desbloqueada foi criada, pronta para salvar ou compartilhar.",
+  "pdf_unlock_err": "Não foi possível remover a senha do PDF.",
+  "pdf_unlocked_badge": "Desbloqueado",
+  "pdf_pwd_title": "PDF protegido por senha",
+  "pdf_pwd_placeholder": "Digite a senha...",
+  "pdf_pwd_open_cta": "Abrir documento",
+  "pdf_pwd_empty": "Por favor, digite a senha do documento.",
+  "pdf_pwd_wrong": "Senha incorreta. Tente novamente."
 }

@@ -1433,5 +1433,18 @@
   "ciclo_preg_week_days": "Week {{weeks}} + {{days}}d",
   "ciclo_preg_due_date": "Est. due date: {{date}}",
   "ciclo_preg_days_left": "{{days}} days left",
-  "ciclo_preg_paused_hint": "Period predictions and reminders are paused while active."
+  "ciclo_preg_paused_hint": "Period predictions and reminders are paused while active.",
+  "pdf_unlock": "Cire Kalmar Sirri",
+  "pdf_unlock_title": "Cire Kalmar Sirri ta PDF",
+  "pdf_unlock_disclaimer": "Yana aiki ne kawai idan kun san kalmar sirri ta yanzu ta takardar. Wannan kayan aikin ba ya fasa ko kauce wa kalmomin sirri da ba a sani ba.",
+  "pdf_unlock_cta": "Buɗe kuma ƙirƙiri kwafi",
+  "pdf_unlock_success_title": "An buɗe PDF",
+  "pdf_unlock_success_desc": "An ƙirƙiri kwafi mara kalmar sirri, a shirye yake don adanawa ko rabawa.",
+  "pdf_unlock_err": "Ba a iya cire kalmar sirrin PDF ba.",
+  "pdf_unlocked_badge": "An buɗe",
+  "pdf_pwd_title": "PDF mai kariyar kalmar sirri",
+  "pdf_pwd_placeholder": "Shigar da kalmar sirri...",
+  "pdf_pwd_open_cta": "Buɗe takarda",
+  "pdf_pwd_empty": "Da fatan za a shigar da kalmar sirrin takardar.",
+  "pdf_pwd_wrong": "Kalmar sirri ba daidai ba ce. Da fatan za a sake gwadawa."
 }

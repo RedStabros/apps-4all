@@ -1433,5 +1433,18 @@
   "ciclo_preg_week_days": "Semaine {{weeks}} + {{days}}j",
   "ciclo_preg_due_date": "Date prévue : {{date}}",
   "ciclo_preg_days_left": "{{days}} jours restants",
-  "ciclo_preg_paused_hint": "Les prédictions et rappels de règles sont en pause."
+  "ciclo_preg_paused_hint": "Les prédictions et rappels de règles sont en pause.",
+  "pdf_unlock": "Supprimer le mot de passe",
+  "pdf_unlock_title": "Supprimer le mot de passe du PDF",
+  "pdf_unlock_disclaimer": "Fonctionne uniquement si vous connaissez le mot de passe actuel du document. Cet outil ne contourne pas les mots de passe inconnus.",
+  "pdf_unlock_cta": "Déverrouiller et créer une copie",
+  "pdf_unlock_success_title": "PDF déverrouillé",
+  "pdf_unlock_success_desc": "Une copie déverrouillée a été créée, prête à être enregistrée ou partagée.",
+  "pdf_unlock_err": "Impossible de supprimer le mot de passe du PDF.",
+  "pdf_unlocked_badge": "Déverrouillé",
+  "pdf_pwd_title": "PDF protégé par mot de passe",
+  "pdf_pwd_placeholder": "Saisir le mot de passe...",
+  "pdf_pwd_open_cta": "Ouvrir le document",
+  "pdf_pwd_empty": "Veuillez saisir le mot de passe du document.",
+  "pdf_pwd_wrong": "Mot de passe incorrect. Veuillez réessayer."
 }

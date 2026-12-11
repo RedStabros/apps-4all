@@ -1433,5 +1433,18 @@
   "ciclo_preg_week_days": "Week {{weeks}} + {{days}}d",
   "ciclo_preg_due_date": "Est. due date: {{date}}",
   "ciclo_preg_days_left": "{{days}} days left",
-  "ciclo_preg_paused_hint": "Period predictions and reminders are paused while active."
+  "ciclo_preg_paused_hint": "Period predictions and reminders are paused while active.",
+  "pdf_unlock": "Alisin ang Password",
+  "pdf_unlock_title": "Alisin ang Password ng PDF",
+  "pdf_unlock_disclaimer": "Gagana lang ito kung alam mo ang kasalukuyang password ng dokumento. Hindi bina-bypass o sinisira ng tool na ito ang mga hindi alam na password.",
+  "pdf_unlock_cta": "I-unlock at gumawa ng kopya",
+  "pdf_unlock_success_title": "Na-unlock ang PDF",
+  "pdf_unlock_success_desc": "Nakagawa na ng naka-unlock na kopya, handa nang i-save o i-share.",
+  "pdf_unlock_err": "Hindi maalis ang password ng PDF.",
+  "pdf_unlocked_badge": "Na-unlock",
+  "pdf_pwd_title": "PDF na may password",
+  "pdf_pwd_placeholder": "Ilagay ang password...",
+  "pdf_pwd_open_cta": "Buksan ang dokumento",
+  "pdf_pwd_empty": "Pakilagay ang password ng dokumento.",
+  "pdf_pwd_wrong": "Maling password. Pakisubukan muli."
 }

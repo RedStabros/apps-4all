@@ -1433,5 +1433,18 @@
   "ciclo_preg_week_days": "सप्ताह {{weeks}} + {{days}} दिन",
   "ciclo_preg_due_date": "संभावित तिथि: {{date}}",
   "ciclo_preg_days_left": "{{days}} दिन शेष",
-  "ciclo_preg_paused_hint": "पीरियड के अनुमान और रिमाइंडर अस्थायी रूप से रुके हुए हैं।"
+  "ciclo_preg_paused_hint": "पीरियड के अनुमान और रिमाइंडर अस्थायी रूप से रुके हुए हैं।",
+  "pdf_unlock": "पासवर्ड हटाएँ",
+  "pdf_unlock_title": "PDF पासवर्ड हटाएँ",
+  "pdf_unlock_disclaimer": "यह केवल तभी काम करता है जब आपको दस्तावेज़ का वर्तमान पासवर्ड पता हो। यह टूल अज्ञात पासवर्ड को क्रैक या बायपास नहीं करता।",
+  "pdf_unlock_cta": "अनलॉक करें और कॉपी बनाएँ",
+  "pdf_unlock_success_title": "PDF अनलॉक हो गया",
+  "pdf_unlock_success_desc": "एक अनलॉक कॉपी बना दी गई है, जो सहेजने या साझा करने के लिए तैयार है।",
+  "pdf_unlock_err": "PDF का पासवर्ड नहीं हटाया जा सका।",
+  "pdf_unlocked_badge": "अनलॉक",
+  "pdf_pwd_title": "पासवर्ड से सुरक्षित PDF",
+  "pdf_pwd_placeholder": "पासवर्ड दर्ज करें...",
+  "pdf_pwd_open_cta": "दस्तावेज़ खोलें",
+  "pdf_pwd_empty": "कृपया दस्तावेज़ का पासवर्ड दर्ज करें।",
+  "pdf_pwd_wrong": "गलत पासवर्ड। कृपया फिर से प्रयास करें।"
 }

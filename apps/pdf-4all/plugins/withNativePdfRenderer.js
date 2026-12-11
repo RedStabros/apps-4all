@@ -1,33 +1,82 @@
 const fs = require("fs");
 const path = require("path");
 const {
+  withAppBuildGradle,
   withDangerousMod,
   withMainApplication,
   withAndroidManifest,
 } = require("@expo/config-plugins");
 
+const PDFBOX_VERSION = "2.0.27.0";
+
 const PDF_RENDERER_MODULE_KT = `package com.apps4all.pdf4all
 
+import android.content.ContentValues
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.pdf.PdfRenderer
 import android.net.Uri
+import android.os.Build
+import android.os.Environment
 import android.os.ParcelFileDescriptor
+import android.provider.MediaStore
 import android.provider.OpenableColumns
 import com.facebook.react.bridge.Arguments
 import com.facebook.react.bridge.Promise
 import com.facebook.react.bridge.ReactApplicationContext
 import com.facebook.react.bridge.ReactContextBaseJavaModule
 import com.facebook.react.bridge.ReactMethod
+import com.tom_roush.pdfbox.android.PDFBoxResourceLoader
+import com.tom_roush.pdfbox.pdmodel.PDDocument
+import com.tom_roush.pdfbox.pdmodel.encryption.InvalidPasswordException
 import java.io.File
+import java.io.FileInputStream
 import java.io.FileOutputStream
 
 class PdfRendererModule(reactContext: ReactApplicationContext) :
     ReactContextBaseJavaModule(reactContext) {
 
+    @Volatile
+    private var pdfBoxInitialized = false
+
     override fun getName(): String = "PdfRenderer4All"
+
+    @ReactMethod
+    fun addListener(eventName: String) {}
+
+    @ReactMethod
+    fun removeListeners(count: Int) {}
+
+    private fun ensurePdfBox() {
+        if (!pdfBoxInitialized) {
+            PDFBoxResourceLoader.init(reactApplicationContext)
+            pdfBoxInitialized = true
+        }
+    }
+
+    /**
+     * Copies any content:// (including non-seekable Chrome Downloads pipes) or file:// URI
+     * to a local seekable temp file in cacheDir so both PdfRenderer and PDFBox open reliably.
+     */
+    private fun resolveToLocalFile(fileUri: String): Pair<File, Boolean> {
+        val ctx = reactApplicationContext
+        if (fileUri.startsWith("content://")) {
+            val tmpDir = File(ctx.cacheDir, "pdf_in_tmp").apply { mkdirs() }
+            val tmpFile = File(tmpDir, "in_\${System.currentTimeMillis()}_\${System.nanoTime()}.pdf")
+            ctx.contentResolver.openInputStream(Uri.parse(fileUri))?.use { input ->
+                FileOutputStream(tmpFile).use { output -> input.copyTo(output) }
+            } ?: throw IllegalStateException("Cannot open content URI")
+            return Pair(tmpFile, true)
+        }
+        val cleanPath = Uri.parse(fileUri).path ?: Uri.decode(fileUri.removePrefix("file://"))
+        val file = File(cleanPath)
+        if (!file.exists()) {
+            throw IllegalStateException("PDF file does not exist")
+        }
+        return Pair(file, false)
+    }
 
     @ReactMethod
     fun getInitialPdfIntent(promise: Promise) {
@@ -72,24 +121,55 @@ class PdfRendererModule(reactContext: ReactApplicationContext) :
 
     @ReactMethod
     fun renderPdfPages(fileUri: String, maxPages: Int, promise: Promise) {
+        renderPdfPagesWithPassword(fileUri, maxPages, "", promise)
+    }
+
+    @ReactMethod
+    fun renderPdfPagesWithPassword(fileUri: String, maxPages: Int, password: String, promise: Promise) {
         Thread {
+            var tempInputFile: File? = null
+            var tempUnlockedFile: File? = null
             var pfd: ParcelFileDescriptor? = null
             var renderer: PdfRenderer? = null
             try {
                 val ctx = reactApplicationContext
-                pfd = if (fileUri.startsWith("content://")) {
-                    ctx.contentResolver.openFileDescriptor(Uri.parse(fileUri), "r")
-                } else {
-                    val cleanPath = Uri.parse(fileUri).path ?: Uri.decode(fileUri.removePrefix("file://"))
-                    ParcelFileDescriptor.open(File(cleanPath), ParcelFileDescriptor.MODE_READ_ONLY)
+                val (localFile, isTempInput) = resolveToLocalFile(fileUri)
+                if (isTempInput) tempInputFile = localFile
+
+                var fileToRender = localFile
+                var wasEncrypted = false
+
+                // If password is provided OR direct PdfRenderer throws SecurityException, decrypt via Apache PDFBox
+                if (password.isNotEmpty()) {
+                    ensurePdfBox()
+                    var doc: PDDocument? = null
+                    try {
+                        doc = PDDocument.load(localFile, password)
+                        wasEncrypted = doc.isEncrypted
+                        if (wasEncrypted) {
+                            doc.isAllSecurityToBeRemoved = true
+                            val tmpDir = File(ctx.cacheDir, "pdf_view_unlocked").apply { mkdirs() }
+                            val unlocked = File(tmpDir, "u_\${System.currentTimeMillis()}.pdf")
+                            doc.save(unlocked)
+                            tempUnlockedFile = unlocked
+                            fileToRender = unlocked
+                        }
+                    } catch (e: InvalidPasswordException) {
+                        promise.reject("ERR_WRONG_PASSWORD", "Incorrect PDF password")
+                        return@Thread
+                    } finally {
+                        try { doc?.close() } catch (_: Exception) {}
+                    }
                 }
 
-                if (pfd == null) {
-                    promise.reject("ERR_OPEN", "No se pudo abrir el archivo PDF.")
+                pfd = ParcelFileDescriptor.open(fileToRender, ParcelFileDescriptor.MODE_READ_ONLY)
+                try {
+                    renderer = PdfRenderer(pfd)
+                } catch (sec: SecurityException) {
+                    promise.reject("ERR_PASSWORD_REQUIRED", "PDF requires a password")
                     return@Thread
                 }
 
-                renderer = PdfRenderer(pfd)
                 val totalPages = renderer.pageCount
                 val limit = if (maxPages > 0) minOf(totalPages, maxPages) else totalPages
 
@@ -122,14 +202,129 @@ class PdfRendererModule(reactContext: ReactApplicationContext) :
                 val result = Arguments.createMap().apply {
                     putInt("pageCount", totalPages)
                     putInt("renderedCount", limit)
+                    putBoolean("wasEncrypted", wasEncrypted)
                     putArray("pages", pagesArray)
                 }
                 promise.resolve(result)
             } catch (e: Exception) {
-                promise.reject("ERR_RENDER_PDF", e.message ?: "Error al renderizar PDF")
+                promise.reject("ERR_RENDER_PDF", e.message ?: "Error rendering PDF")
             } finally {
                 try { renderer?.close() } catch (_: Exception) {}
                 try { pfd?.close() } catch (_: Exception) {}
+                // Always delete temporary decrypted file immediately after rendering
+                try { tempUnlockedFile?.delete() } catch (_: Exception) {}
+                try { tempInputFile?.delete() } catch (_: Exception) {}
+            }
+        }.start()
+    }
+
+    /**
+     * Permanently removes password protection from a PDF when the user supplies the known password.
+     * Preserves 100% original vector text, fonts, links, and resolution (Apache 2.0 PDFBox).
+     */
+    @ReactMethod
+    fun unlockPdf(fileUri: String, password: String, outName: String, promise: Promise) {
+        Thread {
+            var tempInputFile: File? = null
+            var doc: PDDocument? = null
+            try {
+                ensurePdfBox()
+                val ctx = reactApplicationContext
+                val (localFile, isTempInput) = resolveToLocalFile(fileUri)
+                if (isTempInput) tempInputFile = localFile
+
+                doc = try {
+                    PDDocument.load(localFile, password)
+                } catch (e: InvalidPasswordException) {
+                    promise.reject("ERR_WRONG_PASSWORD", "Incorrect PDF password")
+                    return@Thread
+                }
+
+                val wasEncrypted = doc.isEncrypted
+                val pageCount = doc.numberOfPages
+                doc.isAllSecurityToBeRemoved = true
+
+                val safeBase = outName
+                    .replace(Regex("""[\\/:*?"<>|\s]+"""), "_")
+                    .replace(Regex("""\.pdf$""", RegexOption.IGNORE_CASE), "")
+                    .ifBlank { "documento" }
+                    .take(48)
+
+                val outDir = File(ctx.filesDir, "pdf_unlocked").apply { mkdirs() }
+                val outFile = File(outDir, "\${safeBase}_sin_clave_\${System.currentTimeMillis()}.pdf")
+                doc.save(outFile)
+
+                val result = Arguments.createMap().apply {
+                    putString("outputUri", "file://" + outFile.absolutePath)
+                    putInt("pageCount", pageCount)
+                    putBoolean("wasEncrypted", wasEncrypted)
+                    putDouble("fileSizeBytes", outFile.length().toDouble())
+                }
+                promise.resolve(result)
+            } catch (e: Exception) {
+                promise.reject("ERR_UNLOCK_PDF", e.message ?: "Error unlocking PDF")
+            } finally {
+                try { doc?.close() } catch (_: Exception) {}
+                try { tempInputFile?.delete() } catch (_: Exception) {}
+            }
+        }.start()
+    }
+
+    /**
+     * Streams any local PDF directly to Downloads/PDF 4All via Android MediaStore.Downloads (API 29+).
+     * Zero Base64 RAM spike, zero storage permissions needed, zero SAF root-Downloads restriction.
+     */
+    @ReactMethod
+    fun savePdfToDownloads(fileUri: String, displayName: String, promise: Promise) {
+        Thread {
+            var tempInputFile: File? = null
+            try {
+                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+                    promise.reject("ERR_USE_SAF", "Android < 10 requires SAF")
+                    return@Thread
+                }
+                val ctx = reactApplicationContext
+                val (srcFile, isTemp) = resolveToLocalFile(fileUri)
+                if (isTemp) tempInputFile = srcFile
+
+                val safeName = displayName
+                    .replace(Regex("""[\\/:*?"<>|]+"""), "_")
+                    .trim()
+                    .let { if (it.lowercase().endsWith(".pdf")) it else "\$it.pdf" }
+                    .ifBlank { "documento_\${System.currentTimeMillis()}.pdf" }
+
+                val values = ContentValues().apply {
+                    put(MediaStore.Downloads.DISPLAY_NAME, safeName)
+                    put(MediaStore.Downloads.MIME_TYPE, "application/pdf")
+                    put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/PDF 4All")
+                    put(MediaStore.Downloads.IS_PENDING, 1)
+                }
+
+                val resolver = ctx.contentResolver
+                val destUri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
+                    ?: throw IllegalStateException("Could not create MediaStore.Downloads entry")
+
+                resolver.openOutputStream(destUri)?.use { out ->
+                    FileInputStream(srcFile).use { input ->
+                        input.copyTo(out)
+                    }
+                } ?: throw IllegalStateException("Could not open MediaStore output stream")
+
+                val doneValues = ContentValues().apply {
+                    put(MediaStore.Downloads.IS_PENDING, 0)
+                }
+                resolver.update(destUri, doneValues, null, null)
+
+                val res = Arguments.createMap().apply {
+                    putString("uri", destUri.toString())
+                    putString("displayName", safeName)
+                    putString("folder", "Downloads/PDF 4All")
+                }
+                promise.resolve(res)
+            } catch (e: Exception) {
+                promise.reject("ERR_SAVE_DOWNLOADS", e.message ?: "Error saving PDF")
+            } finally {
+                try { tempInputFile?.delete() } catch (_: Exception) {}
             }
         }.start()
     }
@@ -155,6 +350,20 @@ class PdfRendererPackage : ReactPackage {
 `;
 
 module.exports = function withNativePdfRenderer(config) {
+  // 1. Inject Apache 2.0 pdfbox-android dependency into app/build.gradle
+  config = withAppBuildGradle(config, (config) => {
+    let contents = config.modResults.contents;
+    if (!contents.includes("com.tom-roush:pdfbox-android")) {
+      contents = contents.replace(
+        /dependencies\s*\{/,
+        `dependencies {\n    // PDF 4All: Apache 2.0 PDFBox for password-protected PDFs & Unlock\n    implementation("com.tom-roush:pdfbox-android:${PDFBOX_VERSION}")\n`,
+      );
+    }
+    config.modResults.contents = contents;
+    return config;
+  });
+
+  // 2. Write Kotlin Native Module + ReactPackage
   config = withDangerousMod(config, [
     "android",
     async (config) => {
@@ -183,6 +392,7 @@ module.exports = function withNativePdfRenderer(config) {
     },
   ]);
 
+  // 3. Register PdfRendererPackage in MainApplication.kt
   config = withMainApplication(config, (config) => {
     let contents = config.modResults.contents;
     if (!contents.includes("PdfRendererPackage()")) {
@@ -195,7 +405,7 @@ module.exports = function withNativePdfRenderer(config) {
     return config;
   });
 
-  // Registrar PDF 4All en el selector "Abrir con..." de Android para archivos application/pdf
+  // 4. Register PDF 4All in Android "Open With..." for application/pdf
   config = withAndroidManifest(config, (config) => {
     const app = config.modResults.manifest.application?.[0];
     const mainActivity = app?.activity?.find(
@@ -233,4 +443,3 @@ module.exports = function withNativePdfRenderer(config) {
 
   return config;
 };
-

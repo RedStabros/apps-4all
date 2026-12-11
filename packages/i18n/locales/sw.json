@@ -1433,5 +1433,18 @@
   "ciclo_preg_week_days": "Week {{weeks}} + {{days}}d",
   "ciclo_preg_due_date": "Est. due date: {{date}}",
   "ciclo_preg_days_left": "{{days}} days left",
-  "ciclo_preg_paused_hint": "Period predictions and reminders are paused while active."
+  "ciclo_preg_paused_hint": "Period predictions and reminders are paused while active.",
+  "pdf_unlock": "Ondoa Nenosiri",
+  "pdf_unlock_title": "Ondoa Nenosiri la PDF",
+  "pdf_unlock_disclaimer": "Hufanya kazi tu ikiwa unajua nenosiri la sasa la hati. Zana hii haivunji wala kuruka manenosiri yasiyojulikana.",
+  "pdf_unlock_cta": "Fungua na uunde nakala",
+  "pdf_unlock_success_title": "PDF imefunguliwa",
+  "pdf_unlock_success_desc": "Nakala isiyo na nenosiri imeundwa, tayari kuhifadhi au kushiriki.",
+  "pdf_unlock_err": "Haikuweza kuondoa nenosiri la PDF.",
+  "pdf_unlocked_badge": "Imefunguliwa",
+  "pdf_pwd_title": "PDF inayolindwa na nenosiri",
+  "pdf_pwd_placeholder": "Weka nenosiri...",
+  "pdf_pwd_open_cta": "Fungua hati",
+  "pdf_pwd_empty": "Tafadhali weka nenosiri la hati.",
+  "pdf_pwd_wrong": "Nenosiri si sahihi. Tafadhali jaribu tena."
 }

@@ -1433,5 +1433,18 @@
   "ciclo_preg_week_days": "{{weeks}}. Hafta + {{days}}g",
   "ciclo_preg_due_date": "Tahmini doğum: {{date}}",
   "ciclo_preg_days_left": "{{days}} gün kaldı",
-  "ciclo_preg_paused_hint": "Adet tahminleri ve hatırlatıcılar duraklatıldı."
+  "ciclo_preg_paused_hint": "Adet tahminleri ve hatırlatıcılar duraklatıldı.",
+  "pdf_unlock": "Şifreyi Kaldır",
+  "pdf_unlock_title": "PDF Şifresini Kaldır",
+  "pdf_unlock_disclaimer": "Yalnızca belgenin mevcut şifresini biliyorsanız çalışır. Bu araç bilinmeyen şifreleri kırmaz veya atlatmaz.",
+  "pdf_unlock_cta": "Kilidi aç ve kopya oluştur",
+  "pdf_unlock_success_title": "PDF kilidi açıldı",
+  "pdf_unlock_success_desc": "Kaydetmeye veya paylaşmaya hazır, kilidi açılmış bir kopya oluşturuldu.",
+  "pdf_unlock_err": "PDF şifresi kaldırılamadı.",
+  "pdf_unlocked_badge": "Kilit Açıldı",
+  "pdf_pwd_title": "Şifre korumalı PDF",
+  "pdf_pwd_placeholder": "Şifreyi girin...",
+  "pdf_pwd_open_cta": "Belgeyi aç",
+  "pdf_pwd_empty": "Lütfen belge şifresini girin.",
+  "pdf_pwd_wrong": "Yanlış şifre. Lütfen tekrar deneyin."
 }

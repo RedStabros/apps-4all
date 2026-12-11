@@ -1433,5 +1433,18 @@
   "ciclo_preg_week_days": "Woche {{weeks}} + {{days}}T",
   "ciclo_preg_due_date": "Errechneter Termin: {{date}}",
   "ciclo_preg_days_left": "Noch {{days}} Tage",
-  "ciclo_preg_paused_hint": "Periodenvorhersagen und Erinnerungen sind pausiert."
+  "ciclo_preg_paused_hint": "Periodenvorhersagen und Erinnerungen sind pausiert.",
+  "pdf_unlock": "Passwort entfernen",
+  "pdf_unlock_title": "PDF-Passwort entfernen",
+  "pdf_unlock_disclaimer": "Funktioniert nur, wenn Sie das aktuelle Passwort des Dokuments kennen. Dieses Tool knackt oder umgeht keine unbekannten Passwörter.",
+  "pdf_unlock_cta": "Entsperren und Kopie erstellen",
+  "pdf_unlock_success_title": "PDF entsperrt",
+  "pdf_unlock_success_desc": "Eine entsperrte Kopie wurde erstellt und ist bereit zum Speichern oder Teilen.",
+  "pdf_unlock_err": "Das PDF-Passwort konnte nicht entfernt werden.",
+  "pdf_unlocked_badge": "Entsperrt",
+  "pdf_pwd_title": "Passwortgeschütztes PDF",
+  "pdf_pwd_placeholder": "Passwort eingeben...",
+  "pdf_pwd_open_cta": "Dokument öffnen",
+  "pdf_pwd_empty": "Bitte geben Sie das Dokumentpasswort ein.",
+  "pdf_pwd_wrong": "Falsches Passwort. Bitte versuchen Sie es erneut."
 }

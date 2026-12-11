@@ -1433,5 +1433,18 @@
   "ciclo_preg_week_days": "第 {{weeks}} 周 + {{days}} 天",
   "ciclo_preg_due_date": "预产期：{{date}}",
   "ciclo_preg_days_left": "还剩 {{days}} 天",
-  "ciclo_preg_paused_hint": "开启期间将暂停经期预测与提醒。"
+  "ciclo_preg_paused_hint": "开启期间将暂停经期预测与提醒。",
+  "pdf_unlock": "移除密码",
+  "pdf_unlock_title": "移除 PDF 密码",
+  "pdf_unlock_disclaimer": "仅在您知道文档当前密码时有效。此工具不会破解或绕过未知密码。",
+  "pdf_unlock_cta": "解锁并创建副本",
+  "pdf_unlock_success_title": "PDF 已解锁",
+  "pdf_unlock_success_desc": "已创建未加密副本，可随时保存或分享。",
+  "pdf_unlock_err": "无法移除 PDF 密码。",
+  "pdf_unlocked_badge": "已解锁",
+  "pdf_pwd_title": "受密码保护的 PDF",
+  "pdf_pwd_placeholder": "输入密码...",
+  "pdf_pwd_open_cta": "打开文档",
+  "pdf_pwd_empty": "请输入文档密码。",
+  "pdf_pwd_wrong": "密码错误，请重试。"
 }

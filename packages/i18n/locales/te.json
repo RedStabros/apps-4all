@@ -1433,5 +1433,18 @@
   "ciclo_preg_week_days": "Week {{weeks}} + {{days}}d",
   "ciclo_preg_due_date": "Est. due date: {{date}}",
   "ciclo_preg_days_left": "{{days}} days left",
-  "ciclo_preg_paused_hint": "Period predictions and reminders are paused while active."
+  "ciclo_preg_paused_hint": "Period predictions and reminders are paused while active.",
+  "pdf_unlock": "పాస్‌వర్డ్ తొలగించు",
+  "pdf_unlock_title": "PDF పాస్‌వర్డ్ తొలగించు",
+  "pdf_unlock_disclaimer": "డాక్యుమెంట్ ప్రస్తుత పాస్‌వర్డ్ మీకు తెలిస్తే మాత్రమే ఇది పనిచేస్తుంది. ఈ సాధనం తెలియని పాస్‌వర్డ్‌లను క్రాక్ చేయదు లేదా బైపాస్ చేయదు.",
+  "pdf_unlock_cta": "అన్‌లాక్ చేసి కాపీ రూపొందించు",
+  "pdf_unlock_success_title": "PDF అన్‌లాక్ అయింది",
+  "pdf_unlock_success_desc": "అన్‌లాక్ చేసిన కాపీ రూపొందించబడింది, సేవ్ చేయడానికి లేదా షేర్ చేయడానికి సిద్ధంగా ఉంది.",
+  "pdf_unlock_err": "PDF పాస్‌వర్డ్ తొలగించడం సాధ్యం కాలేదు.",
+  "pdf_unlocked_badge": "అన్‌లాక్ చేయబడింది",
+  "pdf_pwd_title": "పాస్‌వర్డ్ రక్షిత PDF",
+  "pdf_pwd_placeholder": "పాస్‌వర్డ్ నమోదు చేయండి...",
+  "pdf_pwd_open_cta": "డాక్యుమెంట్ తెరువు",
+  "pdf_pwd_empty": "దయచేసి డాక్యుమెంట్ పాస్‌వర్డ్ నమోదు చేయండి.",
+  "pdf_pwd_wrong": "తప్పు పాస్‌వర్డ్. దయచేసి మళ్లీ ప్రయత్నించండి."
 }

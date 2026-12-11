@@ -1433,5 +1433,18 @@
   "ciclo_preg_week_days": "Week {{weeks}} + {{days}}d",
   "ciclo_preg_due_date": "Est. due date: {{date}}",
   "ciclo_preg_days_left": "{{days}} days left",
-  "ciclo_preg_paused_hint": "Period predictions and reminders are paused while active."
+  "ciclo_preg_paused_hint": "Period predictions and reminders are paused while active.",
+  "pdf_unlock": "கடவுச்சொல்லை நீக்கு",
+  "pdf_unlock_title": "PDF கடவுச்சொல்லை நீக்கு",
+  "pdf_unlock_disclaimer": "ஆவணத்தின் தற்போதைய கடவுச்சொல் தெரிந்தால் மட்டுமே இது வேலை செய்யும். இந்தக் கருவி தெரியாத கடவுச்சொற்களை உடைக்கவோ தவிர்க்கவோ செய்யாது.",
+  "pdf_unlock_cta": "திறந்து நகலை உருவாக்கு",
+  "pdf_unlock_success_title": "PDF திறக்கப்பட்டது",
+  "pdf_unlock_success_desc": "திறக்கப்பட்ட நகல் உருவாக்கப்பட்டது; இப்போது சேமிக்கவோ பகிரவோ தயாராக உள்ளது.",
+  "pdf_unlock_err": "PDF கடவுச்சொல்லை நீக்க முடியவில்லை.",
+  "pdf_unlocked_badge": "திறக்கப்பட்டது",
+  "pdf_pwd_title": "கடவுச்சொல் பாதுகாக்கப்பட்ட PDF",
+  "pdf_pwd_placeholder": "கடவுச்சொல்லை உள்ளிடவும்...",
+  "pdf_pwd_open_cta": "ஆவணத்தைத் திற",
+  "pdf_pwd_empty": "ஆவணத்தின் கடவுச்சொல்லை உள்ளிடவும்.",
+  "pdf_pwd_wrong": "தவறான கடவுச்சொல். மீண்டும் முயற்சிக்கவும்."
 }

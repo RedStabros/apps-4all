@@ -1433,5 +1433,18 @@
   "ciclo_preg_week_days": "{{weeks}}주 {{days}}일",
   "ciclo_preg_due_date": "출산 예정일: {{date}}",
   "ciclo_preg_days_left": "{{days}}일 남음",
-  "ciclo_preg_paused_hint": "생리 예측과 알림이 일시 중지됩니다."
+  "ciclo_preg_paused_hint": "생리 예측과 알림이 일시 중지됩니다.",
+  "pdf_unlock": "비밀번호 제거",
+  "pdf_unlock_title": "PDF 비밀번호 제거",
+  "pdf_unlock_disclaimer": "문서의 현재 비밀번호를 알고 있는 경우에만 작동합니다. 알 수 없는 비밀번호를 해독하거나 우회하지 않습니다.",
+  "pdf_unlock_cta": "잠금 해제 후 사본 만들기",
+  "pdf_unlock_success_title": "PDF 잠금 해제됨",
+  "pdf_unlock_success_desc": "잠금이 해제된 사본이 생성되어 저장하거나 공유할 수 있습니다.",
+  "pdf_unlock_err": "PDF 비밀번호를 제거하지 못했습니다.",
+  "pdf_unlocked_badge": "잠금 해제됨",
+  "pdf_pwd_title": "비밀번호로 보호된 PDF",
+  "pdf_pwd_placeholder": "비밀번호 입력...",
+  "pdf_pwd_open_cta": "문서 열기",
+  "pdf_pwd_empty": "문서 비밀번호를 입력해 주세요.",
+  "pdf_pwd_wrong": "비밀번호가 올바르지 않습니다. 다시 시도해 주세요."
 }

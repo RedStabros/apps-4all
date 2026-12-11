@@ -1433,5 +1433,18 @@
   "ciclo_preg_week_days": "第 {{weeks}} 週 + {{days}} 天",
   "ciclo_preg_due_date": "預產期：{{date}}",
   "ciclo_preg_days_left": "還剩 {{days}} 天",
-  "ciclo_preg_paused_hint": "開啟期間將暫停經期預測與提醒。"
+  "ciclo_preg_paused_hint": "開啟期間將暫停經期預測與提醒。",
+  "pdf_unlock": "移除密碼",
+  "pdf_unlock_title": "移除 PDF 密碼",
+  "pdf_unlock_disclaimer": "僅在您知道文件目前密碼時有效。此工具不會破解或繞過未知密碼。",
+  "pdf_unlock_cta": "解鎖並建立副本",
+  "pdf_unlock_success_title": "PDF 已解鎖",
+  "pdf_unlock_success_desc": "已建立未加密副本，可隨時儲存或分享。",
+  "pdf_unlock_err": "無法移除 PDF 密碼。",
+  "pdf_unlocked_badge": "已解鎖",
+  "pdf_pwd_title": "受密碼保護的 PDF",
+  "pdf_pwd_placeholder": "輸入密碼...",
+  "pdf_pwd_open_cta": "開啟文件",
+  "pdf_pwd_empty": "請輸入文件密碼。",
+  "pdf_pwd_wrong": "密碼錯誤，請再試一次。"
 }

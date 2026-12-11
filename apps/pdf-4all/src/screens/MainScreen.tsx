@@ -47,6 +47,9 @@ import {
   Pencil,
   FolderDown,
   Eye,
+  EyeOff,
+  Lock,
+  Unlock,
 } from "lucide-react-native";
 
 const PDF_HISTORY_KEY = "4all_pdf_history_v1";
@@ -56,6 +59,7 @@ interface PdfHistoryItem {
   name: string;
   uri: string;
   meta?: string;
+  protected?: boolean;
   createdAt: number;
 }
 
@@ -103,8 +107,18 @@ export default function MainScreen() {
   const [viewerUri, setViewerUri] = useState<string | null>(null);
   const [viewerPages, setViewerPages] = useState<string[]>([]);
   const [viewerTotalPages, setViewerTotalPages] = useState(0);
+  const [viewerWasEncrypted, setViewerWasEncrypted] = useState(false);
+  const [viewerPassword, setViewerPassword] = useState("");
   const [viewerZoom, setViewerZoom] = useState<number>(1);
   const [isPinching, setIsPinching] = useState(false);
+
+  // Password Prompt / Unlock PDF Modal state
+  const [pwdModalMode, setPwdModalMode] = useState<"view" | "unlock" | null>(null);
+  const [pwdTargetUri, setPwdTargetUri] = useState<string | null>(null);
+  const [pwdTargetTitle, setPwdTargetTitle] = useState("");
+  const [pwdInput, setPwdInput] = useState("");
+  const [pwdVisible, setPwdVisible] = useState(false);
+  const [pwdError, setPwdError] = useState<string | null>(null);
   const [pdfHistory, setPdfHistory] = useState<PdfHistoryItem[]>([]);
   const [renameTarget, setRenameTarget] = useState<PdfHistoryItem | null>(null);
   const [renameInput, setRenameInput] = useState("");
@@ -239,10 +253,34 @@ export default function MainScreen() {
     });
   }, [outputFile, outputMeta]);
 
-  // Save PDF directly to a user-chosen visible device folder (Downloads/Documents via SAF)
+  // Save PDF directly to Downloads/PDF 4All (native MediaStore.Downloads on Android 10+, SAF fallback on <10)
   const savePdfToDevice = async (uri: string, fileName: string) => {
     try {
+      const cleanName = fileName.toLowerCase().endsWith(".pdf")
+        ? fileName
+        : `${fileName}.pdf`;
+
       if (Platform.OS === "android") {
+        const nativeRenderer = NativeModules.PdfRenderer4All;
+        if (nativeRenderer?.savePdfToDownloads) {
+          try {
+            const saved = await nativeRenderer.savePdfToDownloads(uri, cleanName);
+            Alert.alert(
+              t("zip_success", "¡Éxito!"),
+              t(
+                "zip_saved_device_ok",
+                `Archivo guardado en Downloads/PDF 4All (${saved?.displayName || cleanName}).`,
+                { name: `Downloads/PDF 4All/${saved?.displayName || cleanName}` },
+              ),
+            );
+            return;
+          } catch (nativeErr: any) {
+            if (String(nativeErr?.code || "") !== "ERR_USE_SAF") {
+              throw nativeErr;
+            }
+          }
+        }
+
         const perm =
           await FileSystem.StorageAccessFramework.requestDirectoryPermissionsAsync();
         if (!perm.granted) return;
@@ -250,9 +288,6 @@ export default function MainScreen() {
         const base64 = await FileSystem.readAsStringAsync(uri, {
           encoding: FileSystem.EncodingType.Base64,
         });
-        const cleanName = fileName.toLowerCase().endsWith(".pdf")
-          ? fileName
-          : `${fileName}.pdf`;
         const destUri =
           await FileSystem.StorageAccessFramework.createFileAsync(
             perm.directoryUri,
@@ -358,8 +393,8 @@ export default function MainScreen() {
     return uri;
   }, []);
 
-  // 1. READ PDF IN-APP (Android native PdfRenderer — 0 KB external libs)
-  const openPdfInApp = useCallback(async (uri: string, title: string) => {
+  // 1. READ PDF IN-APP (Android native PdfRenderer + Apache PDFBox decryption for protected PDFs)
+  const openPdfInApp = useCallback(async (uri: string, title: string, password = "") => {
     setIsProcessing(true);
     try {
       // If it's a local file:// path, verify it still exists before rendering
@@ -381,13 +416,21 @@ export default function MainScreen() {
 
       const persistentUri = await ensurePersistentPdfUri(uri, title);
       const nativeRenderer = NativeModules.PdfRenderer4All;
-      if (Platform.OS === "android" && nativeRenderer?.renderPdfPages) {
-        const res = await nativeRenderer.renderPdfPages(persistentUri, 40);
+      if (Platform.OS === "android" && (nativeRenderer?.renderPdfPagesWithPassword || nativeRenderer?.renderPdfPages)) {
+        const res = nativeRenderer.renderPdfPagesWithPassword
+          ? await nativeRenderer.renderPdfPagesWithPassword(persistentUri, 40, password)
+          : await nativeRenderer.renderPdfPages(persistentUri, 40);
+
         if (res?.pages && res.pages.length > 0) {
+          setPwdModalMode(null);
+          setPwdInput("");
+          setPwdError(null);
           setViewerTitle(title);
           setViewerUri(persistentUri);
           setViewerPages(res.pages);
           setViewerTotalPages(res.pageCount || res.pages.length);
+          setViewerWasEncrypted(Boolean(res.wasEncrypted));
+          setViewerPassword(res.wasEncrypted ? password : "");
           updateViewerZoom(1);
           setViewerVisible(true);
           // Also record opened PDF in persistent history (max 20)
@@ -398,6 +441,7 @@ export default function MainScreen() {
               name: title,
               uri: persistentUri,
               meta: `${res.pageCount || res.pages.length} ${t("pdf_pages_label", "páginas")}`,
+              protected: Boolean(res.wasEncrypted),
               createdAt: Date.now(),
             };
             const combined = [item, ...filtered];
@@ -424,7 +468,29 @@ export default function MainScreen() {
       } else {
         await Sharing.shareAsync(persistentUri);
       }
-    } catch {
+    } catch (err: any) {
+      const code = String(err?.code || "");
+      const msg = String(err?.message || "").toLowerCase();
+      if (
+        code === "ERR_PASSWORD_REQUIRED" ||
+        msg.includes("password required") ||
+        msg.includes("securityexception")
+      ) {
+        setPwdTargetUri(uri);
+        setPwdTargetTitle(title);
+        setPwdInput("");
+        setPwdVisible(false);
+        setPwdError(null);
+        setPwdModalMode("view");
+        return;
+      }
+      if (code === "ERR_WRONG_PASSWORD") {
+        setPwdTargetUri(uri);
+        setPwdTargetTitle(title);
+        setPwdError(t("pdf_pwd_wrong", "Contraseña incorrecta. Intenta de nuevo."));
+        setPwdModalMode("view");
+        return;
+      }
       // Remove stale content:// URI whose temporary Android grant expired
       if (uri.startsWith("content://")) {
         setPdfHistory((prev) => {
@@ -441,6 +507,81 @@ export default function MainScreen() {
       setIsProcessing(false);
     }
   }, [ensurePersistentPdfUri, t]);
+
+  // 1B. UNLOCK PDF (Remove known password cleanly preserving 100% vector quality)
+  const handleStartUnlockPdf = async () => {
+    try {
+      const result = await DocumentPicker.getDocumentAsync({
+        type: "application/pdf",
+        copyToCacheDirectory: true,
+      });
+      if (result.canceled || !result.assets?.[0]) return;
+      const asset = result.assets[0];
+      setPwdTargetUri(asset.uri);
+      setPwdTargetTitle(asset.name || "Documento.pdf");
+      setPwdInput("");
+      setPwdVisible(false);
+      setPwdError(null);
+      setPwdModalMode("unlock");
+    } catch {
+      Alert.alert(
+        t("error", "Error"),
+        t("pdf_err_open_desc", "No se pudo seleccionar el archivo PDF."),
+      );
+    }
+  };
+
+  const runUnlockPdf = async (uri: string, password: string, title: string) => {
+    const nativeRenderer = NativeModules.PdfRenderer4All;
+    if (Platform.OS !== "android" || !nativeRenderer?.unlockPdf) {
+      Alert.alert(t("error", "Error"), t("pdf_unlock_err", "No se pudo quitar la contraseña."));
+      return;
+    }
+    setIsProcessing(true);
+    try {
+      const res = await nativeRenderer.unlockPdf(uri, password, title);
+      if (res?.outputUri) {
+        setPwdModalMode(null);
+        setPwdInput("");
+        setPwdError(null);
+        setViewerVisible(false);
+        setViewerPassword("");
+        setViewerWasEncrypted(false);
+        setOutputFile(res.outputUri);
+        const sizeLabel = res.fileSizeBytes ? ` • ${formatKB(res.fileSizeBytes)}` : "";
+        setOutputMeta(
+          `${res.pageCount || 1} ${t("pdf_pages_label", "páginas")}${sizeLabel} • ${t("pdf_unlocked_badge", "Sin contraseña")}`,
+        );
+        Alert.alert(
+          t("pdf_unlock_success_title", "PDF desbloqueado"),
+          t("pdf_unlock_success_desc", "Se creó una copia sin contraseña lista para guardar o compartir."),
+        );
+      }
+    } catch (err: any) {
+      const code = String(err?.code || "");
+      if (code === "ERR_WRONG_PASSWORD") {
+        setPwdError(t("pdf_pwd_wrong", "Contraseña incorrecta. Intenta de nuevo."));
+      } else {
+        Alert.alert(t("error", "Error"), t("pdf_unlock_err", "No se pudo quitar la contraseña."));
+      }
+    } finally {
+      setIsProcessing(false);
+    }
+  };
+
+  const handleSubmitPasswordModal = async () => {
+    if (!pwdTargetUri) return;
+    if (!pwdInput.trim()) {
+      setPwdError(t("pdf_pwd_empty", "Ingresa la contraseña del documento."));
+      return;
+    }
+    setPwdError(null);
+    if (pwdModalMode === "view") {
+      await openPdfInApp(pwdTargetUri, pwdTargetTitle, pwdInput);
+    } else if (pwdModalMode === "unlock") {
+      await runUnlockPdf(pwdTargetUri, pwdInput, pwdTargetTitle);
+    }
+  };
 
   // Auto-open incoming PDF when user taps a .pdf in WhatsApp/Files and chooses "PDF 4All"
   useEffect(() => {
@@ -1092,6 +1233,12 @@ export default function MainScreen() {
       icon: <Stamp color={accentHex} size={24} />,
       onPress: handleStartWatermark,
     },
+    {
+      key: "unlock",
+      label: t("pdf_unlock", "Quitar Contraseña"),
+      icon: <Unlock color={accentHex} size={24} />,
+      onPress: handleStartUnlockPdf,
+    },
   ];
 
   return (
@@ -1276,12 +1423,19 @@ export default function MainScreen() {
                     onPress={() => openPdfInApp(item.uri, item.name)}
                     className="mb-2.5"
                   >
-                    <Text
-                      className="text-sm font-bold text-zinc-900 dark:text-white"
-                      numberOfLines={1}
-                    >
-                      {item.name}
-                    </Text>
+                    <View className="flex-row items-center gap-1.5">
+                      {item.protected && (
+                        <View className="p-1 rounded-md bg-amber-500/15 border border-amber-500/30">
+                          <Lock color="#f59e0b" size={12} />
+                        </View>
+                      )}
+                      <Text
+                        className="text-sm font-bold text-zinc-900 dark:text-white flex-1"
+                        numberOfLines={1}
+                      >
+                        {item.name}
+                      </Text>
+                    </View>
                     <Text className="text-[11px] text-zinc-500 mt-0.5">
                       {new Date(item.createdAt).toLocaleString()}
                       {item.meta ? ` • ${item.meta}` : ""}
@@ -1624,6 +1778,15 @@ export default function MainScreen() {
                     +
                   </Text>
                 </TouchableOpacity>
+                {viewerWasEncrypted && viewerUri && viewerPassword ? (
+                  <TouchableOpacity
+                    onPress={() => runUnlockPdf(viewerUri, viewerPassword, viewerTitle)}
+                    accessibilityLabel={t("pdf_unlock", "Quitar Contraseña")}
+                    className="p-2 rounded-xl bg-emerald-600"
+                  >
+                    <Unlock color="#fff" size={16} />
+                  </TouchableOpacity>
+                ) : null}
                 {viewerUri && (
                   <TouchableOpacity
                     onPress={() => Sharing.shareAsync(viewerUri).catch(() => {})}
@@ -1633,7 +1796,11 @@ export default function MainScreen() {
                   </TouchableOpacity>
                 )}
                 <TouchableOpacity
-                  onPress={() => setViewerVisible(false)}
+                  onPress={() => {
+                    setViewerVisible(false);
+                    setViewerPassword("");
+                    setViewerWasEncrypted(false);
+                  }}
                   className="p-2 rounded-xl bg-zinc-800"
                 >
                   <X color="#fff" size={18} />
@@ -1717,6 +1884,120 @@ export default function MainScreen() {
               </AnimatedViewerContainer>
             </View>
           </SafeAreaView>
+        </Modal>
+
+        {/* PASSWORD PROMPT & UNLOCK PDF MODAL */}
+        <Modal
+          visible={pwdModalMode !== null}
+          transparent
+          animationType="fade"
+          onRequestClose={() => {
+            setPwdModalMode(null);
+            setPwdInput("");
+            setPwdError(null);
+          }}
+        >
+          <KeyboardAvoidingView
+            behavior={Platform.OS === "ios" ? "padding" : "padding"}
+            className="flex-1 bg-black/65 justify-center px-5"
+          >
+            <View className="bg-white dark:bg-zinc-900 rounded-3xl px-6 pt-5 pb-6 border border-zinc-200 dark:border-zinc-800 shadow-2xl">
+              <View className="flex-row items-center justify-between mb-3">
+                <View className="flex-row items-center flex-1 mr-2">
+                  {pwdModalMode === "unlock" ? (
+                    <Unlock color={accentHex} size={20} style={{ marginRight: 8 }} />
+                  ) : (
+                    <Lock color={accentHex} size={20} style={{ marginRight: 8 }} />
+                  )}
+                  <Text
+                    className="text-lg font-black text-zinc-900 dark:text-white flex-1"
+                    numberOfLines={1}
+                  >
+                    {pwdModalMode === "unlock"
+                      ? t("pdf_unlock_title", "Quitar contraseña al PDF")
+                      : t("pdf_pwd_title", "PDF protegido con contraseña")}
+                  </Text>
+                </View>
+                <TouchableOpacity
+                  onPress={() => {
+                    setPwdModalMode(null);
+                    setPwdInput("");
+                    setPwdError(null);
+                  }}
+                  className="p-2 rounded-full bg-zinc-100 dark:bg-zinc-800"
+                >
+                  <X color="#71717a" size={18} />
+                </TouchableOpacity>
+              </View>
+
+              <Text
+                className="text-xs font-mono text-zinc-500 dark:text-zinc-400 mb-3"
+                numberOfLines={1}
+              >
+                {pwdTargetTitle}
+              </Text>
+
+              {pwdModalMode === "unlock" && (
+                <View className="bg-blue-50 dark:bg-blue-950/40 border border-blue-500/25 rounded-2xl p-3 mb-4">
+                  <Text className="text-xs text-blue-700 dark:text-blue-300 leading-4">
+                    {t(
+                      "pdf_unlock_disclaimer",
+                      "Solo funciona si conoces la contraseña actual del documento. Esta herramienta no descifra ni rompe contraseñas desconocidas.",
+                    )}
+                  </Text>
+                </View>
+              )}
+
+              <View className="flex-row items-center bg-zinc-100 dark:bg-zinc-800 rounded-2xl px-4 border border-zinc-200 dark:border-zinc-700 mb-2">
+                <TextInput
+                  value={pwdInput}
+                  onChangeText={(txt) => {
+                    setPwdInput(txt);
+                    if (pwdError) setPwdError(null);
+                  }}
+                  placeholder={t("pdf_pwd_placeholder", "Escribe la contraseña...")}
+                  placeholderTextColor="#71717a"
+                  secureTextEntry={!pwdVisible}
+                  autoCapitalize="none"
+                  autoCorrect={false}
+                  onSubmitEditing={handleSubmitPasswordModal}
+                  className="flex-1 py-3.5 text-sm font-semibold text-zinc-900 dark:text-white"
+                />
+                <TouchableOpacity
+                  onPress={() => setPwdVisible((v) => !v)}
+                  className="p-2"
+                >
+                  {pwdVisible ? (
+                    <EyeOff color="#71717a" size={18} />
+                  ) : (
+                    <Eye color="#71717a" size={18} />
+                  )}
+                </TouchableOpacity>
+              </View>
+
+              {pwdError && (
+                <Text className="text-xs font-bold text-red-500 mb-3 px-1">
+                  {pwdError}
+                </Text>
+              )}
+
+              <TouchableOpacity
+                disabled={isProcessing}
+                onPress={handleSubmitPasswordModal}
+                className="mt-2 py-3.5 rounded-2xl bg-blue-600 items-center justify-center flex-row"
+              >
+                {isProcessing ? (
+                  <ActivityIndicator color="#ffffff" size="small" />
+                ) : (
+                  <Text className="text-white font-bold text-sm">
+                    {pwdModalMode === "unlock"
+                      ? t("pdf_unlock_cta", "Desbloquear y crear copia")
+                      : t("pdf_pwd_open_cta", "Abrir documento")}
+                  </Text>
+                )}
+              </TouchableOpacity>
+            </View>
+          </KeyboardAvoidingView>
         </Modal>
 
         <SettingsModal4All

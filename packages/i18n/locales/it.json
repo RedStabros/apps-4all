@@ -1433,5 +1433,18 @@
   "ciclo_preg_week_days": "Settimana {{weeks}} + {{days}}g",
   "ciclo_preg_due_date": "Data presunta: {{date}}",
   "ciclo_preg_days_left": "Mancano {{days}} giorni",
-  "ciclo_preg_paused_hint": "Previsioni e promemoria del ciclo sono in pausa."
+  "ciclo_preg_paused_hint": "Previsioni e promemoria del ciclo sono in pausa.",
+  "pdf_unlock": "Rimuovi password",
+  "pdf_unlock_title": "Rimuovi password dal PDF",
+  "pdf_unlock_disclaimer": "Funziona solo se conosci la password attuale del documento. Questo strumento non forza né aggira password sconosciute.",
+  "pdf_unlock_cta": "Sblocca e crea copia",
+  "pdf_unlock_success_title": "PDF sbloccato",
+  "pdf_unlock_success_desc": "È stata creata una copia sbloccata, pronta per essere salvata o condivisa.",
+  "pdf_unlock_err": "Impossibile rimuovere la password dal PDF.",
+  "pdf_unlocked_badge": "Sbloccato",
+  "pdf_pwd_title": "PDF protetto da password",
+  "pdf_pwd_placeholder": "Inserisci la password...",
+  "pdf_pwd_open_cta": "Apri documento",
+  "pdf_pwd_empty": "Inserisci la password del documento.",
+  "pdf_pwd_wrong": "Password errata. Riprova."
 }

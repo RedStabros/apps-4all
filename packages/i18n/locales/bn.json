@@ -1433,5 +1433,18 @@
   "ciclo_preg_week_days": "Week {{weeks}} + {{days}}d",
   "ciclo_preg_due_date": "Est. due date: {{date}}",
   "ciclo_preg_days_left": "{{days}} days left",
-  "ciclo_preg_paused_hint": "Period predictions and reminders are paused while active."
+  "ciclo_preg_paused_hint": "Period predictions and reminders are paused while active.",
+  "pdf_unlock": "পাসওয়ার্ড সরান",
+  "pdf_unlock_title": "PDF পাসওয়ার্ড সরান",
+  "pdf_unlock_disclaimer": "শুধুমাত্র ডকুমেন্টের বর্তমান পাসওয়ার্ড জানলেই কাজ করে। এই টুলটি অজানা পাসওয়ার্ড ক্র্যাক বা বাইপাস করে না।",
+  "pdf_unlock_cta": "আনলক করুন এবং কপি তৈরি করুন",
+  "pdf_unlock_success_title": "PDF আনলক হয়েছে",
+  "pdf_unlock_success_desc": "একটি আনলক করা কপি তৈরি হয়েছে, যা সংরক্ষণ বা শেয়ার করার জন্য প্রস্তুত।",
+  "pdf_unlock_err": "PDF-এর পাসওয়ার্ড সরানো যায়নি।",
+  "pdf_unlocked_badge": "আনলক করা",
+  "pdf_pwd_title": "পাসওয়ার্ড-সুরক্ষিত PDF",
+  "pdf_pwd_placeholder": "পাসওয়ার্ড লিখুন...",
+  "pdf_pwd_open_cta": "ডকুমেন্ট খুলুন",
+  "pdf_pwd_empty": "অনুগ্রহ করে ডকুমেন্টের পাসওয়ার্ড লিখুন।",
+  "pdf_pwd_wrong": "ভুল পাসওয়ার্ড। অনুগ্রহ করে আবার চেষ্টা করুন।"
 }

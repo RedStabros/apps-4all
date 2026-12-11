@@ -1433,5 +1433,18 @@
   "ciclo_preg_week_days": "Semana {{weeks}} + {{days}}d",
   "ciclo_preg_due_date": "Fecha probable: {{date}}",
   "ciclo_preg_days_left": "Faltan {{days}} días",
-  "ciclo_preg_paused_hint": "Las predicciones y avisos de período quedan en pausa."
+  "ciclo_preg_paused_hint": "Las predicciones y avisos de período quedan en pausa.",
+  "pdf_unlock": "Quitar Contraseña",
+  "pdf_unlock_title": "Quitar contraseña al PDF",
+  "pdf_unlock_disclaimer": "Solo funciona si conoces la contraseña actual del documento. Esta herramienta no descifra ni rompe contraseñas desconocidas.",
+  "pdf_unlock_cta": "Desbloquear y crear copia",
+  "pdf_unlock_success_title": "PDF desbloqueado",
+  "pdf_unlock_success_desc": "Se creó una copia sin contraseña lista para guardar o compartir.",
+  "pdf_unlock_err": "No se pudo quitar la contraseña del PDF.",
+  "pdf_unlocked_badge": "Sin contraseña",
+  "pdf_pwd_title": "PDF protegido con contraseña",
+  "pdf_pwd_placeholder": "Escribe la contraseña...",
+  "pdf_pwd_open_cta": "Abrir documento",
+  "pdf_pwd_empty": "Ingresa la contraseña del documento.",
+  "pdf_pwd_wrong": "Contraseña incorrecta. Intenta de nuevo."
 }

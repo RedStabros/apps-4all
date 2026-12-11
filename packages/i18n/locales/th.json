@@ -1433,5 +1433,18 @@
   "ciclo_preg_week_days": "สัปดาห์ที่ {{weeks}} + {{days}} วัน",
   "ciclo_preg_due_date": "กำหนดคลอด: {{date}}",
   "ciclo_preg_days_left": "เหลืออีก {{days}} วัน",
-  "ciclo_preg_paused_hint": "หยุดการคาดการณ์และแจ้งเตือนประจำเดือนชั่วคราว"
+  "ciclo_preg_paused_hint": "หยุดการคาดการณ์และแจ้งเตือนประจำเดือนชั่วคราว",
+  "pdf_unlock": "ลบรหัสผ่าน",
+  "pdf_unlock_title": "ลบรหัสผ่าน PDF",
+  "pdf_unlock_disclaimer": "ใช้งานได้เฉพาะเมื่อคุณทราบรหัสผ่านปัจจุบันของเอกสารเท่านั้น เครื่องมือนี้ไม่สามารถเจาะหรือข้ามรหัสผ่านที่ไม่ทราบได้",
+  "pdf_unlock_cta": "ปลดล็อกและสร้างสำเนา",
+  "pdf_unlock_success_title": "ปลดล็อก PDF แล้ว",
+  "pdf_unlock_success_desc": "สร้างสำเนาที่ปลดล็อกแล้ว พร้อมสำหรับบันทึกหรือแชร์",
+  "pdf_unlock_err": "ไม่สามารถลบรหัสผ่าน PDF ได้",
+  "pdf_unlocked_badge": "ปลดล็อกแล้ว",
+  "pdf_pwd_title": "PDF ที่ป้องกันด้วยรหัสผ่าน",
+  "pdf_pwd_placeholder": "ป้อนรหัสผ่าน...",
+  "pdf_pwd_open_cta": "เปิดเอกสาร",
+  "pdf_pwd_empty": "โปรดป้อนรหัสผ่านของเอกสาร",
+  "pdf_pwd_wrong": "รหัสผ่านไม่ถูกต้อง โปรดลองอีกครั้ง"
 }

@@ -231,15 +231,15 @@ export const APPS_DATA: AppData[] = [
     name: 'PDF 4All',
     category: 'productivity',
     iconUrl: '/icons/pdf-4all.png',
-    apkUrl: 'https://github.com/RedStabros/apps-4all/releases/download/v1.0.4/pdf-4all-v1.0.4.apk',
+    apkUrl: 'https://github.com/RedStabros/apps-4all/releases/download/pdf-4all-v1.1.0/pdf-4all-v1.1.0.apk',
     hasAccountOption: false,
     tagline: {
-      es: 'Suite de 8 herramientas PDF en tu dispositivo sin subir archivos a internet.',
-      en: '8-tool on-device PDF utility suite without uploading files to the web.',
+      es: 'Suite de 9 herramientas PDF en tu dispositivo — incluye PDFs con contraseña y desbloqueo offline.',
+      en: '9-tool on-device PDF utility suite — including password-protected PDFs and offline unlock.',
     },
     summary: {
-      es: 'Lee, convierte fotos a PDF, une, divide, organiza páginas, optimiza peso, rota 90° y estampa marcas de agua 100% offline.',
-      en: 'Read, convert photos to PDF, merge, split, organize pages, optimize size, rotate 90°, and watermark 100% offline.',
+      es: 'Lee PDFs (incluso con contraseña), quita contraseña si la conoces, escanea a PDF, une, divide, organiza páginas, optimiza peso, rota 90° y estampa marcas de agua 100% offline.',
+      en: 'Read PDFs (including password-protected files), remove known passwords, scan to PDF, merge, split, organize pages, optimize size, rotate 90°, and watermark 100% offline.',
     },
     accountBadge: {
       es: '100% Offline • Sin Cuentas',
@@ -251,30 +251,30 @@ export const APPS_DATA: AppData[] = [
     },
     features: {
       es: [
-        { title: '8 Herramientas PDF Completas', description: 'Leer, Fotos a PDF, Unir, Extraer/Dividir, Organizar Páginas, Optimizar, Rotar 90° y Marca de Agua.', icon: '🧰' },
-        { title: 'Organizar y Reordenar Páginas', description: 'Reordena o elimina hojas individuales de cualquier PDF con lista visual interactiva.', icon: '📑' },
-        { title: 'Optimizar y Limpiar PDF', description: 'Re-empaqueta documentos para reducir sobrecarga interna y limpiar metadatos redundantes.', icon: '⚡' },
-        { title: 'Fotos y Cámara a PDF', description: 'Captura documentos con la cámara o selecciona imágenes para generar un PDF multipágina.', icon: '📸' },
+        { title: '9 Herramientas PDF Completas', description: 'Leer (con contraseña), Quitar Contraseña, Escanear a PDF, Unir, Extraer/Dividir, Organizar Páginas, Optimizar, Rotar 90° y Marca de Agua.', icon: '🧰' },
+        { title: 'PDFs con Contraseña y Desbloqueo Local', description: 'Abre extractos o facturas cifradas con modal de clave y genera copias vectoriales sin contraseña (si conoces la clave) para compartir fácilmente.', icon: '🔓' },
+        { title: 'Guardado Directo en Descargas', description: 'Guarda cualquier PDF generado o desbloqueado en Downloads/PDF 4All en 1 toque o compártelo al instante.', icon: '📥' },
+        { title: 'Organizar, Optimizar y Escáner a PDF', description: 'Captura documentos con cámara, reordena o elimina hojas individuales y reduce sobrecarga interna sin subir nada a la nube.', icon: '📑' },
         { title: 'Marca de Agua y Rotación 90°', description: 'Estampa texto diagonal personalizado con opacidad regulable y corrige páginas giradas.', icon: '🏷️' },
       ],
       en: [
-        { title: '8 Complete PDF Tools', description: 'Read, Photos to PDF, Merge, Split/Extract, Organize Pages, Optimize, Rotate 90°, and Watermark.', icon: '🧰' },
-        { title: 'Organize & Reorder Pages', description: 'Reorder or remove individual pages from any PDF with an interactive page list.', icon: '📑' },
-        { title: 'Optimize & Clean PDF', description: 'Re-pack documents to reduce internal bloat and strip redundant structure.', icon: '⚡' },
-        { title: 'Photos & Camera to PDF', description: 'Capture documents with your camera or select images to build a multi-page PDF.', icon: '📸' },
+        { title: '9 Complete PDF Tools', description: 'Read (with password), Remove Password, Scan to PDF, Merge, Split/Extract, Organize Pages, Optimize, Rotate 90°, and Watermark.', icon: '🧰' },
+        { title: 'Password-Protected PDFs & Local Unlock', description: 'Open encrypted bank statements or invoices with a password prompt and save unlocked vector copies (with your known password) for easy sharing.', icon: '🔓' },
+        { title: '1-Tap Save to Downloads', description: 'Save any generated or unlocked PDF directly to Downloads/PDF 4All in 1 tap or share instantly.', icon: '📥' },
+        { title: 'Organize, Optimize & Camera Scan', description: 'Scan multi-page documents with your camera, reorder or delete individual pages, and optimize structure 100% offline.', icon: '📑' },
         { title: 'Watermark & 90° Rotation', description: 'Stamp custom diagonal text with adjustable opacity and fix rotated scans.', icon: '🏷️' },
       ],
     },
     manualSteps: {
       es: [
-        { step: 1, title: 'Seleccionar Herramienta', description: 'Elige cualquiera de las 8 herramientas desde la pantalla principal (Unir, Dividir, Organizar, Optimizar, etc.).' },
+        { step: 1, title: 'Seleccionar Herramienta', description: 'Elige cualquiera de las 9 herramientas desde la pantalla principal (Leer, Quitar Contraseña, Unir, Dividir, Organizar, etc.).' },
         { step: 2, title: 'Cargar Archivos Locales', description: 'Selecciona documentos PDF o imágenes directamente del almacenamiento de tu teléfono.' },
-        { step: 3, title: 'Procesar y Compartir', description: 'El archivo se procesa en tu CPU y queda listo para abrir, guardar o compartir al instante.' },
+        { step: 3, title: 'Procesar, Guardar y Compartir', description: 'El archivo se procesa en tu CPU y se guarda directo en Downloads/PDF 4All o se comparte al instante.' },
       ],
       en: [
-        { step: 1, title: 'Select Tool', description: 'Choose any of the 8 tools from the home screen (Merge, Split, Organize, Optimize, etc.).' },
+        { step: 1, title: 'Select Tool', description: 'Choose any of the 9 tools from the home screen (Read, Remove Password, Merge, Split, Organize, etc.).' },
         { step: 2, title: 'Pick Local Files', description: 'Select PDF documents or images directly from your phone storage.' },
-        { step: 3, title: 'Process & Share', description: 'The file is processed on CPU and ready to view, save, or share immediately.' },
+        { step: 3, title: 'Process, Save & Share', description: 'The file is processed on CPU and saved straight to Downloads/PDF 4All or shared immediately.' },
       ],
     },
     permissions: {

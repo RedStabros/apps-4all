@@ -1433,5 +1433,18 @@
   "ciclo_preg_week_days": "Tydzień {{weeks}} + {{days}}d",
   "ciclo_preg_due_date": "Termin porodu: {{date}}",
   "ciclo_preg_days_left": "Pozostało {{days}} dni",
-  "ciclo_preg_paused_hint": "Prognozy i przypomnienia o okresie są wstrzymane."
+  "ciclo_preg_paused_hint": "Prognozy i przypomnienia o okresie są wstrzymane.",
+  "pdf_unlock": "Usuń hasło",
+  "pdf_unlock_title": "Usuń hasło z PDF",
+  "pdf_unlock_disclaimer": "Działa tylko wtedy, gdy znasz obecne hasło dokumentu. To narzędzie nie łamie ani nie omija nieznanych haseł.",
+  "pdf_unlock_cta": "Odblokuj i utwórz kopię",
+  "pdf_unlock_success_title": "PDF odblokowany",
+  "pdf_unlock_success_desc": "Utworzono odblokowaną kopię, gotową do zapisania lub udostępnienia.",
+  "pdf_unlock_err": "Nie udało się usunąć hasła z pliku PDF.",
+  "pdf_unlocked_badge": "Odblokowany",
+  "pdf_pwd_title": "PDF chroniony hasłem",
+  "pdf_pwd_placeholder": "Wpisz hasło...",
+  "pdf_pwd_open_cta": "Otwórz dokument",
+  "pdf_pwd_empty": "Wpisz hasło do dokumentu.",
+  "pdf_pwd_wrong": "Nieprawidłowe hasło. Spróbuj ponownie."
 }

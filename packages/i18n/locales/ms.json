@@ -1433,5 +1433,18 @@
   "ciclo_preg_week_days": "Week {{weeks}} + {{days}}d",
   "ciclo_preg_due_date": "Est. due date: {{date}}",
   "ciclo_preg_days_left": "{{days}} days left",
-  "ciclo_preg_paused_hint": "Period predictions and reminders are paused while active."
+  "ciclo_preg_paused_hint": "Period predictions and reminders are paused while active.",
+  "pdf_unlock": "Alih Keluar Kata Laluan",
+  "pdf_unlock_title": "Alih Keluar Kata Laluan PDF",
+  "pdf_unlock_disclaimer": "Hanya berfungsi jika anda mengetahui kata laluan semasa dokumen. Alat ini tidak memecah atau memintas kata laluan yang tidak diketahui.",
+  "pdf_unlock_cta": "Buka kunci dan cipta salinan",
+  "pdf_unlock_success_title": "PDF berjaya dibuka kunci",
+  "pdf_unlock_success_desc": "Salinan tanpa kata laluan telah dicipta, sedia untuk disimpan atau dikongsi.",
+  "pdf_unlock_err": "Tidak dapat mengalih keluar kata laluan PDF.",
+  "pdf_unlocked_badge": "Dibuka kunci",
+  "pdf_pwd_title": "PDF dilindungi kata laluan",
+  "pdf_pwd_placeholder": "Masukkan kata laluan...",
+  "pdf_pwd_open_cta": "Buka dokumen",
+  "pdf_pwd_empty": "Sila masukkan kata laluan dokumen.",
+  "pdf_pwd_wrong": "Kata laluan salah. Sila cuba lagi."
 }

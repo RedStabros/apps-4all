@@ -1433,5 +1433,18 @@
   "ciclo_preg_week_days": "Неделя {{weeks}} + {{days}}д",
   "ciclo_preg_due_date": "ПДР: {{date}}",
   "ciclo_preg_days_left": "Осталось {{days}} дн.",
-  "ciclo_preg_paused_hint": "Прогнозы и напоминания о цикле приостановлены."
+  "ciclo_preg_paused_hint": "Прогнозы и напоминания о цикле приостановлены.",
+  "pdf_unlock": "Удалить пароль",
+  "pdf_unlock_title": "Удалить пароль из PDF",
+  "pdf_unlock_disclaimer": "Работает только если вы знаете текущий пароль документа. Инструмент не взламывает и не обходит неизвестные пароли.",
+  "pdf_unlock_cta": "Разблокировать и создать копию",
+  "pdf_unlock_success_title": "PDF разблокирован",
+  "pdf_unlock_success_desc": "Создана разблокированная копия, готовая к сохранению или отправке.",
+  "pdf_unlock_err": "Не удалось удалить пароль из PDF.",
+  "pdf_unlocked_badge": "Разблокирован",
+  "pdf_pwd_title": "PDF защищён паролем",
+  "pdf_pwd_placeholder": "Введите пароль...",
+  "pdf_pwd_open_cta": "Открыть документ",
+  "pdf_pwd_empty": "Пожалуйста, введите пароль документа.",
+  "pdf_pwd_wrong": "Неверный пароль. Попробуйте ещё раз."
 }

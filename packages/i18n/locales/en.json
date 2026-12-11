@@ -1433,5 +1433,18 @@
   "ciclo_preg_week_days": "Week {{weeks}} + {{days}}d",
   "ciclo_preg_due_date": "Est. due date: {{date}}",
   "ciclo_preg_days_left": "{{days}} days left",
-  "ciclo_preg_paused_hint": "Period predictions and reminders are paused while active."
+  "ciclo_preg_paused_hint": "Period predictions and reminders are paused while active.",
+  "pdf_unlock": "Remove Password",
+  "pdf_unlock_title": "Remove PDF Password",
+  "pdf_unlock_disclaimer": "Only works if you know the document current password. This tool does not crack or bypass unknown passwords.",
+  "pdf_unlock_cta": "Unlock and create copy",
+  "pdf_unlock_success_title": "PDF unlocked",
+  "pdf_unlock_success_desc": "An unlocked copy has been created, ready to save or share.",
+  "pdf_unlock_err": "Could not remove the PDF password.",
+  "pdf_unlocked_badge": "Unlocked",
+  "pdf_pwd_title": "Password-protected PDF",
+  "pdf_pwd_placeholder": "Enter password...",
+  "pdf_pwd_open_cta": "Open document",
+  "pdf_pwd_empty": "Please enter the document password.",
+  "pdf_pwd_wrong": "Incorrect password. Please try again."
 }
