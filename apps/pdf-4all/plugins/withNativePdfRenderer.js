@@ -16,6 +16,8 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.Paint
+import android.graphics.Path
 import android.graphics.pdf.PdfRenderer
 import android.net.Uri
 import android.os.Build
@@ -30,7 +32,12 @@ import com.facebook.react.bridge.ReactContextBaseJavaModule
 import com.facebook.react.bridge.ReactMethod
 import com.tom_roush.pdfbox.android.PDFBoxResourceLoader
 import com.tom_roush.pdfbox.pdmodel.PDDocument
+import com.tom_roush.pdfbox.pdmodel.PDPageContentStream
+import com.tom_roush.pdfbox.pdmodel.encryption.AccessPermission
 import com.tom_roush.pdfbox.pdmodel.encryption.InvalidPasswordException
+import com.tom_roush.pdfbox.pdmodel.encryption.StandardProtectionPolicy
+import com.tom_roush.pdfbox.pdmodel.graphics.image.LosslessFactory
+import org.json.JSONArray
 import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream
@@ -324,6 +331,283 @@ class PdfRendererModule(reactContext: ReactApplicationContext) :
             } catch (e: Exception) {
                 promise.reject("ERR_SAVE_DOWNLOADS", e.message ?: "Error saving PDF")
             } finally {
+                try { tempInputFile?.delete() } catch (_: Exception) {}
+            }
+        }.start()
+    }
+
+    /**
+     * Encrypts a PDF locally with AES-256 password protection (Apache 2.0 PDFBox).
+     */
+    @ReactMethod
+    fun protectPdf(fileUri: String, password: String, outName: String, promise: Promise) {
+        Thread {
+            var tempInputFile: File? = null
+            var doc: PDDocument? = null
+            try {
+                ensurePdfBox()
+                val ctx = reactApplicationContext
+                val (localFile, isTempInput) = resolveToLocalFile(fileUri)
+                if (isTempInput) tempInputFile = localFile
+
+                doc = try {
+                    PDDocument.load(localFile)
+                } catch (e: InvalidPasswordException) {
+                    promise.reject("ERR_ALREADY_ENCRYPTED", "PDF is already password protected")
+                    return@Thread
+                }
+
+                val pageCount = doc.numberOfPages
+                val ap = AccessPermission()
+                val spp = StandardProtectionPolicy(password, password, ap).apply {
+                    encryptionKeyLength = 256
+                    setPreferAES(true)
+                }
+                doc.protect(spp)
+
+                val safeBase = outName
+                    .replace(Regex("""[\\/:*?"<>|\s]+"""), "_")
+                    .replace(Regex("""\.pdf$""", RegexOption.IGNORE_CASE), "")
+                    .ifBlank { "documento" }
+                    .take(48)
+
+                val outDir = File(ctx.filesDir, "pdf_protected").apply { mkdirs() }
+                val outFile = File(outDir, "\${safeBase}_protegido_\${System.currentTimeMillis()}.pdf")
+                doc.save(outFile)
+
+                val result = Arguments.createMap().apply {
+                    putString("outputUri", "file://" + outFile.absolutePath)
+                    putInt("pageCount", pageCount)
+                    putDouble("fileSizeBytes", outFile.length().toDouble())
+                }
+                promise.resolve(result)
+            } catch (e: Exception) {
+                promise.reject("ERR_PROTECT_PDF", e.message ?: "Error protecting PDF")
+            } finally {
+                try { doc?.close() } catch (_: Exception) {}
+                try { tempInputFile?.delete() } catch (_: Exception) {}
+            }
+        }.start()
+    }
+
+    /**
+     * Exports every page of a PDF as high-resolution JPG images straight into Pictures/PDF 4All.
+     */
+    @ReactMethod
+    fun exportPdfToImages(fileUri: String, password: String, baseName: String, promise: Promise) {
+        Thread {
+            var tempInputFile: File? = null
+            var tempUnlockedFile: File? = null
+            var pfd: ParcelFileDescriptor? = null
+            var renderer: PdfRenderer? = null
+            try {
+                val ctx = reactApplicationContext
+                val (localFile, isTempInput) = resolveToLocalFile(fileUri)
+                if (isTempInput) tempInputFile = localFile
+
+                var fileToRender = localFile
+                if (password.isNotEmpty()) {
+                    ensurePdfBox()
+                    var doc: PDDocument? = null
+                    try {
+                        doc = PDDocument.load(localFile, password)
+                        if (doc.isEncrypted) {
+                            doc.isAllSecurityToBeRemoved = true
+                            val tmpDir = File(ctx.cacheDir, "pdf_img_unlocked").apply { mkdirs() }
+                            val unlocked = File(tmpDir, "u_\${System.currentTimeMillis()}.pdf")
+                            doc.save(unlocked)
+                            tempUnlockedFile = unlocked
+                            fileToRender = unlocked
+                        }
+                    } catch (e: InvalidPasswordException) {
+                        promise.reject("ERR_WRONG_PASSWORD", "Incorrect PDF password")
+                        return@Thread
+                    } finally {
+                        try { doc?.close() } catch (_: Exception) {}
+                    }
+                }
+
+                pfd = ParcelFileDescriptor.open(fileToRender, ParcelFileDescriptor.MODE_READ_ONLY)
+                try {
+                    renderer = PdfRenderer(pfd)
+                } catch (sec: SecurityException) {
+                    promise.reject("ERR_PASSWORD_REQUIRED", "PDF requires a password")
+                    return@Thread
+                }
+
+                val safeBase = baseName
+                    .replace(Regex("""[\\/:*?"<>|\s]+"""), "_")
+                    .replace(Regex("""\.pdf$""", RegexOption.IGNORE_CASE), "")
+                    .ifBlank { "pagina" }
+                    .take(36)
+
+                val totalPages = renderer.pageCount
+                val limit = minOf(totalPages, 60)
+                var savedCount = 0
+                val resolver = ctx.contentResolver
+                val stamp = System.currentTimeMillis().toString().takeLast(5)
+
+                for (i in 0 until limit) {
+                    val page = renderer.openPage(i)
+                    try {
+                        val scale = 2.0f
+                        val width = maxOf(1, minOf(1600, (page.width * scale).toInt()))
+                        val height = maxOf(1, (page.height * (width.toFloat() / page.width)).toInt())
+                        val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+                        val canvas = Canvas(bitmap)
+                        canvas.drawColor(Color.WHITE)
+                        page.render(bitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_PRINT)
+
+                        val imgName = "\${safeBase}_p\${i + 1}_\$stamp.jpg"
+                        val values = ContentValues().apply {
+                            put(MediaStore.Images.Media.DISPLAY_NAME, imgName)
+                            put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg")
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                                put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/PDF 4All")
+                                put(MediaStore.Images.Media.IS_PENDING, 1)
+                            }
+                        }
+                        val destUri = resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values)
+                        if (destUri != null) {
+                            resolver.openOutputStream(destUri)?.use { out ->
+                                bitmap.compress(Bitmap.CompressFormat.JPEG, 90, out)
+                            }
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                                val done = ContentValues().apply { put(MediaStore.Images.Media.IS_PENDING, 0) }
+                                resolver.update(destUri, done, null, null)
+                            }
+                            savedCount++
+                        }
+                        bitmap.recycle()
+                    } finally {
+                        page.close()
+                    }
+                }
+
+                val res = Arguments.createMap().apply {
+                    putInt("savedCount", savedCount)
+                    putInt("totalPages", totalPages)
+                    putString("folder", "Pictures/PDF 4All")
+                }
+                promise.resolve(res)
+            } catch (e: Exception) {
+                promise.reject("ERR_EXPORT_IMAGES", e.message ?: "Error exporting images")
+            } finally {
+                try { renderer?.close() } catch (_: Exception) {}
+                try { pfd?.close() } catch (_: Exception) {}
+                try { tempUnlockedFile?.delete() } catch (_: Exception) {}
+                try { tempInputFile?.delete() } catch (_: Exception) {}
+            }
+        }.start()
+    }
+
+    /**
+     * Renders hand-drawn signature strokes at 300 DPI onto a transparent Bitmap and stamps it
+     * onto the chosen PDF page using Apache PDFBox (0 KB extra deps).
+     */
+    @ReactMethod
+    fun signPdfWithStrokes(
+        fileUri: String,
+        pageIndex: Int,
+        strokesJson: String,
+        inkColorHex: String,
+        normX: Double,
+        normY: Double,
+        normWidth: Double,
+        outName: String,
+        promise: Promise
+    ) {
+        Thread {
+            var tempInputFile: File? = null
+            var doc: PDDocument? = null
+            var sigBmp: Bitmap? = null
+            try {
+                ensurePdfBox()
+                val ctx = reactApplicationContext
+                val (localFile, isTempInput) = resolveToLocalFile(fileUri)
+                if (isTempInput) tempInputFile = localFile
+
+                doc = try {
+                    PDDocument.load(localFile)
+                } catch (e: InvalidPasswordException) {
+                    promise.reject("ERR_PASSWORD_REQUIRED", "PDF is password protected")
+                    return@Thread
+                }
+
+                val pageCount = doc.numberOfPages
+                if (pageCount <= 0) {
+                    promise.reject("ERR_SIGN_PDF", "Empty PDF")
+                    return@Thread
+                }
+                val safePageIdx = pageIndex.coerceIn(0, pageCount - 1)
+                val page = doc.getPage(safePageIdx)
+
+                val bmpW = 900
+                val bmpH = 360
+                sigBmp = Bitmap.createBitmap(bmpW, bmpH, Bitmap.Config.ARGB_8888)
+                val canvas = Canvas(sigBmp)
+                val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                    style = Paint.Style.STROKE
+                    strokeCap = Paint.Cap.ROUND
+                    strokeJoin = Paint.Join.ROUND
+                    strokeWidth = 9f
+                    color = try { Color.parseColor(inkColorHex) } catch (_: Exception) { Color.parseColor("#111827") }
+                }
+
+                val strokes = JSONArray(strokesJson)
+                for (s in 0 until strokes.length()) {
+                    val pts = strokes.getJSONArray(s)
+                    if (pts.length() == 0) continue
+                    val path = Path()
+                    val p0 = pts.getJSONArray(0)
+                    val x0 = p0.getDouble(0).toFloat() * bmpW
+                    val y0 = p0.getDouble(1).toFloat() * bmpH
+                    if (pts.length() == 1) {
+                        canvas.drawCircle(x0, y0, 4.5f, Paint(paint).apply { style = Paint.Style.FILL })
+                        continue
+                    }
+                    path.moveTo(x0, y0)
+                    for (k in 1 until pts.length()) {
+                        val pt = pts.getJSONArray(k)
+                        val px = pt.getDouble(0).toFloat() * bmpW
+                        val py = pt.getDouble(1).toFloat() * bmpH
+                        path.lineTo(px, py)
+                    }
+                    canvas.drawPath(path, paint)
+                }
+
+                val pdImage = LosslessFactory.createFromImage(doc, sigBmp)
+                val mediaBox = page.mediaBox
+                val drawW = (mediaBox.width * normWidth.toFloat().coerceIn(0.15f, 0.7f))
+                val drawH = drawW * (bmpH.toFloat() / bmpW.toFloat())
+                val pdfX = (mediaBox.width * normX.toFloat() - drawW / 2f).coerceIn(12f, (mediaBox.width - drawW - 12f).coerceAtLeast(12f))
+                val pdfY = (mediaBox.height * (1f - normY.toFloat()) - drawH / 2f).coerceIn(12f, (mediaBox.height - drawH - 12f).coerceAtLeast(12f))
+
+                PDPageContentStream(doc, page, PDPageContentStream.AppendMode.APPEND, true, true).use { cs ->
+                    cs.drawImage(pdImage, pdfX, pdfY, drawW, drawH)
+                }
+
+                val safeBase = outName
+                    .replace(Regex("""[\\/:*?"<>|\s]+"""), "_")
+                    .replace(Regex("""\.pdf$""", RegexOption.IGNORE_CASE), "")
+                    .ifBlank { "documento" }
+                    .take(48)
+
+                val outDir = File(ctx.filesDir, "pdf_signed").apply { mkdirs() }
+                val outFile = File(outDir, "\${safeBase}_firmado_\${System.currentTimeMillis()}.pdf")
+                doc.save(outFile)
+
+                val res = Arguments.createMap().apply {
+                    putString("outputUri", "file://" + outFile.absolutePath)
+                    putInt("pageCount", pageCount)
+                    putDouble("fileSizeBytes", outFile.length().toDouble())
+                }
+                promise.resolve(res)
+            } catch (e: Exception) {
+                promise.reject("ERR_SIGN_PDF", e.message ?: "Error signing PDF")
+            } finally {
+                try { sigBmp?.recycle() } catch (_: Exception) {}
+                try { doc?.close() } catch (_: Exception) {}
                 try { tempInputFile?.delete() } catch (_: Exception) {}
             }
         }.start()

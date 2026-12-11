@@ -50,7 +50,17 @@ import {
   EyeOff,
   Lock,
   Unlock,
+  Images,
+  ImageDown,
+  PenTool,
+  Hash,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react-native";
+import {
+  SignatureConfirmPayload,
+  SignaturePadModal,
+} from "../components/SignaturePadModal";
 
 const PDF_HISTORY_KEY = "4all_pdf_history_v1";
 
@@ -112,13 +122,29 @@ export default function MainScreen() {
   const [viewerZoom, setViewerZoom] = useState<number>(1);
   const [isPinching, setIsPinching] = useState(false);
 
-  // Password Prompt / Unlock PDF Modal state
-  const [pwdModalMode, setPwdModalMode] = useState<"view" | "unlock" | null>(null);
+  // Password Prompt / Unlock / Export Images Modal state
+  const [pwdModalMode, setPwdModalMode] = useState<"view" | "unlock" | "export_images" | null>(null);
   const [pwdTargetUri, setPwdTargetUri] = useState<string | null>(null);
   const [pwdTargetTitle, setPwdTargetTitle] = useState("");
   const [pwdInput, setPwdInput] = useState("");
   const [pwdVisible, setPwdVisible] = useState(false);
   const [pwdError, setPwdError] = useState<string | null>(null);
+
+  // v1.2.0 Tool States: Protect PDF, Images -> PDF, Sign PDF, Page Numbers
+  const [protectTarget, setProtectTarget] = useState<{ uri: string; name: string } | null>(null);
+  const [protectPwd, setProtectPwd] = useState("");
+  const [protectConfirm, setProtectConfirm] = useState("");
+  const [protectShowPwd, setProtectShowPwd] = useState(false);
+  const [protectError, setProtectError] = useState<string | null>(null);
+
+  const [imagesToPdfList, setImagesToPdfList] = useState<{ uri: string; name: string; mime?: string }[]>([]);
+  const [showImagesModal, setShowImagesModal] = useState(false);
+
+  const [signTarget, setSignTarget] = useState<{ uri: string; name: string; pageCount: number } | null>(null);
+
+  const [numberTarget, setNumberTarget] = useState<{ uri: string; name: string } | null>(null);
+  const [numberFormat, setNumberFormat] = useState<"simple" | "slash" | "label">("slash");
+  const [numberPos, setNumberPos] = useState<"left" | "center" | "right">("right");
   const [pdfHistory, setPdfHistory] = useState<PdfHistoryItem[]>([]);
   const [renameTarget, setRenameTarget] = useState<PdfHistoryItem | null>(null);
   const [renameInput, setRenameInput] = useState("");
@@ -580,6 +606,363 @@ export default function MainScreen() {
       await openPdfInApp(pwdTargetUri, pwdTargetTitle, pwdInput);
     } else if (pwdModalMode === "unlock") {
       await runUnlockPdf(pwdTargetUri, pwdInput, pwdTargetTitle);
+    } else if (pwdModalMode === "export_images") {
+      await runExportPdfToImages(pwdTargetUri, pwdTargetTitle, pwdInput);
+    }
+  };
+
+  // v1.2.0 — 10. PROTECT PDF (AES-256 via Apache PDFBox)
+  const handleStartProtectPdf = async () => {
+    try {
+      const result = await DocumentPicker.getDocumentAsync({
+        type: "application/pdf",
+        copyToCacheDirectory: true,
+      });
+      if (result.canceled || !result.assets?.[0]) return;
+      const asset = result.assets[0];
+      setProtectTarget({ uri: asset.uri, name: asset.name || "Documento.pdf" });
+      setProtectPwd("");
+      setProtectConfirm("");
+      setProtectShowPwd(false);
+      setProtectError(null);
+    } catch {
+      Alert.alert(t("error", "Error"), t("pdf_err_open_desc", "No se pudo abrir el PDF."));
+    }
+  };
+
+  const executeProtectPdf = async () => {
+    if (!protectTarget) return;
+    if (protectPwd.trim().length < 3) {
+      setProtectError(t("pdf_protect_short", "Usa al menos 3 caracteres."));
+      return;
+    }
+    if (protectPwd !== protectConfirm) {
+      setProtectError(t("pdf_protect_mismatch", "Las contraseñas no coinciden."));
+      return;
+    }
+    const nativeRenderer = NativeModules.PdfRenderer4All;
+    if (Platform.OS !== "android" || !nativeRenderer?.protectPdf) {
+      Alert.alert(t("error", "Error"), t("pdf_protect_err", "No se pudo proteger el PDF."));
+      return;
+    }
+    setIsProcessing(true);
+    try {
+      const res = await nativeRenderer.protectPdf(
+        protectTarget.uri,
+        protectPwd,
+        protectTarget.name,
+      );
+      if (res?.outputUri) {
+        setProtectTarget(null);
+        setProtectPwd("");
+        setProtectConfirm("");
+        setProtectError(null);
+        setOutputFile(res.outputUri);
+        const sizeLabel = res.fileSizeBytes ? ` • ${formatKB(res.fileSizeBytes)}` : "";
+        setOutputMeta(
+          `${res.pageCount || 1} ${t("pdf_pages_label", "páginas")}${sizeLabel} • AES-256`,
+        );
+        // Mark as protected in history immediately
+        const rawName = res.outputUri.split("/").pop() || `protegido_${Date.now()}.pdf`;
+        lastRecordedUriRef.current = res.outputUri;
+        persistHistory(
+          [
+            {
+              id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+              name: rawName,
+              uri: res.outputUri,
+              meta: `${res.pageCount || 1} ${t("pdf_pages_label", "páginas")}${sizeLabel}`,
+              protected: true,
+              createdAt: Date.now(),
+            },
+            ...pdfHistory.filter((x) => x.uri !== res.outputUri),
+          ].slice(0, 20),
+        );
+        Alert.alert(
+          t("pdf_protect_ok_title", "PDF protegido"),
+          t("pdf_protect_ok_desc", "Archivo cifrado con AES-256 listo para guardar o compartir."),
+        );
+      }
+    } catch (err: any) {
+      const code = String(err?.code || "");
+      if (code === "ERR_ALREADY_ENCRYPTED") {
+        setProtectError(t("pdf_already_protected", "Este PDF ya tiene contraseña."));
+      } else {
+        Alert.alert(t("error", "Error"), t("pdf_protect_err", "No se pudo proteger el PDF."));
+      }
+    } finally {
+      setIsProcessing(false);
+    }
+  };
+
+  // v1.2.0 — 11. IMAGES (JPG/PNG) TO PDF
+  const handleStartImagesToPdf = async () => {
+    try {
+      const result = await DocumentPicker.getDocumentAsync({
+        type: ["image/jpeg", "image/png"],
+        multiple: true,
+        copyToCacheDirectory: true,
+      });
+      if (result.canceled || !result.assets || result.assets.length === 0) return;
+      setImagesToPdfList(
+        result.assets.map((a, idx) => ({
+          uri: a.uri,
+          name: a.name || `imagen_${idx + 1}.jpg`,
+          mime: a.mimeType,
+        })),
+      );
+      setShowImagesModal(true);
+    } catch {
+      Alert.alert(t("error", "Error"), t("pdf_err_open_desc", "No se pudieron cargar las imágenes."));
+    }
+  };
+
+  const executeImagesToPdf = async () => {
+    if (imagesToPdfList.length === 0) return;
+    setShowImagesModal(false);
+    setIsProcessing(true);
+    setOutputMeta(null);
+    try {
+      const pdfDoc = await PDFDocument.create();
+      let embeddedCount = 0;
+      for (const imgItem of imagesToPdfList) {
+        const b64 = await FileSystem.readAsStringAsync(imgItem.uri, {
+          encoding: FileSystem.EncodingType.Base64,
+        });
+        const isPng =
+          (imgItem.mime || "").toLowerCase().includes("png") ||
+          imgItem.name.toLowerCase().endsWith(".png");
+        const embedded = isPng
+          ? await pdfDoc.embedPng(b64)
+          : await pdfDoc.embedJpg(b64);
+        const dims = embedded.scale(1);
+        // Fit cleanly onto A4 (595 x 842) keeping aspect ratio
+        const isLandscape = dims.width > dims.height;
+        const pageW = isLandscape ? 842 : 595;
+        const pageH = isLandscape ? 595 : 842;
+        const margin = 24;
+        const scale = Math.min(
+          (pageW - margin * 2) / Math.max(1, dims.width),
+          (pageH - margin * 2) / Math.max(1, dims.height),
+        );
+        const drawW = dims.width * scale;
+        const drawH = dims.height * scale;
+        const page = pdfDoc.addPage([pageW, pageH]);
+        page.drawImage(embedded, {
+          x: (pageW - drawW) / 2,
+          y: (pageH - drawH) / 2,
+          width: drawW,
+          height: drawH,
+        });
+        embeddedCount++;
+      }
+      const outBase64 = await pdfDoc.saveAsBase64({ useObjectStreams: true });
+      const targetPath = `${FileSystem.documentDirectory}fotos_${Date.now()}.pdf`;
+      await FileSystem.writeAsStringAsync(targetPath, outBase64, {
+        encoding: FileSystem.EncodingType.Base64,
+      });
+      setOutputFile(targetPath);
+      setOutputMeta(`${embeddedCount} ${t("pdf_pages_label", "páginas")}`);
+      setImagesToPdfList([]);
+      Alert.alert(t("pdf_done", "¡Listo!"), t("pdf_img2pdf_done", "PDF creado desde tus imágenes."));
+    } catch {
+      Alert.alert(t("error", "Error"), t("pdf_img2pdf_err", "No se pudieron convertir las imágenes a PDF."));
+    } finally {
+      setIsProcessing(false);
+    }
+  };
+
+  // v1.2.0 — 12. PDF TO IMAGES (JPG HD -> Pictures/PDF 4All)
+  const runExportPdfToImages = async (uri: string, title: string, password = "") => {
+    const nativeRenderer = NativeModules.PdfRenderer4All;
+    if (Platform.OS !== "android" || !nativeRenderer?.exportPdfToImages) {
+      Alert.alert(t("error", "Error"), t("pdf_pdf2img_err", "No se pudieron exportar las imágenes."));
+      return;
+    }
+    setIsProcessing(true);
+    try {
+      const res = await nativeRenderer.exportPdfToImages(uri, password, title);
+      setPwdModalMode(null);
+      setPwdInput("");
+      setPwdError(null);
+      Alert.alert(
+        t("pdf_pdf2img_ok_title", "Imágenes guardadas"),
+        t("pdf_pdf2img_ok_desc", "Se guardaron {{count}} páginas JPG en Pictures/PDF 4All.", {
+          count: res?.savedCount || 0,
+        }),
+      );
+    } catch (err: any) {
+      const code = String(err?.code || "");
+      if (code === "ERR_PASSWORD_REQUIRED") {
+        setPwdTargetUri(uri);
+        setPwdTargetTitle(title);
+        setPwdInput("");
+        setPwdVisible(false);
+        setPwdError(null);
+        setPwdModalMode("export_images");
+        return;
+      }
+      if (code === "ERR_WRONG_PASSWORD") {
+        setPwdTargetUri(uri);
+        setPwdTargetTitle(title);
+        setPwdError(t("pdf_pwd_wrong", "Contraseña incorrecta. Intenta de nuevo."));
+        setPwdModalMode("export_images");
+        return;
+      }
+      Alert.alert(t("error", "Error"), t("pdf_pdf2img_err", "No se pudieron exportar las imágenes."));
+    } finally {
+      setIsProcessing(false);
+    }
+  };
+
+  const handleStartPdfToImages = async () => {
+    try {
+      const result = await DocumentPicker.getDocumentAsync({
+        type: "application/pdf",
+        copyToCacheDirectory: true,
+      });
+      if (result.canceled || !result.assets?.[0]) return;
+      const asset = result.assets[0];
+      await runExportPdfToImages(asset.uri, asset.name || "Documento.pdf", "");
+    } catch {
+      Alert.alert(t("error", "Error"), t("pdf_pdf2img_err", "No se pudieron exportar las imágenes."));
+    }
+  };
+
+  // v1.2.0 — 13. SIGN PDF (Hand-drawn 300 DPI signature via Apache PDFBox)
+  const handleStartSignPdf = async () => {
+    try {
+      const result = await DocumentPicker.getDocumentAsync({
+        type: "application/pdf",
+        copyToCacheDirectory: true,
+      });
+      if (result.canceled || !result.assets?.[0]) return;
+      const asset = result.assets[0];
+      setIsProcessing(true);
+      let count = 1;
+      try {
+        const b64 = await FileSystem.readAsStringAsync(asset.uri, {
+          encoding: FileSystem.EncodingType.Base64,
+        });
+        const doc = await PDFDocument.load(b64);
+        count = doc.getPageCount();
+      } catch {
+        Alert.alert(
+          t("pdf_err_open_title", "No se pudo abrir el PDF"),
+          t("pdf_err_open_desc", "El archivo podría estar protegido con contraseña."),
+        );
+        return;
+      } finally {
+        setIsProcessing(false);
+      }
+      setSignTarget({ uri: asset.uri, name: asset.name || "Documento.pdf", pageCount: count });
+    } catch {
+      setIsProcessing(false);
+    }
+  };
+
+  const executeSignPdf = async (payload: SignatureConfirmPayload) => {
+    if (!signTarget) return;
+    const nativeRenderer = NativeModules.PdfRenderer4All;
+    if (Platform.OS !== "android" || !nativeRenderer?.signPdfWithStrokes) {
+      Alert.alert(t("error", "Error"), t("pdf_sign_err", "No se pudo firmar el PDF."));
+      return;
+    }
+    setIsProcessing(true);
+    try {
+      const res = await nativeRenderer.signPdfWithStrokes(
+        signTarget.uri,
+        payload.pageIndex,
+        JSON.stringify(payload.strokes),
+        payload.inkColor,
+        payload.normX,
+        payload.normY,
+        payload.normWidth,
+        signTarget.name,
+      );
+      if (res?.outputUri) {
+        setSignTarget(null);
+        setOutputFile(res.outputUri);
+        const sizeLabel = res.fileSizeBytes ? ` • ${formatKB(res.fileSizeBytes)}` : "";
+        setOutputMeta(
+          `${res.pageCount || 1} ${t("pdf_pages_label", "páginas")}${sizeLabel}`,
+        );
+        Alert.alert(t("pdf_done", "¡Listo!"), t("pdf_sign_ok", "Firma estampada en tu PDF."));
+      }
+    } catch {
+      Alert.alert(t("error", "Error"), t("pdf_sign_err", "No se pudo firmar el PDF."));
+    } finally {
+      setIsProcessing(false);
+    }
+  };
+
+  // v1.2.0 — 14. NUMBER PAGES (1 / N vector Helvetica via pdf-lib)
+  const handleStartNumberPages = async () => {
+    try {
+      const result = await DocumentPicker.getDocumentAsync({
+        type: "application/pdf",
+        copyToCacheDirectory: true,
+      });
+      if (result.canceled || !result.assets?.[0]) return;
+      const asset = result.assets[0];
+      setNumberTarget({ uri: asset.uri, name: asset.name || "Documento.pdf" });
+    } catch {
+      Alert.alert(t("error", "Error"), t("pdf_err_open_desc", "No se pudo abrir el PDF."));
+    }
+  };
+
+  const executeNumberPages = async () => {
+    if (!numberTarget) return;
+    const target = numberTarget;
+    setNumberTarget(null);
+    setIsProcessing(true);
+    setOutputMeta(null);
+    try {
+      const b64 = await FileSystem.readAsStringAsync(target.uri, {
+        encoding: FileSystem.EncodingType.Base64,
+      });
+      const pdfDoc = await PDFDocument.load(b64);
+      const font = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
+      const pages = pdfDoc.getPages();
+      const total = pages.length;
+
+      pages.forEach((page, i) => {
+        const { width } = page.getSize();
+        const label =
+          numberFormat === "simple"
+            ? `${i + 1}`
+            : numberFormat === "slash"
+            ? `${i + 1} / ${total}`
+            : `${t("pdf_page_short", "Pág.")} ${i + 1} / ${total}`;
+        const fontSize = 11;
+        const textWidth = font.widthOfTextAtSize(label, fontSize);
+        const x =
+          numberPos === "left"
+            ? 32
+            : numberPos === "center"
+            ? (width - textWidth) / 2
+            : Math.max(32, width - textWidth - 32);
+        page.drawText(label, {
+          x,
+          y: 22,
+          size: fontSize,
+          font,
+          color: rgb(0.28, 0.3, 0.34),
+        });
+      });
+
+      const outBase64 = await pdfDoc.saveAsBase64({ useObjectStreams: true });
+      const targetPath = `${FileSystem.documentDirectory}numerado_${Date.now()}.pdf`;
+      await FileSystem.writeAsStringAsync(targetPath, outBase64, {
+        encoding: FileSystem.EncodingType.Base64,
+      });
+      setOutputFile(targetPath);
+      setOutputMeta(`${total} ${t("pdf_pages_label", "páginas")}`);
+      Alert.alert(t("pdf_done", "¡Listo!"), t("pdf_number_ok", "Páginas numeradas correctamente."));
+    } catch {
+      Alert.alert(t("error", "Error"), t("pdf_number_err", "No se pudieron numerar las páginas."));
+    } finally {
+      setIsProcessing(false);
     }
   };
 
@@ -1238,6 +1621,36 @@ export default function MainScreen() {
       label: t("pdf_unlock", "Quitar Contraseña"),
       icon: <Unlock color={accentHex} size={24} />,
       onPress: handleStartUnlockPdf,
+    },
+    {
+      key: "protect",
+      label: t("pdf_protect", "Proteger PDF"),
+      icon: <Lock color={accentHex} size={24} />,
+      onPress: handleStartProtectPdf,
+    },
+    {
+      key: "img2pdf",
+      label: t("pdf_img2pdf", "Fotos a PDF"),
+      icon: <Images color={accentHex} size={24} />,
+      onPress: handleStartImagesToPdf,
+    },
+    {
+      key: "pdf2img",
+      label: t("pdf_pdf2img", "PDF a Imágenes"),
+      icon: <ImageDown color={accentHex} size={24} />,
+      onPress: handleStartPdfToImages,
+    },
+    {
+      key: "sign",
+      label: t("pdf_sign", "Firmar PDF"),
+      icon: <PenTool color={accentHex} size={24} />,
+      onPress: handleStartSignPdf,
+    },
+    {
+      key: "number",
+      label: t("pdf_number_pages", "Numerar Páginas"),
+      icon: <Hash color={accentHex} size={24} />,
+      onPress: handleStartNumberPages,
     },
   ];
 
@@ -1992,13 +2405,324 @@ export default function MainScreen() {
                   <Text className="text-white font-bold text-sm">
                     {pwdModalMode === "unlock"
                       ? t("pdf_unlock_cta", "Desbloquear y crear copia")
-                      : t("pdf_pwd_open_cta", "Abrir documento")}
+                      : pwdModalMode === "export_images"
+                        ? t("pdf_pdf2img", "PDF a Imágenes")
+                        : t("pdf_pwd_open_cta", "Abrir documento")}
                   </Text>
                 )}
               </TouchableOpacity>
             </View>
           </KeyboardAvoidingView>
         </Modal>
+
+        {/* PROTECT PDF (AES-256) MODAL */}
+        <Modal
+          visible={protectTarget !== null}
+          transparent
+          animationType="fade"
+          onRequestClose={() => setProtectTarget(null)}
+        >
+          <KeyboardAvoidingView
+            behavior="padding"
+            className="flex-1 bg-black/65 justify-center px-5"
+          >
+            <View className="bg-white dark:bg-zinc-900 rounded-3xl px-6 pt-5 pb-6 border border-zinc-200 dark:border-zinc-800 shadow-2xl">
+              <View className="flex-row items-center justify-between mb-3">
+                <View className="flex-row items-center flex-1 mr-2">
+                  <Lock color={accentHex} size={20} style={{ marginRight: 8 }} />
+                  <Text
+                    className="text-lg font-black text-zinc-900 dark:text-white flex-1"
+                    numberOfLines={1}
+                  >
+                    {t("pdf_protect_title", "Proteger PDF (AES-256)")}
+                  </Text>
+                </View>
+                <TouchableOpacity
+                  onPress={() => setProtectTarget(null)}
+                  className="p-2 rounded-full bg-zinc-100 dark:bg-zinc-800"
+                >
+                  <X color="#71717a" size={18} />
+                </TouchableOpacity>
+              </View>
+
+              <Text
+                className="text-xs font-mono text-zinc-500 dark:text-zinc-400 mb-3"
+                numberOfLines={1}
+              >
+                {protectTarget?.name}
+              </Text>
+
+              <View className="flex-row items-center bg-zinc-100 dark:bg-zinc-800 rounded-2xl px-4 border border-zinc-200 dark:border-zinc-700 mb-2.5">
+                <TextInput
+                  value={protectPwd}
+                  onChangeText={(txt) => {
+                    setProtectPwd(txt);
+                    if (protectError) setProtectError(null);
+                  }}
+                  placeholder={t("pdf_protect_pwd_placeholder", "Nueva contraseña...")}
+                  placeholderTextColor="#71717a"
+                  secureTextEntry={!protectShowPwd}
+                  autoCapitalize="none"
+                  autoCorrect={false}
+                  className="flex-1 py-3.5 text-sm font-semibold text-zinc-900 dark:text-white"
+                />
+                <TouchableOpacity
+                  onPress={() => setProtectShowPwd((v) => !v)}
+                  className="p-2"
+                >
+                  {protectShowPwd ? (
+                    <EyeOff color="#71717a" size={18} />
+                  ) : (
+                    <Eye color="#71717a" size={18} />
+                  )}
+                </TouchableOpacity>
+              </View>
+
+              <View className="flex-row items-center bg-zinc-100 dark:bg-zinc-800 rounded-2xl px-4 border border-zinc-200 dark:border-zinc-700 mb-2">
+                <TextInput
+                  value={protectConfirm}
+                  onChangeText={(txt) => {
+                    setProtectConfirm(txt);
+                    if (protectError) setProtectError(null);
+                  }}
+                  placeholder={t("pdf_protect_confirm_placeholder", "Confirmar contraseña...")}
+                  placeholderTextColor="#71717a"
+                  secureTextEntry={!protectShowPwd}
+                  autoCapitalize="none"
+                  autoCorrect={false}
+                  onSubmitEditing={executeProtectPdf}
+                  className="flex-1 py-3.5 text-sm font-semibold text-zinc-900 dark:text-white"
+                />
+              </View>
+
+              {protectError && (
+                <Text className="text-xs font-bold text-red-500 mb-3 px-1">
+                  {protectError}
+                </Text>
+              )}
+
+              <TouchableOpacity
+                disabled={isProcessing}
+                onPress={executeProtectPdf}
+                className="mt-2 py-3.5 rounded-2xl bg-blue-600 items-center justify-center"
+              >
+                {isProcessing ? (
+                  <ActivityIndicator color="#ffffff" size="small" />
+                ) : (
+                  <Text className="text-white font-bold text-sm">
+                    {t("pdf_protect_cta", "Cifrar y guardar copia")}
+                  </Text>
+                )}
+              </TouchableOpacity>
+            </View>
+          </KeyboardAvoidingView>
+        </Modal>
+
+        {/* IMAGES TO PDF MODAL */}
+        <Modal
+          visible={showImagesModal}
+          transparent
+          animationType="slide"
+          onRequestClose={() => setShowImagesModal(false)}
+        >
+          <View className="flex-1 bg-black/60 justify-end">
+            <View className="bg-white dark:bg-zinc-900 rounded-t-3xl px-5 pt-5 pb-14 border-t border-zinc-200 dark:border-zinc-800 max-h-[80%]">
+              <View className="flex-row items-center justify-between mb-3">
+                <Text className="text-lg font-black text-zinc-900 dark:text-white">
+                  {t("pdf_img2pdf", "Fotos a PDF")} ({imagesToPdfList.length})
+                </Text>
+                <TouchableOpacity
+                  onPress={() => setShowImagesModal(false)}
+                  className="p-2 rounded-full bg-zinc-100 dark:bg-zinc-800"
+                >
+                  <X color="#71717a" size={18} />
+                </TouchableOpacity>
+              </View>
+
+              <ScrollView showsVerticalScrollIndicator={false} className="mb-4">
+                {imagesToPdfList.map((img, idx) => (
+                  <View
+                    key={`${img.uri}_${idx}`}
+                    className="flex-row items-center justify-between p-2.5 mb-2 rounded-2xl bg-zinc-100 dark:bg-zinc-800"
+                  >
+                    <Image
+                      source={{ uri: img.uri }}
+                      className="w-12 h-12 rounded-xl bg-zinc-300 mr-3"
+                      resizeMode="cover"
+                    />
+                    <Text
+                      className="flex-1 text-xs font-bold text-zinc-800 dark:text-zinc-200 mr-2"
+                      numberOfLines={1}
+                    >
+                      {idx + 1}. {img.name}
+                    </Text>
+                    <View className="flex-row items-center gap-1">
+                      <TouchableOpacity
+                        disabled={idx === 0}
+                        onPress={() => {
+                          const next = [...imagesToPdfList];
+                          [next[idx - 1], next[idx]] = [next[idx], next[idx - 1]];
+                          setImagesToPdfList(next);
+                        }}
+                        className={`p-1.5 rounded-lg bg-white dark:bg-zinc-700 ${
+                          idx === 0 ? "opacity-35" : ""
+                        }`}
+                      >
+                        <ChevronLeft color={accentHex} size={14} />
+                      </TouchableOpacity>
+                      <TouchableOpacity
+                        disabled={idx === imagesToPdfList.length - 1}
+                        onPress={() => {
+                          const next = [...imagesToPdfList];
+                          [next[idx + 1], next[idx]] = [next[idx], next[idx + 1]];
+                          setImagesToPdfList(next);
+                        }}
+                        className={`p-1.5 rounded-lg bg-white dark:bg-zinc-700 ${
+                          idx === imagesToPdfList.length - 1 ? "opacity-35" : ""
+                        }`}
+                      >
+                        <ChevronRight color={accentHex} size={14} />
+                      </TouchableOpacity>
+                      <TouchableOpacity
+                        onPress={() =>
+                          setImagesToPdfList(imagesToPdfList.filter((_, i) => i !== idx))
+                        }
+                        className="p-1.5 rounded-lg bg-red-500/15"
+                      >
+                        <Trash2 color="#ef4444" size={14} />
+                      </TouchableOpacity>
+                    </View>
+                  </View>
+                ))}
+              </ScrollView>
+
+              <TouchableOpacity
+                disabled={imagesToPdfList.length === 0 || isProcessing}
+                onPress={executeImagesToPdf}
+                className="py-3.5 rounded-2xl bg-blue-600 items-center"
+              >
+                <Text className="text-white font-bold text-sm">
+                  {t("pdf_img2pdf_cta", "Crear PDF")}
+                </Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </Modal>
+
+        {/* NUMBER PAGES MODAL */}
+        <Modal
+          visible={numberTarget !== null}
+          transparent
+          animationType="fade"
+          onRequestClose={() => setNumberTarget(null)}
+        >
+          <View className="flex-1 bg-black/65 justify-center px-5">
+            <View className="bg-white dark:bg-zinc-900 rounded-3xl px-6 pt-5 pb-6 border border-zinc-200 dark:border-zinc-800 shadow-2xl">
+              <View className="flex-row items-center justify-between mb-3">
+                <View className="flex-row items-center flex-1 mr-2">
+                  <Hash color={accentHex} size={20} style={{ marginRight: 8 }} />
+                  <Text className="text-lg font-black text-zinc-900 dark:text-white">
+                    {t("pdf_number_pages", "Numerar Páginas")}
+                  </Text>
+                </View>
+                <TouchableOpacity
+                  onPress={() => setNumberTarget(null)}
+                  className="p-2 rounded-full bg-zinc-100 dark:bg-zinc-800"
+                >
+                  <X color="#71717a" size={18} />
+                </TouchableOpacity>
+              </View>
+
+              <Text
+                className="text-xs font-mono text-zinc-500 dark:text-zinc-400 mb-4"
+                numberOfLines={1}
+              >
+                {numberTarget?.name}
+              </Text>
+
+              <Text className="text-xs font-bold text-zinc-600 dark:text-zinc-300 mb-1.5">
+                {t("pdf_number_format", "Formato")}
+              </Text>
+              <View className="flex-row gap-2 mb-4">
+                {(
+                  [
+                    { id: "simple", label: "1" },
+                    { id: "slash", label: "1 / 10" },
+                    { id: "label", label: `${t("pdf_page_short", "Pág.")} 1 / 10` },
+                  ] as const
+                ).map((opt) => (
+                  <TouchableOpacity
+                    key={opt.id}
+                    onPress={() => setNumberFormat(opt.id)}
+                    className={`flex-1 py-2.5 rounded-xl items-center border ${
+                      numberFormat === opt.id
+                        ? "bg-blue-600 border-blue-600"
+                        : "bg-zinc-100 dark:bg-zinc-800 border-transparent"
+                    }`}
+                  >
+                    <Text
+                      className={`text-xs font-bold ${
+                        numberFormat === opt.id
+                          ? "text-white"
+                          : "text-zinc-700 dark:text-zinc-300"
+                      }`}
+                    >
+                      {opt.label}
+                    </Text>
+                  </TouchableOpacity>
+                ))}
+              </View>
+
+              <Text className="text-xs font-bold text-zinc-600 dark:text-zinc-300 mb-1.5">
+                {t("pdf_position", "Posición inferior")}
+              </Text>
+              <View className="flex-row gap-2 mb-5">
+                {(["left", "center", "right"] as const).map((p) => (
+                  <TouchableOpacity
+                    key={p}
+                    onPress={() => setNumberPos(p)}
+                    className={`flex-1 py-2.5 rounded-xl items-center border ${
+                      numberPos === p
+                        ? "bg-blue-600 border-blue-600"
+                        : "bg-zinc-100 dark:bg-zinc-800 border-transparent"
+                    }`}
+                  >
+                    <Text
+                      className={`text-xs font-bold ${
+                        numberPos === p
+                          ? "text-white"
+                          : "text-zinc-700 dark:text-zinc-300"
+                      }`}
+                    >
+                      {t(`pdf_pos_${p}`)}
+                    </Text>
+                  </TouchableOpacity>
+                ))}
+              </View>
+
+              <TouchableOpacity
+                disabled={isProcessing}
+                onPress={executeNumberPages}
+                className="py-3.5 rounded-2xl bg-blue-600 items-center"
+              >
+                <Text className="text-white font-bold text-sm">
+                  {t("pdf_number_cta", "Aplicar numeración")}
+                </Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </Modal>
+
+        {/* HAND-DRAWN SIGNATURE PAD MODAL */}
+        <SignaturePadModal
+          visible={signTarget !== null}
+          fileName={signTarget?.name || ""}
+          pageCount={signTarget?.pageCount || 1}
+          accentHex={accentHex}
+          isProcessing={isProcessing}
+          onClose={() => setSignTarget(null)}
+          onConfirm={executeSignPdf}
+        />
 
         <SettingsModal4All
           visible={settingsVisible}

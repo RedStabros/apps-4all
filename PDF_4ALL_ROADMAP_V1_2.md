@@ -43,3 +43,4 @@
 - Word/Excel/PowerPoint ↔ PDF (requiere LibreOffice/servidores o binarios GPL `+80–120 MB`).
 - HTML (URL) a PDF / Resúmenes o traducciones con IA (requieren permiso `INTERNET` y APIs externas).
 - OCR pesado multiidioma (infla APK `+20–40 MB`).
+

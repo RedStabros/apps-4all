@@ -3,8 +3,8 @@
     "version":  "1.0.4",
     "releaseTag":  "v1.0.4",
     "latest_release":  "v1.0.4",
-    "updated_at":  "2026-12-05",
-    "updatedAt":  "2026-12-11T05:06:32Z",
+    "updated_at":  "2026-12-11",
+    "updatedAt":  "2026-12-11T06:02:31Z",
     "portalUrl":  "https://apps4all.mauriciosg.com",
     "releasesUrl":  "https://github.com/RedStabros/apps-4all/releases/latest",
     "apps":  {
@@ -79,11 +79,11 @@
                                         "sizeMB":  54.1
                                     },
                  "pdf-4all":  {
-                                  "version":  "1.1.0",
-                                  "versionCode":  6,
-                                  "downloadUrl":  "https://github.com/RedStabros/apps-4all/releases/download/pdf-4all-v1.1.0/pdf-4all-v1.1.0.apk",
-                                  "sha256":  "72dbc9857c771847754a8ec35bedc933e69db5de98dba359e4fdb7ff89efc71b",
-                                  "sizeMB":  60.74
+                                  "version":  "1.2.0",
+                                  "versionCode":  7,
+                                  "downloadUrl":  "https://github.com/RedStabros/apps-4all/releases/download/pdf-4all-v1.2.0/pdf-4all-v1.2.0.apk",
+                                  "sha256":  "1b8c247b39cff74dd0d64f2adcb55f05eb61c81401fc0b2ec57f9c493ef61ae1",
+                                  "sizeMB":  60.81
                               },
                  "qr-4all":  {
                                  "version":  "1.0.4",
