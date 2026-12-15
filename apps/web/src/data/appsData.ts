@@ -1,4 +1,4 @@
-// appsData.ts — Fuente de verdad para las 21 aplicaciones del ecosistema 4All en la web (100% Offline)
+// appsData.ts — Fuente de verdad para las 22 aplicaciones del ecosistema 4All en la web (100% Offline)
 export interface AppFeature {
   title: string;
   description: string;
@@ -81,6 +81,7 @@ export const LOCALIZED_APP_NAMES: Record<string, Record<string, string>> = {
   'medicinas-4all':    { es: 'Medicinas 4All',     en: 'Meds 4All',         pt: 'Remédios 4All',     fr: 'Médicaments 4All', de: 'Medizin 4All',     it: 'Medicine 4All' },
   'estudio-4all':      { es: 'Estudio 4All',       en: 'Photo Studio 4All', pt: 'Estúdio 4All',      fr: 'Studio Photo 4All',de: 'Fotostudio 4All',  it: 'Studio Foto 4All' },
   'videos-ligeros-4all':{ es: 'Videos Ligeros 4All', en: 'Lite Videos 4All', pt: 'Vídeos Leves 4All', fr: 'Vidéos Lite 4All', de: 'Videos Lite 4All', it: 'Video Lite 4All' },
+  'video-4all':        { es: 'Video 4All',          en: 'Video 4All',       pt: 'Vídeo 4All',        fr: 'Vidéo 4All',       de: 'Video 4All',       it: 'Video 4All' },
 };
 
 export function getLocalizedAppName(app: Pick<AppData, 'slug' | 'name'>, lang: string): string {
@@ -1485,6 +1486,74 @@ export const APPS_DATA: AppData[] = [
       { label: 'Motor Video', value: 'Kotlin + AndroidX Media3 Transformer (Hardware MediaCodec)' },
       { label: 'Formatos', value: 'MP4 (H.264) · MP4 (HEVC/H.265) · M4A (AAC)' },
       { label: 'Protecciones', value: 'StatFs Storage Guard + Keep-Screen-On' },
+      { label: 'Permisos de Red', value: '0 (INTERNET bloqueado en manifiesto)' },
+    ],
+  },
+  {
+    slug: 'video-4all',
+    name: 'Video 4All',
+    category: 'utilities',
+    iconUrl: '/icons/video-4all.png',
+    apkUrl: 'https://github.com/RedStabros/video-4all/releases/download/v1.0.0/video-4all-v1.0.0.apk',
+    hasAccountOption: false,
+    tagline: {
+      es: 'Editor de video multipista por GPU Media3 para redes sociales: 92 filtros, curvas de velocidad, PIP, SRT, voz en off y compresión HEVC.',
+      en: 'Multi-track Media3 GPU social video editor: 92 filters, speed ramps, PIP, SRT subtitles, voiceover, and HEVC compression.',
+    },
+    summary: {
+      es: 'Edita Reels, TikToks y Shorts 100% offline sin marcas de agua. Incluye preview TextureView en vivo (rotar, espejo, transiciones y pantalla completa), gestor de capas arrastrable con Z-order, 92 filtros GPU, importador .srt, voz en off sincronizada y exportación flexible en 480p/720p/1080p, H.264, HEVC o audio M4A.',
+      en: 'Edit Reels, TikToks, and Shorts 100% offline with zero watermarks. Features live TextureView preview (rotate, mirror, animated transitions, fullscreen), draggable Z-order layers manager, 92 GPU filters, .srt importer, synced voiceover, and flexible 480p/720p/1080p, H.264, HEVC, or M4A export.',
+    },
+    accountBadge: {
+      es: '100% Offline • Sin Marcas de Agua',
+      en: '100% Offline • Zero Watermarks',
+    },
+    accountExplanation: {
+      es: 'Todo el renderizado multipista, shaders GPU y exportación ocurre en tu dispositivo mediante AndroidX Media3 (Apache 2.0). Tus proyectos se guardan localmente con respaldo atómico .bak y nunca salen de tu teléfono.',
+      en: 'All multi-track rendering, GPU shaders, and exports run on-device via AndroidX Media3 (Apache 2.0). Your projects are saved locally with atomic .bak backups and never leave your phone.',
+    },
+    features: {
+      es: [
+        { title: 'Edición Multipista GPU (AndroidX Media3)', description: 'Corta, divide, duplica, congela fotogramas, rota, refleja en espejo, aplica transiciones GPU y ajusta curvas de velocidad sin marcas de agua.', icon: '🎬' },
+        { title: '92 Filtros Split-Tone y Capas con Z-Order', description: 'Controla jerarquía de clips, textos, stickers vectoriales SVG, PIP y subtítulos .srt desde un gestor de pistas arrastrable.', icon: '🎨' },
+        { title: 'Voz en Off, Música y Preview Pantalla Completa', description: 'Graba voz en off o extrae audio de videos, ajusta mezcla en vivo y revisa todo en pantalla completa con TextureView.', icon: '🎙️' },
+        { title: 'Exportación Pro y Compresión Integrada', description: 'Exporta en 480p/720p/1080p a 30/60 FPS, calidad Alta/Balanceada/Ligera, MP4 H.264, HEVC (-40%) o solo audio M4A.', icon: '⚡' },
+        { title: 'Blindado para Proyectos Largos', description: 'Guardado atómico con copia .bak, detección de archivos faltantes, reciclado de bitmaps, StatFs y pantalla siempre activa al exportar.', icon: '🛡️' },
+      ],
+      en: [
+        { title: 'Multi-Track GPU Editing (AndroidX Media3)', description: 'Trim, split, duplicate, freeze-frame, rotate, mirror, apply GPU transitions, and dial speed ramps with zero watermarks.', icon: '🎬' },
+        { title: '92 Split-Tone Filters & Z-Order Layers', description: 'Manage clips, text, vector SVG stickers, PIP, and .srt subtitles from a draggable multi-track layers manager.', icon: '🎨' },
+        { title: 'Voiceover, Music & Fullscreen Preview', description: 'Record voiceovers or extract audio from videos, mix levels live, and review everything fullscreen on TextureView.', icon: '🎙️' },
+        { title: 'Pro Export & Built-in Compression', description: 'Export in 480p/720p/1080p at 30/60 FPS, High/Balanced/Light bitrate, MP4 H.264, HEVC (-40%), or M4A audio-only.', icon: '⚡' },
+        { title: 'Hardened for Long Projects', description: 'Atomic .bak project storage, missing-media detection, overlay bitmap recycling, StatFs disk guard, and keep-screen-on export.', icon: '🛡️' },
+      ],
+    },
+    manualSteps: {
+      es: [
+        { step: 1, title: 'Crea un Proyecto y Formato', description: 'Elige 9:16, 4:5, 1:1 o 16:9 e importa tus clips y fotos desde tu galería.' },
+        { step: 2, title: 'Edita Clips, Audio, Filtros y Capas', description: 'Ajusta cortes, filtros GPU, textos, stickers, voz en off y el orden de tus capas.' },
+        { step: 3, title: 'Exporta en tu Calidad Ideal', description: 'Elige resolución, FPS y formato (H.264, HEVC o M4A) y guarda directo en Movies/Video 4All.' },
+      ],
+      en: [
+        { step: 1, title: 'Create a Project & Aspect Ratio', description: 'Pick 9:16, 4:5, 1:1, or 16:9 and import your video clips and photos from gallery.' },
+        { step: 2, title: 'Edit Clips, Audio, Filters & Layers', description: 'Fine-tune trims, GPU filters, text, stickers, voiceovers, and layer hierarchy.' },
+        { step: 3, title: 'Export in Your Ideal Format', description: 'Pick resolution, FPS, and format (H.264, HEVC, or M4A) and save straight to Movies/Video 4All.' },
+      ],
+    },
+    permissions: {
+      es: [
+        { name: 'Cámara y Micrófono (Opcionales)', usage: 'Grabar voz en off o capturar clips cuando tú lo solicites.' },
+        { name: 'Galería (MediaStore)', usage: 'Importar clips y guardar tus videos exportados en Movies/Video 4All.' },
+      ],
+      en: [
+        { name: 'Camera & Microphone (Optional)', usage: 'Record voiceovers or capture clips only when requested.' },
+        { name: 'Gallery (MediaStore)', usage: 'Import clips and save exported videos to Movies/Video 4All.' },
+      ],
+    },
+    technicalSpecs: [
+      { label: 'Motor Video', value: 'Kotlin + AndroidX Media3 Transformer + OpenGL ES' },
+      { label: 'Repositorio', value: 'github.com/RedStabros/video-4all (Dedicado)' },
+      { label: 'Exportación', value: '480p/720p/1080p · H.264 / HEVC / M4A' },
       { label: 'Permisos de Red', value: '0 (INTERNET bloqueado en manifiesto)' },
     ],
   },
