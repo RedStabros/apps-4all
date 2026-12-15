@@ -1,0 +1,1058 @@
+{
+  "apuntes-4all": {
+    "name": "Bayanai 4All",
+    "tagline": "Littafin rubutu mai sauri na na'ura tare da ma'ajiyar sirri mai ɓoyewa, samfotin Markdown da jerin ayyuka masu hulɗa.",
+    "summary": "Rubuta bayanan Markdown, haɗa hotunan na'ura, ƙirƙiri jerin ayyuka kuma kulle bayanan sirri da ɓoyewar 256-bit da bayometrik, 100% ba tare da intanet ba.",
+    "accountExplanation": "Manhajar tana aiki 100% a cikin na'urarka ba tare da intanet ba. Bayananka, hotunan da aka haɗa da manyan fayilolin sirri ba su taɓa barin wayarka ba, kuma za ka iya fitarwa ko shigo da ajiyar JSON kowane lokaci.",
+    "features": [
+      {
+        "title": "Ma'ajiyar Sirri Mai Ɓoyewa (256-bit)",
+        "description": "Kare bayanan sirri da ɓoyewa ta na'ura da buɗewa ta yatsa ko fuska."
+      },
+      {
+        "title": "Samfotin Markdown da Hotunan Na'ura",
+        "description": "Tsara kanun labarai, rubutu mai kauri da jerin abubuwa, kuma haɗa hotunan da aka adana a na'urarka."
+      },
+      {
+        "title": "Jerin Ayyuka Masu Hulɗa",
+        "description": "Ƙirƙiri ayyuka tare da akwatunan zaɓi, layin soke aiki da ma'aunin ci gaba."
+      },
+      {
+        "title": "Bincike Gaba Ɗaya da Bayanai Masu Alamar Fini",
+        "description": "Nemo kowane bayani cikin millisekon kuma liƙa mahimman bayanai a sama."
+      },
+      {
+        "title": "Ajiyar JSON da Maidowa",
+        "description": "Fitar da kuma shigo da ajiyar bayanan da ake ɗauka ba tare da wata uwar garke ta waje ba."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Ƙirƙiri Bayani ko Jeri",
+        "description": "Taɓa maɓallin \"+\" a babban allo. Canja tsakanin editan rubutu, samfotin Markdown, haɗa hotuna ko jerin ayyuka."
+      },
+      {
+        "title": "Kulle a Ma'ajiyar Sirri",
+        "description": "Sanya wa kowane bayani alamar sirri don ɓoye shi a na'urarka ƙarƙashin bayometrik ɗinka."
+      },
+      {
+        "title": "Fitar ko Maido da Ajiya",
+        "description": "Ƙirƙiri ajiyar JSON daga Saituna ko maido da kwafin da ya gabata a sabuwar waya."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Bayometrik (Yatsa / Fuska)",
+        "usage": "Shiga ta na'ura kaɗai don buɗe ma'ajiyar sirri."
+      },
+      {
+        "name": "Gidan Hotuna da Ma'ajiyar Na'ura",
+        "usage": "Haɗa hotuna a bayanai da fitarwa/shigo da ajiyar JSON."
+      }
+    ]
+  },
+  "seguridad-4all": {
+    "name": "Ma'ajiya 4All",
+    "tagline": "Mai ƙirƙirar kalmomin sirri da jimlolin sirri masu ƙarfi tare da ma'ajiyar na'ura mai ɓoyewa mara iyaka.",
+    "summary": "Ƙirƙiri kalmomin sirri ko jimlolin kalmomi 128, auna ƙarfin bit, share clipboard ta atomatik cikin daƙiƙa 30 kuma adana bayanan shiga a ma'ajiya mai ɓoyewa ba tare da intanet ba.",
+    "accountExplanation": "Duk ƙirƙira, ɓoyewa mai tabbacin MAC da adana ma'ajiya suna faruwa ne a na'urarka kaɗai. Babu asusu ko uwar garke ta nesa; ƙirƙiri ajiyar na'ura mai ɓoyewa kowane lokaci.",
+    "features": [
+      {
+        "title": "Mai Ƙirƙirar Kalmar Sirri da Jimlar Sirri",
+        "description": "Ƙirƙiri kalmomin sirri masu ƙarfi ko jimlolin sirri masu sauƙin tunawa daga ƙamus na kalmomi 128."
+      },
+      {
+        "title": "Ma'ajiyar Bayometrik Mai Tabbacin MAC Mara Iyaka",
+        "description": "Adana sunan mai amfani, kalmar sirri da bayanai ba tare da iyakar 2 KB ba, a kulle da yatsa ko fuska."
+      },
+      {
+        "title": "Share Clipboard Ta Atomatik Cikin Daƙiƙa 30",
+        "description": "Yana share kalmomin sirri da aka kwafa daga clipboard ɗinka ta atomatik bayan daƙiƙa 30."
+      },
+      {
+        "title": "Ajiyar Na'ura Mai Ɓoyewa da Faɗakarwar Ƙarewa",
+        "description": "Fitar/shigo da ajiyar ma'ajiya mai ɓoyewa a na'ura kuma bibiyi zagayen sabuntawa na kwanaki 30/90/180."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Zaɓi Yanayin Ƙirƙira",
+        "description": "Zaɓi kalmar sirri ta bazuwar ko jimlar sirri mai sauƙin tunawa kuma daidaita tsayi da haruffa."
+      },
+      {
+        "title": "Kwafa Cikin Aminci",
+        "description": "Duba ƙarfin bit kuma kwafa cikin aminci tare da share clipboard ta atomatik bayan daƙiƙa 30."
+      },
+      {
+        "title": "Adana a Ma'ajiya",
+        "description": "Adana take, sunan mai amfani, kalmar sirri da bayanai ƙarƙashin kullewar bayometrik kuma fitar da ajiyar da aka ɓoye."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Bayometrik (expo-local-authentication)",
+        "usage": "Buɗe ma'ajiyar na'ura mai ɓoyewa."
+      },
+      {
+        "name": "Ma'ajiya Mai Tsaro (expo-secure-store)",
+        "usage": "Kare babban maɓalli a cikin guntuwar tsaro ta na'ura."
+      }
+    ]
+  },
+  "pdf-4all": {
+    "name": "PDF 4All",
+    "tagline": "Kayan aikin PDF guda 14 a na'ura — sa hannu, kariyar AES-256, hotuna ↔ PDF, lambobin shafi da buɗewa 100% ba tare da intanet ba.",
+    "summary": "Karanta PDF (har da fayiloli masu ɓoyewa), kare da AES-256 ko buɗe, sa hannu da hannu (300 DPI), juya hotuna ↔ PDF, ƙara lambobin shafi, sikanin, haɗawa, rabawa, tsarawa, ingantawa, juya 90° da alamar ruwa 100% ba tare da intanet ba.",
+    "accountExplanation": "Wannan manhajar ba ta buƙatar kowane asusu. Duk gyaran takardun PDF yana faruwa ne a ƙwaƙwalwar na'urarka don cikakken sirri.",
+    "features": [
+      {
+        "title": "Cikakkun Kayan Aikin PDF Guda 14",
+        "description": "Karanta, Kariyar AES-256, Cire Kalmar Sirri, Sa Hannu, Hotuna zuwa PDF, PDF zuwa Hotunan HD, Lambobin Shafi, Sikanin, Haɗawa, Rabawa, Tsarawa, Ingantawa, Juya 90° da Alamar Ruwa."
+      },
+      {
+        "title": "Sa Hannu na 300 DPI da Lambobin Shafi",
+        "description": "Zana kuma adana sa hannunka a baƙi ko shuɗin tawada don liƙawa a kowane shafi, ko ƙara lambobin shafi masu tsabta (1, 1 / N, P. 1 / N)."
+      },
+      {
+        "title": "Ɓoyewar AES-256 da Buɗewa a Na'ura",
+        "description": "Kulle takardun PDF na sirri da kalmomin sirri na AES-256, karanta takardu masu ɓoyewa kuma ƙirƙiri kwafi buɗaɗɗu (da kalmar sirrinka) 100% ba tare da intanet ba."
+      },
+      {
+        "title": "Hotuna zuwa PDF da PDF zuwa Hotunan HD JPG",
+        "description": "Zaɓi kuma tsara hotuna da yawa zuwa PDF guda ɗaya, ko fitar da kowane shafin PDF a matsayin HD JPG kai tsaye zuwa Pictures/PDF 4All."
+      },
+      {
+        "title": "Adanawa da Taɓa 1 da Gyaran Vector",
+        "description": "Yi sikanin da kamara, haɗa, raba, sake tsara shafuka, sanya alamun ruwa a karkace kuma adana kai tsaye a Downloads/PDF 4All."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Zaɓi Kayan Aiki",
+        "description": "Zaɓi ɗaya daga cikin kayan aikin 14 a babban allo (Sa Hannu, Kariyar AES-256, Hotuna zuwa PDF, PDF zuwa Hotuna, Lambobin Shafi, Haɗawa da sauransu)."
+      },
+      {
+        "title": "Zaɓi Fayilolin Na'ura",
+        "description": "Zaɓi takardun PDF ko hotuna kai tsaye daga ma'ajiyar wayarka."
+      },
+      {
+        "title": "Sarrafa, Adana da Rabawa",
+        "description": "Ana sarrafa fayil ɗin a CPU kuma ana adana shi kai tsaye a Downloads/PDF 4All (ko Pictures/PDF 4All don hotuna) ko raba shi nan take."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Kamara da Gidan Hotuna",
+        "usage": "Ɗauka ko zaɓar hotunan takardu don juya su zuwa PDF."
+      },
+      {
+        "name": "Ma'ajiyar Na'ura",
+        "usage": "Karanta fayilolin PDF da aka zaɓa da adana takardun da aka sarrafa ko hotunan da aka fitar."
+      }
+    ]
+  },
+  "docs-4all": {
+    "name": "Takardu 4All",
+    "tagline": "Mai duba takardu mai sauƙi da aminci ba tare da intanet ba don Word, Excel, CSV, Markdown da rubutu marar tsari.",
+    "summary": "Buɗe fayilolin .docx, .xlsx, .csv, .txt da .md nan take tare da zuƙowa don karatu, tarihin kwanan nan, bincike kai tsaye da fitarwa zuwa PDF.",
+    "accountExplanation": "Yana aiki 100% ba tare da intanet ko asusu ba. Yana karanta fayilolinka kai tsaye a ƙwaƙwalwar na'ura tare da kariyar cika.",
+    "features": [
+      {
+        "title": "Tsaruka 5 Ba Tare da Manyan Manhajoji Ba",
+        "description": "Karanta Word (.docx), Excel (.xlsx), teburan .csv, Markdown (.md) da rubutu (.txt) ba tare da intanet ba."
+      },
+      {
+        "title": "Zuƙowar Rubutu da Tarihin Kwanan Nan",
+        "description": "Daidaita girman rubutun karatu daga 12px zuwa 24px kuma sake buɗe takardun kwanan nan da taɓa ɗaya."
+      },
+      {
+        "title": "Mai Kewayawa Shafukan Excel",
+        "description": "Canja cikin sauƙi tsakanin shafukan aiki (.xlsx) tare da binciken kalmomi kai tsaye."
+      },
+      {
+        "title": "Fitarwa zuwa PDF da Kariyar Ƙwaƙwalwa ta 10 MB",
+        "description": "Fitar da kowace takarda da aka buɗe zuwa PDF tare da kariyar RAM ga manyan fayiloli."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Buɗe Takarda",
+        "description": "Taɓa \"Open File\" kuma zaɓi fayil ɗin .docx, .xlsx, .csv, .md ko .txt daga ma'ajiya."
+      },
+      {
+        "title": "Karanta, Bincika da Zuƙowa",
+        "description": "Yi amfani da maɓallan A-/A+ don daidaita girman rubutu da sandar bincike don zuwa takamaiman wuri."
+      },
+      {
+        "title": "Fitar zuwa PDF",
+        "description": "Taɓa fitarwa don ƙirƙirar kwafin PDF mai tsabta a shirye don rabawa."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Ma'ajiyar Fayiloli",
+        "usage": "Zaɓa da karanta takardu daga manyan fayilolin ma'ajiyar waya."
+      }
+    ]
+  },
+  "notas-voz-4all": {
+    "name": "Muryoyi 4All",
+    "tagline": "Mai ɗaukar murya mai inganci tare da dakatarwa/ci gaba, alamun rukuni da yankewa ba tare da lalata asalin fayil ba.",
+    "summary": "Ɗauki tarurruka ko da allo a kashe a tsarin M4A/AAC, dakatar kuma ci gaba, tsara da alamomi, bincika kai tsaye kuma sarrafa saurin kunnawa.",
+    "accountExplanation": "Duk rikodin M4A ɗinka, alamun rukuni da yanke-yanke suna zama a na'urarka kaɗai. Babu asusu, babu girgije kuma babu iyakar lokaci.",
+    "features": [
+      {
+        "title": "Dakatar/Ci Gaba da Rikodi Allo a Kashe",
+        "description": "Dakatar kuma ci gaba nan take sannan ka yi rikodi na awanni da yawa a bango."
+      },
+      {
+        "title": "Bincike Kai Tsaye da Alamun Rukuni",
+        "description": "Tsara rikodin murya ta rukuni (Aiki, Sirri, Dabaru, Tarurruka) kuma tace nan take."
+      },
+      {
+        "title": "Sauri Mai Sauyawa (1x / 1.5x / 2x)",
+        "description": "Ƙara saurin kunnawa yayin kiyaye ainihin sautin murya."
+      },
+      {
+        "title": "Yankewa Marar Lalatawa da Sake Saitawa",
+        "description": "Saita alamun farawa/ƙarewa ba tare da canja asalin fayil ɗin ba, tare da sake saitawa da taɓa 1."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Ɗauka, Dakatar da Ci Gaba",
+        "description": "Taɓa maɓallin makirufo. Dakatar, ci gaba ko kulle allo ba tare da katse rikodin ba."
+      },
+      {
+        "title": "Sanya Alama da Bincike",
+        "description": "Sanya take da alamar rukuni don nemo kowane rikodi cikin sauri."
+      },
+      {
+        "title": "Kunna, Yanke da Rabawa",
+        "description": "Canja saurin kunnawa, saita iyakar yankewa kuma raba fayil ɗin M4A kai tsaye."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Makirufo (expo-av)",
+        "usage": "Ɗaukar sautin muhalli yayin rikodin murya."
+      },
+      {
+        "name": "Sabis na Sauti a Bango",
+        "usage": "Ci gaba da rikodi yayin da allo ke kulle."
+      }
+    ]
+  },
+  "qr-4all": {
+    "name": "QR 4All",
+    "tagline": "Mai ƙirƙira da sikanin QR tare da tsarin ado na musamman, tambura masu ɗorewa da ajiyar JSON a na'ura.",
+    "summary": "Ƙirƙiri lambobin QR a tsaruka 10 tare da launuka masu gauraya, firam da tambura na musamman (Level H), yi sikanin QR/barcode kuma adana ajiya a na'ura.",
+    "accountExplanation": "Sikanin, ɗakin zane na QR, tamburan da aka adana da tarihi suna aiki 100% ba tare da intanet ba. Fitar ko maido da tarihinka a matsayin JSON duk lokacin da ka canja waya.",
+    "features": [
+      {
+        "title": "Tsarukan QR Guda 10",
+        "description": "Wi-Fi, URL, WhatsApp, Lambobin vCard, Waya, Imel, SMS, Bitcoin, PayPal da Rubutu."
+      },
+      {
+        "title": "Alamu na SVG da Tamburan Gidan Hotuna Masu Ɗorewa",
+        "description": "Alamu 10 na vector a ciki ko tambarinka na musamman da aka adana har abada a na'ura."
+      },
+      {
+        "title": "Launuka, Gaurayayyun Launuka da Firam ɗin CTA",
+        "description": "Gaurayayyun launuka biyu da firam masu gyaruwa tare da kariyar Level H (30%) ta atomatik."
+      },
+      {
+        "title": "Sikanin \"QR Kaɗai\" ko \"QR + Barcodes\"",
+        "description": "Canja yanayin sikanin don guje wa karatu na kuskure, ta amfani da kamara, fitila ko hotunan gidan hotuna."
+      },
+      {
+        "title": "Ajiyar JSON a Na'ura da Maidowa",
+        "description": "Fitar da kuma shigo da tarin QR ɗinka da aka adana ba tare da asusu ba."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Zaɓi Tsari",
+        "description": "A cikin \"Content\" zaɓi tsari (Wi-Fi, WhatsApp, vCard da sauransu) kuma cika guraben."
+      },
+      {
+        "title": "Keɓance Salo da Tambari",
+        "description": "A cikin \"Design\" zaɓi launuka ko gaurayayyun launuka, ƙara alamar SVG ko tambarinka, da firam ɗin CTA."
+      },
+      {
+        "title": "Adana, Raba ko Sikanin",
+        "description": "Fitar da HD PNG zuwa gidan hotuna ko yi amfani da sikanin a yanayin QR Kaɗai / QR + Barcodes."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Kamara (expo-camera)",
+        "usage": "Sikanin lambobin QR da barcode kai tsaye."
+      },
+      {
+        "name": "Gidan Hotuna",
+        "usage": "Sikanin QR daga hotuna, loda tambura na musamman da adana lambobin da aka ƙirƙira."
+      }
+    ]
+  },
+  "zip-4all": {
+    "name": "ZIP 4All",
+    "tagline": "Mai matsewa da buɗe fayilolin ZIP tare da ɓoyewar AES-256 da fitar da fayilolin da aka zaɓa.",
+    "summary": "Matse fayiloli tare da ko ba tare da kalmar sirri ta AES-256 ba, duba abubuwan da ke cikin fayil ɗin kuma fitar da duka ko fayilolin da aka zaɓa kaɗai.",
+    "accountExplanation": "Yana aiki 100% a kan CPU na na'urarka da ma'ajiyar na'ura. Babu asusun da ake buƙata kuma babu fayil da ke barin wayarka.",
+    "features": [
+      {
+        "title": "Ƙarfin Ɓoyewar AES-256",
+        "description": "Kare tarin fayilolinka da ɓoyewar kalmar sirri mai ƙarfin banki (zip4j na asali)."
+      },
+      {
+        "title": "Duba Fayil da Fitar da Zaɓaɓɓu",
+        "description": "Duba jerin abubuwan cikin ZIP kafin buɗewa kuma zaɓi fayilolin da kake buƙata kaɗai."
+      },
+      {
+        "title": "Samfotin Hotuna da Rubutu a Ciki",
+        "description": "Duba samfotin hotuna (.jpg, .png, .webp) da rubutu (.txt, .json, .csv, .md) a na'ura."
+      },
+      {
+        "title": "Ma'aunin Matsewa",
+        "description": "Duba girman farko, girman ƙarshe da ainihin kashi na sararin da aka adana."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Matse Fayiloli",
+        "description": "Zaɓi hotuna ko takardu daga na'urarka. Idan kana so, kare da kalmar sirri ta AES-256."
+      },
+      {
+        "title": "Duba Fayil ɗin ZIP",
+        "description": "Buɗe kowane fayil ɗin .zip don bincika abubuwan cikinsa kafin fitarwa."
+      },
+      {
+        "title": "Fitar da Duka ko Zaɓaɓɓu",
+        "description": "Buɗe dukkan fayil ɗin ko zaɓi fayiloli ɗaya-ɗaya don adanawa ko rabawa."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Ma'ajiyar Na'ura",
+        "usage": "Karanta da rubuta fayilolin ajiya a manyan fayilolin na'ura."
+      }
+    ]
+  },
+  "fotos-ligeras-4all": {
+    "name": "Hotuna Masu Sauƙi 4All",
+    "tagline": "Mai matse hotuna a tare tare da kariyar sirri ta EXIF da juyawa 90°.",
+    "summary": "Rage girman hotuna har zuwa 90%, cire bayanan GPS/EXIF ta atomatik, juya 90° kuma kwatanta tsabta kafin/bayan.",
+    "accountExplanation": "Matsewa da cire bayanan EXIF suna gudana 100% a kan GPU/CPU na na'urarka. Hotunanka na sirri ba su taɓa barin wayarka ba.",
+    "features": [
+      {
+        "title": "Garkuwar Sirri ta EXIF",
+        "description": "Yana cire bayanan wurin GPS da bayanan kamara ta atomatik yayin sake tsarawa kafin rabawa."
+      },
+      {
+        "title": "Juyawa 90° da Silaida ta Gani",
+        "description": "Juya hotunan da suka karkace kafin matsewa kuma tabbatar da tsabta da silaida ta kafin/bayan."
+      },
+      {
+        "title": "Saitunan Tarin Hotuna Masu Wayo",
+        "description": "Saitunan taɓa ɗaya don WhatsApp, Imel (<2MB), Mafi Yawan Ajiya da Babban Inganci."
+      },
+      {
+        "title": "Albam na Musamman a Gidan Hotuna",
+        "description": "Yana adanawa a \"Fotos Ligeras\" ba tare da share ainihin hotunanka ba."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Zaɓi Hotuna",
+        "description": "Zaɓi hoto ɗaya ko da yawa daga gidan hotunanka."
+      },
+      {
+        "title": "Juya da Zaɓar Saiti",
+        "description": "Juya 90° idan ya cancanta kuma zaɓi WhatsApp, Imel, Mafi Yawan Ajiya ko inganci na musamman."
+      },
+      {
+        "title": "Kwatanta da Adanawa",
+        "description": "Duba MB da aka adana, tabbatar da kariyar EXIF kuma adana ko raba."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Gidan Hotuna (expo-media-library)",
+        "usage": "Karanta ainihin hotuna da adana kwafin da aka matse a albam na musamman."
+      }
+    ]
+  },
+  "lupa-4all": {
+    "name": "Madubin Zuƙowa 4All",
+    "tagline": "Madubin zuƙowa na dijital tare da saitunan 1x–4x, daskarar da hoto mai tsabta da matatun bambanci na likitanci.",
+    "summary": "Karanta lakabi da ƙananan rubutu da hannu ɗaya ta amfani da 1x/2x/3x/4x, daskarar da hoto mai tsabta, matatun ƙarancin gani da fitila.",
+    "accountExplanation": "Kayan aikin taimakon gani na na'ura kaɗai ba tare da intanet ba. Ana neman izinin gidan hotuna ne kawai lokacin da za ka adana hoton da aka daskarar.",
+    "features": [
+      {
+        "title": "Saitunan Zuƙowa da Hannu Ɗaya (1x–4x)",
+        "description": "Tsallaka kai tsaye zuwa 1x, 2x, 3x ko 4x ko daidaita a hankali da silaida mai santsi."
+      },
+      {
+        "title": "Daskarar da Hoto Mai Tsabta",
+        "description": "Ɗauki hoto tsayayye mai tsabta sosai don karatu cikin nutsuwa kuma adana idan kana buƙata."
+      },
+      {
+        "title": "Matatun Bambanci Mai Ƙarfi na Likitanci",
+        "description": "Yanayin Rawaya/Baƙi, Juyayye da Baƙi-da-Fari da aka tsara don masu ƙarancin gani."
+      },
+      {
+        "title": "Fitilar LED a Ciki",
+        "description": "Haska lakabi da jerin abincin gidan abinci masu duhu da taɓa ɗaya."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Nuna da Zuƙowa",
+        "description": "Nuna rubutun kuma taɓa 1x, 2x, 3x ko 4x sannan kunna fitila idan akwai duhu."
+      },
+      {
+        "title": "Daskarar da Hoton",
+        "description": "Taɓa \"Freeze\" don ɗaukar hoto tsayayye mai tsabta don karatu mai daɗi."
+      },
+      {
+        "title": "Tace ko Adana",
+        "description": "Canja matatun bambanci ko adana hoton da aka daskarar a gidan hotunanka idan kana so."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Kamara (expo-camera)",
+        "usage": "Na'urar bidiyo kai tsaye don zuƙowa da sarrafa fitilar LED."
+      },
+      {
+        "name": "Gidan Hotuna (Idan an buƙata)",
+        "usage": "Ana nema ne kawai lokacin da ka taɓa Adana akan hoton da aka daskarar."
+      }
+    ]
+  },
+  "reproductor-4all": {
+    "name": "Mai Kunna Kiɗa 4All",
+    "tagline": "Mai kunna kiɗa mai inganci ba tare da intanet ba tare da injin C++ Google Oboe, Android Auto da EQ mai rukunoni 5.",
+    "summary": "Sautin C++ mai ƙarancin jinkiri tare da goyon bayan Android Auto, yanayin cakudawa 2, matatar hana WhatsApp, saitunan EQ 8 da bakan EQ kai tsaye.",
+    "accountExplanation": "Laburaren kiɗanka, manyan fayiloli, jerin waƙoƙi da saitunan EQ suna zaune 100% a wayarka ba tare da asusu, biyan kuɗi ko intanet ba.",
+    "features": [
+      {
+        "title": "Android Auto na Asali + Wijet ɗin Allo 4×1",
+        "description": "Bincika jerin waƙoƙi da manyan fayiloli daga allon motarka kuma sarrafa kunnawa daga wijet ɗin allo na 4×1."
+      },
+      {
+        "title": "C++ Google Oboe + EQ mai Rukunoni 5",
+        "description": "Sautin C++ mai adana baturi ba tare da katsewa ba tare da matatun Biquad IIR, mai iyakancewa mai laushi, saituna 8 da mai nuna PCM FFT."
+      },
+      {
+        "title": "Mai Daidaita Ƙara (-14 dBFS) da Dusashewar Haɗawa",
+        "description": "Daidaita ƙarar sauti tsakanin waƙoƙi ta atomatik kuma kunna dusashewa mai santsi na daƙiƙa 3/5 tare da tsallake shirun farko."
+      },
+      {
+        "title": "Mai Binciken SAF Mai Hana WhatsApp",
+        "description": "Yi sikanin manyan fayiloli ta SAF ko MediaStore kana tace saƙonnin muryar WhatsApp, tare da yanayin cakudawa 2 da mai ƙidayar barci."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Bincika Manyan Fayiloli ko Waƙoƙi",
+        "description": "Yana yin sikanin kiɗan na'ura (FLAC, MP3, M4A, WAV) ta atomatik yayin tace saƙonnin muryar WhatsApp."
+      },
+      {
+        "title": "Zaɓi Saitin EQ da Mai Nuna Sauti",
+        "description": "Daidaita rukunoni 5 ko zaɓi Belun kunne, Lasifika ko Mota, kuma canja tsakanin yanayin gani 3."
+      },
+      {
+        "title": "Haɗa Bluetooth ko Android Auto",
+        "description": "Ji daɗin kunnawa a bango tare da sarrafa allon kullewa da haɗin mota na asali."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Ma'ajiyar Sauti ta Na'ura",
+        "usage": "Karanta fayilolin kiɗanka na na'ura kaɗai."
+      },
+      {
+        "name": "Sabis na Gaba (Sauti)",
+        "usage": "Ci gaba da kunna kiɗa yayin da allo ke kulle da kuma a Android Auto."
+      },
+      {
+        "name": "Haɗin Bluetooth",
+        "usage": "Gano belun kunne ko sitiriyon mota da aka haɗa don sanya saitin EQ da ya dace."
+      }
+    ]
+  },
+  "enfoque-4all": {
+    "name": "Mayar da Hankali 4All",
+    "tagline": "Mai ƙidayar lokaci na Pomodoro daidai wa daida tare da alamun aiki, sautunan muhalli da bin diddigin ci gaba.",
+    "summary": "Mayar da hankali a zangon lokaci tare da alamun aiki, sautunan muhalli ba tare da intanet ba, teburin ci gaba irin na GitHub da fitar da ƙididdigar JSON.",
+    "accountExplanation": "Mai ƙidayar lokaci, sautunan muhalli, bayanan zama da ci gaba suna gudana 100% a na'ura ba tare da asusu ko sanarwar intanet ba.",
+    "features": [
+      {
+        "title": "Alamar Aiki Mai Gudana da Tarihin Zama",
+        "description": "Sanya wa abin da kake yi lakabi a kowane zango kuma duba zamanka da ka kammala kwanan nan."
+      },
+      {
+        "title": "Daidaito Marar Kuskure (AppState)",
+        "description": "Yana bibiyar ainihin lokacin da ya wuce ko da allo ya kulle ko ka canja manhaja."
+      },
+      {
+        "title": "Sautunan Muhalli Ba Tare da Intanet Ba",
+        "description": "Sautunan mayar da hankali masu maimaitawa (Ruwan sama, Raƙuman ruwa, Shagon kofi, Farar hayaniya) ba tare da intanet ba."
+      },
+      {
+        "title": "Teburin Ci Gaba da Fitar da JSON",
+        "description": "Bibiyi ci gaban yau da kullum a teburin salon GitHub kuma raba ƙididdigarka a na'ura."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Sanya Alamar Aiki da Zaɓar Sauti",
+        "description": "Shigar da lakabin aikinka na yanzu kuma zaɓi shiru ko sautin muhalli ba tare da intanet ba."
+      },
+      {
+        "title": "Fara Zangon Mayar da Hankali",
+        "description": "Taɓa \"Start\" kuma yi aiki ba tare da shagala ba har lokacin ya cika."
+      },
+      {
+        "title": "Duba Ci Gaba ko Fitarwa",
+        "description": "Duba teburin ci gabanka kuma fitar da ƙididdigarka a matsayin JSON kowane lokaci."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Sauti na Na'ura da Girgiza",
+        "usage": "Kunna sautunan muhalli da ƙararrawar kammalawa."
+      }
+    ]
+  },
+  "cuentas-4all": {
+    "name": "Lissafi 4All",
+    "tagline": "Mai lissafin kyautar bauta, baƙi da aka adana da mai raba abincin tarayya don gidajen abinci.",
+    "summary": "Raba lissafin kuɗi da taɓa 1 tare da kyautar 0–20%, adana baƙi, raba abincin tarayya daidai da rabo kuma daidaita jimlar tsabar kuɗi.",
+    "accountExplanation": "Kayan aikin lissafi na nan take a na'ura. Babu rajista, babu bin diddigin kashe kuɗi kuma 100% ba tare da intanet ba.",
+    "features": [
+      {
+        "title": "Maɓallan Kyauta na Taɓa 1 da Mai Ƙara Mutane",
+        "description": "Maɓallan sauri na kyautar 0%–20% da mai ƙara/rage mutane −/+ don lissafi nan take."
+      },
+      {
+        "title": "Baƙi da Aka Adana da Abincin Tarayya",
+        "description": "Raba abinci na mutum ɗaya ko na tarayya tsakanin abokai da yawa tare da kyauta daidai da rabo."
+      },
+      {
+        "title": "Daidaita Tsabar Kuɗi Mai Wayo",
+        "description": "Yana daidaitawa zuwa mafi kusa $10, $100 ko $1,000 don sauƙaƙe canjin tsabar kuɗi."
+      },
+      {
+        "title": "Mai Canja Kuɗi da Rabawa",
+        "description": "Canja alamun kuɗi ($, €, £, R$, Bs) kuma raba bayanin rabon ta saƙo."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Shigar da Jimla da Baƙi",
+        "description": "Rubuta jimlar lissafin kuma yi amfani da −/+ don saita adadin mutanen da ke rabawa."
+      },
+      {
+        "title": "Daidaita Kyauta da Daidaitawa",
+        "description": "Taɓa kashi na kyautar kuma kunna daidaita tsabar kuɗi idan za a biya da tsabar kuɗi."
+      },
+      {
+        "title": "Abincin Mutum Ɗaya ko Na Tarayya",
+        "description": "A yanayin Cikakke, raba abinci ga baƙo ɗaya ko fiye kuma raba taƙaitaccen bayani."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Babu Izinin da Ake Buƙata",
+        "usage": "Ba a neman shiga kamara, lambobin waya ko hanyar sadarwa ba."
+      }
+    ]
+  },
+  "medidas-4all": {
+    "name": "Ma'aunai 4All",
+    "tagline": "Mai juya ma'aunai ba tare da intanet ba tare da rukunoni 10 na zahiri/dijital, waɗanda aka fi so da bincike.",
+    "summary": "Juya tsakanin rukunoni 10 (har da Lokaci, Matsi, Makamashi da Bayanai), liƙa juyawar da aka fi so kuma bincika ma'aunai nan take.",
+    "accountExplanation": "Kayan aikin lissafi 100% ba tare da intanet ba. Babu asusu, babu tallace-tallace, juyawa nan take cikin millisekon.",
+    "features": [
+      {
+        "title": "Cikakkun Rukunoni 10 Ba Tare da Intanet Ba",
+        "description": "Tsayi, Nauyi, Zafi, Ƙara, Fadi, Sauri, Bayanai, Lokaci, Matsi da Makamashi."
+      },
+      {
+        "title": "Juyawar da Aka Fi So Masu Alamar Fini",
+        "description": "Adana nau'i-nau'i da kake yawan amfani da su (misali °C ↔ °F ko km ↔ mi) don shiga da taɓa 1."
+      },
+      {
+        "title": "Binciken Ma'aunai Mai Sauri",
+        "description": "Tace kowane ma'auni ta suna ko alama kai tsaye a cikin taga ta zaɓi."
+      },
+      {
+        "title": "Musanya Mai Sauri da Kwafa Mai Girgiza",
+        "description": "Musanya ma'aunan shigarwa/fitarwa (↔️) kuma kwafa ainihin sakamako zuwa clipboard da taɓa ɗaya."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Zaɓi Rukuni ko Abin da Aka Fi So",
+        "description": "Zaɓi daga rukunoni 10 ko taɓa nau'in da aka fi so mai alamar fini."
+      },
+      {
+        "title": "Bincika Ma'aunai kuma Rubuta Ƙima",
+        "description": "Yi amfani da sandar bincike don nemo ma'aunai da sauri; sakamako yana sabuntawa yayin rubutu."
+      },
+      {
+        "title": "Liƙa ko Kwafa Sakamako",
+        "description": "Taɓa tauraro don liƙawa a matsayin abin da aka fi so ko taɓa sakamakon don kwafa."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Clipboard (expo-clipboard)",
+        "usage": "Kwafa ƙimomin da aka lissafa."
+      }
+    ]
+  },
+  "azar-4all": {
+    "name": "Sa'a 4All",
+    "tagline": "Tayar sa'a ta 360° tare da zaɓuɓɓuka da aka adana, lido, jefa tsabar kuɗi da mai raba ƙungiya na Fisher-Yates.",
+    "summary": "Yanke shawara ta adalci: juya taya tare da jerin da aka adana, jefa lido, jefa tsabar kuɗi kuma gina ƙungiyoyi daidai ba tare da tallace-tallace ba.",
+    "accountExplanation": "Manhaja 100% ba tare da intanet ko asusu ba. Jerin tayarka suna zaune a na'ura kuma duk zaɓuka suna gudana da adalci.",
+    "features": [
+      {
+        "title": "Tayar 360° tare da Ƙwaƙwalwar Na'ura",
+        "description": "Taya mai santsi wacce ke tuna zaɓuɓɓukanka na musamman a duk lokacin amfani."
+      },
+      {
+        "title": "Ƙungiyoyi Daidai (Fisher-Yates)",
+        "description": "Yana cakuda sunaye da tsarin Fisher-Yates marar son kai zuwa ƙungiyoyi 2, 3 ko 4."
+      },
+      {
+        "title": "Lido Mai Fuskoki da Jefa Tsabar Kuɗi",
+        "description": "Motsi mai santsi tare da girgiza mai daidaito yayin taɓawa ko girgiza waya."
+      },
+      {
+        "title": "Zaɓen Lambobi na Musamman",
+        "description": "Ƙirƙiri lambobi na bazuwar marasa maimaituwa a cikin iyaka ta musamman."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Zaɓi Yanayin Zaɓe",
+        "description": "Zaɓi tsakanin Taya, Lido, Tsabar Kuɗi, Lambobi ko Mai Raba Ƙungiya."
+      },
+      {
+        "title": "Saita Zaɓuɓɓuka",
+        "description": "Ƙara abubuwan taya (ana adanawa ta atomatik) ko zaɓi fuskokin lido."
+      },
+      {
+        "title": "Taɓa ko Girgiza",
+        "description": "Taɓa maɓallin aiki ko girgiza wayarka don fara zaɓen."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Girgizar Na'ura (expo-haptics)",
+        "usage": "Girgiza ta zahiri yayin jefa lido da tsabar kuɗi."
+      }
+    ]
+  },
+  "festivos-4all": {
+    "name": "Hutuna 4All",
+    "tagline": "Kalandar hutuna ta dindindin ta ƙasashe da yawa tare da matatar Dogon Ƙarshen Mako da mai lissafin Kwanakin Aiki.",
+    "summary": "Duba hutunan hukuma na ƙasashe daban-daban, tace dogon ƙarshen mako, lissafa kwanakin aiki tsakanin kwanakin wata kuma fitar zuwa kalandarka ba tare da intanet ba.",
+    "accountExplanation": "Lissafin hutuna, dogon ƙarshen mako da kwanakin aiki suna gudana ta lissafi a na'ura. Babu asusu kuma babu buƙatar intanet.",
+    "features": [
+      {
+        "title": "Mai Zaɓar Ƙasashe Da Yawa Mai Ɗorewa",
+        "description": "Canja tsakanin Kolombiya, Meziko, Ajantina, Sifen, Chile, Peru, Amurka da ƙari; yana tuna zaɓinka."
+      },
+      {
+        "title": "Matatar \"Dogon Ƙarshen Mako Kaɗai\"",
+        "description": "Haskaka duk ƙarshen mako na hutu na kwanaki 3 da taɓa ɗaya don tsara tafiye-tafiye cikin sauƙi."
+      },
+      {
+        "title": "Mai Lissafin Kwanakin Aiki Ba Tare da Intanet Ba",
+        "description": "Lissafa ainihin kwanakin aiki tsakanin kwanakin wata biyu ba tare da ƙarshen mako da hutunan hukuma ba."
+      },
+      {
+        "title": "Ƙidaya Kai Tsaye da Fitarwa zuwa Kalanda",
+        "description": "Duba kwanakin da suka rage zuwa hutu na gaba kuma fitar da su zuwa kalandar wayarka ta asali."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Zaɓi Ƙasa da Hutu Na Gaba",
+        "description": "Taɓa tutar sama don zaɓar ƙasarka (ana adanawa ta atomatik) kuma duba ƙidayar."
+      },
+      {
+        "title": "Tace Dogon Ƙarshen Mako ko Kwanakin Aiki",
+        "description": "Kunna \"Long Weekends Only\" ko yi amfani da mai lissafin Kwanakin Aiki ba tare da intanet ba."
+      },
+      {
+        "title": "Fitar zuwa Kalanda ta Asali",
+        "description": "Taɓa \"Export\" don ƙara hutunan ƙasa a Google ko Apple Calendar ɗinka."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Kalanda (expo-calendar)",
+        "usage": "Adana ranakun hutu a kalandarka ta sirri lokacin da ka nema kawai."
+      }
+    ]
+  },
+  "cv-4all": {
+    "name": "CV 4All",
+    "tagline": "Mai gina CV mai dacewa da ATS 100%, ɗakin wasiƙar neman aiki da mai haɗa takardun shaida na PDF ba tare da alamar ruwa ba.",
+    "summary": "Gina CV da yawa a tsaruka 6 (3 tsantsar ATS + 3 na zamani), gwada dacewar kalmomin aiki ba tare da intanet ba, adana takardun shaida a na'ura kuma haɗa su da CV ɗinka zuwa PDF guda ɗaya mai tsabta.",
+    "accountExplanation": "Tarihin aikinka, hotonka, difloma da takardun shaidarka suna zama a ma'ajiyar sirri ta wayarka kaɗai. Ba a loda komai zuwa uwar garke ta waje ba.",
+    "features": [
+      {
+        "title": "Tsaruka 6 (3 Tsantsar ATS + 3 Na Zamani)",
+        "description": "Tsarukan ATS masu ginshiƙi ɗaya na Harvard, Tech da Executive da kuma tsaruka 3 na zamani masu launi da hoton zaɓi."
+      },
+      {
+        "title": "Makin ATS Ba Tare da Intanet Ba da Mai Daidaita Kalmomi",
+        "description": "Duba shirin ATS, bincika rubutu marar tsari kuma daidaita kalmomin da suka ɓace da kowane bayanin aiki ba tare da intanet ba."
+      },
+      {
+        "title": "Ɗakin Wasiƙar Neman Aiki Mai Jagora",
+        "description": "Tsaruka 3 na wasiƙar neman aiki da suka dace da kowane matsayi tare da fitarwa zuwa PDF mai tsabta."
+      },
+      {
+        "title": "Ma'ajiyar Takardun Shaida da Mai Haɗa PDF 1",
+        "description": "Aika difloma kai tsaye ta Android Share, tsara su kuma haɗa da CV ɗinka zuwa PDF guda ɗaya ta pdf-lib."
+      },
+      {
+        "title": "Fakiti da Aka Adana da Ajiyar JSON",
+        "description": "Ajiye fakitocin neman aiki da aka haɗa a shirye don sake aikawa kuma yi ajiyar dukkan CV kowane lokaci."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Cika Bayanin Aikinka",
+        "description": "Ƙara ƙwarewa, ilimi, harsuna da basira; kwafi bayanan don ayyuka daban-daban."
+      },
+      {
+        "title": "Zaɓi Tsari kuma Yi Binciken ATS",
+        "description": "Zaɓi Harvard/Tech/Executive ko tsari na zamani kuma tabbatar da shirin ATS kafin fitarwa."
+      },
+      {
+        "title": "Haɗa Takardun Shaida kuma Fitar da PDF 1",
+        "description": "Raba difloma zuwa CV 4All, zaɓi waɗanda za a haɗa kuma fitar da PDF mai tsabta ba tare da alamar ruwa ba."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Fayiloli / Gidan Hotuna (Idan an buƙata)",
+        "usage": "Shigo da hoton bayani na zaɓi ko takardun shaida na PDF lokacin da ka zaɓa kawai."
+      }
+    ]
+  },
+  "recetario-4all": {
+    "name": "Girke-girke 4All",
+    "tagline": "Littafin girke-girke na iyali ba tare da intanet ba tare da hotuna da yawa, saƙonnin murya, mai daidaita rabo da littattafan PDF masu rabuwa.",
+    "summary": "Adana girke-girken iyali tare da hotuna har 6, jerin kayan girki, bayanan murya, yanayin girki mai hana allo kashewa da littattafan PDF masu wayo don sake shigowa da taɓa 1.",
+    "accountExplanation": "Girke-girkinka, hotunan da aka inganta da rikodin murya suna zama a na'urarka. Littattafan PDF da aka raba ta saƙo suna tafiya kai tsaye ba tare da asusun girgije ba.",
+    "features": [
+      {
+        "title": "Cikakkun Girke-girke + Mai Zaɓar Kayan Girki Mai Sauri",
+        "description": "Hotuna har 6 da aka inganta ta atomatik, jerin kayan girki da na'urori (+ shigarwa da hannu), babi na musamman da saƙonnin murya na M4A."
+      },
+      {
+        "title": "Mai Daidaita Rabon Abinci Mai Wayo",
+        "description": "Ƙara ko rage adadin masu ci tare da ainihin kashi na girki ta atomatik (¼, ½, ¾, ⅓, ⅔)."
+      },
+      {
+        "title": "Yanayin Girki Mai Hana Allo Kashewa",
+        "description": "Kayan haɗi masu alamar an yi, manyan umarni mataki-mataki da mai ƙidayar lokaci a ciki yayin da allo ke buɗe."
+      },
+      {
+        "title": "Littattafan Girki na PDF (Saloli 3) + Sauti",
+        "description": "Gina kyawawan littattafan girki na PDF tare da murfi da fihirisa; sake shigowa da taɓa 1 yana haɗa PDF + murya ta atomatik ko da ta WhatsApp."
+      },
+      {
+        "title": "Mai Shigo da Girki daga WhatsApp da Schema.org",
+        "description": "Liƙa girke-girke na rubutu daga hira ko JSON kuma juya su zuwa katin girki mai tsabta nan take."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Ƙirƙiri ko Shigo da Girke-girke",
+        "description": "Ƙara kayan haɗi, matakai, hotuna, kayan girki da bayanin murya na zaɓi—ko liƙa girki daga hira."
+      },
+      {
+        "title": "Yi Girki Ba Tare da Taɓa Waya Ba",
+        "description": "Daidaita rabo kuma shiga Yanayin Girki don sanya alama ga kayan haɗi tare da hana allo kashewa da mai ƙidayar lokaci."
+      },
+      {
+        "title": "Gina da Raba Littattafan PDF Masu Wayo",
+        "description": "Zaɓi girke-girkinka da aka fi so, ƙirƙiri littafin PDF mai wayo kuma raba PDF + sauti tare."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Makirufo (Na Zaɓi)",
+        "usage": "Ɗaukar bayanan murya na na'ura da aka haɗa da girke-girke lokacin da ka taɓa rikodi kawai."
+      },
+      {
+        "name": "Gidan Hotuna (Idan an buƙata)",
+        "usage": "Zaɓar hotunan abinci don ingantawa da adanawa a na'ura."
+      }
+    ]
+  },
+  "ciclo-4all": {
+    "name": "Zagayen Wata 4All",
+    "tagline": "Mai bin diddigin al'ada na sirri 100% tare da jigogin launi 9, zane-zanen zagaye 6, yanayin ciki da wijet ɗin 2×2.",
+    "summary": "An tsara don cikakken sirri ba tare da asusu ko intanet ba: farawa mataki 4 da hasashen watanni 6, jigogin launi 9, gyaran al'ada da taɓa 1, rajistar yau da kullum mai alamomi 25 da sashe 6 na zaɓi, yanayin ciki, kullewar bayometrik + FLAG_SECURE, rahoton PDF na likitan mata da ajiyar AES-256-GCM.",
+    "accountExplanation": "Bayanan lafiyarka na sirri ba su taɓa barin wayarka ko taɓa uwar garke ta girgije ba. Ya haɗa da ajiyar AES-256-GCM + PBKDF2 (zagaye 120,000) da zaɓin gogewar gaggawa.",
+    "features": [
+      {
+        "title": "Kalandar Wata ta Watanni 6 da Gyara da Taɓa 1",
+        "description": "Yana hasashen watanni 6 tare da alamun haihuwa na jinjirin wata, cikar wata na lokacin ƙwai da lambobin kwanakin zagaye; gyara kwanakin baya ko na gaba cikin sauƙi."
+      },
+      {
+        "title": "Jigogin Launi 9 + Yanayin Ciki",
+        "description": "Keɓance bango, katuna da launuka a jigogi 9 (Haske/Duhu, Rose, Lavender, Plum, Sky, Coral, Sage) ko canja zuwa Yanayin Ciki mai sauƙi."
+      },
+      {
+        "title": "Rajistar Yau da Kullum da Zane-zanen Zagaye 6",
+        "description": "Jeri na mako, alamomi 25, sashe 6 na zaɓi (ruwa, majina, nauyi/zafi, gwaje-gwaje, kusanci, duba ƙirji) da zane-zanen sanda tare da layin matsakaici."
+      },
+      {
+        "title": "Sirri Na Gaskiya (Bayometrik + FLAG_SECURE + AES-256)",
+        "description": "Kullewar yatsa/PIN, hana ɗaukar hoton allo, ajiyar AES-256-GCM a na'ura da wijet ɗin 2×2 na sirri 100%."
+      },
+      {
+        "title": "Rahoton PDF na Likitan Mata",
+        "description": "Fitar da taƙaitaccen bayanin likita mai tsabta tare da tsayin zagaye, alamomi mafi yawa, ma'aunai da bayanai don ziyarar likita."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Farawa Mataki 4 Mai Jagora",
+        "description": "Saita tsayin al'adarka, tsayin zagaye da ranar farawa ta ƙarshe don hasashen watanni 6 masu zuwa nan take."
+      },
+      {
+        "title": "Zaɓi Jigo kuma Rubuta Ranarka",
+        "description": "Zaɓi daga jigogin launi 9 a Saituna, rubuta alamomi/ruwa/ma'aunai a Yau, ko taɓa Gyara don daidaita kwanakin al'ada."
+      },
+      {
+        "title": "Duba Zane-zane ko Fitar da PDF na Likita",
+        "description": "Duba zane-zanen zagaye 6, canja zuwa Yanayin Ciki idan ya cancanta ko fitar da PDF na likita / ajiyar AES-256."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Sanarwar Na'ura (Na Zaɓi)",
+        "usage": "Nuna tunatarwar AlarmManager ta tsaka-tsaki idan ka kunna kawai."
+      },
+      {
+        "name": "Bayometrik (Na Zaɓi)",
+        "usage": "Buɗe manhajar a na'ura da yatsa ko PIN."
+      }
+    ]
+  },
+  "medicinas-4all": {
+    "name": "Magunguna 4All",
+    "tagline": "Mai bin diddigin magungunan iyali tare da Yanayin Dattawa, tsarin lokaci 12h/24h, alƙawura/gwaje-gwaje, ma'ajiyar PDF ta likita da wijet 2 masu mirginawa (4×2 & 5×3).",
+    "summary": "Sarrafa magungunan dukkan iyalinka ba tare da intanet ba: mai tsara lokaci na \"Fara Yanzu\", Yanayin Dattawa mai manyan maɓallai, agogon 12h AM/PM ko 24h, alƙawura da gwaje-gwajen dakin gwaji, ma'ajiyar PDF ta likita da wijet 2 (4×2 & 5×3).",
+    "accountExplanation": "Bayanan lafiya na iyalinka, magunguna, takardun likita da sakamakon gwaji suna zama a wayarka kaɗai tare da kullewar bayometrik, FLAG_SECURE da ajiyar AES-256-GCM.",
+    "features": [
+      {
+        "title": "Bayanan Iyali Mara Iyaka + Katin Likita",
+        "description": "Hoton zaɓi, rukunin jini, inshora, alerji, likita, lambar gaggawa da Katin PDF na Gaggawa da za a iya bugawa."
+      },
+      {
+        "title": "Mai Tsara Lokaci \"Fara Yanzu\" + Mai Ƙidayar Ajiya",
+        "description": "Shigar da misali ƙwayoyi 30 kowane awa 4 don ƙirƙirar dukkan lokuta, faɗakarwar AlarmManager da gargaɗin ƙarancin magani ta atomatik."
+      },
+      {
+        "title": "Yanayin Dattawa (A+), 12h/24h & Wijet 2 Masu Mirginawa",
+        "description": "Manyan maɓallan TAKEN / +15 MIN, sauya 12h AM/PM ko 24h, taimakon gani na ƙwaya da wijet 2 na allo (4×2 & 5×3) tare da alƙawuran mako."
+      },
+      {
+        "title": "Alƙawura da Gwaje-gwajen Dakin Gwaji tare da Faɗakarwa",
+        "description": "Bibiyi ziyara da gwaje-gwaje tare da bayanan shiri (misali azumi) da tunatarwa kafin lokaci."
+      },
+      {
+        "title": "Ma'ajiyar Takardun Likita (Share-To PDF)",
+        "description": "Raba takardun magani da PDF na gwaji kai tsaye daga WhatsApp/Files zuwa babban fayil ɗin sirri na majinyaci."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Ƙirƙiri Bayanan Iyali",
+        "description": "Ƙara majinyata kuma idan kana so cika bayanansu na gaggawa."
+      },
+      {
+        "title": "Tsara Magunguna kuma Ƙara Wijet ɗin 4×2",
+        "description": "Yi amfani da \"Start Now\" (adadin ƙwayoyi + tazara) ko takamaiman lokuta, kuma sanya wijet ɗin 4×2 a allonka."
+      },
+      {
+        "title": "Adana Takardun Magani da PDF na Gwaji",
+        "description": "Raba kowane PDF na likita zuwa Magunguna 4All kuma sanya wa majinyacin da ya dace da taɓa 1."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Ƙararrawa da Sanarwar Na'ura",
+        "usage": "Sanya faɗakarwar magani da alƙawura akan lokaci ba tare da intanet ba."
+      },
+      {
+        "name": "Bayometrik (Na Zaɓi)",
+        "usage": "Kulle bayanan likita da kunna yanayin sirri na wijet."
+      }
+    ]
+  },
+  "estudio-4all": {
+    "name": "Ɗakin Hotuna 4All",
+    "tagline": "Editan hotuna na OpenGL ES 2.0 GPU: matatun split-tone 92, yanayin kyau na bilateral, sitika/rubutu masu juyawa kuma ba tare da alamar ruwa ba.",
+    "summary": "Gyara hotuna cikin santsi a kowace na'urar Android: injin Kotlin/OpenGL ES 2.0 mai matatun split-tone 92, yanayin kyau na YCbCr bilateral, silaidar taɓawa, sitika da rubutu masu juyawa da fitarwa 1:1 da samfoti marar ƙyalli.",
+    "accountExplanation": "Duk gyaran launi, matatu da ƙawatawa suna gudana a kan GPU na na'urarka kaɗai. Hotunanka ba su taɓa taɓa girgije ba kuma ana fitar da su tsaf zuwa Pictures/Estudio 4All.",
+    "features": [
+      {
+        "title": "Injin OpenGL ES 2.0 GPU (Marar Ƙyalli)",
+        "description": "Yanayin EGL mai ɗorewa tare da kwatancen Kafin/Bayan na 0 ms da fitarwa cikakke har zuwa 4096 px."
+      },
+      {
+        "title": "Matatun Split-Tone 92 da Saitunan da Aka Adana",
+        "description": "Tarin Portrait, 35mm, Cinema, Food, Travel, B&W, Pastel da Classic tare da split-toning na gaskiya da saituna na musamman."
+      },
+      {
+        "title": "Yanayin Kyau na Bilateral + Silaidar Taɓawa",
+        "description": "Santsin fata na YCbCr bilateral mai mataki 13 yana rage tabo kuma haskaka fata yayin kiyaye idanu da gashi da kaifi."
+      },
+      {
+        "title": "Sitikan SVG Masu Hulɗa da Rubutu (Fitarwa 1:1)",
+        "description": "Ja, canja girma, juya kuma goge × kai tsaye a kan hoton; fitarwar AndroidX PathParser ta dace da samfoti 1:1."
+      },
+      {
+        "title": "Kwatance Nan Take da Cikakken Undo/Redo",
+        "description": "Kwatancen Kafin/Bayan marar ƙyalli da cikakken tarihin Undo/Redo na matatu, gyare-gyare, sitika da rubutu."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Zaɓi Hoto daga Gidan Hotunanka",
+        "description": "Buɗe kowane hoto; injin GPU yana samar da samfoti mai santsi na 1080 px nan take."
+      },
+      {
+        "title": "Sanya Matatu, Silaidar Pro da Rufi",
+        "description": "Bincika matatu 80, daidaita silaidar Pro ko gyaran halitta, kuma ƙara sitika, rubutu, firam ko ɓoye fuska."
+      },
+      {
+        "title": "Fitar da Cikakken Inganci Ba Tare da Alamar Ruwa Ba",
+        "description": "Adana kai tsaye zuwa Pictures/Estudio 4All da cikakken inganci (har zuwa 4096 px) tsaf."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Gidan Hotuna (Rubutu kaɗai yayin adanawa)",
+        "usage": "Adana hotonka da aka gyara zuwa Pictures/Estudio 4All ta MediaStore."
+      }
+    ]
+  },
+  "videos-ligeros-4all": {
+    "name": "Bidiyo Masu Sauƙi 4All",
+    "tagline": "Matse, yanke kuma juya bidiyo zuwa MP4, HEVC (-40%) ko sautin M4A masu sauƙi har 80% cikin taɓa 3.",
+    "summary": "Rage girman bidiyo sosai yayin kiyaye tsabta ta AndroidX Media3 mai ƙarfin na'ura. Ya haɗa da saitunan Sauƙi/Daidai/Babba, 480p/720p/1080p/Asali, yankewa mai sauri, fitar da sautin M4A da ayyukan tarihi.",
+    "accountExplanation": "Duk matsewa yana gudana a na'urarka ta mai ɓoye bidiyo na na'ura (MediaCodec). Bidiyoyinka ba su taɓa barin na'ura ba kuma ana adana su kai tsaye a Movies/Videos Ligeros 4All.",
+    "features": [
+      {
+        "title": "Ƙanƙanta Har 80% Ta Hanyar Na'ura",
+        "description": "AndroidX Media3 Transformer na asali tare da saitunan Sauƙi, Daidai da Babba, 480p/720p/1080p/Asali da mai ƙididdige girma kai tsaye."
+      },
+      {
+        "title": "MP4 H.264, HEVC (H.265) da Sautin M4A",
+        "description": "Zaɓi dacewa ta duniya (H.264), ƙarin ajiya 40% da HEVC ko fitar da tsantsar sautin M4A zuwa Music/Videos Ligeros 4All."
+      },
+      {
+        "title": "Yankewa Mai Sauri da Kashe Sauti",
+        "description": "Yanke farko da ƙarshe da maɓallan ±1s / ±5s kuma idan kana so kashe sauti don mafi girman matsewa."
+      },
+      {
+        "title": "Tarihi Mai Wayo tare da Ayyuka",
+        "description": "Buɗe ko raba fayilolin da aka matse kai tsaye daga tarihi, tare da gano idan an goge ko matsar da fayil."
+      },
+      {
+        "title": "Ƙarfafawa don Dogayen Bidiyo",
+        "description": "Yana barin allo a buɗe yayin matsewa kuma yana duba sararin ma'ajiya (StatFs) kafin farawa."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Zaɓi Bidiyonka",
+        "description": "Taɓa don buɗe mai zaɓar gidan hotuna na asali (ba tare da izinin ma'ajiya mai yawa ba) kuma duba girma da tsayi."
+      },
+      {
+        "title": "Zaɓi Tsari, Inganci da Yankewa",
+        "description": "Zaɓi MP4, HEVC ko M4A, zaɓi matakin matsewa da ƙuduri, kuma yanke idan kana so."
+      },
+      {
+        "title": "Matse, Adana da Rabawa",
+        "description": "Kwatanta ajiyar Kafin da Bayan, adana a Gidan Hotuna da taɓa 1 ko raba kai tsaye zuwa WhatsApp."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Ma'ajiya (MediaStore Rubutu Kaɗai)",
+        "usage": "Adana bidiyoyin da aka matse ko sautin M4A a Movies / Music ba tare da faɗaɗɗen izinin karatu ba."
+      }
+    ]
+  },
+  "video-4all": {
+    "name": "Bidiyo 4All",
+    "tagline": "Editan bidiyon sada zumunta mai layuka da yawa na Media3 GPU: matatu 92, sauyin sauri, PIP, fassarar SRT, muryar bayani da matsewar HEVC.",
+    "summary": "Gyara Reels, TikTok da Shorts 100% ba tare da intanet ko alamar ruwa ba. Yana da samfotin TextureView kai tsaye (juyawa, madubi, sauye-sauye, cikakken allo), mai sarrafa yaduddukan Z-order, matatun GPU 92, mai shigo da .srt, muryar bayani da fitarwa a 480p/720p/1080p, H.264, HEVC ko M4A.",
+    "accountExplanation": "Duk sarrafa layuka da yawa, GPU shaders da fitarwa suna gudana a na'ura ta AndroidX Media3 (Apache 2.0). Ana adana ayyukanka a na'ura tare da ajiyar .bak kuma ba su taɓa barin wayarka ba.",
+    "features": [
+      {
+        "title": "Gyaran Layuka Da Yawa na GPU (AndroidX Media3)",
+        "description": "Yanke, raba, kwafi, daskarar da hoto, juya, madubi, sanya sauye-sauyen GPU da sauyin sauri ba tare da alamar ruwa ba."
+      },
+      {
+        "title": "Matatun Split-Tone 92 da Yaduddukan Z-Order",
+        "description": "Sarrafa guntuwar bidiyo, rubutu, sitikan SVG, PIP da fassarar .srt daga mai sarrafa yadudduka mai ja."
+      },
+      {
+        "title": "Muryar Bayani, Kiɗa da Samfotin Cikakken Allo",
+        "description": "Ɗauki muryar bayani ko fitar da sauti daga bidiyo, haɗa matakan sauti kai tsaye kuma duba cikakken allo a TextureView."
+      },
+      {
+        "title": "Fitarwa ta Pro da Matsewa a Ciki",
+        "description": "Fitar a 480p/720p/1080p a 30/60 FPS, ƙimar Babba/Daidai/Sauƙi, MP4 H.264, HEVC (-40%) ko sautin M4A kaɗai."
+      },
+      {
+        "title": "Ƙarfafawa don Dogayen Ayyuka",
+        "description": "Ajiyar aiki ta .bak, gano fayilolin da suka ɓace, sake amfani da bitmap, gadin diski na StatFs da fitarwa allo a buɗe."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Ƙirƙiri Aiki da Girman Allo",
+        "description": "Zaɓi 9:16, 4:5, 1:1 ko 16:9 kuma shigo da bidiyoyinka da hotuna daga gidan hotuna."
+      },
+      {
+        "title": "Gyara Bidiyo, Sauti, Matatu da Yadudduka",
+        "description": "Daidaita yanke-yanke, matatun GPU, rubutu, sitika, muryar bayani da tsarin yadudduka."
+      },
+      {
+        "title": "Fitar a Tsarin Da Ya Fi Dacewa",
+        "description": "Zaɓi ƙuduri, FPS da tsari (H.264, HEVC ko M4A) kuma adana kai tsaye a Movies/Video 4All."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Kamara da Makirufo (Na Zaɓi)",
+        "usage": "Ɗaukar muryar bayani ko bidiyo lokacin da aka nema kawai."
+      },
+      {
+        "name": "Gidan Hotuna (MediaStore)",
+        "usage": "Shigo da bidiyo da adana bidiyoyin da aka fitar zuwa Movies/Video 4All."
+      }
+    ]
+  }
+}

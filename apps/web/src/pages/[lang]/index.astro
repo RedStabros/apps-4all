@@ -1,9 +1,10 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import AppCard from '../../components/AppCard.astro';
-import { APPS_DATA, getLocalizedAppName } from '../../data/appsData';
+import { APPS_DATA } from '../../data/appsData';
 import { APP_WIDGETS } from '../../data/widgetsData';
-import { EXTRA_APP_COPY, isPriorityLocale } from '../../data/appTranslations8';
+import { INDEXED_SEO_LOCALES, isIndexedSeoLocale } from '../../i18n/config';
+import { getLocalizedAppData, getWebUi } from '../../i18n';
 
 export function getStaticPaths() {
   const locales = ["en", "es", "pt", "it", "tr", "pl", "hi", "id", "ru", "fr", "de", "zh-CN", "zh-TW", "ko", "ja", "vi", "th", "bn", "fil", "sw", "ha", "ms", "uk", "ta", "te", "mr"];
@@ -844,16 +845,16 @@ const productivityApps = [
   { slug: "recetario-4all",         emoji: "🍳" },
 ].map(item => {
   const data = appsMap.get(item.slug)!;
+  const loc = getLocalizedAppData(data, lang);
+  const webUi = getWebUi(lang);
   return {
     ...item,
-    name: EXTRA_APP_COPY[data.slug]?.[lang as keyof (typeof EXTRA_APP_COPY)[string]]?.name ?? getLocalizedAppName(data, lang),
+    name: loc.name,
     iconUrl: data.iconUrl,
     apkUrl: data.apkUrl,
-    desc: isEs
-      ? data.summary.es
-      : (EXTRA_APP_COPY[data.slug]?.[lang as keyof (typeof EXTRA_APP_COPY)[string]]?.summary ?? data.summary.en),
+    desc: loc.summary,
     hasAccountOption: data.hasAccountOption,
-    accountBadge: isEs ? data.accountBadge.es : data.accountBadge.en,
+    accountBadge: webUi.noAccountBadge,
   };
 });
 
@@ -866,18 +867,20 @@ const utilitiesApps = [
   { slug: "ciclo-4all",              emoji: "🌙" },
   { slug: "medicinas-4all",          emoji: "💊" },
   { slug: "estudio-4all",            emoji: "✨" },
+  { slug: "videos-ligeros-4all",     emoji: "🎞️" },
+  { slug: "video-4all",              emoji: "🎬" },
 ].map(item => {
   const data = appsMap.get(item.slug)!;
+  const loc = getLocalizedAppData(data, lang);
+  const webUi = getWebUi(lang);
   return {
     ...item,
-    name: EXTRA_APP_COPY[data.slug]?.[lang as keyof (typeof EXTRA_APP_COPY)[string]]?.name ?? getLocalizedAppName(data, lang),
+    name: loc.name,
     iconUrl: data.iconUrl,
     apkUrl: data.apkUrl,
-    desc: isEs
-      ? data.summary.es
-      : (EXTRA_APP_COPY[data.slug]?.[lang as keyof (typeof EXTRA_APP_COPY)[string]]?.summary ?? data.summary.en),
+    desc: loc.summary,
     hasAccountOption: data.hasAccountOption,
-    accountBadge: isEs ? data.accountBadge.es : data.accountBadge.en,
+    accountBadge: webUi.noAccountBadge,
   };
 });
 
@@ -889,16 +892,16 @@ const timeMathApps = [
   { slug: "festivos-4all",           emoji: "📅" },
 ].map(item => {
   const data = appsMap.get(item.slug)!;
+  const loc = getLocalizedAppData(data, lang);
+  const webUi = getWebUi(lang);
   return {
     ...item,
-    name: EXTRA_APP_COPY[data.slug]?.[lang as keyof (typeof EXTRA_APP_COPY)[string]]?.name ?? getLocalizedAppName(data, lang),
+    name: loc.name,
     iconUrl: data.iconUrl,
     apkUrl: data.apkUrl,
-    desc: isEs
-      ? data.summary.es
-      : (EXTRA_APP_COPY[data.slug]?.[lang as keyof (typeof EXTRA_APP_COPY)[string]]?.summary ?? data.summary.en),
+    desc: loc.summary,
     hasAccountOption: data.hasAccountOption,
-    accountBadge: isEs ? data.accountBadge.es : data.accountBadge.en,
+    accountBadge: webUi.noAccountBadge,
   };
 });
 
@@ -967,13 +970,13 @@ const homeJsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: isEs ? "Ecosistema de 20 Apps Offline 4All" : "4All Ecosystem — 20 Offline Android Apps",
+    name: isEs ? "Ecosistema de 22 Apps Offline 4All" : "4All Ecosystem — 22 Offline Android Apps",
     numberOfItems: APPS_DATA.length,
     itemListElement: APPS_DATA.map((app, index) => ({
       "@type": "ListItem",
       position: index + 1,
-      name: getLocalizedAppName(app, lang),
-      url: `https://apps4all.mauriciosg.com/${isEs ? "es" : "en"}/apps/${app.slug}/`,
+      name: getLocalizedAppData(app, lang).name,
+      url: `https://apps4all.mauriciosg.com/${isIndexedSeoLocale(lang) ? lang : "en"}/apps/${app.slug}/`,
     })),
   },
   {
@@ -995,9 +998,10 @@ const homeJsonLd = [
   title={`${t.hero_title_1} ${t.hero_title_2} — 4All`}
   description={t.meta_desc}
   lang={lang}
-  canonicalPath={`/${lang}/`}
-  alternateLangs={allLocales}
+  canonicalPath={isIndexedSeoLocale(lang) ? `/${lang}/` : '/en/'}
+  alternateLangs={[...INDEXED_SEO_LOCALES]}
   alternatePathTemplate="/{lang}/"
+  noIndex={!isIndexedSeoLocale(lang)}
   jsonLd={homeJsonLd}
 >
 

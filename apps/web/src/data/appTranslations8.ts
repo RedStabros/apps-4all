@@ -821,9 +821,13 @@ const ANDROID_PACKAGE_IDS: Record<string, string> = {
 };
 
 export function getObtainiumAppUrl(slug: string): string {
+  const repoUrl =
+    slug === 'video-4all'
+      ? 'https://github.com/RedStabros/video-4all'
+      : 'https://github.com/RedStabros/apps-4all';
   const cfg = {
     id: ANDROID_PACKAGE_IDS[slug] ?? `com.apps4all.${slug.replace(/-/g, '')}`,
-    url: 'https://github.com/RedStabros/apps-4all',
+    url: repoUrl,
     author: 'RedStabros',
     name: slug,
     additionalSettings: JSON.stringify({

@@ -1,24 +1,19 @@
 import type { APIRoute } from 'astro';
 import { APPS_DATA } from '../data/appsData';
-import { PRIORITY_8_LOCALES } from '../data/appTranslations8';
+import { INDEXED_SEO_LOCALES } from '../i18n/config';
 
 const SITE = import.meta.env.PUBLIC_SITE_URL || 'https://apps4all.mauriciosg.com';
-const ALL_LOCALES = [
-  'en', 'es', 'pt', 'it', 'tr', 'pl', 'hi', 'id', 'ru', 'fr', 'de',
-  'zh-CN', 'zh-TW', 'ko', 'ja', 'vi', 'th', 'bn', 'fil', 'sw', 'ha',
-  'ms', 'uk', 'ta', 'te', 'mr',
-];
-const CANONICAL_APP_LOCALES = [...PRIORITY_8_LOCALES];
+const CANONICAL_APP_LOCALES = [...INDEXED_SEO_LOCALES];
 const CANONICAL_LEGAL_LOCALES = ['en', 'es'];
 const LEGAL_PAGES = ['terms', 'privacy', 'license'];
 
 export const GET: APIRoute = () => {
   const urls: Array<{ loc: string; priority: string; changefreq: string }> = [];
 
-  for (const lang of ALL_LOCALES) {
+  for (const lang of CANONICAL_APP_LOCALES) {
     urls.push({
       loc: `${SITE}/${lang}/`,
-      priority: lang === 'en' || lang === 'es' ? '1.0' : '0.8',
+      priority: lang === 'en' || lang === 'es' ? '1.0' : '0.85',
       changefreq: 'weekly',
     });
   }

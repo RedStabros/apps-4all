@@ -1,0 +1,1058 @@
+{
+  "apuntes-4all": {
+    "name": "Notes 4All",
+    "tagline": "Bloc-notes local rapide avec coffre privé chiffré, aperçu Markdown et listes interactives.",
+    "summary": "Prenez des notes Markdown, joignez des photos locales, créez des listes de tâches et verrouillez vos notes confidentielles par chiffrement 256 bits et biométrie, 100% hors ligne.",
+    "accountExplanation": "L'application fonctionne 100% en local et hors ligne. Vos notes, photos jointes et dossiers privés ne quittent jamais votre téléphone, et vous pouvez exporter ou importer des sauvegardes JSON à tout moment.",
+    "features": [
+      {
+        "title": "Coffre Privé Chiffré (256-bit)",
+        "description": "Protégez vos notes confidentielles par chiffrement local et déverrouillage par empreinte digitale ou reconnaissance faciale."
+      },
+      {
+        "title": "Aperçu Markdown et Photos Locales",
+        "description": "Mettez en forme titres, gras et listes, et joignez des images stockées localement sur votre appareil."
+      },
+      {
+        "title": "Listes de Tâches Interactives",
+        "description": "Créez des tâches avec cases à cocher, barrage dynamique et compteur de progression."
+      },
+      {
+        "title": "Recherche Globale et Notes Épinglées",
+        "description": "Trouvez n'importe quelle note en quelques millisecondes et épinglez vos priorités en haut."
+      },
+      {
+        "title": "Sauvegarde et Restauration JSON",
+        "description": "Exportez et importez des sauvegardes portables sans aucun serveur externe."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Créer une Note ou une Liste",
+        "description": "Appuyez sur le bouton « + » sur l'écran d'accueil. Basculez entre éditeur, aperçu Markdown, pièces jointes photo ou listes."
+      },
+      {
+        "title": "Verrouiller dans le Coffre Privé",
+        "description": "Marquez une note comme privée pour la chiffrer localement derrière la biométrie de votre appareil."
+      },
+      {
+        "title": "Exporter ou Restaurer une Sauvegarde",
+        "description": "Générez une sauvegarde JSON portable dans les Paramètres ou restaurez une copie sur un nouveau téléphone."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Biométrie (Empreinte / Visage)",
+        "usage": "Accès local exclusif pour déverrouiller le coffre privé."
+      },
+      {
+        "name": "Galerie et Stockage Local",
+        "usage": "Joindre des photos aux notes et exporter/importer des sauvegardes JSON."
+      }
+    ]
+  },
+  "seguridad-4all": {
+    "name": "Coffre 4All",
+    "tagline": "Générateur de mots de passe et phrases secrètes à haute entropie avec coffre local chiffré illimité.",
+    "summary": "Générez des mots de passe ou phrases de 128 mots, mesurez l'entropie en bits, effacez le presse-papiers en 30s et stockez vos identifiants dans un coffre chiffré hors ligne.",
+    "accountExplanation": "Toute la génération, le chiffrement authentifié par MAC et le stockage du coffre se font exclusivement sur votre appareil. Aucun compte ni serveur distant ; créez des sauvegardes locales chiffrées à tout moment.",
+    "features": [
+      {
+        "title": "Générateur de Mots de Passe et Phrases",
+        "description": "Générez des mots de passe aléatoires à haute entropie ou des phrases mémorisables issues d'un dictionnaire de 128 mots."
+      },
+      {
+        "title": "Coffre Biométrique Illimité Vérifié par MAC",
+        "description": "Stockez identifiant, mot de passe et notes sans limite de 2 Ko, verrouillés par empreinte ou reconnaissance faciale."
+      },
+      {
+        "title": "Effacement Auto du Presse-Papiers (30s)",
+        "description": "Efface automatiquement les mots de passe copiés de votre presse-papiers après 30 secondes."
+      },
+      {
+        "title": "Sauvegarde Locale Chiffrée et Alertes d'Expiration",
+        "description": "Exportez/importez des sauvegardes chiffrées localement et suivez les cycles de renouvellement de 30/90/180 jours."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Choisir le Mode du Générateur",
+        "description": "Sélectionnez mot de passe aléatoire ou phrase mémorisable et ajustez la longueur et les jeux de caractères."
+      },
+      {
+        "title": "Copier en Toute Sécurité",
+        "description": "Vérifiez l'entropie en bits et copiez avec effacement automatique du presse-papiers après 30 secondes."
+      },
+      {
+        "title": "Enregistrer dans le Coffre",
+        "description": "Stockez titre, identifiant, mot de passe et notes sous verrou biométrique et exportez des sauvegardes chiffrées."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Biométrie (expo-local-authentication)",
+        "usage": "Déverrouiller le coffre local chiffré sur l'appareil."
+      },
+      {
+        "name": "Stockage Sécurisé (expo-secure-store)",
+        "usage": "Protéger la clé maîtresse dans la puce de sécurité matérielle."
+      }
+    ]
+  },
+  "pdf-4all": {
+    "name": "PDF 4All",
+    "tagline": "Suite PDF locale à 14 outils — signer, protéger en AES-256, photos ↔ PDF, numéros de page et déverrouiller 100% hors ligne.",
+    "summary": "Lisez des PDF (même chiffrés), protégez en AES-256 ou déverrouillez, signez à la main (300 DPI), convertissez photos ↔ PDF, numérotez les pages, scannez, fusionnez, divisez, organisez, optimisez, pivotez à 90° et filigranez 100% hors ligne.",
+    "accountExplanation": "Cette application ne requiert aucun compte. Toute l'édition de documents PDF s'effectue localement dans la mémoire de votre appareil pour une confidentialité totale.",
+    "features": [
+      {
+        "title": "14 Outils PDF Complets",
+        "description": "Lire, Protéger AES-256, Supprimer mot de passe, Signer à la main, Photos vers PDF, PDF vers Images HD, Numéros de page, Scanner, Fusionner, Diviser, Organiser, Optimiser, Pivoter 90° et Filigrane."
+      },
+      {
+        "title": "Signature Manuscrite 300 DPI et Pagination",
+        "description": "Dessinez et sauvegardez votre signature locale à l'encre noire ou bleu marine pour l'apposer sur toute page, ou ajoutez une pagination propre (1, 1 / N, P. 1 / N)."
+      },
+      {
+        "title": "Chiffrement AES-256 et Déverrouillage Local",
+        "description": "Verrouillez vos PDF confidentiels par mot de passe AES-256, lisez vos relevés chiffrés et créez des copies déverrouillées (avec votre mot de passe connu) 100% hors ligne."
+      },
+      {
+        "title": "Photos vers PDF et PDF vers Images JPG HD",
+        "description": "Sélectionnez et réordonnez plusieurs photos en un seul PDF, ou exportez chaque page PDF en JPG HD directement dans Pictures/PDF 4All."
+      },
+      {
+        "title": "Enregistrement en 1 Tap et Édition Vectorielle",
+        "description": "Scannez avec la caméra, fusionnez, divisez, réorganisez les pages, appliquez un filigrane diagonal et enregistrez directement dans Downloads/PDF 4All."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Choisir un Outil",
+        "description": "Sélectionnez l'un des 14 outils depuis l'écran d'accueil (Signer, Protéger AES-256, Photos vers PDF, PDF vers Images, Pagination, Fusionner, etc.)."
+      },
+      {
+        "title": "Sélectionner des Fichiers Locaux",
+        "description": "Choisissez des documents PDF ou des images directement depuis le stockage du téléphone."
+      },
+      {
+        "title": "Traiter, Enregistrer et Partager",
+        "description": "Le fichier est traité sur le CPU et enregistré directement dans Downloads/PDF 4All (ou Pictures/PDF 4All pour les images) ou partagé immédiatement."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Caméra et Galerie",
+        "usage": "Capturer ou sélectionner des photos de documents papier à convertir en PDF."
+      },
+      {
+        "name": "Stockage Local",
+        "usage": "Lire les fichiers PDF sélectionnés et enregistrer les documents traités ou images exportées."
+      }
+    ]
+  },
+  "docs-4all": {
+    "name": "Docs 4All",
+    "tagline": "Visionneuse hors ligne ultralégère et sécurisée pour Word, Excel, CSV, Markdown et texte brut.",
+    "summary": "Ouvrez instantanément .docx, .xlsx, .csv, .txt et .md avec zoom de lecture, historique récent, recherche en direct et export PDF.",
+    "accountExplanation": "Fonctionne 100% hors connexion et sans compte. Lit vos fichiers directement en mémoire locale avec protection contre la saturation.",
+    "features": [
+      {
+        "title": "5 Formats sans Suites Lourdes",
+        "description": "Lisez Word (.docx), Excel (.xlsx), tableaux .csv, Markdown (.md) et texte brut (.txt) hors ligne."
+      },
+      {
+        "title": "Zoom Police et Historique Récent",
+        "description": "Ajustez la taille du texte de 12px à 24px et rouvrez vos documents récents en un geste."
+      },
+      {
+        "title": "Navigateur de Feuilles Excel",
+        "description": "Passez aisément d'une feuille de classeur (.xlsx) à l'autre avec recherche par mot-clé en direct."
+      },
+      {
+        "title": "Export PDF et Bouclier Mémoire 10 Mo",
+        "description": "Exportez tout document ouvert en PDF avec protection RAM sur les fichiers volumineux."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Ouvrir un Document",
+        "description": "Appuyez sur « Ouvrir un fichier » et choisissez un fichier .docx, .xlsx, .csv, .md ou .txt dans le stockage."
+      },
+      {
+        "title": "Lire, Chercher et Zoomer",
+        "description": "Utilisez les boutons A-/A+ pour ajuster la taille du texte et la barre de recherche pour accéder au contenu."
+      },
+      {
+        "title": "Exporter en PDF",
+        "description": "Appuyez sur exporter pour générer une copie PDF propre prête à partager."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Stockage de Fichiers",
+        "usage": "Sélectionner et lire des documents dans les dossiers du téléphone."
+      }
+    ]
+  },
+  "notas-voz-4all": {
+    "name": "Notes Vocales 4All",
+    "tagline": "Enregistreur vocal haute fidélité avec pause/reprise, étiquettes de catégorie et découpe non destructive.",
+    "summary": "Enregistrez vos réunions écran éteint en M4A/AAC, mettez en pause et reprenez, organisez par étiquettes, recherchez en direct et ajustez la vitesse.",
+    "accountExplanation": "Tous vos enregistrements M4A, étiquettes et découpes restent exclusivement sur votre appareil. Sans compte, sans cloud et sans limite de durée artificielle.",
+    "features": [
+      {
+        "title": "Pause/Reprise et Enregistrement Écran Éteint",
+        "description": "Mettez en pause et reprenez à la volée, et enregistrez des heures en continu en arrière-plan."
+      },
+      {
+        "title": "Recherche en Direct et Catégories",
+        "description": "Classez vos mémos par catégorie (Travail, Perso, Idées, Réunions) et filtrez instantanément."
+      },
+      {
+        "title": "Vitesse Variable (1x / 1.5x / 2x)",
+        "description": "Accélérez la lecture tout en préservant le timbre naturel de la voix."
+      },
+      {
+        "title": "Découpe Non Destructive et Réinitialisation",
+        "description": "Définissez des repères début/fin sans modifier le fichier d'origine, avec réinitialisation en 1 tap."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Enregistrer, Mettre en Pause et Reprendre",
+        "description": "Appuyez sur le micro. Mettez en pause, reprenez ou verrouillez l'écran sans interrompre l'enregistrement."
+      },
+      {
+        "title": "Étiqueter et Rechercher",
+        "description": "Attribuez un titre et une catégorie pour retrouver rapidement n'importe quel enregistrement."
+      },
+      {
+        "title": "Lire, Découper et Partager",
+        "description": "Modifiez la vitesse de lecture, ajustez la plage de découpe et partagez directement le fichier M4A."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Microphone (expo-av)",
+        "usage": "Capturer le son ambiant lors des enregistrements vocaux."
+      },
+      {
+        "name": "Service Audio en Arrière-Plan",
+        "usage": "Maintenir l'enregistrement actif lorsque l'écran est verrouillé."
+      }
+    ]
+  },
+  "qr-4all": {
+    "name": "QR 4All",
+    "tagline": "Générateur et scanner QR avec style personnalisé, logos persistants et sauvegarde JSON locale.",
+    "summary": "Créez des codes QR statiques en 10 formats avec dégradés, cadres et logos personnalisés (Niveau H), scannez QR/codes-barres et sauvegardez localement.",
+    "accountExplanation": "Scanner, studio de design QR, logos enregistrés et historique fonctionnent 100% hors ligne. Exportez ou restaurez votre historique en JSON lorsque vous changez de téléphone.",
+    "features": [
+      {
+        "title": "10 Formats QR Statiques",
+        "description": "Wi-Fi, URL, WhatsApp, Contacts vCard, Téléphone, E-mail, SMS, Bitcoin, PayPal et Texte."
+      },
+      {
+        "title": "Icônes SVG et Logos Galerie Persistants",
+        "description": "10 icônes vectorielles intégrées ou votre propre logo stocké durablement sur l'appareil."
+      },
+      {
+        "title": "Couleurs, Dégradés et Cadres CTA",
+        "description": "Dégradés bicolores et cadres modifiables avec redondance automatique Niveau H (30%)."
+      },
+      {
+        "title": "Scanner « QR Uniquement » ou « QR + Codes-barres »",
+        "description": "Changez de mode pour éviter les lectures accidentelles, via caméra live, lampe torche ou photos de galerie."
+      },
+      {
+        "title": "Sauvegarde et Restauration JSON Locale",
+        "description": "Exportez et importez votre collection de codes QR enregistrés sans aucun compte."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Choisir le Format",
+        "description": "Dans « Contenu », choisissez le format (Wi-Fi, WhatsApp, vCard, etc.) et remplissez les champs."
+      },
+      {
+        "title": "Personnaliser le Style et le Logo",
+        "description": "Dans « Design », choisissez couleurs ou dégradés, ajoutez une icône SVG ou un logo personnel et un cadre CTA."
+      },
+      {
+        "title": "Enregistrer, Partager ou Scanner",
+        "description": "Exportez en PNG HD dans la galerie ou utilisez le scanner en mode QR Uniquement / QR + Codes-barres."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Caméra (expo-camera)",
+        "usage": "Scanner les codes QR et codes-barres en direct."
+      },
+      {
+        "name": "Galerie Photo",
+        "usage": "Scanner un QR depuis une photo, charger un logo personnalisé et enregistrer les codes générés."
+      }
+    ]
+  },
+  "zip-4all": {
+    "name": "ZIP 4All",
+    "tagline": "Archiveur et extracteur ZIP avec chiffrement AES-256 et extraction sélective.",
+    "summary": "Compressez des fichiers avec ou sans mot de passe AES-256, inspectez le contenu d'une archive et extrayez tout ou seulement les fichiers choisis.",
+    "accountExplanation": "Fonctionne 100% sur le processeur et le stockage local de votre appareil. Aucun compte requis et aucun fichier ne quitte jamais votre téléphone.",
+    "features": [
+      {
+        "title": "Chiffrement Fort AES-256",
+        "description": "Protégez vos archives par chiffrement par mot de passe de niveau bancaire (zip4j natif)."
+      },
+      {
+        "title": "Inspection d'Archive et Extraction Sélective",
+        "description": "Consultez le contenu d'un ZIP avant décompression et choisissez uniquement les fichiers nécessaires."
+      },
+      {
+        "title": "Aperçu Photo et Texte Intégré",
+        "description": "Prévisualisez images (.jpg, .png, .webp) et textes (.txt, .json, .csv, .md) en local."
+      },
+      {
+        "title": "Statistiques de Compression",
+        "description": "Consultez la taille initiale, la taille finale et le pourcentage exact d'espace économisé."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Compresser des Fichiers",
+        "description": "Choisissez photos ou documents sur votre appareil. Protégez l'archive en option avec un mot de passe AES-256."
+      },
+      {
+        "title": "Inspecter un ZIP",
+        "description": "Ouvrez n'importe quel fichier .zip pour parcourir son contenu avant d'extraire."
+      },
+      {
+        "title": "Tout Extraire ou Sélectionner",
+        "description": "Décompressez toute l'archive ou choisissez des fichiers individuels à enregistrer ou partager."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Stockage Local",
+        "usage": "Lire et écrire les archives dans les dossiers locaux de l'appareil."
+      }
+    ]
+  },
+  "fotos-ligeras-4all": {
+    "name": "Photos Lite 4All",
+    "tagline": "Compresseur photo par lot avec bouclier de confidentialité EXIF et rotation 90°.",
+    "summary": "Réduisez le poids de vos photos jusqu'à 90%, supprimez automatiquement les métadonnées GPS/EXIF, pivotez à 90° et comparez la netteté avant/après.",
+    "accountExplanation": "La compression et le nettoyage des métadonnées EXIF tournent 100% sur le GPU/CPU local. Vos photos privées ne quittent jamais votre téléphone.",
+    "features": [
+      {
+        "title": "Bouclier de Confidentialité EXIF",
+        "description": "Supprime automatiquement les coordonnées GPS et données appareil lors du réencodage avant partage."
+      },
+      {
+        "title": "Rotation 90° et Curseur Visuel",
+        "description": "Redressez les photos mal orientées avant compression et vérifiez la netteté avec le curseur avant/après."
+      },
+      {
+        "title": "Préréglages Intelligents par Lot",
+        "description": "Profils en un geste pour WhatsApp, E-mail (<2 Mo), Économie Maximale et Haute Qualité."
+      },
+      {
+        "title": "Album Dédié dans la Galerie",
+        "description": "Enregistre dans « Fotos Ligeras » sans jamais écraser vos clichés originaux."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Choisir des Photos",
+        "description": "Sélectionnez une ou plusieurs images depuis votre galerie."
+      },
+      {
+        "title": "Pivoter et Choisir un Profil",
+        "description": "Pivotez à 90° si besoin et choisissez WhatsApp, E-mail, Économie Maximale ou qualité personnalisée."
+      },
+      {
+        "title": "Comparer et Enregistrer",
+        "description": "Vérifiez les Mo économisés et la protection EXIF, puis enregistrez ou partagez."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Galerie Photo (expo-media-library)",
+        "usage": "Lire les photos originales et enregistrer les copies compressées dans un album dédié."
+      }
+    ]
+  },
+  "lupa-4all": {
+    "name": "Loupe 4All",
+    "tagline": "Loupe numérique avec raccourcis 1x–4x, arrêt sur image net et filtres de contraste clinique.",
+    "summary": "Lisez étiquettes et petits caractères avec zoom 1x/2x/3x/4x à une main, arrêt sur image haute netteté, filtres basse vision et lampe torche.",
+    "accountExplanation": "Outil visuel d'assistance purement local sans accès internet. L'accès à la galerie n'est demandé qu'à la demande lors de l'enregistrement d'une capture figée.",
+    "features": [
+      {
+        "title": "Raccourcis Zoom à Une Main (1x–4x)",
+        "description": "Passez directement à 1x, 2x, 3x ou 4x ou ajustez finement avec le curseur fluide."
+      },
+      {
+        "title": "Arrêt sur Image Haute Netteté",
+        "description": "Capturez une image fixe stable et nette pour lire confortablement et enregistrer au besoin."
+      },
+      {
+        "title": "Filtres Cliniques à Haut Contraste",
+        "description": "Modes Jaune/Noir, Inversé et N&B conçus pour la lecture en basse vision."
+      },
+      {
+        "title": "Lampe Torche LED Intégrée",
+        "description": "Éclairez étiquettes et menus sombres en un seul toucher."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Viser et Zoomer",
+        "description": "Pointez vers le texte, appuyez sur 1x, 2x, 3x ou 4x et activez la lampe torche si besoin."
+      },
+      {
+        "title": "Figer l'Image",
+        "description": "Appuyez sur « Figer » pour capturer une image stable et nette afin de lire sereinement."
+      },
+      {
+        "title": "Filtrer ou Enregistrer",
+        "description": "Changez de filtre de contraste ou enregistrez la capture figée dans la galerie à la demande."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Caméra (expo-camera)",
+        "usage": "Capteur vidéo en direct pour le grossissement et le contrôle du flash LED."
+      },
+      {
+        "name": "Galerie Photo (À la demande)",
+        "usage": "Demandée uniquement lorsque vous appuyez sur Enregistrer pour une image figée."
+      }
+    ]
+  },
+  "reproductor-4all": {
+    "name": "Lecteur 4All",
+    "tagline": "Lecteur audiophile hors ligne avec moteur C++ Google Oboe, Android Auto et égaliseur 5 bandes.",
+    "summary": "Audio C++ à très faible latence avec support natif Android Auto, 2 modes Aléatoires, filtre anti-WhatsApp, 8 préréglages EQ et spectre en direct.",
+    "accountExplanation": "Votre bibliothèque musicale, vos dossiers, playlists et profils EQ vivent à 100% sur votre téléphone, sans compte, sans abonnement et sans internet.",
+    "features": [
+      {
+        "title": "Android Auto Natif + Widget 4×1",
+        "description": "Parcourez la file et les dossiers depuis l'écran de la voiture et contrôlez la lecture via un widget natif 4×1."
+      },
+      {
+        "title": "C++ Google Oboe + Égaliseur 5 Bandes",
+        "description": "Audio C++ économe et sans saccade avec filtres Biquad IIR, limiteur doux, 8 profils et visualiseur PCM FFT en direct."
+      },
+      {
+        "title": "Normaliseur de Volume (-14 dBFS) et Fondu",
+        "description": "Équilibre automatiquement le volume entre les pistes avec fondus fluides 3s/5s et saut des silences."
+      },
+      {
+        "title": "Explorateur SAF Récursif Anti-WhatsApp",
+        "description": "Scanne dossiers et sous-dossiers via SAF ou MediaStore en filtrant les vocaux WhatsApp, plus 2 modes Aléatoires et Minuterie."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Parcourir Dossiers ou Pistes",
+        "description": "Scanne automatiquement la musique locale (FLAC, MP3, M4A, WAV) tout en filtrant les vocaux WhatsApp."
+      },
+      {
+        "title": "Choisir l'EQ et le Visualiseur",
+        "description": "Réglez les 5 bandes ou choisissez Casque, Haut-parleur ou Voiture, et alternez entre 3 modes visuels."
+      },
+      {
+        "title": "Connecter Bluetooth ou Android Auto",
+        "description": "Profitez de la lecture en arrière-plan avec contrôles sur écran verrouillé et intégration voiture native."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Stockage Audio Local",
+        "usage": "Lire uniquement vos fichiers musicaux locaux."
+      },
+      {
+        "name": "Service au Premier Plan (Audio)",
+        "usage": "Maintenir la musique active écran verrouillé et sur Android Auto."
+      },
+      {
+        "name": "Connexion Bluetooth",
+        "usage": "Détecter le casque ou l'autoradio connecté pour appliquer le profil EQ adapté."
+      }
+    ]
+  },
+  "enfoque-4all": {
+    "name": "Focus 4All",
+    "tagline": "Minuteur Pomodoro sans dérive avec étiquettes de tâches, ambiances sonores et suivi de régularité.",
+    "summary": "Concentrez-vous par blocs avec étiquette de tâche active, sons d'ambiance hors ligne, grille de régularité style GitHub et export JSON.",
+    "accountExplanation": "Minuteur, ambiances sonores, journal des sessions et séries tournent 100% en local sans compte ni notification push distante.",
+    "features": [
+      {
+        "title": "Étiquette de Tâche Active et Journal",
+        "description": "Indiquez sur quoi vous travaillez pour chaque bloc et consultez vos dernières sessions terminées."
+      },
+      {
+        "title": "Précision sans Dérive (AppState)",
+        "description": "Mesure le temps exact écoulé même écran verrouillé ou lorsque vous changez d'application."
+      },
+      {
+        "title": "Ambiances Sonores Hors Ligne",
+        "description": "Boucles audio locales pour la concentration (Pluie, Vagues, Café, Bruit Blanc) sans internet."
+      },
+      {
+        "title": "Grille de Régularité et Export JSON",
+        "description": "Suivez vos séries quotidiennes sur une matrice style GitHub et partagez vos statistiques en local."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Nommer la Tâche et Choisir un Son",
+        "description": "Saisissez le libellé de votre tâche et choisissez le silence ou une piste d'ambiance hors ligne."
+      },
+      {
+        "title": "Lancer le Bloc de Focus",
+        "description": "Appuyez sur « Démarrer » et travaillez sans distraction jusqu'à la fin de l'intervalle."
+      },
+      {
+        "title": "Consulter la Série ou Exporter",
+        "description": "Consultez votre grille de régularité et exportez vos statistiques en JSON à tout moment."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Audio Local et Retour Haptique",
+        "usage": "Lire les ambiances sonores et les carillons locaux de fin de session."
+      }
+    ]
+  },
+  "cuentas-4all": {
+    "name": "Calculs 4All",
+    "tagline": "Calculateur de pourboire, convives enregistrés et partage de plats communs au restaurant.",
+    "summary": "Partagez l'addition en 1 tap avec pourboires 0–20%, enregistrez les convives, répartissez les plats partagés au prorata et arrondissez en espèces.",
+    "accountExplanation": "Outil mathématique instantané purement local. Zéro inscription, zéro télémétrie de dépenses et 100% hors ligne.",
+    "features": [
+      {
+        "title": "Boutons Pourboire 1-Tap et Compteur",
+        "description": "Boutons rapides 0%–20% de pourboire et sélecteur −/+ de personnes pour un calcul immédiat."
+      },
+      {
+        "title": "Convives Enregistrés et Plats Partagés",
+        "description": "Attribuez des plats individuels ou communs à plusieurs amis avec pourboire proportionnel."
+      },
+      {
+        "title": "Arrondi Intelligent pour Espèces",
+        "description": "Arrondit aux $10, $100 ou $1 000 les plus proches pour simplifier la monnaie en espèces."
+      },
+      {
+        "title": "Sélecteur de Devise et Partage",
+        "description": "Basculez entre symboles monétaires ($, €, £, R$, Bs) et partagez le détail par messagerie."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Saisir le Total et les Convives",
+        "description": "Indiquez le montant de l'addition et utilisez −/+ pour définir le nombre de personnes."
+      },
+      {
+        "title": "Ajuster Pourboire et Arrondi",
+        "description": "Choisissez le pourcentage de pourboire et activez l'arrondi si vous payez en espèces."
+      },
+      {
+        "title": "Plats Individuels ou Partagés",
+        "description": "En mode Détaillé, attribuez chaque plat à un ou plusieurs convives et partagez le récapitulatif."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Aucune Requise",
+        "usage": "Aucun accès demandé à la caméra, aux contacts ou au réseau."
+      }
+    ]
+  },
+  "medidas-4all": {
+    "name": "Unités 4All",
+    "tagline": "Convertisseur universel hors ligne avec 10 catégories physiques/numériques, favoris et recherche.",
+    "summary": "Convertissez dans 10 catégories (dont Temps, Pression, Énergie et Données), épinglez vos conversions favorites et recherchez les unités instantanément.",
+    "accountExplanation": "Utilitaire mathématique 100% hors ligne. Sans compte, sans publicité, conversions instantanées en millisecondes.",
+    "features": [
+      {
+        "title": "10 Catégories Hors Ligne Complètes",
+        "description": "Longueur, Masse, Température, Volume, Surface, Vitesse, Données, Temps, Pression et Énergie."
+      },
+      {
+        "title": "Conversions Favorites Épinglées",
+        "description": "Enregistrez vos paires les plus utilisées (ex. °C ↔ °F ou km ↔ mi) pour un accès en 1 tap."
+      },
+      {
+        "title": "Recherche Rapide d'Unités",
+        "description": "Filtrez toute unité par nom ou symbole directement dans la fenêtre de sélection."
+      },
+      {
+        "title": "Inversion Rapide et Copie Haptique",
+        "description": "Inversez entrée/sortie (↔️) et copiez les résultats exacts dans le presse-papiers en un geste."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Choisir Catégorie ou Favori",
+        "description": "Choisissez parmi 10 catégories ou touchez une paire favorite épinglée."
+      },
+      {
+        "title": "Chercher l'Unité et Saisir la Valeur",
+        "description": "Utilisez la barre de recherche pour trouver vite vos unités ; les résultats se mettent à jour en direct."
+      },
+      {
+        "title": "Épingler ou Copier le Résultat",
+        "description": "Touchez l'étoile pour épingler en favori ou touchez le résultat pour le copier."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Presse-papiers (expo-clipboard)",
+        "usage": "Copier les valeurs calculées."
+      }
+    ]
+  },
+  "azar-4all": {
+    "name": "Hasard 4All",
+    "tagline": "Roue 360° avec options enregistrées, dés, pile ou face et répartiteur d'équipes Fisher-Yates.",
+    "summary": "Prenez des décisions équitables : faites tourner la roue avec vos listes sauvegardées, lancez les dés, tirez à pile ou face et formez des équipes équilibrées sans pub.",
+    "accountExplanation": "Application 100% hors ligne et sans compte. Vos listes de roue sont conservées localement et tous les tirages s'exécutent équitablement sur l'appareil.",
+    "features": [
+      {
+        "title": "Roue 360° à Mémoire Locale",
+        "description": "Roue à physique fluide qui mémorise vos options personnalisées d'une session à l'autre."
+      },
+      {
+        "title": "Équipes Équilibrées (Fisher-Yates)",
+        "description": "Mélange les noms avec l'algorithme impartial Fisher-Yates en 2, 3 ou 4 équipes."
+      },
+      {
+        "title": "Dés Polyédriques et Pile ou Face",
+        "description": "Animations fluides avec retour haptique calibré au toucher ou en secouant le téléphone."
+      },
+      {
+        "title": "Tirage de Nombres Uniques",
+        "description": "Générez des nombres aléatoires uniques dans vos plages personnalisées sans doublons."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Choisir le Mode de Tirage",
+        "description": "Choisissez entre Roue, Dés, Pièce, Nombres ou Répartiteur d'équipes."
+      },
+      {
+        "title": "Configurer les Options",
+        "description": "Ajoutez les éléments de la roue (enregistrés en local) ou choisissez les faces des dés."
+      },
+      {
+        "title": "Toucher ou Secouer",
+        "description": "Appuyez sur le bouton d'action ou secouez votre téléphone pour lancer le tirage."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Retour Haptique (expo-haptics)",
+        "usage": "Vibrations physiques lors des lancers de dés et de pièce."
+      }
+    ]
+  },
+  "festivos-4all": {
+    "name": "Jours Fériés 4All",
+    "tagline": "Calendrier perpétuel multi-pays avec filtre Week-ends Prolongés et calculateur de Jours Ouvrés.",
+    "summary": "Consultez les jours fériés officiels de plusieurs pays, filtrez les week-ends prolongés, calculez les jours ouvrés entre deux dates et exportez hors ligne.",
+    "accountExplanation": "Les calculs perpétuels de jours fériés, ponts et jours ouvrés s'exécutent mathématiquement sur l'appareil. Aucun compte ni internet requis.",
+    "features": [
+      {
+        "title": "Sélecteur Multi-Pays Persistant",
+        "description": "Basculez entre Colombie, Mexique, Argentine, Espagne, Chili, Pérou, États-Unis et plus ; mémorise votre choix."
+      },
+      {
+        "title": "Filtre « Week-ends Prolongés Uniquement »",
+        "description": "Mettez en évidence tous les week-ends de 3 jours en un geste pour planifier vos escapades."
+      },
+      {
+        "title": "Calculateur Hors Ligne de Jours Ouvrés",
+        "description": "Calculez le nombre exact de jours travaillés entre deux dates hors week-ends et jours fériés officiels."
+      },
+      {
+        "title": "Compte à Rebours et Export Calendrier",
+        "description": "Voyez les jours restants avant le prochain jour férié et exportez-les dans votre calendrier natif."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Choisir le Pays et le Prochain Férié",
+        "description": "Touchez le drapeau en haut pour choisir votre pays (mémorisé automatiquement) et voir le compte à rebours."
+      },
+      {
+        "title": "Filtrer les Ponts ou Calculer les Jours Ouvrés",
+        "description": "Activez « Week-ends Prolongés » ou utilisez le calculateur hors ligne de Jours Ouvrés."
+      },
+      {
+        "title": "Exporter vers le Calendrier Natif",
+        "description": "Appuyez sur « Exporter » pour ajouter les jours fériés à Google ou Apple Calendar."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Calendrier (expo-calendar)",
+        "usage": "Enregistrer les jours fériés dans votre agenda personnel uniquement à votre demande."
+      }
+    ]
+  },
+  "cv-4all": {
+    "name": "CV 4All",
+    "tagline": "Créateur de CV 100% compatible ATS, studio de lettre de motivation et fusionneur de diplômes PDF sans filigrane.",
+    "summary": "Créez plusieurs CV ciblés parmi 6 modèles (3 ATS purs + 3 modernes), lancez l'analyseur hors ligne de mots-clés d'offre, stockez vos certificats localement et fusionnez le tout en un seul PDF propre.",
+    "accountExplanation": "Votre parcours, photo, diplômes et certificats résident strictement dans le stockage local privé de votre téléphone. Rien n'est jamais envoyé vers des serveurs tiers.",
+    "features": [
+      {
+        "title": "6 Modèles (3 ATS Purs + 3 Modernes)",
+        "description": "Formats ATS simple colonne Harvard, Tech et Executive plus 3 mises en page modernes avec couleur d'accent et photo optionnelle."
+      },
+      {
+        "title": "Score ATS Hors Ligne et Analyse de Mots-Clés",
+        "description": "Vérifiez la compatibilité ATS, inspectez l'extraction texte brut exacte et repérez les mots-clés manquants face à toute offre d'emploi hors ligne."
+      },
+      {
+        "title": "Studio Guidé de Lettre de Motivation",
+        "description": "3 structures éprouvées de lettre de motivation adaptables à tout poste avec export PDF soigné."
+      },
+      {
+        "title": "Coffre Local de Justificatifs et Fusion 1-PDF",
+        "description": "Envoyez vos diplômes via Partager Android, réordonnez-les et fusionnez-les avec votre CV en un seul PDF grâce à pdf-lib."
+      },
+      {
+        "title": "Dossiers Enregistrés et Sauvegarde JSON Portable",
+        "description": "Conservez vos dossiers fusionnés prêts à renvoyer et sauvegardez tous vos profils de CV à tout moment."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Remplir Votre Profil Professionnel",
+        "description": "Ajoutez expériences, formations, langues et compétences ; dupliquez vos profils selon les postes."
+      },
+      {
+        "title": "Choisir un Modèle et Lancer le Test ATS",
+        "description": "Sélectionnez Harvard/Tech/Executive ou un design moderne et vérifiez la compatibilité ATS avant d'exporter."
+      },
+      {
+        "title": "Joindre les Diplômes et Exporter 1 PDF",
+        "description": "Partagez vos certificats vers CV 4All, choisissez lesquels joindre et exportez un PDF propre sans filigrane."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Fichiers / Galerie (À la demande)",
+        "usage": "Importer une photo de profil optionnelle ou des certificats PDF uniquement lorsque vous les choisissez."
+      }
+    ]
+  },
+  "recetario-4all": {
+    "name": "Recettes 4All",
+    "tagline": "Livre de recettes familial hors ligne avec multi-photos, mémos vocaux, ajusteur de portions et livres PDF intelligents.",
+    "summary": "Préservez vos recettes de famille avec jusqu'à 6 photos, liste d'ustensiles, notes vocales, mode cuisine écran allumé et livres PDF intelligents réimportables en 1 tap.",
+    "accountExplanation": "Vos recettes, photos optimisées et enregistrements vocaux restent en local sur votre appareil. Les PDF intelligents partagés par messagerie circulent en pair-à-pair sans compte cloud.",
+    "features": [
+      {
+        "title": "Recettes Riches + Sélecteur Rapide d'Ustensiles",
+        "description": "Jusqu'à 6 photos auto-optimisées, sélection rapide d'ustensiles et appareils (+ saisie manuelle), chapitres personnalisés et mémos vocaux M4A."
+      },
+      {
+        "title": "Ajusteur Intelligent de Portions",
+        "description": "Adaptez le nombre de portions avec fractions culinaires réelles automatiques (¼, ½, ¾, ⅓, ⅔)."
+      },
+      {
+        "title": "Mode Cuisine Écran Allumé",
+        "description": "Ingrédients à cocher, étapes en grand format et minuteur intégré pleine largeur tout en gardant l'écran allumé."
+      },
+      {
+        "title": "Livres de Recettes PDF (3 Styles) + Audio",
+        "description": "Créez des livres PDF ornementaux avec couverture et index ; la réimportation en 1 tap associe PDF + note vocale même via WhatsApp."
+      },
+      {
+        "title": "Importateur WhatsApp et Schema.org",
+        "description": "Collez des recettes texte depuis vos discussions ou un JSON structuré pour créer des fiches propres instantanément."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Créer ou Importer des Recettes",
+        "description": "Ajoutez ingrédients, étapes, photos, ustensiles et une note vocale optionnelle — ou collez une recette d'un chat."
+      },
+      {
+        "title": "Cuisiner les Mains Libres",
+        "description": "Ajustez les portions et passez en Mode Cuisine pour cocher les ingrédients avec écran actif et minuteur."
+      },
+      {
+        "title": "Créer et Partager des Livres PDF Intelligents",
+        "description": "Sélectionnez vos recettes favorites, générez un livre PDF intelligent et partagez PDF + audio ensemble."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Microphone (Optionnel)",
+        "usage": "Enregistrer des notes vocales locales attachées aux recettes uniquement lorsque vous appuyez sur enregistrer."
+      },
+      {
+        "name": "Galerie (À la demande)",
+        "usage": "Choisir des photos de plats à optimiser et stocker localement."
+      }
+    ]
+  },
+  "ciclo-4all": {
+    "name": "Cycle 4All",
+    "tagline": "Suivi menstruel lunaire 100% privé avec 9 thèmes immersifs, graphiques sur 6 cycles, mode grossesse et widget 2×2.",
+    "summary": "Conçu pour une intimité absolue sans compte ni internet : prise en main en 4 étapes avec projections sur 6 mois, 9 thèmes complets, ajustement des règles en 1 tap, journal quotidien avec 25 symptômes et 6 modules optionnels, mode grossesse léger, verrou biométrique + FLAG_SECURE, rapport PDF gynécologique et sauvegardes AES-256-GCM.",
+    "accountExplanation": "Vos données intimes de santé ne quittent jamais votre téléphone et ne touchent aucun serveur cloud. Inclut des sauvegardes chiffrées AES-256-GCM + PBKDF2 (120 000 itérations) et un effacement d'urgence.",
+    "features": [
+      {
+        "title": "Calendrier Lunaire 6 Mois et Ajustement 1-Tap",
+        "description": "Projette 6 mois avec croissants fertiles, pleine lune d'ovulation lumineuse et jours du cycle ; corrigez facilement les jours passés ou futurs."
+      },
+      {
+        "title": "9 Thèmes Complets + Mode Grossesse",
+        "description": "Personnalisez fond, cartes et accents parmi 9 thèmes complets (Clair/Sombre, Rose, Lavande, Prune, Ciel, Corail, Sauge) ou passez en Mode Grossesse léger."
+      },
+      {
+        "title": "Journal Quotidien Visuel et Graphiques 6 Cycles",
+        "description": "Bandeau hebdomadaire, 25 symptômes illustrés, 6 modules activables (eau, glaire cervicale, poids/temp, tests, intimité, autopalpation) et graphiques avec ligne moyenne."
+      },
+      {
+        "title": "Vraie Confidentialité (Biométrie + FLAG_SECURE + AES-256)",
+        "description": "Verrou empreinte/PIN, blocage des captures d'écran, sauvegardes locales AES-256-GCM et widget 2×2 100% discret."
+      },
+      {
+        "title": "Rapport Clinique PDF pour Gynécologue",
+        "description": "Exportez une synthèse médicale claire avec durées de cycles, phase lutéale, symptômes principaux, constantes et notes pour vos rendez-vous."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Configuration Guidée en 4 Étapes",
+        "description": "Indiquez la durée habituelle de vos règles, de votre cycle et la dernière date de début pour projeter immédiatement les 6 prochains mois."
+      },
+      {
+        "title": "Choisir Votre Thème et Noter Votre Journée",
+        "description": "Choisissez parmi 9 thèmes dans les Paramètres, notez symptômes/eau/constantes dans Aujourd'hui ou touchez Modifier pour ajuster les règles."
+      },
+      {
+        "title": "Consulter les Graphiques ou Exporter le PDF",
+        "description": "Analysez les graphiques sur 6 cycles, passez en Mode Grossesse si besoin ou exportez votre PDF gynécologique / sauvegarde AES-256."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Notifications Locales (Optionnel)",
+        "usage": "Afficher des rappels locaux neutres via AlarmManager uniquement si vous les activez."
+      },
+      {
+        "name": "Biométrie (Optionnel)",
+        "usage": "Déverrouiller l'application localement par empreinte digitale ou code PIN."
+      }
+    ]
+  },
+  "medicinas-4all": {
+    "name": "Médicaments 4All",
+    "tagline": "Suivi familial des médicaments avec Mode Senior, format 12h/24h, rendez-vous/examens, coffre PDF médical et 2 widgets défilants (4×2 & 5×3).",
+    "summary": "Gérez les traitements de toute la famille hors ligne : planificateur automatique « Commencer maintenant », Mode Senior à grands boutons, horloge 12h AM/PM ou 24h, rendez-vous et analyses, coffre PDF médical et 2 widgets défilants (4×2 & 5×3).",
+    "accountExplanation": "Les profils cliniques de votre famille, traitements, ordonnances et résultats d'analyses restent strictement sur votre téléphone avec verrou biométrique, FLAG_SECURE et sauvegardes chiffrées AES-256-GCM.",
+    "features": [
+      {
+        "title": "Profils Familiaux Illimités + Fiche Clinique",
+        "description": "Photo optionnelle, groupe sanguin, assurance, allergies, médecin, contact d'urgence et Carte d'Urgence PDF imprimable."
+      },
+      {
+        "title": "Planificateur « Commencer maintenant » + Stock",
+        "description": "Saisissez ex. 30 comprimés toutes les 4 heures pour générer tous les horaires, alertes locales AlarmManager et alertes de stock bas."
+      },
+      {
+        "title": "Mode Senior (A+), 12h/24h et 2 Widgets Défilants",
+        "description": "Boutons géants PRIS / +15 MIN, choix 12h AM/PM ou 24h, repère visuel du comprimé et 2 widgets défilants (4×2 & 5×3) avec rendez-vous de la semaine."
+      },
+      {
+        "title": "Rendez-vous et Examens de Laboratoire avec Alertes",
+        "description": "Suivez consultations et bilans avec consignes de préparation (ex. à jeun) et rappels locaux anticipés."
+      },
+      {
+        "title": "Coffre de Documents Médicaux (Partager PDF)",
+        "description": "Partagez ordonnances et bilans PDF depuis WhatsApp/Fichiers vers Non assigné ou le dossier local privé d'un patient."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Créer les Profils Familiaux",
+        "description": "Ajoutez vos proches et complétez si souhaité leur fiche clinique d'urgence."
+      },
+      {
+        "title": "Planifier les Prises et Ajouter le Widget 4×2",
+        "description": "Utilisez « Commencer maintenant » (quantité + intervalle) ou des heures fixes, puis placez le widget 4×2 sur l'écran d'accueil."
+      },
+      {
+        "title": "Archiver Ordonnances et Analyses PDF",
+        "description": "Partagez tout PDF médical vers Médicaments 4All et attribuez-le au bon patient en 1 tap."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Alarmes et Notifications Locales",
+        "usage": "Déclencher ponctuellement les rappels locaux de médicaments et rendez-vous hors ligne."
+      },
+      {
+        "name": "Biométrie (Optionnel)",
+        "usage": "Verrouiller les dossiers médicaux et activer le mode discret des widgets."
+      }
+    ]
+  },
+  "estudio-4all": {
+    "name": "Studio Photo 4All",
+    "tagline": "Éditeur photo GPU OpenGL ES 2.0 : 92 filtres split-tone, mode beauté bilatéral, stickers/textes pivotables et zéro filigrane.",
+    "summary": "Retouchez vos photos avec fluidité sur tout Android : moteur persistant Kotlin/OpenGL ES 2.0 avec 92 filtres split-tone, mode beauté bilatéral YCbCr 13 points, curseurs tactiles, stickers et textes déplaçables/redimensionnables/pivotables avec export 1:1 et aperçu sans scintillement.",
+    "accountExplanation": "Tout l'étalonnage, les filtres et les retouches s'exécutent strictement sur le GPU local de votre appareil. Vos photos ne touchent jamais le cloud et s'exportent proprement dans Pictures/Estudio 4All.",
+    "features": [
+      {
+        "title": "Moteur GPU OpenGL ES 2.0 (Zéro Scintillement)",
+        "description": "Contexte EGL persistant avec bascule Avant/Après en 0 ms à double tampon et export pleine résolution jusqu'à 4096 px."
+      },
+      {
+        "title": "92 Filtres Split-Tone et Recettes Enregistrées",
+        "description": "Collections Portrait, 35mm, Cinéma, Culinaire, Voyage, N&B, Pastel et Classique avec vrai split-toning, courbe S argentique et recettes perso."
+      },
+      {
+        "title": "Mode Beauté Bilatéral + Curseurs Tactiles",
+        "description": "Lissage bilatéral YCbCr 13 points atténuant imperfections/pores et illuminant le teint tout en gardant yeux et cheveux nets."
+      },
+      {
+        "title": "Stickers SVG et Texte Interactifs (Export 1:1)",
+        "description": "Glissez, redimensionnez, pivotez et supprimez avec × en 1 tap sur la photo ; l'export natif AndroidX PathParser est fidèle 1:1 à l'aperçu."
+      },
+      {
+        "title": "Comparaison Instantanée et Annuler/Rétablir Complet",
+        "description": "Comparaison Avant/Après sans clignotement et historique complet couvrant filtres, réglages, stickers et textes."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Choisir une Photo dans Votre Galerie",
+        "description": "Ouvrez n'importe quelle image ; le moteur GPU génère aussitôt un aperçu fluide en 1080 px."
+      },
+      {
+        "title": "Appliquer Filtres, Réglages Pro et Calques",
+        "description": "Parcourez les filtres, ajustez les curseurs Pro ou la retouche naturelle, et ajoutez stickers, texte, cadres ou mosaïque de confidentialité."
+      },
+      {
+        "title": "Exporter en Haute Résolution Sans Filigrane",
+        "description": "Enregistrez directement dans Pictures/Estudio 4All en pleine qualité (jusqu'à 4096 px), totalement propre."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Galerie (Écriture seule à l'enregistrement)",
+        "usage": "Enregistrer votre photo retouchée dans Pictures/Estudio 4All via MediaStore."
+      }
+    ]
+  },
+  "videos-ligeros-4all": {
+    "name": "Vidéos Lite 4All",
+    "tagline": "Compressez, coupez et convertissez vos vidéos en MP4, HEVC (-40%) ou audio M4A jusqu'à 80% plus légers en 3 taps.",
+    "summary": "Réduisez drastiquement le poids de vos vidéos tout en préservant la netteté via AndroidX Media3 accéléré matériellement. Profils Léger/Équilibré/Élevé, 480p/720p/1080p/Original, coupe rapide, extraction M4A et historique interactif.",
+    "accountExplanation": "Toute la compression s'exécute localement sur l'encodeur vidéo matériel de votre téléphone (MediaCodec). Vos vidéos ne quittent jamais votre appareil et s'enregistrent dans Movies/Videos Ligeros 4All.",
+    "features": [
+      {
+        "title": "Jusqu'à 80% Plus Léger par Matériel",
+        "description": "AndroidX Media3 Transformer natif avec profils Léger, Équilibré et Élevé, 480p/720p/1080p/Original et estimateur de taille en direct."
+      },
+      {
+        "title": "MP4 H.264, HEVC (H.265) et Audio M4A",
+        "description": "Choisissez la compatibilité universelle (H.264), 40% d'économie en plus avec HEVC, ou extrayez l'audio M4A pur dans Music/Videos Ligeros 4All."
+      },
+      {
+        "title": "Coupe Rapide et Suppression du Son",
+        "description": "Ajustez début et fin avec précision ±1s / ±5s et coupez le son en option pour une compression maximale."
+      },
+      {
+        "title": "Historique Intelligent avec Actions",
+        "description": "Ouvrez ou partagez les fichiers compressés depuis l'historique, avec détection automatique si un fichier a été déplacé ou supprimé."
+      },
+      {
+        "title": "Conçu pour les Longues Vidéos",
+        "description": "Garde l'écran allumé pendant l'encodage et vérifie l'espace disque disponible (StatFs) avant de démarrer."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Choisir Votre Vidéo",
+        "description": "Ouvrez le sélecteur natif de galerie (sans permissions intrusives) et vérifiez la taille et la durée."
+      },
+      {
+        "title": "Choisir Format, Qualité et Coupe",
+        "description": "Sélectionnez MP4, HEVC ou M4A, le niveau de compression et la résolution, puis coupez si besoin."
+      },
+      {
+        "title": "Compresser, Enregistrer et Partager",
+        "description": "Comparez le gain Avant vs Après, enregistrez en 1 tap dans la galerie ou partagez directement sur WhatsApp."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Stockage (MediaStore Écriture Seule)",
+        "usage": "Enregistrer les vidéos compressées ou l'audio M4A dans Movies / Music sans large permission de lecture."
+      }
+    ]
+  },
+  "video-4all": {
+    "name": "Vidéo 4All",
+    "tagline": "Éditeur vidéo social multipiste GPU Media3 : 92 filtres, rampes de vitesse, PIP, sous-titres SRT, voix off et compression HEVC.",
+    "summary": "Montez Reels, TikToks et Shorts 100% hors ligne sans filigrane. Aperçu live TextureView (rotation, miroir, transitions animées, plein écran), gestionnaire de calques par ordre Z glissable, 92 filtres GPU, import .srt, voix off synchronisée et export 480p/720p/1080p, H.264, HEVC ou M4A.",
+    "accountExplanation": "Tout le rendu multipiste, les shaders GPU et les exports tournent sur l'appareil via AndroidX Media3 (Apache 2.0). Vos projets sont sauvegardés en local avec copies atomiques .bak et ne quittent jamais votre téléphone.",
+    "features": [
+      {
+        "title": "Montage GPU Multipiste (AndroidX Media3)",
+        "description": "Coupez, divisez, dupliquez, figez une image, pivotez, mettez en miroir, appliquez transitions GPU et rampes de vitesse sans filigrane."
+      },
+      {
+        "title": "92 Filtres Split-Tone et Calques Ordre Z",
+        "description": "Gérez clips, texte, stickers vectoriels SVG, PIP et sous-titres .srt dans un gestionnaire multipiste réorganisable."
+      },
+      {
+        "title": "Voix Off, Musique et Aperçu Plein Écran",
+        "description": "Enregistrez une voix off ou extrayez l'audio d'une vidéo, mixez les niveaux en direct et vérifiez en plein écran sur TextureView."
+      },
+      {
+        "title": "Export Pro et Compression Intégrée",
+        "description": "Exportez en 480p/720p/1080p à 30/60 FPS, débit Élevé/Équilibré/Léger, MP4 H.264, HEVC (-40%) ou audio seul M4A."
+      },
+      {
+        "title": "Renforcé pour les Projets Longs",
+        "description": "Sauvegarde atomique .bak, détection de médias manquants, recyclage des bitmaps, contrôle disque StatFs et écran maintenu allumé à l'export."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Créer un Projet et Choisir le Ratio",
+        "description": "Choisissez 9:16, 4:5, 1:1 ou 16:9 et importez vos clips vidéo et photos depuis la galerie."
+      },
+      {
+        "title": "Éditer Clips, Audio, Filtres et Calques",
+        "description": "Ajustez découpes, filtres GPU, textes, stickers, voix off et hiérarchie des calques."
+      },
+      {
+        "title": "Exporter au Format Idéal",
+        "description": "Choisissez résolution, FPS et format (H.264, HEVC ou M4A) et enregistrez directement dans Movies/Video 4All."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Caméra et Microphone (Optionnel)",
+        "usage": "Enregistrer des voix off ou capturer des clips uniquement sur demande."
+      },
+      {
+        "name": "Galerie (MediaStore)",
+        "usage": "Importer des clips et enregistrer les vidéos exportées dans Movies/Video 4All."
+      }
+    ]
+  }
+}

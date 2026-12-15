@@ -1,6 +1,7 @@
 ---
 import ThemeToggle from '../components/ThemeToggle.astro';
 import LanguageSwitcher from '../components/LanguageSwitcher.astro';
+import { getWebUi } from '../i18n';
 
 interface Props {
   title: string;
@@ -10,6 +11,7 @@ interface Props {
   ogImage?: string;
   alternateLangs?: string[];
   alternatePathTemplate?: string;
+  noIndex?: boolean;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
@@ -27,101 +29,11 @@ const {
   ogImage = '/og-4all.png',
   alternateLangs = [],
   alternatePathTemplate,
+  noIndex = false,
   jsonLd,
 } = Astro.props;
 
-const footerUi: Record<string, {
-  stats: string;
-  zeroTel: string;
-  terms: string;
-  privacy: string;
-  license: string;
-  press: string;
-  madeBy: string;
-  noncommercial: string;
-}> = {
-  es: {
-    stats: '22 Apps · 26 Idiomas · 100% Sin Conexión',
-    zeroTel: 'Cero Telemetría · 100% Offline',
-    terms: 'Términos',
-    privacy: 'Privacidad',
-    license: 'Licencia',
-    press: 'Prensa',
-    madeBy: 'Hecho con amor por ',
-    noncommercial: 'Software no comercial que respeta tu privacidad.',
-  },
-  pt: {
-    stats: '22 Apps · 26 Idiomas · 100% Offline',
-    zeroTel: 'Zero Telemetria · 100% Offline',
-    terms: 'Termos',
-    privacy: 'Privacidade',
-    license: 'Licença',
-    press: 'Imprensa',
-    madeBy: 'Feito com carinho por ',
-    noncommercial: 'Software não comercial que respeita sua privacidade.',
-  },
-  fr: {
-    stats: '22 Apps · 26 Langues · 100% Hors Ligne',
-    zeroTel: 'Zéro Télémétrie · 100% Hors Ligne',
-    terms: 'Conditions',
-    privacy: 'Confidentialité',
-    license: 'Licence',
-    press: 'Presse',
-    madeBy: 'Créé avec soin par ',
-    noncommercial: 'Logiciel non commercial respectueux de votre vie privée.',
-  },
-  de: {
-    stats: '22 Apps · 26 Sprachen · 100% Offline',
-    zeroTel: 'Keine Telemetrie · 100% Offline',
-    terms: 'Bedingungen',
-    privacy: 'Datenschutz',
-    license: 'Lizenz',
-    press: 'Presse',
-    madeBy: 'Erstellt mit Leidenschaft von ',
-    noncommercial: 'Nicht-kommerzielle, datenschutzfreundliche Software.',
-  },
-  it: {
-    stats: '22 App · 26 Lingue · 100% Offline',
-    zeroTel: 'Zero Telemetria · 100% Offline',
-    terms: 'Termini',
-    privacy: 'Privacy',
-    license: 'Licenza',
-    press: 'Stampa',
-    madeBy: 'Creato con cura da ',
-    noncommercial: 'Software non commerciale che rispetta la tua privacy.',
-  },
-  hi: {
-    stats: '22 ऐप्स · 26 भाषाएँ · 100% ऑफ़लाइन',
-    zeroTel: 'शून्य टेलीमेट्री · 100% ऑफ़लाइन',
-    terms: 'शर्तें',
-    privacy: 'गोपनीयता',
-    license: 'लाइसेंस',
-    press: 'प्रेस',
-    madeBy: 'प्रेम से निर्मित: ',
-    noncommercial: 'गैर-व्यावसायिक, गोपनीयता-सम्मानजनक सॉफ़्टवेयर।',
-  },
-  id: {
-    stats: '22 Aplikasi · 26 Bahasa · 100% Offline',
-    zeroTel: 'Nol Telemetri · 100% Offline',
-    terms: 'Ketentuan',
-    privacy: 'Privasi',
-    license: 'Lisensi',
-    press: 'Pers',
-    madeBy: 'Dibuat dengan penuh perhatian oleh ',
-    noncommercial: 'Perangkat lunak nonkomersial yang menghormati privasi Anda.',
-  },
-  en: {
-    stats: '22 Apps · 26 Languages · 100% Offline',
-    zeroTel: 'Zero Telemetry · 100% Offline',
-    terms: 'Terms',
-    privacy: 'Privacy',
-    license: 'License',
-    press: 'Press',
-    madeBy: 'Made with love by ',
-    noncommercial: 'Noncommercial, privacy-respecting software.',
-  },
-};
-const f = footerUi[lang] ?? footerUi.en;
+const f = getWebUi(lang);
 
 const canonicalUrl = new URL(canonicalPath ?? Astro.url.pathname, SITE_URL).toString();
 const ogImageUrl = new URL(ogImage, SITE_URL).toString();
@@ -140,12 +52,13 @@ const buildAlternateUrl = (code: string) => {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
+    {noIndex && <meta name="robots" content="noindex, follow" />}
     <link rel="canonical" href={canonicalUrl} />
 
-    {alternateLangs.length > 0 && alternateLangs.map((code) => (
+    {!noIndex && alternateLangs.length > 0 && alternateLangs.map((code) => (
       <link rel="alternate" hreflang={toHreflang(code)} href={buildAlternateUrl(code)} />
     ))}
-    {alternateLangs.length > 0 && (
+    {!noIndex && alternateLangs.length > 0 && (
       <link rel="alternate" hreflang="x-default" href={buildAlternateUrl('en')} />
     )}
 

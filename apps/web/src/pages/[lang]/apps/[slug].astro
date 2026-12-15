@@ -1,16 +1,12 @@
 ---
 // [slug].astro — Ficha técnica y manual detallado de cada app del ecosistema 4All
 import Layout from '../../../layouts/Layout.astro';
-import { APPS_DATA, getLocalizedAppName, type AppData } from '../../../data/appsData';
+import { APPS_DATA, type AppData } from '../../../data/appsData';
 import { APP_SEO_DATA } from '../../../data/appSeoData';
 import { getWidgetsForApp } from '../../../data/widgetsData';
-import {
-  DETAIL_PAGE_UI,
-  EXTRA_APP_COPY,
-  PRIORITY_8_LOCALES,
-  getObtainiumAppUrl,
-  isPriorityLocale,
-} from '../../../data/appTranslations8';
+import { getObtainiumAppUrl } from '../../../data/appTranslations8';
+import { INDEXED_SEO_LOCALES, isIndexedSeoLocale } from '../../../i18n/config';
+import { getLocalizedAppData, getWebUi } from '../../../i18n';
 import versionsData from '../../../../public/versions.json';
 
 export function getStaticPaths() {
@@ -80,13 +76,9 @@ const ui = {
 };
 
 const isSpanish = lang === 'es';
-const isEn = lang === 'en';
-const priorityLang = isPriorityLocale(lang) ? lang : 'en';
-const t = DETAIL_PAGE_UI[priorityLang];
-const extraCopy =
-  priorityLang !== 'en' && priorityLang !== 'es'
-    ? EXTRA_APP_COPY[app.slug]?.[priorityLang]
-    : undefined;
+const isIndexed = isIndexedSeoLocale(lang);
+const t = getWebUi(lang);
+const locApp = getLocalizedAppData(app, lang);
 const versionEntry = (versionsData as any)?.apps?.[app.slug];
 const appVersion = versionEntry?.version ?? '1.0.4';
 const appSizeMB: number | undefined = versionEntry?.sizeMB;
@@ -123,39 +115,33 @@ const categoryConfig = {
 
 const cfg = categoryConfig[app.category];
 
-// Contenido localizado en los 8 idiomas prioritarios (es, en, pt, de, fr, it, hi, id)
-const tagline = isSpanish ? app.tagline.es : (extraCopy?.tagline ?? app.tagline.en);
-const summary = isSpanish ? app.summary.es : (extraCopy?.summary ?? app.summary.en);
+// Contenido localizado en los 26 idiomas
+const tagline = locApp.tagline;
+const summary = locApp.summary;
 const accountBadge = t.noAccountBadge;
-const accountExplanation = isSpanish ? app.accountExplanation.es : app.accountExplanation.en;
-const features = isSpanish ? app.features.es : app.features.en;
-const manualSteps = isSpanish ? app.manualSteps.es : app.manualSteps.en;
-const permissions = isSpanish ? app.permissions.es : app.permissions.en;
+const accountExplanation = locApp.accountExplanation;
+const features = locApp.features;
+const manualSteps = locApp.manualSteps;
+const permissions = locApp.permissions;
 
 // Apps relacionadas de la misma categoría
 const relatedApps = APPS_DATA.filter(a => a.category === app.category && a.slug !== app.slug);
-const displayName = extraCopy?.name ?? getLocalizedAppName(app, lang);
-const reportLabels: Record<string, string> = {
-  es: 'Reportar / Sugerir',
-  en: 'Report / Suggest',
-  pt: 'Relatar / Sugerir',
-  fr: 'Signaler / Suggérer',
-  de: 'Melden / Vorschlagen',
-  it: 'Segnala / Suggerisci',
-  hi: 'रिपोर्ट / सुझाव',
-  id: 'Laporkan / Saran',
-};
-const reportBtnLabel = reportLabels[lang] ?? reportLabels.en;
+const displayName = locApp.name;
+const reportBtnLabel = t.reportBtn;
 
 const SITE_URL = import.meta.env.PUBLIC_SITE_URL || 'https://apps4all.mauriciosg.com';
 const seoLang: 'es' | 'en' = isSpanish ? 'es' : 'en';
 const seoEntry = APP_SEO_DATA[app.slug];
 const seoFaqs = seoEntry?.faqs[seoLang] ?? [];
 
-const pageTitle = seoEntry?.seoTitle[seoLang] ?? `${displayName} — ${t.titleSuffix}`;
-const pageDescription = seoEntry?.seoDescription[seoLang] ?? `${tagline} ${summary}`;
+const pageTitle = (isSpanish || lang === 'en') && seoEntry?.seoTitle[seoLang]
+  ? seoEntry.seoTitle[seoLang]
+  : `${displayName} — ${t.titleSuffix}`;
+const pageDescription = (isSpanish || lang === 'en') && seoEntry?.seoDescription[seoLang]
+  ? seoEntry.seoDescription[seoLang]
+  : `${tagline} ${summary}`;
 
-const canonicalLang = isPriorityLocale(lang) ? lang : 'en';
+const canonicalLang = isIndexed ? lang : 'en';
 const canonicalPath = `/${canonicalLang}/apps/${app.slug}/`;
 const appCategorySchema =
   app.category === 'productivity'
@@ -250,8 +236,9 @@ const appJsonLd = [
   lang={lang}
   canonicalPath={canonicalPath}
   ogImage={app.iconUrl}
-  alternateLangs={[...PRIORITY_8_LOCALES]}
+  alternateLangs={[...INDEXED_SEO_LOCALES]}
   alternatePathTemplate={`/{lang}/apps/${app.slug}/`}
+  noIndex={!isIndexed}
   jsonLd={appJsonLd}
 >
   <div class="min-h-screen pt-8 pb-20 bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 transition-colors duration-300">
@@ -770,27 +757,30 @@ const appJsonLd = [
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            {relatedApps.slice(0, 4).map((rel) => (
+            {relatedApps.slice(0, 4).map((rel) => {
+              const relLoc = getLocalizedAppData(rel, lang);
+              return (
               <a
                 href={`/${lang}/apps/${rel.slug}/`}
-                title={APP_SEO_DATA[rel.slug]?.anchorText[seoLang] ?? getLocalizedAppName(rel, lang)}
+                title={relLoc.name}
                 class="p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-primary/50 transition-all text-center group"
               >
                 <img
                   src={rel.iconUrl}
-                  alt={getLocalizedAppName(rel, lang)}
+                  alt={relLoc.name}
                   width="56"
                   height="56"
                   decoding="async"
                   class="w-14 h-14 mx-auto rounded-xl object-contain drop-shadow-md mb-2 group-hover:scale-105 transition-transform"
                   loading="lazy"
                 />
-                <div class="text-xs font-bold text-zinc-900 dark:text-white truncate">{getLocalizedAppName(rel, lang)}</div>
+                <div class="text-xs font-bold text-zinc-900 dark:text-white truncate">{relLoc.name}</div>
                 <div class="text-[10px] text-zinc-500 dark:text-zinc-400 mt-1 line-clamp-2">
-                  {APP_SEO_DATA[rel.slug]?.anchorText[seoLang] ?? (isEn ? '100% Offline' : '100% Sin Conexión')}
+                  {relLoc.tagline}
                 </div>
               </a>
-            ))}
+              );
+            })}
           </div>
         </section>
       )}

@@ -1,0 +1,1058 @@
+{
+  "apuntes-4all": {
+    "name": "笔记 4All",
+    "tagline": "快速本地记事本，配备加密私密保险库、Markdown 预览和交互式待办清单。",
+    "summary": "100% 离线记录 Markdown 笔记、附加本地照片、创建待办清单，并使用 256 位加密和生物识别锁定机密笔记。",
+    "accountExplanation": "本应用 100% 本地离线运行。您的笔记、附加照片和私密文件夹绝不会离开手机，您可随时导出或导入 JSON 备份。",
+    "features": [
+      {
+        "title": "加密私密保险库（256 位）",
+        "description": "使用本地加密以及指纹或面部解锁保护机密笔记。"
+      },
+      {
+        "title": "Markdown 预览与本地照片",
+        "description": "排版标题、粗体和列表，并附加存储在设备本地的图片。"
+      },
+      {
+        "title": "交互式待办清单",
+        "description": "创建带复选框、动态删除线和进度计数器的任务清单。"
+      },
+      {
+        "title": "全局搜索与置顶笔记",
+        "description": "毫秒级查找任意笔记，并将重要笔记置顶显示。"
+      },
+      {
+        "title": "JSON 备份与恢复",
+        "description": "无需任何外部服务器即可导出和导入便携式备份。"
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "创建笔记或清单",
+        "description": "点击主屏幕上的“+”按钮，在编辑器、Markdown 预览、照片附件或待办清单之间自由切换。"
+      },
+      {
+        "title": "锁定至私密保险库",
+        "description": "将任意笔记标记为私密，即可通过设备生物识别在本地加密锁定。"
+      },
+      {
+        "title": "导出或恢复备份",
+        "description": "在设置中生成便携式 JSON 备份，或在新手机上恢复先前的副本。"
+      }
+    ],
+    "permissions": [
+      {
+        "name": "生物识别（指纹 / 面部）",
+        "usage": "仅用于在本地解锁私密保险库。"
+      },
+      {
+        "name": "相册与本地存储",
+        "usage": "用于向笔记附加照片以及导出/导入 JSON 备份。"
+      }
+    ]
+  },
+  "seguridad-4all": {
+    "name": "密码库 4All",
+    "tagline": "高熵密码与助记短语生成器，内置无容量限制的本地加密保险库。",
+    "summary": "生成随机密码或 128 词助记短语，检测比特熵，30 秒自动清空剪贴板，并将凭据存储在离线加密保险库中。",
+    "accountExplanation": "所有密码生成、MAC 认证加密和保险库存储均完全在您的设备上进行。无需账号或远程服务器，可随时创建本地加密备份。",
+    "features": [
+      {
+        "title": "密码与助记短语生成器",
+        "description": "生成高熵随机密码或基于 128 词词典的易记助记短语。"
+      },
+      {
+        "title": "无限制 MAC 校验生物识别保险库",
+        "description": "存储用户名、密码和备注，无 2 KB 限制，支持指纹或面部解锁。"
+      },
+      {
+        "title": "30 秒剪贴板自动清空",
+        "description": "30 秒后自动清除剪贴板中已复制的密码。"
+      },
+      {
+        "title": "本地加密备份与到期提醒",
+        "description": "在本地导出/导入加密保险库备份，并跟踪 30/90/180 天密码更换周期。"
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "选择生成模式",
+        "description": "选择随机密码或易记助记短语，并调整长度和字符集。"
+      },
+      {
+        "title": "安全复制",
+        "description": "查看比特熵并安全复制，剪贴板将在 30 秒后自动清空。"
+      },
+      {
+        "title": "保存至保险库",
+        "description": "在生物识别保护下保存标题、用户名、密码和备注，并导出加密备份。"
+      }
+    ],
+    "permissions": [
+      {
+        "name": "生物识别 (expo-local-authentication)",
+        "usage": "在设备上解锁本地加密保险库。"
+      },
+      {
+        "name": "安全存储 (expo-secure-store)",
+        "usage": "在硬件安全芯片内保护主密钥。"
+      }
+    ]
+  },
+  "pdf-4all": {
+    "name": "PDF 4All",
+    "tagline": "14 合一本地 PDF 套件——签名、AES-256 加密、照片 ↔ PDF、页码和解锁，100% 离线。",
+    "summary": "100% 离线阅读 PDF（含加密文件）、AES-256 加密或解锁、手写签名（300 DPI）、照片 ↔ PDF 互转、添加页码、扫描、合并、拆分、排序、优化、旋转 90° 和添加水印。",
+    "accountExplanation": "本应用无需任何账号。所有 PDF 文档编辑均在设备本地内存中完成，确保彻底隐私。",
+    "features": [
+      {
+        "title": "14 款完整 PDF 工具",
+        "description": "阅读、AES-256 加密、移除密码、手写签名、照片转 PDF、PDF 转高清图片、页码、扫描、合并、拆分、页面排序、优化、旋转 90° 及水印。"
+      },
+      {
+        "title": "300 DPI 手写签名与页码",
+        "description": "使用黑色或藏青色墨水绘制并保存本地签名以盖章至任意页面，或添加清晰的页码（1、1 / N、P. 1 / N）。"
+      },
+      {
+        "title": "AES-256 加密与本地解锁",
+        "description": "使用 AES-256 密码锁定机密 PDF、阅读加密账单，并 100% 离线创建已解锁副本（需输入已知密码）。"
+      },
+      {
+        "title": "照片转 PDF 与 PDF 转高清 JPG 图片",
+        "description": "选择并重新排序多张照片合成为单个 PDF，或将每页 PDF 导出为高清 JPG 直接保存至 Pictures/PDF 4All。"
+      },
+      {
+        "title": "一键保存与矢量编辑",
+        "description": "相机扫描、合并、拆分、重排页面、添加对角水印，并直接保存至 Downloads/PDF 4All。"
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "选择工具",
+        "description": "在主屏幕上选择 14 款工具中的任意一款（签名、AES-256 加密、照片转 PDF、PDF 转图片、页码、合并等）。"
+      },
+      {
+        "title": "选取本地文件",
+        "description": "直接从手机存储中选择 PDF 文档或图片。"
+      },
+      {
+        "title": "处理、保存与分享",
+        "description": "文件在本地 CPU 上处理，直接保存至 Downloads/PDF 4All（图片保存至 Pictures/PDF 4All）或立即分享。"
+      }
+    ],
+    "permissions": [
+      {
+        "name": "相机与相册",
+        "usage": "拍摄或选取纸质文档照片以转换为 PDF。"
+      },
+      {
+        "name": "本地存储",
+        "usage": "读取所选 PDF 文件并保存处理后的文档或导出的图片。"
+      }
+    ]
+  },
+  "docs-4all": {
+    "name": "文档 4All",
+    "tagline": "超轻量、安全的离线阅读器，支持 Word、Excel、CSV、Markdown 和纯文本。",
+    "summary": "瞬间打开 .docx、.xlsx、.csv、.txt 和 .md 文件，支持阅读缩放、最近记录、实时搜索和 PDF 导出。",
+    "accountExplanation": "100% 断网运行且无需账号。在本地内存中直接读取文件，并内置内存溢出保护。",
+    "features": [
+      {
+        "title": "5 种格式，告别臃肿办公套件",
+        "description": "离线阅读 Word (.docx)、Excel (.xlsx)、.csv 表格、Markdown (.md) 和纯文本 (.txt)。"
+      },
+      {
+        "title": "字体缩放与最近历史",
+        "description": "可在 12px 至 24px 之间调节阅读字号，一键重新打开最近文档。"
+      },
+      {
+        "title": "Excel 工作表导航",
+        "description": "在工作簿 (.xlsx) 的多个工作表间无缝切换，支持实时关键词搜索。"
+      },
+      {
+        "title": "PDF 导出与 10 MB 内存保护",
+        "description": "将任意已打开文档导出为 PDF，并对超大文件提供内存保护。"
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "打开文档",
+        "description": "点击“打开文件”，从存储中选取 .docx、.xlsx、.csv、.md 或 .txt 文件。"
+      },
+      {
+        "title": "阅读、搜索与缩放",
+        "description": "使用 A-/A+ 按钮调节字号，通过搜索栏快速跳转到目标内容。"
+      },
+      {
+        "title": "导出为 PDF",
+        "description": "点击导出即可生成整洁的 PDF 副本并随时分享。"
+      }
+    ],
+    "permissions": [
+      {
+        "name": "文件存储",
+        "usage": "从手机存储文件夹中选取并读取文档。"
+      }
+    ]
+  },
+  "notas-voz-4all": {
+    "name": "语音笔记 4All",
+    "tagline": "高保真录音机，支持暂停/继续、分类标签和无损裁剪。",
+    "summary": "熄屏录制 M4A/AAC 会议音频，支持暂停与继续、标签整理、实时搜索和倍速播放控制。",
+    "accountExplanation": "所有 M4A 录音、分类标签和裁剪标记均仅保留在您的设备上。无账号、无云端、无人为时长限制。",
+    "features": [
+      {
+        "title": "暂停/继续与熄屏录音",
+        "description": "随时暂停和继续，并可在后台连续录制数小时。"
+      },
+      {
+        "title": "实时搜索与分类标签",
+        "description": "按分类（工作、个人、灵感、会议）整理语音备忘，并即时筛选。"
+      },
+      {
+        "title": "变速播放（1x / 1.5x / 2x）",
+        "description": "加快播放速度的同时保持自然人声语调。"
+      },
+      {
+        "title": "无损裁剪与重置",
+        "description": "在不修改原始文件的情况下设置起止播放点，并支持一键重置。"
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "录制、暂停与继续",
+        "description": "点击麦克风按钮，可随时暂停、继续或锁屏而不会中断录音。"
+      },
+      {
+        "title": "添加标签与搜索",
+        "description": "指定标题和分类标签，快速定位任意录音。"
+      },
+      {
+        "title": "播放、裁剪与分享",
+        "description": "调整播放速度、设置裁剪区间，并直接分享 M4A 文件。"
+      }
+    ],
+    "permissions": [
+      {
+        "name": "麦克风 (expo-av)",
+        "usage": "在录制语音笔记时采集环境声音。"
+      },
+      {
+        "name": "后台音频服务",
+        "usage": "在屏幕锁定时保持录音持续进行。"
+      }
+    ]
+  },
+  "qr-4all": {
+    "name": "QR 4All",
+    "tagline": "二维码生成器与扫描仪，支持自定义样式、持久化 Logo 和本地 JSON 备份。",
+    "summary": "生成 10 种格式的静态 QR 码，支持渐变色、边框和自定义 Logo（H 级容错），可扫描二维码/条形码并本地备份。",
+    "accountExplanation": "扫描仪、QR 设计工作室、已保存的 Logo 及历史记录均 100% 离线运行。换机时可随时导出或恢复 JSON 历史。",
+    "features": [
+      {
+        "title": "10 种静态 QR 格式",
+        "description": "支持 Wi-Fi、网址、WhatsApp、vCard 联系人、电话、邮箱、短信、Bitcoin、PayPal 和纯文本。"
+      },
+      {
+        "title": "SVG 预设与持久化相册 Logo",
+        "description": "内置 10 款矢量图标，或将您自己的专属 Logo 永久保存在设备本地。"
+      },
+      {
+        "title": "色彩、渐变与行动号召边框",
+        "description": "双色渐变和可编辑边框，自动启用 H 级（30%）容错冗余。"
+      },
+      {
+        "title": "“仅 QR”或“QR + 条形码”扫描仪",
+        "description": "切换扫描模式避免误扫，支持实时相机、手电筒或相册图片识别。"
+      },
+      {
+        "title": "本地 JSON 备份与恢复",
+        "description": "无需账号即可导出和导入您保存的 QR 码收藏。"
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "选择格式",
+        "description": "在“内容”中选择格式（Wi-Fi、WhatsApp、vCard 等）并填写信息。"
+      },
+      {
+        "title": "自定义样式与 Logo",
+        "description": "在“设计”中选择颜色或渐变、添加 SVG 预设或自定义 Logo 以及边框。"
+      },
+      {
+        "title": "保存、分享或扫描",
+        "description": "导出高清 PNG 至相册，或使用仅 QR / QR + 条形码模式进行扫描。"
+      }
+    ],
+    "permissions": [
+      {
+        "name": "相机 (expo-camera)",
+        "usage": "实时扫描 QR 码和条形码。"
+      },
+      {
+        "name": "相册",
+        "usage": "从照片扫描 QR 码、上传自定义 Logo 并保存生成的二维码。"
+      }
+    ]
+  },
+  "zip-4all": {
+    "name": "ZIP 4All",
+    "tagline": "ZIP 压缩与解压工具，支持 AES-256 加密及选择性提取文件。",
+    "summary": "使用或不使用 AES-256 密码压缩文件，预览压缩包内容，并可全部解压或仅提取所需文件。",
+    "accountExplanation": "100% 在设备 CPU 和本地存储上运行。无需账号，绝无文件离开您的手机。",
+    "features": [
+      {
+        "title": "高强度 AES-256 加密",
+        "description": "使用银行级密码加密（原生 zip4j）保护您的压缩包。"
+      },
+      {
+        "title": "压缩包预览与选择性解压",
+        "description": "解压前先浏览 ZIP 目录，只勾选提取您真正需要的文件。"
+      },
+      {
+        "title": "内置图片与文本预览",
+        "description": "在本地直接预览图片（.jpg、.png、.webp）和文本（.txt、.json、.csv、.md）。"
+      },
+      {
+        "title": "压缩率统计",
+        "description": "清晰展示原始大小、压缩后大小及精确节省的空间百分比。"
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "压缩文件",
+        "description": "从设备选取照片或文档，并可选择设置 AES-256 密码保护。"
+      },
+      {
+        "title": "查看 ZIP 内容",
+        "description": "打开任意 .zip 文件，在解压前浏览其内部条目。"
+      },
+      {
+        "title": "全部或选择性解压",
+        "description": "解压整个压缩包，或勾选单个文件进行保存或分享。"
+      }
+    ],
+    "permissions": [
+      {
+        "name": "本地存储",
+        "usage": "在设备本地文件夹中读取和写入压缩包文件。"
+      }
+    ]
+  },
+  "fotos-ligeras-4all": {
+    "name": "轻量照片 4All",
+    "tagline": "批量照片压缩器，配备 EXIF 隐私保护和 90° 旋转功能。",
+    "summary": "最高缩减 90% 照片体积，自动清除 GPS/EXIF 元数据，支持 90° 旋转及压缩前后清晰度对比。",
+    "accountExplanation": "照片压缩与 EXIF 元数据清除均 100% 在设备 GPU/CPU 上完成。您的私密照片绝不会离开手机。",
+    "features": [
+      {
+        "title": "EXIF 隐私保护盾",
+        "description": "分享前在重新编码时自动清除 GPS 坐标和相机元数据。"
+      },
+      {
+        "title": "90° 旋转与前后对比滑块",
+        "description": "压缩前旋转方向不正的照片，并通过对比滑块检查画质清晰度。"
+      },
+      {
+        "title": "智能批量预设",
+        "description": "提供 WhatsApp、邮件（<2MB）、极限省空间和高质量一键预设。"
+      },
+      {
+        "title": "专属相册文件夹",
+        "description": "保存至“Fotos Ligeras”相册，绝不覆盖您的原始照片。"
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "选取照片",
+        "description": "从相册中选择一张或多张图片。"
+      },
+      {
+        "title": "旋转并选择预设",
+        "description": "按需旋转 90°，选择 WhatsApp、邮件、极限省空间或自定义画质。"
+      },
+      {
+        "title": "对比并保存",
+        "description": "查看节省的 MB 空间、确认 EXIF 保护，随后保存或分享。"
+      }
+    ],
+    "permissions": [
+      {
+        "name": "相册 (expo-media-library)",
+        "usage": "读取原始照片并将压缩后的副本保存至专属相册。"
+      }
+    ]
+  },
+  "lupa-4all": {
+    "name": "放大镜 4All",
+    "tagline": "数字放大镜，提供 1x–4x 预设倍率、清晰定格画面与医用高对比度滤镜。",
+    "summary": "单手切换 1x/2x/3x/4x 缩放预设，定格清晰画面、使用低视力滤镜和手电筒，轻松阅读标签与小字。",
+    "accountExplanation": "纯本地视觉辅助工具，零网络使用。仅在您保存定格画面时按需请求相册权限。",
+    "features": [
+      {
+        "title": "单手缩放预设（1x–4x）",
+        "description": "一键直达 1x、2x、3x 或 4x 倍率，或用平滑滑块精细微调。"
+      },
+      {
+        "title": "真实高清画面定格",
+        "description": "捕捉稳定清晰的高清静态画面以便舒适阅读，并可按需保存。"
+      },
+      {
+        "title": "临床级高对比度滤镜",
+        "description": "专为低视力阅读定制的黄/黑、反色及黑白模式。"
+      },
+      {
+        "title": "内置 LED 手电筒",
+        "description": "一键照亮昏暗环境下的标签和餐厅菜单。"
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "对准并放大",
+        "description": "对准文字，点击 1x、2x、3x 或 4x 预设，光线不足时开启手电筒。"
+      },
+      {
+        "title": "定格画面",
+        "description": "点击“定格”捕捉稳定清晰的画面，方便轻松阅读。"
+      },
+      {
+        "title": "切换滤镜或保存",
+        "description": "切换对比度滤镜，或按需将定格画面保存至相册。"
+      }
+    ],
+    "permissions": [
+      {
+        "name": "相机 (expo-camera)",
+        "usage": "用于实时放大取景和 LED 手电筒控制。"
+      },
+      {
+        "name": "相册（按需）",
+        "usage": "仅在您点击保存定格画面时请求。"
+      }
+    ]
+  },
+  "reproductor-4all": {
+    "name": "音乐播放器 4All",
+    "tagline": "发烧级离线播放器，搭载 C++ Google Oboe 引擎、Android Auto 和 5 段均衡器。",
+    "summary": "超低延迟 C++ 音频引擎，原生支持 Android Auto、2 种随机模式、防 WhatsApp 语音过滤、8 种 EQ 预设及实时频谱。",
+    "accountExplanation": "您的音乐库、文件夹、播放列表和 EQ 配置 100% 存储在手机本地，无账号、无订阅、无需联网。",
+    "features": [
+      {
+        "title": "原生 Android Auto + 4×1 桌面小组件",
+        "description": "在车载中控屏浏览播放队列和文件夹，并通过原生 4×1 桌面小组件控制播放。"
+      },
+      {
+        "title": "C++ Google Oboe + 5 段均衡器",
+        "description": "省电无卡顿的 C++ 音频引擎，配备 Biquad IIR 滤波器、软限幅器、8 种预设及实时 PCM FFT 频谱可视化。"
+      },
+      {
+        "title": "响度标准化 (-14 dBFS) 与淡入淡出",
+        "description": "自动平衡曲目音量，支持流畅的 3 秒/5 秒淡入淡出及跳过片头静音。"
+      },
+      {
+        "title": "递归 SAF 防 WhatsApp 浏览器",
+        "description": "通过 SAF 或 MediaStore 扫描文件夹及子文件夹并过滤 WhatsApp 语音，附带 2 种随机模式与睡眠定时。"
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "浏览文件夹或曲目",
+        "description": "自动扫描本地音乐（FLAC、MP3、M4A、WAV），同时自动过滤 WhatsApp 语音消息。"
+      },
+      {
+        "title": "选择 EQ 预设与可视化效果",
+        "description": "微调 5 段均衡器或选用耳机、扬声器、车载预设，并在 3 种视觉模式间切换。"
+      },
+      {
+        "title": "连接蓝牙或 Android Auto",
+        "description": "享受后台播放、锁屏控制和原生车载系统集成体验。"
+      }
+    ],
+    "permissions": [
+      {
+        "name": "本地音频存储",
+        "usage": "仅用于读取您的本地音乐文件。"
+      },
+      {
+        "name": "前台服务（音频）",
+        "usage": "在锁屏及连接 Android Auto 时保持音乐持续播放。"
+      },
+      {
+        "name": "蓝牙连接",
+        "usage": "检测已连接的耳机或车载音响，以自动应用对应的 EQ 配置。"
+      }
+    ]
+  },
+  "enfoque-4all": {
+    "name": "专注 4All",
+    "tagline": "无漂移番茄钟，支持任务标签、离线白噪音和打卡热力图。",
+    "summary": "使用当前任务标签分段专注，搭配离线环境音、GitHub 风格坚持网格及 JSON 数据导出。",
+    "accountExplanation": "计时器、环境音、专注记录和连续打卡均 100% 本地运行，无账号、无远程推送通知。",
+    "features": [
+      {
+        "title": "当前任务标签与专注日志",
+        "description": "为每个专注时段标记正在处理的任务，并回顾最近完成的记录。"
+      },
+      {
+        "title": "无漂移精准计时 (AppState)",
+        "description": "即使锁屏或切换应用，也能精确追踪已用时间。"
+      },
+      {
+        "title": "离线环境白噪音",
+        "description": "无需联网即可循环播放本地专注音效（雨声、海浪、咖啡馆、白噪音）。"
+      },
+      {
+        "title": "坚持热力图与 JSON 导出",
+        "description": "通过 GitHub 风格矩阵追踪每日连续专注，并随时在本地导出统计数据。"
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "标记任务并选择音效",
+        "description": "输入当前任务标签，选择静音或离线环境音轨。"
+      },
+      {
+        "title": "开始专注时段",
+        "description": "点击“开始”，无干扰专注直至计时结束。"
+      },
+      {
+        "title": "查看打卡记录或导出",
+        "description": "随时查看坚持网格并将统计数据导出为 JSON。"
+      }
+    ],
+    "permissions": [
+      {
+        "name": "本地音频与触觉反馈",
+        "usage": "用于播放环境音效和本地计时结束提示音。"
+      }
+    ]
+  },
+  "cuentas-4all": {
+    "name": "账单分摊 4All",
+    "tagline": "餐厅小费计算器、常用同行人保存与共享菜品分摊工具。",
+    "summary": "一键按 0–20% 小费分摊账单，保存同行人名单，按比例分摊共享菜品，并支持现金取整。",
+    "accountExplanation": "纯本地即时数学计算工具。零注册、零消费遥测、100% 离线。",
+    "features": [
+      {
+        "title": "一键小费快捷按钮与人数步进器",
+        "description": "0%–20% 快捷小费标签及 −/+ 人数调节，瞬间得出结果。"
+      },
+      {
+        "title": "常用同行人与共享菜品",
+        "description": "为多位好友分配个人菜品或共享菜品，并按比例计算小费。"
+      },
+      {
+        "title": "智能现金取整",
+        "description": "自动取整至最接近的 $10、$100 或 $1,000，方便现金找零。"
+      },
+      {
+        "title": "货币切换与一键分享",
+        "description": "自由切换货币符号（$、€、£、R$、Bs），并通过聊天软件分享分摊明细。"
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "输入总额与人数",
+        "description": "输入账单总金额，并使用 −/+ 设置参与分摊的人数。"
+      },
+      {
+        "title": "调整小费与取整",
+        "description": "点击小费比例，若使用现金付款可开启现金取整。"
+      },
+      {
+        "title": "分配个人或共享菜品",
+        "description": "在详细模式中将菜品分配给单人或多人，并分享明细汇总。"
+      }
+    ],
+    "permissions": [
+      {
+        "name": "无需任何权限",
+        "usage": "不请求相机、通讯录或网络访问权限。"
+      }
+    ]
+  },
+  "medidas-4all": {
+    "name": "单位换算 4All",
+    "tagline": "通用离线换算器，涵盖 10 大物理/数字分类、收藏置顶与快速搜索。",
+    "summary": "支持 10 大分类（含时间、压强、能量和数据）单位换算，可置顶常用换算对并即时搜索单位。",
+    "accountExplanation": "100% 离线数学实用工具。无账号、无广告，毫秒级完成换算。",
+    "features": [
+      {
+        "title": "10 大完整离线分类",
+        "description": "涵盖长度、质量、温度、体积、面积、速度、数据、时间、压强和能量。"
+      },
+      {
+        "title": "置顶常用换算对",
+        "description": "保存您最常用的单位组合（如 °C ↔ °F 或 km ↔ mi），一键直达。"
+      },
+      {
+        "title": "快速单位搜索",
+        "description": "在选择弹窗内按名称或符号即时筛选任意单位。"
+      },
+      {
+        "title": "快速互换与触感复制",
+        "description": "一键互换输入/输出单位（↔️），轻点即可复制精确结果到剪贴板。"
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "选择分类或收藏",
+        "description": "从 10 个分类中挑选，或直接点击已置顶的收藏组合。"
+      },
+      {
+        "title": "搜索单位并输入数值",
+        "description": "使用弹窗搜索栏快速找到单位，输入数值时结果实时更新。"
+      },
+      {
+        "title": "收藏或复制结果",
+        "description": "点击星标将其置顶收藏，或点击换算结果立即复制。"
+      }
+    ],
+    "permissions": [
+      {
+        "name": "剪贴板 (expo-clipboard)",
+        "usage": "用于复制计算结果。"
+      }
+    ]
+  },
+  "azar-4all": {
+    "name": "随机抽签 4All",
+    "tagline": "360° 幸运转盘（自动记忆选项）、骰子、抛硬币和 Fisher-Yates 分组器。",
+    "summary": "公平做决定：转动可保存列表的转盘、掷骰子、抛硬币，并无广告地生成均衡分组。",
+    "accountExplanation": "100% 离线应用，无需账号。您的转盘列表保存在本地，所有抽签均在设备上公平运行。",
+    "features": [
+      {
+        "title": "带本地记忆的 360° 转盘",
+        "description": "流畅的物理惯性转盘，跨会话自动记住您的自定义选项。"
+      },
+      {
+        "title": "均衡分组 (Fisher-Yates)",
+        "description": "采用无偏 Fisher-Yates 洗牌算法将名单随机分为 2、3 或 4 组。"
+      },
+      {
+        "title": "多面骰子与抛硬币",
+        "description": "点击或摇一摇即可触发流畅动画与细腻的触觉反馈。"
+      },
+      {
+        "title": "不重复随机数抽取",
+        "description": "在自定义范围内生成不重复的随机数字。"
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "选择抽签模式",
+        "description": "在转盘、骰子、硬币、抽号或分组器之间选择。"
+      },
+      {
+        "title": "配置选项",
+        "description": "添加转盘选项（自动本地保存）或选择骰子面数。"
+      },
+      {
+        "title": "点击或摇一摇",
+        "description": "点击操作按钮或摇晃手机即可开始抽签。"
+      }
+    ],
+    "permissions": [
+      {
+        "name": "触觉反馈 (expo-haptics)",
+        "usage": "掷骰子和抛硬币时提供逼真的物理弹跳震动。"
+      }
+    ]
+  },
+  "festivos-4all": {
+    "name": "节假日 4All",
+    "tagline": "多国万年节假日日历，内置长周末筛选器与工作日计算器。",
+    "summary": "离线查询多国法定节假日、筛选长周末、计算两日期间的工作日，并导出至系统日历。",
+    "accountExplanation": "万年节假日、长周末及工作日计算均在设备上通过算法本地完成。无需账号，无需联网。",
+    "features": [
+      {
+        "title": "记忆式多国选择器",
+        "description": "支持在哥伦比亚、墨西哥、阿根廷、西班牙、智利、秘鲁、美国等国家间切换，并自动记住您的选择。"
+      },
+      {
+        "title": "“仅看长周末”筛选器",
+        "description": "一键高亮所有三天小长假，轻松规划出行。"
+      },
+      {
+        "title": "离线工作日计算器",
+        "description": "精确计算两个日期之间的工作日天数，自动剔除周末和法定假日。"
+      },
+      {
+        "title": "实时倒计时与日历导出",
+        "description": "查看距离下一个假期的剩余天数，并将节假日导出至手机原生日历。"
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "选择国家并查看下个假期",
+        "description": "点击顶部国旗选择国家（自动保存）即可查看假期倒计时。"
+      },
+      {
+        "title": "筛选长周末或计算工作日",
+        "description": "开启“仅看长周末”或使用离线工作日计算器。"
+      },
+      {
+        "title": "导出至原生日历",
+        "description": "点击“导出”将法定节假日添加到您的 Google 或 Apple 日历。"
+      }
+    ],
+    "permissions": [
+      {
+        "name": "日历 (expo-calendar)",
+        "usage": "仅在您主动操作时将节假日日程保存到个人日历。"
+      }
+    ]
+  },
+  "cv-4all": {
+    "name": "简历 4All",
+    "tagline": "100% ATS 友好简历制作工具、求职信工作室与无水印 PDF 证书合并器。",
+    "summary": "使用 6 套模板（3 套纯 ATS + 3 套现代风格）打造多份定制简历，离线匹配职位关键词，本地保存证书并与简历合并为一份整洁 PDF。",
+    "accountExplanation": "您的工作经历、照片、毕业证和资格证书仅存储在手机私密本地空间中，绝不上传至任何第三方服务器。",
+    "features": [
+      {
+        "title": "6 套模板（3 套纯 ATS + 3 套现代风格）",
+        "description": "包含 Harvard、Tech 和 Executive 单栏 ATS 模板，以及 3 套支持自定义主题色和可选照片的现代排版。"
+      },
+      {
+        "title": "离线 ATS 评分与关键词匹配",
+        "description": "检查 ATS 兼容性、查看精确的纯文本提取结果，并离线对比任意职位描述找出缺失关键词。"
+      },
+      {
+        "title": "引导式求职信工作室",
+        "description": "提供 3 种行之有效的求职信框架，适配各类岗位并导出整洁 PDF。"
+      },
+      {
+        "title": "本地证书库与单 PDF 合并器",
+        "description": "通过 Android 分享直接导入证书、调整顺序，并使用 pdf-lib 与简历合并为单一 PDF。"
+      },
+      {
+        "title": "已保存申请包与便携 JSON 备份",
+        "description": "保存合并好的申请资料包随时重发，并可随时备份所有简历档案。"
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "填写职业档案",
+        "description": "录入工作经历、教育背景、语言和技能；可复制档案针对不同岗位微调。"
+      },
+      {
+        "title": "选择模板并运行 ATS 检测",
+        "description": "选择 Harvard/Tech/Executive 或现代风格，导出前验证 ATS 友好度。"
+      },
+      {
+        "title": "附加证书并导出单个 PDF",
+        "description": "将证书分享至简历 4All，勾选需附带的文件，导出干净无水印的 PDF。"
+      }
+    ],
+    "permissions": [
+      {
+        "name": "文件 / 相册（按需）",
+        "usage": "仅在您主动选择时导入可选头像照片或 PDF 证书。"
+      }
+    ]
+  },
+  "recetario-4all": {
+    "name": "食谱 4All",
+    "tagline": "离线家庭食谱书，支持多图、语音备忘、智能份量换算和可分享智能 PDF 食谱书。",
+    "summary": "用最多 6 张照片、厨具清单、语音笔记、防熄屏烹饪模式保存家传食谱，并生成内嵌数据的智能 PDF 食谱书以实现一键重新导入。",
+    "accountExplanation": "您的食谱、优化后的照片和语音录音均保存在本地设备上。通过聊天软件分享的智能 PDF 点对点直传，无需云端账号。",
+    "features": [
+      {
+        "title": "富媒体食谱 + 快捷厨具选择",
+        "description": "最多支持 6 张自动优化照片、多选厨具与电器清单（支持手动添加）、自定义章节和 M4A 语音备忘。"
+      },
+      {
+        "title": "智能烹饪份量换算",
+        "description": "按需放大或缩小份量，自动换算为真实烹饪分数（¼、½、¾、⅓、⅔）。"
+      },
+      {
+        "title": "防熄屏烹饪模式",
+        "description": "可勾选食材清单、大字号分步说明和全宽内置计时器，烹饪期间屏幕保持常亮。"
+      },
+      {
+        "title": "传家宝 PDF 食谱书（3 种风格）+ 语音",
+        "description": "制作带封面和目录的精美 PDF 食谱书；即使通过 WhatsApp 分享，一键导入也能自动配对 PDF 与语音笔记。"
+      },
+      {
+        "title": "WhatsApp 与 Schema.org 导入器",
+        "description": "粘贴聊天中的纯文本食谱或结构化 JSON，瞬间整理为清爽食谱卡片。"
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "创建或导入食谱",
+        "description": "添加食材、步骤、照片、厨具及可选语音笔记，或直接粘贴聊天里的食谱。"
+      },
+      {
+        "title": "解放双手轻松烹饪",
+        "description": "调整份量并进入烹饪模式，在屏幕常亮与计时器辅助下逐项勾选食材。"
+      },
+      {
+        "title": "制作并分享智能 PDF 食谱书",
+        "description": "挑选喜爱的食谱，生成智能 PDF 食谱书并将 PDF 与音频一同分享。"
+      }
+    ],
+    "permissions": [
+      {
+        "name": "麦克风（可选）",
+        "usage": "仅在您点击录音时为食谱录制本地语音笔记。"
+      },
+      {
+        "name": "相册（按需）",
+        "usage": "选取菜品照片进行优化并保存在本地。"
+      }
+    ]
+  },
+  "ciclo-4all": {
+    "name": "经期 4All",
+    "tagline": "100% 私密月相经期追踪器，含 9 套沉浸主题、6 周期趋势图、孕期模式和 2×2 小组件。",
+    "summary": "专为极致隐私打造，无账号无联网：4 步引导预测未来 6 个月、9 套全界面色彩主题、一键经期修正、含 25 种图标症状与 6 个可选模块的每日记录、轻量孕期模式、生物识别锁 + FLAG_SECURE、妇科医生 PDF 报告及 AES-256-GCM 加密备份。",
+    "accountExplanation": "您的私密健康记录绝不离开手机，也不接触任何云服务器。内置 AES-256-GCM + PBKDF2（120,000 次迭代）加密备份及紧急擦除功能。",
+    "features": [
+      {
+        "title": "6 个月月相日历与一键经期修正",
+        "description": "预测未来 6 个月，以新月标记易孕期、满月光晕标记排卵高峰及周期天数，轻松调整过去或未来日期。"
+      },
+      {
+        "title": "9 套全界面色彩主题 + 孕期模式",
+        "description": "在 9 套完整主题（浅色/深色、玫瑰、薰衣草、梅紫、天空、珊瑚、鼠尾草）中自定义背景、卡片与强调色，或切换至轻量孕期模式。"
+      },
+      {
+        "title": "可视化每日记录与 6 周期趋势图",
+        "description": "周视图条、25 种图标症状、6 个可开关模块（饮水、宫颈黏液、体重/体温、试纸、亲密、乳房自检）及带均值线的柱状图。"
+      },
+      {
+        "title": "真正隐私（生物识别 + FLAG_SECURE + AES-256）",
+        "description": "指纹/PIN 锁、禁止截屏保护、AES-256-GCM 本地加密备份以及 100% 隐秘的 2×2 小组件。"
+      },
+      {
+        "title": "临床妇科 PDF 报告",
+        "description": "导出整洁的医疗摘要，包含周期长度、黄体期、高频症状、体征及备注，方便就诊使用。"
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "4 步引导初始化",
+        "description": "设置您的常规经期天数、周期长度及上次开始日期，立即预测未来 6 个月。"
+      },
+      {
+        "title": "挑选主题并记录每日状态",
+        "description": "在设置中挑选 9 套主题之一，在“今日”记录症状/饮水/体征，或点击编辑修正经期日期。"
+      },
+      {
+        "title": "查看图表或导出临床 PDF",
+        "description": "查看 6 周期柱状图、按需切换至孕期模式，或导出妇科 PDF 报告与 AES-256 备份。"
+      }
+    ],
+    "permissions": [
+      {
+        "name": "本地通知（可选）",
+        "usage": "仅在您开启时显示中性文案的本地 AlarmManager 提醒。"
+      },
+      {
+        "name": "生物识别（可选）",
+        "usage": "使用指纹或 PIN 在本地解锁应用。"
+      }
+    ]
+  },
+  "medicinas-4all": {
+    "name": "用药 4All",
+    "tagline": "家庭用药管家，配备长辈模式、12h/24h 时间格式、复诊/化验管理、医疗 PDF 保险库及 2 款可滚动小组件（4×2 与 5×3）。",
+    "summary": "离线管理全家人的用药：“立即开始”间隔自动排程、超大按钮长辈模式、12h AM/PM 或 24h 时钟、预约与化验记录、医疗 PDF 保险库及 2 款可滚动小组件（4×2 与 5×3）。",
+    "accountExplanation": "家人的临床档案、用药记录、处方和化验单均严格保存在手机本地，配备生物识别锁、FLAG_SECURE 和 AES-256-GCM 加密备份。",
+    "features": [
+      {
+        "title": "无限家庭档案 + 临床急救卡",
+        "description": "记录可选照片、血型、医保、过敏史、主治医生、紧急联系人，并可生成可打印的急救 PDF 卡。"
+      },
+      {
+        "title": "“立即开始”自动排程 + 余量计数",
+        "description": "输入例如“30 粒、每 4 小时一次”即可自动生成全部服药时间、本地 AlarmManager 提醒及低库存预警。"
+      },
+      {
+        "title": "长辈模式 (A+)、12h/24h 与 2 款可滚动小组件",
+        "description": "超大“已服用 / +15 分钟”按钮、12h/24h 切换、药片外观提示，以及含每周复诊日程的 2 款可滚动桌面小组件（4×2 与 5×3）。"
+      },
+      {
+        "title": "预约与化验提醒",
+        "description": "记录就诊与化验检查、填写注意事项（如空腹），并设置本地提前提醒。"
+      },
+      {
+        "title": "医疗文档保险库（分享导入 PDF）",
+        "description": "直接从 WhatsApp/文件管理器分享处方和化验单 PDF 至待分配列表或指定成员的私密本地文件夹。"
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "创建家庭档案",
+        "description": "添加家庭成员，并可按需完善其急救临床档案。"
+      },
+      {
+        "title": "排程用药并添加 4×2 小组件",
+        "description": "使用“立即开始”（药片数量 + 间隔）或固定时间排程，并将 4×2 小组件添加到桌面。"
+      },
+      {
+        "title": "归档处方与化验单 PDF",
+        "description": "将任意医疗 PDF 分享至用药 4All，一键归类至对应成员。"
+      }
+    ],
+    "permissions": [
+      {
+        "name": "本地闹钟与通知",
+        "usage": "离线准时触发本地服药与复诊提醒。"
+      },
+      {
+        "name": "生物识别（可选）",
+        "usage": "锁定医疗记录并启用小组件隐私隐藏模式。"
+      }
+    ]
+  },
+  "estudio-4all": {
+    "name": "修图工作室 4All",
+    "tagline": "OpenGL ES 2.0 GPU 修图工具：92 款分离色调滤镜、双边美颜、可旋转贴纸/文字，零水印。",
+    "summary": "在任意 Android 设备上流畅修图：持久化 Kotlin/OpenGL ES 2.0 着色器引擎，内置 92 款分离色调滤镜、13 抽头 YCbCr 双边美颜、触控滑块、可拖拽/缩放/旋转的贴纸与文字（1:1 导出）及零闪烁预览。",
+    "accountExplanation": "所有调色、滤镜与润饰均严格在设备本地 GPU 上运行。照片绝不上传云端，并干净导出至 Pictures/Estudio 4All。",
+    "features": [
+      {
+        "title": "OpenGL ES 2.0 GPU 引擎（零闪烁）",
+        "description": "常驻 EGL 上下文，支持双缓冲 0 ms 原图/效果图切换，最高导出 4096 px 全分辨率画质。"
+      },
+      {
+        "title": "92 款分离色调滤镜与自定义配方",
+        "description": "涵盖人像、35mm、电影、美食、旅行、黑白、粉彩和经典系列，支持真实分离色调、胶片 S 曲线及配方保存。"
+      },
+      {
+        "title": "双边美颜模式 + 触控滑块",
+        "description": "13 抽头 YCbCr 肤色感知双边磨皮，淡化瑕疵与毛孔、提亮肤色，同时保持眼睛与发丝清晰锐利。"
+      },
+      {
+        "title": "交互式 SVG 贴纸与文字（1:1 导出）",
+        "description": "直接在照片上拖拽、缩放、旋转及一键 × 删除；原生 AndroidX PathParser 导出与预览 1:1 精准一致。"
+      },
+      {
+        "title": "即时对比与完整撤销/重做",
+        "description": "无闪烁前后对比，以及覆盖滤镜、调节、贴纸和文字的完整撤销/重做历史。"
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "从相册选取照片",
+        "description": "打开任意图片，GPU 引擎将立即生成流畅的 1080 px 实时预览。"
+      },
+      {
+        "title": "应用滤镜、专业滑块与叠加层",
+        "description": "浏览丰富滤镜、精调专业滑块或自然美颜，并添加贴纸、文字、边框或隐私马赛克。"
+      },
+      {
+        "title": "无水印全分辨率导出",
+        "description": "以最高画质（最高 4096 px）纯净保存至 Pictures/Estudio 4All。"
+      }
+    ],
+    "permissions": [
+      {
+        "name": "相册（仅保存时写入）",
+        "usage": "通过 MediaStore 将编辑后的照片保存至 Pictures/Estudio 4All。"
+      }
+    ]
+  },
+  "videos-ligeros-4all": {
+    "name": "轻量视频 4All",
+    "tagline": "3 步将视频压缩、裁剪并转换为 MP4、HEVC (-40%) 或 M4A 音频，体积最高缩减 80%。",
+    "summary": "借助硬件加速的 AndroidX Media3 在保持清晰度的同时大幅缩减视频体积。内置轻度/均衡/高画质方案、480p/720p/1080p/原画质、快速裁剪、M4A 音频提取及历史快捷操作。",
+    "accountExplanation": "所有压缩均在手机本地硬件视频编码器 (MediaCodec) 上运行。视频绝不离开设备，直接保存至 Movies/Videos Ligeros 4All。",
+    "features": [
+      {
+        "title": "硬件加速，体积最高缩小 80%",
+        "description": "原生 AndroidX Media3 Transformer，提供轻度、均衡、高画质方案，支持 480p/720p/1080p/原画质及实时体积预估。"
+      },
+      {
+        "title": "MP4 H.264、HEVC (H.265) 与 M4A 音频",
+        "description": "可选通用兼容的 H.264、额外省 40% 空间的 HEVC，或提取纯净 M4A 音频至 Music/Videos Ligeros 4All。"
+      },
+      {
+        "title": "快速裁剪与静音移除",
+        "description": "使用 ±1s / ±5s 精准微调起止时间，并可一键静音以实现极限压缩。"
+      },
+      {
+        "title": "带快捷操作的智能历史",
+        "description": "直接从历史记录打开或分享已压缩文件，若文件被移动或删除将自动检测。"
+      },
+      {
+        "title": "专为长视频加固",
+        "description": "编码期间保持屏幕常亮，并在开始前通过 StatFs 检查剩余磁盘空间。"
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "选取视频",
+        "description": "点击打开原生相册选择器（无需侵入式存储权限），查看视频大小与时长。"
+      },
+      {
+        "title": "选择格式、画质与裁剪",
+        "description": "选择 MP4、HEVC 或 M4A，设定压缩级别与分辨率，并按需裁剪片段。"
+      },
+      {
+        "title": "压缩、保存与分享",
+        "description": "对比压缩前后节省的空间，一键保存至相册或直接分享至 WhatsApp。"
+      }
+    ],
+    "permissions": [
+      {
+        "name": "存储（MediaStore 仅写入）",
+        "usage": "无需宽泛读取权限即可将压缩视频或 M4A 音频保存至 Movies / Music。"
+      }
+    ]
+  },
+  "video-4all": {
+    "name": "视频剪辑 4All",
+    "tagline": "多轨 Media3 GPU 短视频剪辑器：92 款滤镜、变速曲线、画中画、SRT 字幕、配音与 HEVC 压缩。",
+    "summary": "100% 离线无水印剪辑 Reels、TikTok 和 Shorts。配备实时 TextureView 预览（旋转、镜像、动态转场、全屏）、可拖拽 Z 轴图层管理、92 款 GPU 滤镜、.srt 导入、同步配音及 480p/720p/1080p、H.264、HEVC 或 M4A 灵活导出。",
+    "accountExplanation": "所有多轨渲染、GPU 着色器与导出均通过 AndroidX Media3 (Apache 2.0) 在设备本地完成。项目通过原子 .bak 备份保存在本地，绝不离开手机。",
+    "features": [
+      {
+        "title": "多轨 GPU 剪辑 (AndroidX Media3)",
+        "description": "支持裁剪、分割、复制、定格、旋转、镜像、GPU 转场和变速曲线，全程零水印。"
+      },
+      {
+        "title": "92 款分离色调滤镜与 Z 轴图层",
+        "description": "在可拖拽多轨图层管理器中统一管理视频片段、文字、矢量 SVG 贴纸、PIP 画中画和 .srt 字幕。"
+      },
+      {
+        "title": "配音、音乐与全屏预览",
+        "description": "录制画外音或从视频提取音频，实时混音，并在 TextureView 上全屏审片。"
+      },
+      {
+        "title": "专业导出与内置压缩",
+        "description": "支持 480p/720p/1080p、30/60 FPS、高/均衡/轻度码率，导出 MP4 H.264、HEVC (-40%) 或纯 M4A 音频。"
+      },
+      {
+        "title": "专为长项目加固",
+        "description": "原子 .bak 项目存储、素材丢失检测、叠加层位图回收、StatFs 磁盘空间保护及导出防熄屏。"
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "创建项目与画面比例",
+        "description": "选择 9:16、4:5、1:1 或 16:9，并从相册导入视频片段与照片。"
+      },
+      {
+        "title": "剪辑片段、音频、滤镜与图层",
+        "description": "精细调整裁剪、GPU 滤镜、文字、贴纸、配音及图层上下顺序。"
+      },
+      {
+        "title": "按理想格式导出",
+        "description": "选择分辨率、帧率及格式（H.264、HEVC 或 M4A），直接保存至 Movies/Video 4All。"
+      }
+    ],
+    "permissions": [
+      {
+        "name": "相机与麦克风（可选）",
+        "usage": "仅在您主动使用时录制配音或拍摄片段。"
+      },
+      {
+        "name": "相册 (MediaStore)",
+        "usage": "导入素材片段并将导出的视频保存至 Movies/Video 4All。"
+      }
+    ]
+  }
+}

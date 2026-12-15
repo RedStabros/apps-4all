@@ -1,0 +1,1058 @@
+{
+  "apuntes-4all": {
+    "name": "Catatan 4All",
+    "tagline": "Notepad lokal yang cepat dengan brankas pribadi terenkripsi, pratinjau Markdown, dan daftar periksa interaktif.",
+    "summary": "Tulis catatan Markdown, lampirkan foto lokal, buat daftar periksa, dan kunci catatan rahasia dengan enkripsi 256-bit serta biometrik, 100% offline.",
+    "accountExplanation": "Aplikasi berjalan 100% secara lokal dan offline. Catatan, foto lampiran, dan folder pribadi Anda tidak pernah meninggalkan ponsel, dan Anda dapat mengekspor atau mengimpor cadangan JSON kapan saja.",
+    "features": [
+      {
+        "title": "Brankas Pribadi Terenkripsi (256-bit)",
+        "description": "Lindungi catatan rahasia dengan enkripsi lokal dan kunci sidik jari atau wajah."
+      },
+      {
+        "title": "Pratinjau Markdown & Foto Lokal",
+        "description": "Format judul, teks tebal, dan daftar, serta lampirkan gambar yang tersimpan lokal di perangkat Anda."
+      },
+      {
+        "title": "Daftar Periksa Interaktif",
+        "description": "Buat tugas dengan kotak centang, coretan dinamis, dan penghitung progres."
+      },
+      {
+        "title": "Pencarian Global & Catatan Disematkan",
+        "description": "Temukan catatan apa pun dalam milidetik dan sematkan catatan prioritas di bagian atas."
+      },
+      {
+        "title": "Cadangan & Pemulihan JSON",
+        "description": "Ekspor dan impor cadangan portabel tanpa server eksternal."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Buat Catatan atau Daftar",
+        "description": "Ketuk tombol \"+\" di layar utama. Beralih antara editor, pratinjau Markdown, lampiran foto, atau daftar periksa."
+      },
+      {
+        "title": "Kunci di Brankas Pribadi",
+        "description": "Tandai catatan apa pun sebagai pribadi untuk mengenkripsinya secara lokal di balik biometrik perangkat Anda."
+      },
+      {
+        "title": "Ekspor atau Pulihkan Cadangan",
+        "description": "Buat cadangan JSON portabel dari Pengaturan atau pulihkan salinan sebelumnya di ponsel baru."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Biometrik (Sidik Jari / Wajah)",
+        "usage": "Akses lokal eksklusif untuk membuka kunci brankas pribadi."
+      },
+      {
+        "name": "Galeri & Penyimpanan Lokal",
+        "usage": "Melampirkan foto ke catatan dan mengekspor/mengimpor cadangan JSON."
+      }
+    ]
+  },
+  "seguridad-4all": {
+    "name": "Brankas 4All",
+    "tagline": "Generator kata sandi & frasa sandi entropi tinggi dengan brankas lokal terenkripsi tanpa batas.",
+    "summary": "Buat kata sandi atau frasa sandi 128 kata, ukur entropi bit, hapus papan klip otomatis dalam 30 detik, dan simpan kredensial di brankas terenkripsi offline.",
+    "accountExplanation": "Semua pembuatan, enkripsi terautentikasi MAC, dan penyimpanan brankas terjadi secara eksklusif di perangkat Anda. Tanpa akun atau server jarak jauh; buat cadangan lokal terenkripsi kapan saja.",
+    "features": [
+      {
+        "title": "Generator Kata Sandi & Frasa Sandi",
+        "description": "Buat kata sandi acak entropi tinggi atau frasa sandi yang mudah diingat dari kamus 128 kata."
+      },
+      {
+        "title": "Brankas Biometrik Terverifikasi MAC Tanpa Batas",
+        "description": "Simpan nama pengguna, kata sandi, dan catatan tanpa batas 2 KB, terkunci melalui sidik jari atau wajah."
+      },
+      {
+        "title": "Hapus Otomatis Papan Klip 30 Detik",
+        "description": "Secara otomatis menghapus kata sandi yang disalin dari papan klip Anda setelah 30 detik."
+      },
+      {
+        "title": "Cadangan Lokal Terenkripsi & Peringatan Kedaluwarsa",
+        "description": "Ekspor/impor cadangan brankas terenkripsi secara lokal dan pantau siklus pembaruan 30/90/180 hari."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Pilih Mode Generator",
+        "description": "Pilih kata sandi acak atau frasa sandi yang mudah diingat lalu atur panjang dan set karakter."
+      },
+      {
+        "title": "Salin dengan Aman",
+        "description": "Periksa entropi bit dan salin dengan aman disertai penghapusan papan klip otomatis 30 detik."
+      },
+      {
+        "title": "Simpan ke Brankas",
+        "description": "Simpan judul, nama pengguna, kata sandi, dan catatan di bawah kunci biometrik lalu ekspor cadangan terenkripsi."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Biometrik (expo-local-authentication)",
+        "usage": "Membuka kunci brankas terenkripsi lokal di perangkat."
+      },
+      {
+        "name": "Penyimpanan Aman (expo-secure-store)",
+        "usage": "Melindungi kunci utama di dalam chip keamanan perangkat keras."
+      }
+    ]
+  },
+  "pdf-4all": {
+    "name": "PDF 4All",
+    "tagline": "Suite PDF 14 alat di perangkat — tanda tangan, proteksi AES-256, foto ↔ PDF, nomor halaman, dan buka kunci 100% offline.",
+    "summary": "Baca PDF (termasuk file terenkripsi), lindungi dengan AES-256 atau buka kunci, tanda tangan manual (300 DPI), konversi foto ↔ PDF, tambah nomor halaman, pindai, gabung, pisah, atur, optimalkan, putar 90°, dan beri watermark 100% offline.",
+    "accountExplanation": "Aplikasi ini tidak memerlukan akun sama sekali. Semua pengeditan dokumen PDF dilakukan secara lokal di memori perangkat Anda demi privasi penuh.",
+    "features": [
+      {
+        "title": "14 Alat PDF Lengkap",
+        "description": "Baca, Lindungi AES-256, Hapus Kata Sandi, Tanda Tangan Manual, Foto ke PDF, PDF ke Gambar HD, Nomor Halaman, Pindai, Gabung, Pisah, Atur, Optimalkan, Putar 90°, dan Watermark."
+      },
+      {
+        "title": "Tanda Tangan Manual 300 DPI & Nomor Halaman",
+        "description": "Gambar dan simpan tanda tangan lokal Anda dengan tinta hitam atau biru tua untuk ditempel di halaman mana pun, atau tambahkan penomoran halaman rapi (1, 1 / N, P. 1 / N)."
+      },
+      {
+        "title": "Enkripsi AES-256 & Buka Kunci Lokal",
+        "description": "Kunci PDF rahasia dengan kata sandi AES-256, baca dokumen terenkripsi, dan buat salinan terbuka (dengan kata sandi yang Anda miliki) 100% offline."
+      },
+      {
+        "title": "Foto ke PDF & PDF ke Gambar JPG HD",
+        "description": "Pilih dan urutkan beberapa foto menjadi satu PDF, atau ekspor setiap halaman PDF sebagai JPG HD langsung ke Pictures/PDF 4All."
+      },
+      {
+        "title": "Simpan 1 Ketukan & Pengeditan Vektor",
+        "description": "Pindai dengan kamera, gabung, pisah, urutkan ulang halaman, terapkan watermark diagonal, dan simpan langsung ke Downloads/PDF 4All."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Pilih Alat",
+        "description": "Pilih salah satu dari 14 alat di layar utama (Tanda Tangan, Lindungi AES-256, Foto ke PDF, PDF ke Gambar, Nomor Halaman, Gabung, dll.)."
+      },
+      {
+        "title": "Pilih File Lokal",
+        "description": "Pilih dokumen PDF atau gambar langsung dari penyimpanan ponsel Anda."
+      },
+      {
+        "title": "Proses, Simpan & Bagikan",
+        "description": "File diproses di CPU dan disimpan langsung ke Downloads/PDF 4All (atau Pictures/PDF 4All untuk gambar) atau langsung dibagikan."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Kamera & Galeri",
+        "usage": "Memotret atau memilih foto dokumen fisik untuk dikonversi ke PDF."
+      },
+      {
+        "name": "Penyimpanan Lokal",
+        "usage": "Membaca file PDF yang dipilih dan menyimpan dokumen hasil proses atau gambar yang diekspor."
+      }
+    ]
+  },
+  "docs-4all": {
+    "name": "Docs 4All",
+    "tagline": "Penampil offline super ringan dan aman untuk Word, Excel, CSV, Markdown, dan teks biasa.",
+    "summary": "Buka file .docx, .xlsx, .csv, .txt, dan .md secara instan dengan zoom baca, riwayat terbaru, pencarian langsung, dan ekspor PDF.",
+    "accountExplanation": "Berjalan 100% offline tanpa akun. Membaca file Anda langsung di memori lokal dengan perlindungan luapan memori.",
+    "features": [
+      {
+        "title": "5 Format Tanpa Suite Berat",
+        "description": "Baca Word (.docx), Excel (.xlsx), tabel .csv, Markdown (.md), dan teks biasa (.txt) secara offline."
+      },
+      {
+        "title": "Zoom Font & Riwayat Terbaru",
+        "description": "Sesuaikan ukuran font baca dari 12px hingga 24px dan buka kembali dokumen terbaru dalam satu ketukan."
+      },
+      {
+        "title": "Navigator Lembar Excel",
+        "description": "Berpindah mulus antar lembar kerja (.xlsx) dengan pencarian kata kunci langsung."
+      },
+      {
+        "title": "Ekspor PDF & Pelindung Memori 10 MB",
+        "description": "Ekspor dokumen apa pun yang dibuka ke PDF dengan perlindungan RAM untuk file berukuran besar."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Buka Dokumen",
+        "description": "Ketuk \"Buka File\" dan pilih file .docx, .xlsx, .csv, .md, atau .txt dari penyimpanan."
+      },
+      {
+        "title": "Baca, Cari & Zoom",
+        "description": "Gunakan kontrol A-/A+ untuk mengatur ukuran teks dan bilah pencarian untuk melompat ke bagian tertentu."
+      },
+      {
+        "title": "Ekspor ke PDF",
+        "description": "Ketuk ekspor untuk membuat salinan PDF bersih yang siap dibagikan."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Penyimpanan File",
+        "usage": "Memilih dan membaca dokumen dari folder penyimpanan ponsel."
+      }
+    ]
+  },
+  "notas-voz-4all": {
+    "name": "Catatan Suara 4All",
+    "tagline": "Perekam suara fidelitas tinggi dengan jeda/lanjutkan, tag kategori, dan potong non-destruktif.",
+    "summary": "Rekam rapat saat layar mati dalam format M4A/AAC, jeda dan lanjutkan, atur dengan tag, cari secara langsung, dan kontrol kecepatan pemutaran.",
+    "accountExplanation": "Semua rekaman M4A, tag kategori, dan potongan Anda tetap eksklusif di perangkat Anda. Tanpa akun, tanpa cloud, dan tanpa batas waktu buatan.",
+    "features": [
+      {
+        "title": "Jeda/Lanjutkan & Rekam Saat Layar Mati",
+        "description": "Jeda dan lanjutkan seketika serta rekam berjam-jam terus-menerus di latar belakang."
+      },
+      {
+        "title": "Pencarian Langsung & Tag Kategori",
+        "description": "Atur memo berdasarkan kategori (Kerja, Pribadi, Ide, Rapat) dan filter secara instan."
+      },
+      {
+        "title": "Kecepatan Variabel (1x / 1.5x / 2x)",
+        "description": "Percepat pemutaran sambil mempertahankan nada vokal alami."
+      },
+      {
+        "title": "Potong Non-Destruktif & Reset",
+        "description": "Atur penanda mulai/akhir pemutaran tanpa mengubah file asli, dengan reset 1 ketukan."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Rekam, Jeda & Lanjutkan",
+        "description": "Ketuk tombol mikrofon. Jeda, lanjutkan, atau kunci layar tanpa memutus rekaman."
+      },
+      {
+        "title": "Beri Tag & Cari",
+        "description": "Berikan judul dan tag kategori untuk menemukan rekaman apa pun dengan cepat."
+      },
+      {
+        "title": "Putar, Potong & Bagikan",
+        "description": "Ubah kecepatan pemutaran, atur rentang potong, dan bagikan file M4A secara langsung."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Mikrofon (expo-av)",
+        "usage": "Menangkap suara sekitar selama perekaman suara."
+      },
+      {
+        "name": "Layanan Audio Latar Belakang",
+        "usage": "Menjaga rekaman tetap aktif saat layar terkunci."
+      }
+    ]
+  },
+  "qr-4all": {
+    "name": "QR 4All",
+    "tagline": "Generator & pemindai QR dengan gaya kustom, logo persisten, dan cadangan JSON lokal.",
+    "summary": "Buat kode QR statis dalam 10 format dengan gradien, bingkai, dan logo kustom (Level H), pindai QR/kode batang, dan cadangkan secara lokal.",
+    "accountExplanation": "Pemindai, studio desain QR, logo tersimpan, dan riwayat bekerja 100% offline. Ekspor atau pulihkan riwayat sebagai JSON kapan pun Anda berganti ponsel.",
+    "features": [
+      {
+        "title": "10 Format QR Statis",
+        "description": "Wi-Fi, URL, WhatsApp, Kontak vCard, Telepon, Email, SMS, Bitcoin, PayPal, dan Teks."
+      },
+      {
+        "title": "Preset SVG & Logo Galeri Persisten",
+        "description": "10 ikon vektor bawaan atau logo kustom Anda sendiri yang tersimpan permanen di perangkat."
+      },
+      {
+        "title": "Warna, Gradien & Bingkai CTA",
+        "description": "Gradien dua warna dan bingkai yang dapat diedit dengan redundansi otomatis Level H (30%)."
+      },
+      {
+        "title": "Pemindai \"Khusus QR\" atau \"QR + Kode Batang\"",
+        "description": "Ubah mode pindai untuk menghindari pembacaan tidak sengaja, menggunakan kamera langsung, senter, atau foto galeri."
+      },
+      {
+        "title": "Cadangan & Pemulihan JSON Lokal",
+        "description": "Ekspor dan impor koleksi QR tersimpan Anda tanpa akun."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Pilih Format",
+        "description": "Di \"Konten\", pilih format (Wi-Fi, WhatsApp, vCard, dll.) lalu isi kolom yang tersedia."
+      },
+      {
+        "title": "Sesuaikan Gaya & Logo",
+        "description": "Di \"Desain\", pilih warna atau gradien, tambahkan preset SVG atau logo kustom, dan bingkai CTA."
+      },
+      {
+        "title": "Simpan, Bagikan, atau Pindai",
+        "description": "Ekspor PNG HD ke galeri atau gunakan pemindai dalam mode Khusus QR / QR + Kode Batang."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Kamera (expo-camera)",
+        "usage": "Memindai kode QR dan kode batang secara langsung."
+      },
+      {
+        "name": "Galeri Foto",
+        "usage": "Memindai QR dari foto, mengunggah logo kustom, dan menyimpan kode yang dibuat."
+      }
+    ]
+  },
+  "zip-4all": {
+    "name": "ZIP 4All",
+    "tagline": "Pengarsip dan pengekstrak ZIP dengan enkripsi AES-256 serta ekstraksi file selektif.",
+    "summary": "Kompres file dengan atau tanpa kata sandi AES-256, periksa isi arsip, dan ekstrak semuanya atau hanya file yang dipilih.",
+    "accountExplanation": "Berjalan 100% di CPU perangkat dan penyimpanan lokal Anda. Tidak perlu akun dan tidak ada file yang meninggalkan ponsel Anda.",
+    "features": [
+      {
+        "title": "Enkripsi AES-256 Kuat",
+        "description": "Lindungi arsip Anda dengan enkripsi kata sandi setingkat bank (zip4j bawaan)."
+      },
+      {
+        "title": "Inspeksi Arsip & Ekstrak Selektif",
+        "description": "Lihat daftar isi ZIP sebelum mengekstrak dan pilih hanya file yang Anda butuhkan."
+      },
+      {
+        "title": "Pratinjau Foto & Teks Bawaan",
+        "description": "Pratinjau gambar (.jpg, .png, .webp) dan teks (.txt, .json, .csv, .md) secara lokal."
+      },
+      {
+        "title": "Metrik Kompresi",
+        "description": "Periksa ukuran awal, ukuran arsip akhir, dan persentase ruang yang berhasil dihemat."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Kompres File",
+        "description": "Pilih foto atau dokumen dari perangkat Anda. Opsional, amankan dengan kata sandi AES-256."
+      },
+      {
+        "title": "Periksa File ZIP",
+        "description": "Buka file .zip apa pun untuk melihat isi di dalamnya sebelum mengekstrak."
+      },
+      {
+        "title": "Ekstrak Semua atau Selektif",
+        "description": "Ekstrak seluruh arsip atau pilih item tertentu untuk disimpan atau dibagikan."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Penyimpanan Lokal",
+        "usage": "Membaca dan menulis file arsip di folder lokal perangkat."
+      }
+    ]
+  },
+  "fotos-ligeras-4all": {
+    "name": "Foto Ringan 4All",
+    "tagline": "Kompresor foto massal dengan pelindung privasi EXIF dan rotasi 90°.",
+    "summary": "Kecilkan ukuran foto hingga 90%, hapus metadata GPS/EXIF secara otomatis, putar 90°, dan bandingkan ketajaman sebelum/sesudah.",
+    "accountExplanation": "Kompresi dan penghapusan metadata EXIF berjalan 100% di GPU/CPU perangkat Anda. Foto pribadi Anda tidak pernah meninggalkan ponsel.",
+    "features": [
+      {
+        "title": "Pelindung Privasi EXIF",
+        "description": "Menghapus koordinat GPS dan metadata kamera secara otomatis saat pengodean ulang sebelum dibagikan."
+      },
+      {
+        "title": "Rotasi 90° & Penggeser Visual",
+        "description": "Putar foto yang miring sebelum dikompresi dan periksa kejernihan dengan penggeser sebelum/sesudah."
+      },
+      {
+        "title": "Preset Batch Cerdas",
+        "description": "Preset satu ketukan untuk WhatsApp, Email (<2MB), Hemat Maksimal, dan Kualitas Tinggi."
+      },
+      {
+        "title": "Album Galeri Khusus",
+        "description": "Menyimpan ke \"Fotos Ligeras\" tanpa pernah menimpa foto asli Anda."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Pilih Foto",
+        "description": "Pilih satu atau beberapa gambar dari galeri Anda."
+      },
+      {
+        "title": "Putar & Pilih Preset",
+        "description": "Putar 90° jika perlu lalu pilih WhatsApp, Email, Hemat Maksimal, atau kualitas kustom."
+      },
+      {
+        "title": "Bandingkan & Simpan",
+        "description": "Periksa penghematan MB, pastikan perlindungan EXIF aktif, lalu simpan atau bagikan."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Galeri Foto (expo-media-library)",
+        "usage": "Membaca foto asli dan menyimpan salinan terkompresi ke album khusus."
+      }
+    ]
+  },
+  "lupa-4all": {
+    "name": "Kaca Pembesar 4All",
+    "tagline": "Kaca pembesar digital dengan preset 1x–4x, bingkai beku jernih, dan filter kontras medis.",
+    "summary": "Baca label dan tulisan kecil dengan preset zoom satu tangan 1x/2x/3x/4x, tangkapan bingkai beku jernih, filter penglihatan rendah, dan senter.",
+    "accountExplanation": "Utilitas bantu penglihatan murni lokal tanpa penggunaan internet. Izin galeri hanya diminta saat Anda menyimpan bingkai beku.",
+    "features": [
+      {
+        "title": "Preset Zoom Satu Tangan (1x–4x)",
+        "description": "Langsung lompat ke 1x, 2x, 3x, atau 4x atau atur halus dengan penggeser."
+      },
+      {
+        "title": "Bingkai Beku Jernih Asli",
+        "description": "Tangkap bingkai diam berkejernihan tinggi agar nyaman dibaca dan simpan bila perlu."
+      },
+      {
+        "title": "Filter Kontras Tinggi Klinis",
+        "description": "Mode Kuning/Hitam, Terbalik, dan Hitam-Putih yang dirancang untuk membaca bagi penglihatan rendah."
+      },
+      {
+        "title": "Senter LED Bawaan",
+        "description": "Terangi label dan menu restoran yang redup dengan satu ketukan."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Arahkan & Perbesar",
+        "description": "Arahkan ke teks, ketuk preset 1x, 2x, 3x, atau 4x, dan nyalakan senter jika redup."
+      },
+      {
+        "title": "Bekukan Bingkai",
+        "description": "Ketuk \"Bekukan\" untuk menangkap bingkai diam yang jernih agar nyaman dibaca."
+      },
+      {
+        "title": "Filter atau Simpan",
+        "description": "Ganti filter kontras atau simpan tangkapan beku ke galeri Anda sesuai kebutuhan."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Kamera (expo-camera)",
+        "usage": "Sensor video langsung untuk pembesaran dan kontrol lampu kilat LED."
+      },
+      {
+        "name": "Galeri Foto (Sesuai permintaan)",
+        "usage": "Hanya diminta saat Anda mengetuk Simpan pada tangkapan beku."
+      }
+    ]
+  },
+  "reproductor-4all": {
+    "name": "Pemutar Musik 4All",
+    "tagline": "Pemutar offline audiofil dengan mesin C++ Google Oboe, Android Auto, dan EQ 5-band.",
+    "summary": "Audio C++ latensi ultra-rendah dengan dukungan Android Auto bawaan, 2 mode Acak, filter anti-WhatsApp, 8 preset EQ, dan spektrum EQ langsung.",
+    "accountExplanation": "Perpustakaan musik, folder, daftar putar, dan profil EQ Anda tersimpan 100% di ponsel tanpa akun, tanpa langganan, dan tanpa internet.",
+    "features": [
+      {
+        "title": "Android Auto Bawaan + Widget Beranda 4×1",
+        "description": "Jelajahi antrean dan folder dari head unit mobil Anda dan kendalikan pemutaran dari widget layar utama 4×1 bawaan."
+      },
+      {
+        "title": "C++ Google Oboe + EQ 5-Band",
+        "description": "Audio C++ hemat daya bebas patah-patah dengan filter Biquad IIR, soft limiter, 8 preset, dan visualisator PCM FFT langsung."
+      },
+      {
+        "title": "Normalisator Kenyaringan (-14 dBFS) & Mixer Fade",
+        "description": "Seimbangkan volume antar lagu secara otomatis dan aktifkan transisi halus 3d/5d dengan lewati jeda sunyi awal."
+      },
+      {
+        "title": "Penjelajah SAF Rekursif Anti-WhatsApp",
+        "description": "Pindai folder & subfolder lewat SAF atau MediaStore sambil menyaring pesan suara WhatsApp, plus 2 mode Acak dan Timer Tidur."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Jelajahi Folder atau Lagu",
+        "description": "Memindai musik lokal (FLAC, MP3, M4A, WAV) secara otomatis sambil menyaring pesan suara WhatsApp."
+      },
+      {
+        "title": "Pilih Preset EQ & Visualisator",
+        "description": "Atur 5 band atau pilih preset Headphone, Speaker, atau Mobil, lalu beralih di antara 3 mode visual."
+      },
+      {
+        "title": "Hubungkan Bluetooth atau Android Auto",
+        "description": "Nikmati pemutaran latar belakang dengan kontrol layar kunci dan integrasi head unit mobil bawaan."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Penyimpanan Audio Lokal",
+        "usage": "Hanya membaca file musik lokal Anda."
+      },
+      {
+        "name": "Layanan Latar Depan (Audio)",
+        "usage": "Menjaga musik tetap diputar saat layar terkunci dan di Android Auto."
+      },
+      {
+        "name": "Koneksi Bluetooth",
+        "usage": "Mendeteksi headphone atau audio mobil yang terhubung untuk menerapkan profil EQ yang sesuai."
+      }
+    ]
+  },
+  "enfoque-4all": {
+    "name": "Fokus 4All",
+    "tagline": "Timer Pomodoro bebas meleset dengan tag tugas, suara ambien, dan pelacakan rentetan.",
+    "summary": "Fokus dalam blok waktu dengan tag tugas aktif, suara ambien offline, kisi konsistensi bergaya GitHub, dan ekspor statistik JSON.",
+    "accountExplanation": "Timer, suara ambien, log sesi, dan rentetan berjalan 100% lokal tanpa akun dan tanpa notifikasi push jarak jauh.",
+    "features": [
+      {
+        "title": "Tag Tugas Aktif & Log Sesi",
+        "description": "Beri label apa yang sedang Anda kerjakan di setiap blok dan tinjau sesi selesai terbaru Anda."
+      },
+      {
+        "title": "Presisi Bebas Meleset (AppState)",
+        "description": "Melacak waktu berlalu secara akurat meski layar dikunci atau Anda berpindah aplikasi."
+      },
+      {
+        "title": "Suara Ambien Offline",
+        "description": "Audio fokus lokal berulang (Hujan, Ombak, Kafe, White Noise) tanpa internet."
+      },
+      {
+        "title": "Kisi Konsistensi & Ekspor JSON",
+        "description": "Pantau rentetan harian dalam matriks bergaya GitHub dan bagikan statistik Anda secara lokal."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Beri Tag Tugas & Pilih Suara",
+        "description": "Masukkan label tugas saat ini dan pilih hening atau trek ambien offline."
+      },
+      {
+        "title": "Mulai Blok Fokus",
+        "description": "Ketuk \"Mulai\" dan bekerja tanpa gangguan hingga interval selesai."
+      },
+      {
+        "title": "Tinjau Rentetan atau Ekspor",
+        "description": "Periksa kisi konsistensi Anda dan ekspor statistik sebagai JSON kapan saja."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Audio Lokal & Haptik",
+        "usage": "Memutar suara ambien dan lonceng selesai lokal."
+      }
+    ]
+  },
+  "cuentas-4all": {
+    "name": "Hitung 4All",
+    "tagline": "Kalkulator tip, daftar teman tersimpan, dan pembagi hidangan bersama untuk restoran.",
+    "summary": "Bagi tagihan dalam 1 ketukan dengan tip 0–20%, simpan nama teman, bagi hidangan bersama secara proporsional, dan bulatkan total tunai.",
+    "accountExplanation": "Alat hitung instan murni lokal. Tanpa registrasi, tanpa telemetri pengeluaran, dan 100% offline.",
+    "features": [
+      {
+        "title": "Pil Tip 1 Ketukan & Stepper",
+        "description": "Pilihan tip cepat 0%–20% dan tombol −/+ jumlah orang untuk perhitungan instan."
+      },
+      {
+        "title": "Teman Tersimpan & Hidangan Bersama",
+        "description": "Tetapkan hidangan individu atau bersama ke beberapa teman dengan tip proporsional."
+      },
+      {
+        "title": "Pembulatan Tunai Cerdas",
+        "description": "Membulatkan ke kelipatan $10, $100, atau $1.000 terdekat untuk mempermudah uang kembalian tunai."
+      },
+      {
+        "title": "Pengalih Mata Uang & Bagikan",
+        "description": "Ganti simbol mata uang ($, €, £, R$, Bs) dan bagikan rincian pembagian melalui obrolan."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Masukkan Total & Jumlah Orang",
+        "description": "Ketik total tagihan dan gunakan −/+ untuk menentukan berapa orang yang membagi."
+      },
+      {
+        "title": "Atur Tip & Pembulatan",
+        "description": "Ketuk persentase tip dan aktifkan pembulatan tunai jika membayar tunai."
+      },
+      {
+        "title": "Hidangan Individu atau Bersama",
+        "description": "Di mode Detail, tetapkan hidangan ke satu atau beberapa orang lalu bagikan ringkasannya."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Tidak Perlu Izin",
+        "usage": "Tidak meminta akses ke kamera, kontak, atau jaringan."
+      }
+    ]
+  },
+  "medidas-4all": {
+    "name": "Satuan 4All",
+    "tagline": "Konverter offline universal dengan 10 kategori fisik/digital, favorit, dan pencarian.",
+    "summary": "Konversi di 10 kategori (termasuk Waktu, Tekanan, Energi, dan Data), sematkan konversi favorit, dan cari satuan secara instan.",
+    "accountExplanation": "Utilitas matematika 100% offline. Tanpa akun, tanpa iklan, konversi instan dalam milidetik.",
+    "features": [
+      {
+        "title": "10 Kategori Offline Lengkap",
+        "description": "Panjang, Massa, Suhu, Volume, Luas, Kecepatan, Data, Waktu, Tekanan, dan Energi."
+      },
+      {
+        "title": "Konversi Favorit Disematkan",
+        "description": "Simpan pasangan yang paling sering digunakan (mis. °C ↔ °F atau km ↔ mi) untuk akses 1 ketukan."
+      },
+      {
+        "title": "Pencarian Satuan Cepat",
+        "description": "Filter satuan apa pun berdasarkan nama atau simbol langsung di dalam jendela pemilih."
+      },
+      {
+        "title": "Tukar Cepat & Salin Haptik",
+        "description": "Tukar satuan input/output (↔️) dan salin hasil akurat ke papan klip dalam satu ketukan."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Pilih Kategori atau Favorit",
+        "description": "Pilih dari 10 kategori atau ketuk pasangan favorit yang disematkan."
+      },
+      {
+        "title": "Cari Satuan & Ketik Nilai",
+        "description": "Gunakan bilah pencarian untuk menemukan satuan dengan cepat; hasil diperbarui saat Anda mengetik."
+      },
+      {
+        "title": "Sematkan atau Salin Hasil",
+        "description": "Ketuk bintang untuk menyematkan sebagai favorit atau ketuk hasil untuk menyalin."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Papan Klip (expo-clipboard)",
+        "usage": "Menyalin nilai hasil perhitungan."
+      }
+    ]
+  },
+  "azar-4all": {
+    "name": "Acak 4All",
+    "tagline": "Roda keberuntungan 360° dengan opsi tersimpan, dadu, lempar koin, dan pembagi tim Fisher-Yates.",
+    "summary": "Ambil keputusan adil: putar roda dengan daftar tersimpan, lempar dadu, lempar koin, dan bentuk tim seimbang bebas iklan.",
+    "accountExplanation": "Aplikasi 100% offline tanpa akun. Daftar roda Anda tersimpan secara lokal dan semua undian berjalan adil di perangkat Anda.",
+    "features": [
+      {
+        "title": "Roda 360° dengan Memori Lokal",
+        "description": "Roda fisika halus yang mengingat opsi kustom Anda di setiap sesi."
+      },
+      {
+        "title": "Tim Seimbang (Fisher-Yates)",
+        "description": "Mengacak nama dengan algoritma Fisher-Yates tanpa bias menjadi 2, 3, atau 4 tim."
+      },
+      {
+        "title": "Dadu Polihedral & Lempar Koin",
+        "description": "Animasi mulus dengan umpan balik haptik terkalibrasi saat mengetuk atau menggoyang ponsel."
+      },
+      {
+        "title": "Undian Angka Unik",
+        "description": "Hasilkan angka acak unik dalam rentang kustom tanpa duplikat."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Pilih Mode Undian",
+        "description": "Pilih antara Roda, Dadu, Koin, Angka, atau Pembagi Tim."
+      },
+      {
+        "title": "Atur Opsi",
+        "description": "Tambahkan item roda (tersimpan lokal otomatis) atau pilih sisi dadu."
+      },
+      {
+        "title": "Ketuk atau Goyang",
+        "description": "Ketuk tombol aksi atau goyangkan ponsel Anda untuk memulai undian."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Umpan Balik Haptik (expo-haptics)",
+        "usage": "Getaran pantulan fisik saat melempar dadu dan koin."
+      }
+    ]
+  },
+  "festivos-4all": {
+    "name": "Hari Libur 4All",
+    "tagline": "Kalender hari libur abadi multi-negara dengan filter Akhir Pekan Panjang dan kalkulator Hari Kerja.",
+    "summary": "Periksa hari libur resmi di berbagai negara, filter akhir pekan panjang, hitung hari kerja antar tanggal, dan ekspor ke kalender secara offline.",
+    "accountExplanation": "Perhitungan hari libur abadi, akhir pekan panjang, dan hari kerja berjalan secara matematis di perangkat. Tanpa akun dan tanpa internet.",
+    "features": [
+      {
+        "title": "Pemilih Multi-Negara Persisten",
+        "description": "Beralih antara Kolombia, Meksiko, Argentina, Spanyol, Chili, Peru, AS, dan lainnya; mengingat pilihan Anda."
+      },
+      {
+        "title": "Filter \"Khusus Akhir Pekan Panjang\"",
+        "description": "Sorot semua akhir pekan libur 3 hari dalam satu ketukan untuk merencanakan perjalanan dengan mudah."
+      },
+      {
+        "title": "Kalkulator Hari Kerja Offline",
+        "description": "Hitung jumlah hari kerja pasti antara dua tanggal di luar akhir pekan dan hari libur resmi."
+      },
+      {
+        "title": "Hitung Mundur Langsung & Ekspor Kalender",
+        "description": "Lihat sisa hari menuju hari libur berikutnya dan ekspor ke kalender bawaan ponsel Anda."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Pilih Negara & Hari Libur Berikutnya",
+        "description": "Ketuk bendera di atas untuk memilih negara Anda (tersimpan otomatis) dan lihat hitung mundurnya."
+      },
+      {
+        "title": "Filter Akhir Pekan Panjang atau Hari Kerja",
+        "description": "Aktifkan \"Khusus Akhir Pekan Panjang\" atau gunakan kalkulator Hari Kerja offline."
+      },
+      {
+        "title": "Ekspor ke Kalender Bawaan",
+        "description": "Ketuk \"Ekspor\" untuk menambahkan hari libur nasional ke Google atau Apple Calendar Anda."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Kalender (expo-calendar)",
+        "usage": "Menyimpan acara hari libur ke kalender pribadi Anda hanya saat Anda memintanya."
+      }
+    ]
+  },
+  "cv-4all": {
+    "name": "CV 4All",
+    "tagline": "Pembuat CV 100% ramah ATS, studio surat lamaran, dan penggabung paket dokumen PDF tanpa watermark.",
+    "summary": "Buat beberapa CV khusus dengan 6 templat (3 ATS murni + 3 modern), jalankan pencocok kata kunci lowongan offline, simpan sertifikat lokal, dan gabungkan dengan CV ke satu PDF rapi.",
+    "accountExplanation": "Riwayat kerja, foto, ijazah, dan sertifikat Anda tersimpan ketat di penyimpanan lokal pribadi ponsel Anda. Tidak ada yang pernah diunggah ke server pihak ketiga.",
+    "features": [
+      {
+        "title": "6 Templat (3 ATS Murni + 3 Modern)",
+        "description": "Format ATS satu kolom Harvard, Tech, dan Executive plus 3 tata letak modern dengan aksen dapat diedit dan foto opsional."
+      },
+      {
+        "title": "Skor ATS Offline & Pencocok Kata Kunci",
+        "description": "Periksa kesiapan ATS, tinjau ekstraksi teks biasa secara persis, dan cocokkan kata kunci yang hilang terhadap deskripsi pekerjaan secara offline."
+      },
+      {
+        "title": "Studio Surat Lamaran Terpandu",
+        "description": "3 kerangka surat lamaran teruji yang disesuaikan untuk posisi apa pun dengan ekspor PDF rapi."
+      },
+      {
+        "title": "Brankas Dokumen Lokal & Penggabung 1-PDF",
+        "description": "Kirim ijazah langsung lewat Android Share, urutkan ulang, dan gabungkan dengan CV Anda ke satu PDF menggunakan pdf-lib."
+      },
+      {
+        "title": "Paket Tersimpan & Cadangan JSON Portabel",
+        "description": "Simpan paket lamaran gabungan yang siap dikirim ulang dan cadangkan semua profil CV kapan saja."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Isi Profil Karier Anda",
+        "description": "Tambahkan pengalaman, pendidikan, bahasa, dan keahlian; duplikat profil untuk posisi yang berbeda."
+      },
+      {
+        "title": "Pilih Templat & Jalankan Cek ATS",
+        "description": "Pilih Harvard/Tech/Executive atau desain modern dan pastikan kesiapan ATS sebelum mengekspor."
+      },
+      {
+        "title": "Lampirkan Sertifikat & Ekspor 1 PDF",
+        "description": "Bagikan ijazah ke CV 4All, pilih yang ingin dilampirkan, lalu ekspor PDF bersih tanpa watermark."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "File / Galeri (Sesuai permintaan)",
+        "usage": "Mengimpor foto profil opsional atau sertifikat PDF hanya saat Anda memilihnya."
+      }
+    ]
+  },
+  "recetario-4all": {
+    "name": "Resep 4All",
+    "tagline": "Buku resep keluarga offline dengan multi-foto, memo suara, pengatur porsi cerdas, dan buku PDF pintar yang mudah dibagikan.",
+    "summary": "Abadikan resep keluarga hingga 6 foto, daftar peralatan, catatan suara, mode memasak layar tetap menyala, dan buku resep PDF pintar dengan data tertanam untuk impor ulang 1 ketukan.",
+    "accountExplanation": "Resep, foto teroptimasi, dan rekaman suara Anda tetap lokal di perangkat Anda. PDF pintar yang dibagikan lewat pesan berpindah langsung peer-to-peer tanpa akun cloud.",
+    "features": [
+      {
+        "title": "Resep Lengkap + Pemilih Peralatan Cepat",
+        "description": "Hingga 6 foto teroptimasi otomatis, daftar pilih-banyak peralatan & perkakas dapur (+ input manual), bab kustom, dan memo suara M4A."
+      },
+      {
+        "title": "Pengatur Porsi Kuliner Cerdas",
+        "description": "Ubah jumlah porsi naik atau turun dengan pecahan takaran masak asli otomatis (¼, ½, ¾, ⅓, ⅔)."
+      },
+      {
+        "title": "Mode Memasak Layar Menyala",
+        "description": "Bahan yang bisa dicentang, langkah memasak berukuran besar, dan timer bawaan lebar penuh sambil menjaga layar tetap menyala."
+      },
+      {
+        "title": "Buku Resep PDF Pusaka (3 Gaya) + Audio",
+        "description": "Buat buku resep PDF berornamen dengan sampul dan indeks; impor ulang 1 ketukan memasangkan PDF + catatan suara otomatis meski dibagikan via WhatsApp."
+      },
+      {
+        "title": "Pengimpor WhatsApp & Schema.org",
+        "description": "Tempel resep teks biasa dari obrolan atau JSON terstruktur dan ubah menjadi kartu resep rapi seketika."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Buat atau Impor Resep",
+        "description": "Tambahkan bahan, langkah, foto, peralatan, dan catatan suara opsional—atau tempel resep dari obrolan."
+      },
+      {
+        "title": "Masak Tanpa Ribet",
+        "description": "Sesuaikan porsi lalu masuk ke Mode Memasak untuk mencentang bahan dengan layar menyala dan timer."
+      },
+      {
+        "title": "Buat & Bagikan Buku PDF Pintar",
+        "description": "Pilih resep favorit Anda, buat buku resep PDF pintar, lalu bagikan PDF + audio sekaligus."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Mikrofon (Opsional)",
+        "usage": "Merekam catatan suara lokal untuk resep hanya saat Anda mengetuk rekam."
+      },
+      {
+        "name": "Galeri (Sesuai permintaan)",
+        "usage": "Memilih foto masakan untuk dioptimalkan dan disimpan secara lokal."
+      }
+    ]
+  },
+  "ciclo-4all": {
+    "name": "Siklus 4All",
+    "tagline": "Pelacak menstruasi lunar 100% privat dengan 9 tema warna penuh, grafik tren 6 siklus, mode kehamilan, dan widget 2×2.",
+    "summary": "Dirancang untuk privasi mutlak tanpa akun atau internet: panduan awal 4 langkah dengan proyeksi 6 bulan, 9 tema warna penuh, audit haid 1 ketukan, catatan harian dengan 25 gejala berikon dan 6 modul opsional, mode kehamilan ringan, kunci biometrik + FLAG_SECURE, laporan PDF ginekolog, dan cadangan terenkripsi AES-256-GCM.",
+    "accountExplanation": "Catatan kesehatan intim Anda tidak pernah meninggalkan ponsel atau menyentuh server cloud mana pun. Dilengkapi cadangan terenkripsi AES-256-GCM + PBKDF2 (120.000 iterasi) dan opsi hapus darurat.",
+    "features": [
+      {
+        "title": "Kalender Lunar 6 Bulan & Audit Haid 1 Ketukan",
+        "description": "Memproyeksikan 6 bulan dengan penanda subur bulan sabit, puncak ovulasi bulan purnama bercahaya, dan nomor hari siklus; sesuaikan hari lalu atau mendatang dengan mudah."
+      },
+      {
+        "title": "9 Tema Warna Penuh + Mode Kehamilan",
+        "description": "Sesuaikan latar belakang, kartu, dan aksen di 9 tema lengkap (Terang/Gelap, Rose, Lavender, Plum, Sky, Coral, Sage) atau beralih ke Mode Kehamilan ringan."
+      },
+      {
+        "title": "Catatan Harian Visual & Grafik Tren 6 Siklus",
+        "description": "Strip mingguan, 25 gejala berikon, 6 modul aktif/nonaktif (air, lendir serviks, berat/suhu, tes, keintiman, pemeriksaan payudara), dan grafik batang dengan garis rata-rata."
+      },
+      {
+        "title": "Privasi Sejati (Biometrik + FLAG_SECURE + AES-256)",
+        "description": "Kunci sidik jari/PIN, pemblokiran tangkapan layar, cadangan lokal terenkripsi AES-256-GCM, dan widget 2×2 yang 100% diskret."
+      },
+      {
+        "title": "Laporan PDF Ginekolog Klinis",
+        "description": "Ekspor ringkasan medis rapi berisi durasi siklus, fase luteal, gejala utama, tanda vital, dan catatan untuk kunjungan dokter."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Panduan Awal 4 Langkah",
+        "description": "Atur durasi haid biasa, panjang siklus, dan tanggal mulai terakhir untuk memproyeksikan 6 bulan ke depan secara instan."
+      },
+      {
+        "title": "Pilih Tema & Catat Hari Anda",
+        "description": "Pilih dari 9 tema warna penuh di Pengaturan, catat gejala/air/tanda vital di Hari Ini, atau ketuk Edit untuk menyesuaikan hari haid."
+      },
+      {
+        "title": "Tinjau Grafik atau Ekspor PDF Klinis",
+        "description": "Periksa grafik batang 6 siklus, aktifkan Mode Kehamilan bila perlu, atau ekspor PDF ginekolog / cadangan AES-256 Anda."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Notifikasi Lokal (Opsional)",
+        "usage": "Menampilkan pengingat lokal netral via AlarmManager hanya jika Anda mengaktifkannya."
+      },
+      {
+        "name": "Biometrik (Opsional)",
+        "usage": "Membuka kunci aplikasi secara lokal dengan sidik jari atau PIN."
+      }
+    ]
+  },
+  "medicinas-4all": {
+    "name": "Obat 4All",
+    "tagline": "Pelacak obat keluarga dengan Mode Lansia, format waktu 12j/24j, janji temu/tes lab, brankas PDF medis, dan 2 widget gulir (4×2 & 5×3).",
+    "summary": "Kelola obat seluruh keluarga secara offline: penjadwal otomatis interval \"Mulai Sekarang\", Mode Lansia bertombol raksasa, jam 12j AM/PM atau 24j, janji temu & tes lab, brankas PDF medis, serta 2 widget gulir (4×2 & 5×3).",
+    "accountExplanation": "Profil klinis keluarga, obat-obatan, resep dokter, dan hasil lab tetap ketat di ponsel Anda dengan kunci biometrik, FLAG_SECURE, dan cadangan terenkripsi AES-256-GCM.",
+    "features": [
+      {
+        "title": "Profil Keluarga Tanpa Batas + Kartu Klinis",
+        "description": "Foto opsional, golongan darah, asuransi, alergi, dokter, kontak darurat, dan Kartu PDF Darurat siap cetak."
+      },
+      {
+        "title": "Penjadwal Otomatis \"Mulai Sekarang\" + Penghitung Stok",
+        "description": "Masukkan mis. 30 pil setiap 4 jam untuk otomatis menyusun semua jadwal, alarm lokal AlarmManager, dan peringatan stok menipis."
+      },
+      {
+        "title": "Mode Lansia (A+), 12j/24j & 2 Widget Gulir",
+        "description": "Tombol raksasa SUDAH MINUM / +15 MNT, pilihan 12j AM/PM atau 24j, visual bentuk pil, dan 2 widget beranda gulir (4×2 & 5×3) dengan janji mingguan."
+      },
+      {
+        "title": "Janji Temu & Tes Lab dengan Pengingat",
+        "description": "Catat kunjungan dokter dan tes lab lengkap dengan catatan persiapan (mis. puasa) serta pengingat lokal lebih awal."
+      },
+      {
+        "title": "Brankas Dokumen Medis (Share-To PDF)",
+        "description": "Bagikan resep dan PDF hasil lab langsung dari WhatsApp/File ke Belum Ditetapkan atau folder lokal pribadi pasien."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Buat Profil Keluarga",
+        "description": "Tambahkan pasien dan isi profil klinis darurat mereka secara opsional."
+      },
+      {
+        "title": "Jadwalkan Obat & Tambah Widget 4×2",
+        "description": "Gunakan \"Mulai Sekarang\" (jumlah pil + interval) atau jam tetap, lalu pasang widget 4×2 di layar utama."
+      },
+      {
+        "title": "Simpan Resep & PDF Hasil Lab",
+        "description": "Bagikan PDF medis apa pun ke Obat 4All dan tetapkan ke pasien yang tepat dalam 1 ketukan."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Alarm & Notifikasi Lokal",
+        "usage": "Membunyikan pengingat obat dan janji temu lokal tepat waktu secara offline."
+      },
+      {
+        "name": "Biometrik (Opsional)",
+        "usage": "Mengunci catatan medis dan mengaktifkan mode widget diskret."
+      }
+    ]
+  },
+  "estudio-4all": {
+    "name": "Studio Foto 4All",
+    "tagline": "Editor foto GPU OpenGL ES 2.0: 92 filter split-tone, mode kecantikan bilateral, stiker/teks dapat diputar, dan tanpa watermark.",
+    "summary": "Edit foto dengan mulus di perangkat Android apa pun: mesin shader Kotlin/OpenGL ES 2.0 persisten dengan 92 filter split-tone, mode kecantikan bilateral YCbCr 13-tap, penggeser sentuh, stiker & teks dapat digeser/diubah ukuran/diputar dengan ekspor 1:1, dan pratinjau bebas kedip.",
+    "accountExplanation": "Semua color grading, filter, dan retouch berjalan ketat di GPU lokal perangkat Anda. Foto Anda tidak pernah menyentuh cloud dan diekspor bersih ke Pictures/Estudio 4All.",
+    "features": [
+      {
+        "title": "Mesin GPU OpenGL ES 2.0 (Bebas Kedip)",
+        "description": "Konteks EGL persisten dengan tombol Sebelum/Sesudah double-buffered 0 ms dan ekspor resolusi penuh hingga 4096 px."
+      },
+      {
+        "title": "92 Filter Split-Tone & Resep Tersimpan",
+        "description": "Koleksi Potret, 35mm, Sinema, Makanan, Perjalanan, Hitam-Putih, Pastel, dan Klasik dengan split-toning sejati, kurva-S film, dan resep kustom."
+      },
+      {
+        "title": "Mode Kecantikan Bilateral + Penggeser Sentuh",
+        "description": "Penghalusan bilateral sadar-kulit YCbCr 13-tap mengurangi noda/pori dan mencerahkan kulit sambil menjaga mata dan rambut tetap tajam."
+      },
+      {
+        "title": "Stiker SVG & Teks Interaktif (Ekspor 1:1)",
+        "description": "Geser, ubah ukuran, putar, dan hapus 1 ketukan × langsung di foto; ekspor AndroidX PathParser bawaan cocok 1:1 dengan pratinjau."
+      },
+      {
+        "title": "Bandingkan Instan & Undo/Redo Penuh",
+        "description": "Perbandingan Sebelum/Sesudah bebas kedip dan riwayat Undo/Redo penuh untuk filter, penyesuaian, stiker, dan teks."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Pilih Foto dari Galeri Anda",
+        "description": "Buka gambar apa pun; mesin GPU langsung membuat pratinjau langsung 1080 px yang mulus."
+      },
+      {
+        "title": "Terapkan Filter, Penggeser Pro & Hamparan",
+        "description": "Jelajahi 80 filter, atur penggeser Pro atau retouch alami, lalu tambahkan stiker, teks, bingkai, atau mosaik privasi."
+      },
+      {
+        "title": "Ekspor Resolusi Penuh Tanpa Watermark",
+        "description": "Simpan langsung ke Pictures/Estudio 4All dengan kualitas penuh (hingga 4096 px) sepenuhnya bersih."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Galeri (Hanya-tulis saat menyimpan)",
+        "usage": "Menyimpan foto hasil edit Anda ke Pictures/Estudio 4All melalui MediaStore."
+      }
+    ]
+  },
+  "videos-ligeros-4all": {
+    "name": "Video Ringan 4All",
+    "tagline": "Kompres, potong, dan konversi video ke MP4, HEVC (-40%), atau audio M4A hingga 80% lebih ringan dalam 3 ketukan.",
+    "summary": "Kecilkan ukuran video secara drastis sambil mempertahankan kejernihan melalui AndroidX Media3 berakselerasi perangkat keras. Mencakup profil Ringan/Seimbang/Tinggi, 480p/720p/1080p/Asli, potong cepat, ekstraksi audio M4A, dan aksi riwayat langsung.",
+    "accountExplanation": "Semua kompresi berjalan secara lokal pada encoder video perangkat keras ponsel Anda (MediaCodec). Video Anda tidak pernah meninggalkan perangkat dan disimpan langsung ke Movies/Videos Ligeros 4All.",
+    "features": [
+      {
+        "title": "Hingga 80% Lebih Kecil via Perangkat Keras",
+        "description": "AndroidX Media3 Transformer bawaan dengan profil Ringan, Seimbang, dan Tinggi, 480p/720p/1080p/Asli, serta penaksir ukuran langsung."
+      },
+      {
+        "title": "MP4 H.264, HEVC (H.265) & Audio M4A",
+        "description": "Pilih kompatibilitas universal (H.264), hemat ekstra 40% dengan HEVC, atau ekstrak audio M4A murni ke Music/Videos Ligeros 4All."
+      },
+      {
+        "title": "Potong Cepat & Bisu Audio",
+        "description": "Potong awal dan akhir dengan tombol presisi ±1d / ±5d serta opsi bisukan audio untuk kompresi maksimal."
+      },
+      {
+        "title": "Riwayat Cerdas dengan Aksi",
+        "description": "Buka atau bagikan file terkompresi langsung dari riwayat, dengan deteksi otomatis jika file dihapus atau dipindahkan."
+      },
+      {
+        "title": "Tangguh untuk Video Panjang",
+        "description": "Menjaga layar tetap menyala selama pengodean dan memeriksa ruang disk kosong (StatFs) sebelum memulai."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Pilih Video Anda",
+        "description": "Ketuk untuk membuka pemilih galeri bawaan (tanpa izin penyimpanan invasif) lalu periksa ukuran dan durasinya."
+      },
+      {
+        "title": "Pilih Format, Kualitas & Potong",
+        "description": "Pilih MP4, HEVC, atau M4A, tentukan tingkat kompresi dan resolusi, lalu potong secara opsional."
+      },
+      {
+        "title": "Kompres, Simpan & Bagikan",
+        "description": "Bandingkan penghematan Sebelum vs Sesudah, simpan ke Galeri dalam 1 ketukan, atau bagikan langsung ke WhatsApp."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Penyimpanan (MediaStore Hanya-Tulis)",
+        "usage": "Menyimpan video terkompresi atau audio M4A ke Movies / Music tanpa izin baca menyeluruh."
+      }
+    ]
+  },
+  "video-4all": {
+    "name": "Video 4All",
+    "tagline": "Editor video sosial GPU Media3 multi-trek: 92 filter, speed ramp, PIP, subtitle SRT, sulih suara, dan kompresi HEVC.",
+    "summary": "Edit Reels, TikTok, dan Shorts 100% offline tanpa watermark. Dilengkapi pratinjau TextureView langsung (putar, cermin, transisi animasi, layar penuh), pengelola lapisan Z-order seret, 92 filter GPU, pengimpor .srt, sulih suara tersinkronisasi, dan ekspor fleksibel 480p/720p/1080p, H.264, HEVC, atau M4A.",
+    "accountExplanation": "Semua rendering multi-trek, shader GPU, dan ekspor berjalan di perangkat melalui AndroidX Media3 (Apache 2.0). Proyek Anda disimpan secara lokal dengan cadangan atomik .bak dan tidak pernah meninggalkan ponsel.",
+    "features": [
+      {
+        "title": "Pengeditan GPU Multi-Trek (AndroidX Media3)",
+        "description": "Potong, pisah, duplikat, bingkai beku, putar, cermin, terapkan transisi GPU, dan atur speed ramp tanpa watermark."
+      },
+      {
+        "title": "92 Filter Split-Tone & Lapisan Z-Order",
+        "description": "Kelola klip, teks, stiker SVG vektor, PIP, dan subtitle .srt dari pengelola lapisan multi-trek yang dapat diseret."
+      },
+      {
+        "title": "Sulih Suara, Musik & Pratinjau Layar Penuh",
+        "description": "Rekam sulih suara atau ekstrak audio dari video, campur level secara langsung, dan tinjau semuanya layar penuh di TextureView."
+      },
+      {
+        "title": "Ekspor Pro & Kompresi Bawaan",
+        "description": "Ekspor dalam 480p/720p/1080p pada 30/60 FPS, bitrate Tinggi/Seimbang/Ringan, MP4 H.264, HEVC (-40%), atau khusus audio M4A."
+      },
+      {
+        "title": "Tangguh untuk Proyek Panjang",
+        "description": "Penyimpanan proyek atomik .bak, deteksi media hilang, daur ulang bitmap hamparan, penjaga disk StatFs, dan ekspor layar tetap menyala."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Buat Proyek & Rasio Aspek",
+        "description": "Pilih 9:16, 4:5, 1:1, atau 16:9 lalu impor klip video dan foto Anda dari galeri."
+      },
+      {
+        "title": "Edit Klip, Audio, Filter & Lapisan",
+        "description": "Sempurnakan potongan, filter GPU, teks, stiker, sulih suara, dan urutan lapisan."
+      },
+      {
+        "title": "Ekspor dalam Format Ideal Anda",
+        "description": "Pilih resolusi, FPS, dan format (H.264, HEVC, atau M4A) lalu simpan langsung ke Movies/Video 4All."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Kamera & Mikrofon (Opsional)",
+        "usage": "Merekam sulih suara atau mengambil klip hanya saat diminta."
+      },
+      {
+        "name": "Galeri (MediaStore)",
+        "usage": "Mengimpor klip dan menyimpan video hasil ekspor ke Movies/Video 4All."
+      }
+    ]
+  }
+}

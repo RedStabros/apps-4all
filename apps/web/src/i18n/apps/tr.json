@@ -1,0 +1,1058 @@
+{
+  "apuntes-4all": {
+    "name": "Notlar 4All",
+    "tagline": "Şifreli özel kasa, Markdown önizleme ve etkileşimli kontrol listeleriyle hızlı yerel not defteri.",
+    "summary": "Markdown notları alın, yerel fotoğraflar ekleyin, kontrol listeleri oluşturun ve gizli notları 256-bit şifreleme ve biyometriyle %100 çevrimdışı kilitleyin.",
+    "accountExplanation": "Uygulama %100 yerel ve çevrimdışı çalışır. Notlarınız, eklediğiniz fotoğraflar ve özel klasörleriniz telefonunuzdan asla çıkmaz; istediğiniz zaman JSON yedekleri dışa veya içe aktarabilirsiniz.",
+    "features": [
+      {
+        "title": "Şifreli Özel Kasa (256-bit)",
+        "description": "Gizli notları yerel şifreleme ve parmak izi ya da yüz tanıma kilidiyle koruyun."
+      },
+      {
+        "title": "Markdown Önizleme ve Yerel Fotoğraflar",
+        "description": "Başlıklar, kalın metin ve listeler biçimlendirin; cihazınızda yerel olarak saklanan görselleri ekleyin."
+      },
+      {
+        "title": "Etkileşimli Kontrol Listeleri",
+        "description": "Onay kutuları, dinamik üstü çizili görünüm ve ilerleme sayacıyla görevler oluşturun."
+      },
+      {
+        "title": "Genel Arama ve Sabitlenen Notlar",
+        "description": "Herhangi bir notu milisaniyeler içinde bulun ve öncelikli notları en üste sabitleyin."
+      },
+      {
+        "title": "JSON Yedekleme ve Geri Yükleme",
+        "description": "Hiçbir harici sunucu olmadan taşınabilir yedekleri dışa ve içe aktarın."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Not veya Liste Oluşturun",
+        "description": "Ana ekrandaki \"+\" düğmesine dokunun. Düzenleyici, Markdown önizleme, fotoğraf ekleri veya kontrol listeleri arasında geçiş yapın."
+      },
+      {
+        "title": "Özel Kasada Kilitleyin",
+        "description": "Herhangi bir notu özel olarak işaretleyerek cihaz biyometrinizin arkasında yerel olarak şifreleyin."
+      },
+      {
+        "title": "Yedeği Dışa Aktarın veya Geri Yükleyin",
+        "description": "Ayarlar'dan taşınabilir bir JSON yedeği oluşturun veya yeni bir telefonda önceki kopyayı geri yükleyin."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Biyometri (Parmak İzi / Yüz)",
+        "usage": "Özel kasayı açmak için yalnızca yerel erişim."
+      },
+      {
+        "name": "Galeri ve Yerel Depolama",
+        "usage": "Notlara fotoğraf eklemek ve JSON yedeklerini dışa/içe aktarmak."
+      }
+    ]
+  },
+  "seguridad-4all": {
+    "name": "Kasa 4All",
+    "tagline": "Sınırsız şifreli yerel kasaya sahip yüksek entropili parola ve parola cümlesi üretici.",
+    "summary": "Parolalar veya 128 kelimelik parola cümleleri üretin, bit entropisini ölçün, panoyu 30 sn içinde otomatik temizleyin ve bilgileri çevrimdışı şifreli kasada saklayın.",
+    "accountExplanation": "Tüm üretim, MAC doğrulamalı şifreleme ve kasa depolaması yalnızca cihazınızda gerçekleşir. Hesap veya uzak sunucu yok; istediğiniz zaman şifreli yerel yedek oluşturun.",
+    "features": [
+      {
+        "title": "Parola ve Parola Cümlesi Üretici",
+        "description": "Yüksek entropili rastgele parolalar veya 128 kelimelik sözlükten akılda kalıcı parola cümleleri üretin."
+      },
+      {
+        "title": "MAC Doğrulamalı Sınırsız Biyometrik Kasa",
+        "description": "Kullanıcı adı, parola ve notları 2 KB sınırı olmadan, parmak izi veya yüz kilidiyle saklayın."
+      },
+      {
+        "title": "30 Saniyede Otomatik Pano Temizliği",
+        "description": "Kopyalanan parolaları 30 saniye sonra panonuzdan otomatik olarak siler."
+      },
+      {
+        "title": "Şifreli Yerel Yedek ve Süre Uyarıları",
+        "description": "Şifreli kasa yedeklerini yerel olarak dışa/içe aktarın ve 30/90/180 günlük yenileme döngülerini takip edin."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Üretici Modunu Seçin",
+        "description": "Rastgele parola veya akılda kalıcı parola cümlesi seçin; uzunluk ve karakter kümelerini ayarlayın."
+      },
+      {
+        "title": "Güvenle Kopyalayın",
+        "description": "Bit entropisini kontrol edin ve 30 saniyelik otomatik pano temizliğiyle güvenle kopyalayın."
+      },
+      {
+        "title": "Kasaya Kaydedin",
+        "description": "Başlık, kullanıcı adı, parola ve notları biyometrik kilit altında saklayın ve şifreli yedekler dışa aktarın."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Biyometri (expo-local-authentication)",
+        "usage": "Cihazdaki yerel şifreli kasayı açmak."
+      },
+      {
+        "name": "Güvenli Depolama (expo-secure-store)",
+        "usage": "Ana anahtarı donanım güvenlik çipi içinde korumak."
+      }
+    ]
+  },
+  "pdf-4all": {
+    "name": "PDF 4All",
+    "tagline": "14 araçlı cihaz içi PDF paketi — imza, AES-256 koruma, fotoğraf ↔ PDF, sayfa numarası ve kilit açma %100 çevrimdışı.",
+    "summary": "PDF okuyun (şifreliler dahil), AES-256 ile koruyun veya kilidi açın, elle imzalayın (300 DPI), fotoğraf ↔ PDF dönüştürün, sayfa numarası ekleyin, tarayın, birleştirin, bölün, düzenleyin, optimize edin, 90° döndürün ve filigran ekleyin — %100 çevrimdışı.",
+    "accountExplanation": "Bu uygulama hiçbir hesap gerektirmez. Tam gizlilik için tüm PDF belge düzenlemeleri cihazınızın yerel belleğinde yapılır.",
+    "features": [
+      {
+        "title": "14 Eksiksiz PDF Aracı",
+        "description": "Okuma, AES-256 Koruma, Parola Kaldırma, El İmzası, Fotoğraftan PDF, PDF'ten HD Görsel, Sayfa Numaraları, Tarama, Birleştirme, Bölme, Düzenleme, Optimizasyon, 90° Döndürme ve Filigran."
+      },
+      {
+        "title": "300 DPI El İmzası ve Sayfa Numaraları",
+        "description": "Herhangi bir sayfaya basmak için siyah veya lacivert mürekkeple yerel imzanızı çizin ya da temiz sayfa numaraları ekleyin (1, 1 / N, P. 1 / N)."
+      },
+      {
+        "title": "AES-256 Şifreleme ve Yerel Kilit Açma",
+        "description": "Gizli PDF'leri AES-256 parolasıyla kilitleyin, şifreli ekstreleri okuyun ve bildiğiniz parolayla %100 çevrimdışı kilitsiz kopyalar oluşturun."
+      },
+      {
+        "title": "Fotoğraftan PDF ve PDF'ten HD JPG Görseller",
+        "description": "Birden çok fotoğrafı seçip sıralayarak tek PDF yapın veya her PDF sayfasını HD JPG olarak doğrudan Pictures/PDF 4All klasörüne aktarın."
+      },
+      {
+        "title": "Tek Dokunuşla Kaydetme ve Vektör Düzenleme",
+        "description": "Kamerayla tarayın, birleştirin, bölün, sayfaları sıralayın, çapraz filigran uygulayın ve doğrudan Downloads/PDF 4All klasörüne kaydedin."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Aracı Seçin",
+        "description": "Ana ekrandan 14 araçtan birini seçin (İmzala, AES-256 Koru, Fotoğraftan PDF, PDF'ten Görsel, Sayfa Numarası, Birleştir vb.)."
+      },
+      {
+        "title": "Yerel Dosyaları Seçin",
+        "description": "PDF belgelerini veya görselleri doğrudan telefon depolamanızdan seçin."
+      },
+      {
+        "title": "İşleyin, Kaydedin ve Paylaşın",
+        "description": "Dosya işlemcide işlenir ve doğrudan Downloads/PDF 4All (görseller için Pictures/PDF 4All) klasörüne kaydedilir veya anında paylaşılır."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Kamera ve Galeri",
+        "usage": "PDF'e dönüştürmek için fiziksel belgelerin fotoğrafını çekmek veya seçmek."
+      },
+      {
+        "name": "Yerel Depolama",
+        "usage": "Seçilen PDF dosyalarını okumak ve işlenen belgeleri veya görselleri kaydetmek."
+      }
+    ]
+  },
+  "docs-4all": {
+    "name": "Docs 4All",
+    "tagline": "Word, Excel, CSV, Markdown ve düz metin için ultra hafif, güvenli çevrimdışı görüntüleyici.",
+    "summary": ".docx, .xlsx, .csv, .txt ve .md dosyalarını okuma yakınlaştırması, son dosyalar geçmişi, canlı arama ve PDF dışa aktarımıyla anında açın.",
+    "accountExplanation": "Hesap olmadan %100 bağlantısız çalışır. Dosyalarınızı taşma korumasıyla doğrudan yerel bellekte okur.",
+    "features": [
+      {
+        "title": "Ağır Paketler Olmadan 5 Format",
+        "description": "Word (.docx), Excel (.xlsx), .csv tabloları, Markdown (.md) ve düz metin (.txt) dosyalarını çevrimdışı okuyun."
+      },
+      {
+        "title": "Yazı Tipi Yakınlaştırma ve Son Dosyalar",
+        "description": "Okuma yazı boyutunu 12px ile 24px arasında ayarlayın ve son belgeleri tek dokunuşla yeniden açın."
+      },
+      {
+        "title": "Excel Sayfa Gezgini",
+        "description": "Çalışma kitabı sayfaları (.xlsx) arasında canlı anahtar kelime aramasıyla sorunsuz geçiş yapın."
+      },
+      {
+        "title": "PDF Dışa Aktarma ve 10 MB Bellek Kalkanı",
+        "description": "Açık herhangi bir belgeyi büyük dosyalarda RAM korumasıyla PDF olarak dışa aktarın."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Belgeyi Açın",
+        "description": "\"Dosya Aç\"a dokunun ve depolamadan bir .docx, .xlsx, .csv, .md veya .txt dosyası seçin."
+      },
+      {
+        "title": "Okuyun, Arayın ve Yakınlaştırın",
+        "description": "Metin boyutunu ayarlamak için A-/A+ kontrollerini ve belirli içeriklere atlamak için arama çubuğunu kullanın."
+      },
+      {
+        "title": "PDF Olarak Dışa Aktarın",
+        "description": "Paylaşmaya hazır temiz bir PDF kopyası oluşturmak için dışa aktar'a dokunun."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Dosya Depolama",
+        "usage": "Telefon depolama klasörlerinden belge seçmek ve okumak."
+      }
+    ]
+  },
+  "notas-voz-4all": {
+    "name": "Sesli Notlar 4All",
+    "tagline": "Duraklat/devam et, kategori etiketleri ve kayıpsız kırpmalı yüksek kaliteli ses kaydedici.",
+    "summary": "Ekran kapalıyken M4A/AAC formatında toplantılar kaydedin, duraklatıp devam edin, etiketlerle düzenleyin, canlı arayın ve oynatma hızını kontrol edin.",
+    "accountExplanation": "Tüm M4A kayıtlarınız, kategori etiketleriniz ve kırpmalarınız yalnızca cihazınızda kalır. Hesap yok, bulut yok ve yapay süre sınırı yok.",
+    "features": [
+      {
+        "title": "Duraklat/Devam Et ve Ekran Kapalı Kayıt",
+        "description": "Anında duraklatıp devam edin ve arka planda saatlerce kesintisiz kayıt yapın."
+      },
+      {
+        "title": "Canlı Arama ve Kategori Etiketleri",
+        "description": "Kayıtları kategorilere göre (İş, Kişisel, Fikirler, Toplantılar) düzenleyin ve anında filtreleyin."
+      },
+      {
+        "title": "Değişken Hız (1x / 1.5x / 2x)",
+        "description": "Doğal ses tonunu koruyarak oynatmayı hızlandırın."
+      },
+      {
+        "title": "Tahribatsız Kırpma ve Sıfırlama",
+        "description": "Orijinal dosyayı değiştirmeden başlangıç/bitiş işaretleri belirleyin, tek dokunuşla sıfırlayın."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Kaydedin, Duraklatın ve Devam Edin",
+        "description": "Mikrofon düğmesine dokunun. Kaydı kesmeden duraklatın, devam edin veya ekranı kilitleyin."
+      },
+      {
+        "title": "Etiketleyin ve Arayın",
+        "description": "Herhangi bir kaydı hızlıca bulmak için başlık ve kategori etiketi atayın."
+      },
+      {
+        "title": "Oynatın, Kırpın ve Paylaşın",
+        "description": "Oynatma hızını değiştirin, kırpma aralığını ayarlayın ve M4A dosyasını doğrudan paylaşın."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Mikrofon (expo-av)",
+        "usage": "Ses kayıtları sırasında ortam sesini yakalamak."
+      },
+      {
+        "name": "Arka Plan Ses Hizmeti",
+        "usage": "Ekran kilitliyken kaydı aktif tutmak."
+      }
+    ]
+  },
+  "qr-4all": {
+    "name": "QR 4All",
+    "tagline": "Özel tasarım, kalıcı logolar ve yerel JSON yedeklemeli QR üretici ve tarayıcı.",
+    "summary": "Degradeler, çerçeveler ve özel logolarla (Seviye H) 10 formatta statik QR kodları oluşturun, QR/barkod tarayın ve yerel olarak yedekleyin.",
+    "accountExplanation": "Tarayıcı, QR tasarım stüdyosu, kayıtlı logolar ve geçmiş %100 çevrimdışı çalışır. Telefon değiştirdiğinizde geçmişinizi JSON olarak dışa aktarın veya geri yükleyin.",
+    "features": [
+      {
+        "title": "10 Statik QR Formatı",
+        "description": "Wi-Fi, URL, WhatsApp, vCard Kişileri, Telefon, E-posta, SMS, Bitcoin, PayPal ve Metin."
+      },
+      {
+        "title": "SVG Simgeleri ve Kalıcı Galeri Logoları",
+        "description": "10 dahili vektör simgesi veya cihazda kalıcı olarak saklanan kendi özel logonuz."
+      },
+      {
+        "title": "Renkler, Degradeler ve CTA Çerçeveleri",
+        "description": "Otomatik Seviye H (%30) hata düzeltmeli çift renkli degradeler ve düzenlenebilir çerçeveler."
+      },
+      {
+        "title": "\"Yalnızca QR\" veya \"QR + Barkod\" Tarayıcı",
+        "description": "Yanlış okumaları önlemek için tarama modunu değiştirin; canlı kamera, fener veya galeri fotoğrafları kullanın."
+      },
+      {
+        "title": "Yerel JSON Yedekleme ve Geri Yükleme",
+        "description": "Kayıtlı QR koleksiyonunuzu hiçbir hesap olmadan dışa ve içe aktarın."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Formatı Seçin",
+        "description": "\"İçerik\" bölümünde formatı (Wi-Fi, WhatsApp, vCard vb.) seçin ve alanları doldurun."
+      },
+      {
+        "title": "Stili ve Logoyu Özelleştirin",
+        "description": "\"Tasarım\" bölümünde renk veya degrade seçin, SVG simgesi veya özel logo ve CTA çerçevesi ekleyin."
+      },
+      {
+        "title": "Kaydedin, Paylaşın veya Tarayın",
+        "description": "Galeriye HD PNG olarak aktarın veya tarayıcıyı Yalnızca QR / QR + Barkod modunda kullanın."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Kamera (expo-camera)",
+        "usage": "Canlı QR kodları ve barkodları taramak."
+      },
+      {
+        "name": "Fotoğraf Galerisi",
+        "usage": "Fotoğraflardan QR taramak, özel logo yüklemek ve üretilen kodları kaydetmek."
+      }
+    ]
+  },
+  "zip-4all": {
+    "name": "ZIP 4All",
+    "tagline": "AES-256 şifreleme ve seçici dosya çıkarma özellikli ZIP arşivleyici ve açıcı.",
+    "summary": "Dosyaları AES-256 parolasıyla veya parolasız sıkıştırın, arşiv içeriğini inceleyin ve tümünü ya da yalnızca seçilen dosyaları çıkarın.",
+    "accountExplanation": "%100 cihazınızın işlemcisinde ve yerel depolamasında çalışır. Hesap gerekmez ve hiçbir dosya telefonunuzdan çıkmaz.",
+    "features": [
+      {
+        "title": "Güçlü AES-256 Şifreleme",
+        "description": "Arşivlerinizi banka düzeyinde parola şifrelemesiyle (yerel zip4j) koruyun."
+      },
+      {
+        "title": "Arşiv İnceleme ve Seçici Çıkarma",
+        "description": "Çıkarmadan önce ZIP içeriğini listeleyin ve yalnızca ihtiyacınız olan dosyaları seçin."
+      },
+      {
+        "title": "Dahili Fotoğraf ve Metin Önizleme",
+        "description": "Görselleri (.jpg, .png, .webp) ve metinleri (.txt, .json, .csv, .md) yerel olarak önizleyin."
+      },
+      {
+        "title": "Sıkıştırma Ölçümleri",
+        "description": "Başlangıç boyutunu, son arşiv boyutunu ve tam tasarruf yüzdesini görün."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Dosyaları Sıkıştırın",
+        "description": "Cihazınızdan fotoğraf veya belgeler seçin. İsteğe bağlı olarak AES-256 parolasıyla koruyun."
+      },
+      {
+        "title": "Bir ZIP'i İnceleyin",
+        "description": "Çıkarmadan önce içeriğine göz atmak için herhangi bir .zip dosyasını açın."
+      },
+      {
+        "title": "Tümünü veya Seçilenleri Çıkarın",
+        "description": "Tüm arşivi açın ya da kaydetmek veya paylaşmak için tek tek öğeler seçin."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Yerel Depolama",
+        "usage": "Yerel cihaz klasörlerinde arşiv dosyalarını okumak ve yazmak."
+      }
+    ]
+  },
+  "fotos-ligeras-4all": {
+    "name": "Hafif Fotoğraflar 4All",
+    "tagline": "EXIF gizlilik kalkanı ve 90° döndürme özellikli toplu fotoğraf sıkıştırıcı.",
+    "summary": "Fotoğraf boyutlarını %90'a kadar küçültün, GPS/EXIF meta verilerini otomatik temizleyin, 90° döndürün ve öncesi/sonrası netliği karşılaştırın.",
+    "accountExplanation": "Sıkıştırma ve EXIF temizleme %100 cihazınızın GPU/CPU'sunda çalışır. Özel fotoğraflarınız telefonunuzdan asla çıkmaz.",
+    "features": [
+      {
+        "title": "EXIF Gizlilik Kalkanı",
+        "description": "Paylaşmadan önce yeniden kodlarken GPS koordinatlarını ve kamera meta verilerini otomatik siler."
+      },
+      {
+        "title": "90° Döndürme ve Görsel Kaydırıcı",
+        "description": "Sıkıştırmadan önce yamuk fotoğrafları döndürün ve öncesi/sonrası kaydırıcıyla netliği doğrulayın."
+      },
+      {
+        "title": "Akıllı Toplu Ön Ayarlar",
+        "description": "WhatsApp, E-posta (<2MB), Maksimum Tasarruf ve Yüksek Kalite için tek dokunuşlu ön ayarlar."
+      },
+      {
+        "title": "Özel Galeri Albümü",
+        "description": "Orijinal çekimlerinizin üzerine asla yazmadan \"Fotos Ligeras\" albümüne kaydeder."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Fotoğrafları Seçin",
+        "description": "Galerinizden bir veya birden fazla görsel seçin."
+      },
+      {
+        "title": "Döndürün ve Ön Ayar Seçin",
+        "description": "Gerekirse 90° döndürün ve WhatsApp, E-posta, Maksimum Tasarruf veya özel kalite seçin."
+      },
+      {
+        "title": "Karşılaştırın ve Kaydedin",
+        "description": "MB tasarrufunu kontrol edin, EXIF korumasını doğrulayın ve kaydedin veya paylaşın."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Fotoğraf Galerisi (expo-media-library)",
+        "usage": "Orijinal fotoğrafları okumak ve sıkıştırılmış kopyaları özel bir albüme kaydetmek."
+      }
+    ]
+  },
+  "lupa-4all": {
+    "name": "Büyüteç 4All",
+    "tagline": "1x–4x ön ayarları, net kare dondurma ve tıbbi kontrast filtreli dijital büyüteç.",
+    "summary": "Tek elle 1x/2x/3x/4x yakınlaştırma, net kare dondurma, az görme filtreleri ve el feneriyle etiketleri ve küçük yazıları kolayca okuyun.",
+    "accountExplanation": "İnternet kullanmayan tamamen yerel yardımcı görme aracı. Galeri izni yalnızca dondurulmuş bir kareyi kaydederken istenir.",
+    "features": [
+      {
+        "title": "Tek Elle Yakınlaştırma (1x–4x)",
+        "description": "Doğrudan 1x, 2x, 3x veya 4x'e geçin ya da akıcı kaydırıcıyla ince ayar yapın."
+      },
+      {
+        "title": "Gerçek Net Kare Dondurma",
+        "description": "Rahatça okumak ve gerektiğinde kaydetmek için sabit, yüksek netlikte bir kare yakalayın."
+      },
+      {
+        "title": "Klinik Yüksek Kontrast Filtreleri",
+        "description": "Az görenler için özel Sarı/Siyah, Ters Çevrilmiş ve Siyah-Beyaz okuma modları."
+      },
+      {
+        "title": "Dahili LED El Feneri",
+        "description": "Etiketleri ve loş restoran menülerini tek dokunuşla aydınlatın."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Odaklanın ve Yakınlaştırın",
+        "description": "Metne tutun, 1x, 2x, 3x veya 4x seçin ve ortam karanlıksa feneri açın."
+      },
+      {
+        "title": "Kareyi Dondurun",
+        "description": "Rahat okuma için sabit ve net bir kare yakalamak üzere \"Dondur\"a dokunun."
+      },
+      {
+        "title": "Filtreleyin veya Kaydedin",
+        "description": "Kontrast filtrelerini değiştirin veya dondurulmuş görüntüyü isteğe bağlı olarak galerinize kaydedin."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Kamera (expo-camera)",
+        "usage": "Büyütme için canlı video sensörü ve LED flaş kontrolü."
+      },
+      {
+        "name": "Fotoğraf Galerisi (İsteğe bağlı)",
+        "usage": "Yalnızca dondurulmuş bir karede Kaydet'e dokunduğunuzda istenir."
+      }
+    ]
+  },
+  "reproductor-4all": {
+    "name": "Müzik Çalar 4All",
+    "tagline": "C++ Google Oboe motoru, Android Auto ve 5 bant EQ'lu odyofil çevrimdışı müzik çalar.",
+    "summary": "Yerel Android Auto desteği, 2 Karıştırma modu, anti-WhatsApp filtresi, 8 EQ ön ayarı ve canlı spektrumlu ultra düşük gecikmeli C++ ses.",
+    "accountExplanation": "Müzik arşiviniz, klasörleriniz, çalma listeleriniz ve EQ profilleriniz %100 telefonunuzda yaşar — hesap yok, abonelik yok, internet yok.",
+    "features": [
+      {
+        "title": "Yerel Android Auto + 4×1 Ana Ekran Widget'ı",
+        "description": "Araç ekranından sıraya ve klasörlere göz atın; yerel 4×1 ana ekran widget'ıyla oynatmayı kontrol edin."
+      },
+      {
+        "title": "C++ Google Oboe + 5 Bant EQ",
+        "description": "Biquad IIR filtreleri, yumuşak sınırlayıcı, 8 ön ayar ve canlı PCM FFT görselleştiriciyle takılmasız, güç tasarruflu C++ ses."
+      },
+      {
+        "title": "Ses Dengeleyici (-14 dBFS) ve Geçiş Efekti",
+        "description": "Parçalar arasında ses düzeyini otomatik eşitler; baştaki sessizliği atlayarak yumuşak 3s/5s geçişler sunar."
+      },
+      {
+        "title": "Özyinelemeli SAF Anti-WhatsApp Gezgini",
+        "description": "WhatsApp sesli notlarını filtreleyerek SAF veya MediaStore ile klasörleri tarar; 2 Karıştırma modu ve Uyku Zamanlayıcısı sunar."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Klasörlere veya Parçalara Göz Atın",
+        "description": "WhatsApp sesli mesajlarını filtreleyerek yerel müzikleri (FLAC, MP3, M4A, WAV) otomatik tarar."
+      },
+      {
+        "title": "EQ Ön Ayarı ve Görselleştirici Seçin",
+        "description": "5 bandı ayarlayın veya Kulaklık, Hoparlör ya da Araç profillerini seçin; 3 görsel mod arasında geçiş yapın."
+      },
+      {
+        "title": "Bluetooth veya Android Auto Bağlayın",
+        "description": "Kilit ekranı kontrolleri ve yerel araç ekranı entegrasyonuyla arka planda kesintisiz dinleyin."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Yerel Ses Depolama",
+        "usage": "Yalnızca yerel müzik dosyalarınızı okumak."
+      },
+      {
+        "name": "Ön Plan Hizmeti (Ses)",
+        "usage": "Ekran kilitliyken ve Android Auto üzerinde müziği çalmaya devam etmek."
+      },
+      {
+        "name": "Bluetooth Bağlantısı",
+        "usage": "Uygun EQ profilini uygulamak için bağlı kulaklık veya araç teybini algılamak."
+      }
+    ]
+  },
+  "enfoque-4all": {
+    "name": "Odak 4All",
+    "tagline": "Görev etiketleri, ortam sesleri ve seri takibiyle sapmasız Pomodoro zamanlayıcı.",
+    "summary": "Aktif görev etiketleri, çevrimdışı ortam sesleri, GitHub tarzı süreklilik ızgarası ve JSON istatistik dışa aktarımıyla bloklar halinde odaklanın.",
+    "accountExplanation": "Zamanlayıcı, ortam sesleri, oturum kayıtları ve seriler hesap ve uzak bildirim olmadan %100 yerel çalışır.",
+    "features": [
+      {
+        "title": "Aktif Görev Etiketi ve Oturum Günlüğü",
+        "description": "Her blokta ne üzerinde çalıştığınızı etiketleyin ve son tamamlanan oturumlarınızı inceleyin."
+      },
+      {
+        "title": "Sapmasız Hassasiyet (AppState)",
+        "description": "Ekran kilitlense veya uygulama değiştirseniz bile geçen tam süreyi doğru izler."
+      },
+      {
+        "title": "Çevrimdışı Ortam Sesleri",
+        "description": "İnternet olmadan döngüsel yerel odak sesleri (Yağmur, Dalgalar, Kafe, Beyaz Gürültü)."
+      },
+      {
+        "title": "Süreklilik Izgarası ve JSON Dışa Aktarma",
+        "description": "Günlük serilerinizi GitHub tarzı matriste izleyin ve istatistiklerinizi yerel olarak paylaşın."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Görevi Etiketleyin ve Sesi Seçin",
+        "description": "Mevcut görev etiketinizi girin ve sessizliği veya çevrimdışı bir ortam sesini seçin."
+      },
+      {
+        "title": "Odak Bloğunu Başlatın",
+        "description": "\"Başlat\"a dokunun ve süre dolana kadar dikkatiniz dağılmadan çalışın."
+      },
+      {
+        "title": "Seriyi İnceleyin veya Dışa Aktarın",
+        "description": "Süreklilik ızgaranızı inceleyin ve istatistiklerinizi istediğiniz zaman JSON olarak dışa aktarın."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Yerel Ses ve Dokunsal Geri Bildirim",
+        "usage": "Ortam seslerini ve yerel bitiş zil seslerini çalmak."
+      }
+    ]
+  },
+  "cuentas-4all": {
+    "name": "Hesap 4All",
+    "tagline": "Restoranlar için bahşiş hesaplayıcı, kayıtlı kişiler ve ortak yemek bölüştürücü.",
+    "summary": "%0–20 bahşişle hesabı tek dokunuşta bölün, kişileri kaydedin, ortak yemekleri orantılı paylaştırın ve nakit tutarları yuvarlayın.",
+    "accountExplanation": "Tamamen yerel anlık hesap aracı. Kayıt yok, harcama telemetrisi yok ve %100 çevrimdışı.",
+    "features": [
+      {
+        "title": "Tek Dokunuşlu Bahşiş ve Kişi Sayacı",
+        "description": "Anlık hesaplama için hızlı %0–%20 bahşiş düğmeleri ve −/+ kişi sayacı."
+      },
+      {
+        "title": "Kayıtlı Kişiler ve Ortak Yemekler",
+        "description": "Bireysel veya ortak yemekleri orantılı bahşişle birden fazla arkadaşa atayın."
+      },
+      {
+        "title": "Akıllı Nakit Yuvarlama",
+        "description": "Nakit para üstünü kolaylaştırmak için en yakın $10, $100 veya $1.000'e yuvarlar."
+      },
+      {
+        "title": "Para Birimi Değiştirici ve Paylaşım",
+        "description": "Para birimi simgelerini ($, €, £, R$, Bs) değiştirin ve hesap dökümünü sohbetten paylaşın."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Toplamı ve Kişi Sayısını Girin",
+        "description": "Hesap tutarını yazın ve bölüşecek kişi sayısını −/+ ile ayarlayın."
+      },
+      {
+        "title": "Bahşiş ve Yuvarlamayı Ayarlayın",
+        "description": "Bahşiş yüzdesine dokunun ve nakit ödüyorsanız nakit yuvarlamayı etkinleştirin."
+      },
+      {
+        "title": "Bireysel veya Ortak Yemekler",
+        "description": "Ayrıntılı modda yemekleri bir veya daha fazla kişiye atayın ve özeti paylaşın."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "İzin Gerekmez",
+        "usage": "Kamera, kişiler veya ağ erişimi istenmez."
+      }
+    ]
+  },
+  "medidas-4all": {
+    "name": "Birimler 4All",
+    "tagline": "10 fiziksel/dijital kategori, favoriler ve arama özellikli evrensel çevrimdışı dönüştürücü.",
+    "summary": "10 kategoride (Zaman, Basınç, Enerji ve Veri dahil) dönüşüm yapın, favori dönüşümleri sabitleyin ve birimleri anında arayın.",
+    "accountExplanation": "%100 çevrimdışı matematik aracı. Hesap yok, reklam yok, milisaniyeler içinde anlık dönüşümler.",
+    "features": [
+      {
+        "title": "10 Eksiksiz Çevrimdışı Kategori",
+        "description": "Uzunluk, Kütle, Sıcaklık, Hacim, Alan, Hız, Veri, Zaman, Basınç ve Enerji."
+      },
+      {
+        "title": "Sabitlenen Favori Dönüşümler",
+        "description": "En sık kullandığınız çiftleri (örn. °C ↔ °F veya km ↔ mi) tek dokunuşla erişim için kaydedin."
+      },
+      {
+        "title": "Hızlı Birim Arama",
+        "description": "Seçim penceresinde herhangi bir birimi ad veya sembole göre anında filtreleyin."
+      },
+      {
+        "title": "Hızlı Değiştirme ve Dokunsal Kopyalama",
+        "description": "Giriş/çıkış birimlerini ters çevirin (↔️) ve kesin sonuçları tek dokunuşla panoya kopyalayın."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Kategori veya Favori Seçin",
+        "description": "10 kategori arasından seçin veya sabitlenmiş bir favori çifte dokunun."
+      },
+      {
+        "title": "Birim Arayın ve Değeri Yazın",
+        "description": "Birimleri hızla bulmak için arama çubuğunu kullanın; sonuçlar siz yazdıkça güncellenir."
+      },
+      {
+        "title": "Sonucu Sabitleyin veya Kopyalayın",
+        "description": "Favorilere eklemek için yıldıza veya kopyalamak için sonuca dokunun."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Pano (expo-clipboard)",
+        "usage": "Hesaplanan değerleri kopyalamak."
+      }
+    ]
+  },
+  "azar-4all": {
+    "name": "Rastgele 4All",
+    "tagline": "Kayıtlı seçenekli 360° şans çarkı, zar, yazı tura ve Fisher-Yates takım dağıtıcı.",
+    "summary": "Adil kararlar alın: kayıtlı listelerle çark çevirin, zar atın, yazı tura atın ve reklamsız dengeli takımlar kurun.",
+    "accountExplanation": "Hesapsız %100 çevrimdışı uygulama. Çark listeleriniz yerel olarak saklanır ve tüm çekilişler cihazınızda adil biçimde çalışır.",
+    "features": [
+      {
+        "title": "Yerel Bellekli 360° Çark",
+        "description": "Özel seçeneklerinizi oturumlar arasında hatırlayan akıcı fizik motorlu çark."
+      },
+      {
+        "title": "Dengeli Takımlar (Fisher-Yates)",
+        "description": "İsimleri tarafsız Fisher-Yates algoritmasıyla 2, 3 veya 4 takıma böler."
+      },
+      {
+        "title": "Çok Yüzlü Zarlar ve Yazı Tura",
+        "description": "Dokunarak veya sallayarak kalibreli titreşim geri bildirimiyle akıcı animasyonlar."
+      },
+      {
+        "title": "Benzersiz Sayı Çekilişi",
+        "description": "Özel aralıklarda tekrarsız, benzersiz rastgele sayılar üretin."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Çekiliş Modunu Seçin",
+        "description": "Çark, Zar, Para, Sayılar veya Takım Dağıtıcı arasından seçim yapın."
+      },
+      {
+        "title": "Seçenekleri Yapılandırın",
+        "description": "Çark öğeleri ekleyin (otomatik yerel kayıt) veya zar yüzlerini seçin."
+      },
+      {
+        "title": "Dokunun veya Sallayın",
+        "description": "Çekilişi başlatmak için işlem düğmesine dokunun veya telefonunuzu sallayın."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Dokunsal Geri Bildirim (expo-haptics)",
+        "usage": "Zar ve yazı tura atışlarında fiziksel titreşimler."
+      }
+    ]
+  },
+  "festivos-4all": {
+    "name": "Tatiller 4All",
+    "tagline": "Uzun Hafta Sonu filtresi ve İş Günü hesaplayıcılı çok ülkeli süresiz tatil takvimi.",
+    "summary": "Ülkelere göre resmi tatilleri görün, uzun hafta sonlarını filtreleyin, tarihler arası iş günlerini hesaplayın ve çevrimdışı takviminize aktarın.",
+    "accountExplanation": "Süresiz tatil, uzun hafta sonu ve iş günü hesaplamaları cihazda matematiksel olarak yapılır. Hesap ve internet gerekmez.",
+    "features": [
+      {
+        "title": "Kalıcı Çok Ülkeli Seçici",
+        "description": "Kolombiya, Meksika, Arjantin, İspanya, Şili, Peru, ABD ve daha fazlası arasında geçiş yapın; seçiminizi hatırlar."
+      },
+      {
+        "title": "\"Yalnızca Uzun Hafta Sonları\" Filtresi",
+        "description": "Seyahatlerinizi kolayca planlamak için tüm 3 günlük tatil hafta sonlarını tek dokunuşta öne çıkarın."
+      },
+      {
+        "title": "Çevrimdışı İş Günü Hesaplayıcı",
+        "description": "Hafta sonları ve resmi tatiller hariç iki tarih arasındaki tam iş günü sayısını hesaplayın."
+      },
+      {
+        "title": "Canlı Geri Sayım ve Takvime Aktarma",
+        "description": "Bir sonraki tatile kalan günleri görün ve telefonunuzun yerel takvimine aktarın."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Ülke ve Sonraki Tatili Seçin",
+        "description": "Ülkenizi seçmek (otomatik kaydedilir) ve geri sayımı görmek için üstteki bayrağa dokunun."
+      },
+      {
+        "title": "Uzun Hafta Sonlarını veya İş Günlerini Filtreleyin",
+        "description": "\"Yalnızca Uzun Hafta Sonları\"nı açın veya çevrimdışı İş Günü hesaplayıcıyı kullanın."
+      },
+      {
+        "title": "Yerel Takvime Aktarın",
+        "description": "Resmi tatilleri Google veya Apple Takvim'e eklemek için \"Dışa Aktar\"a dokunun."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Takvim (expo-calendar)",
+        "usage": "Tatil etkinliklerini yalnızca siz istediğinizde kişisel takviminize kaydetmek."
+      }
+    ]
+  },
+  "cv-4all": {
+    "name": "Özgeçmiş 4All",
+    "tagline": "%100 ATS uyumlu özgeçmiş oluşturucu, ön yazı stüdyosu ve filigransız PDF belge birleştirici.",
+    "summary": "6 şablonla (3 saf ATS + 3 modern) özel özgeçmişler hazırlayın, çevrimdışı iş ilanı anahtar kelime eşleştiriciyi çalıştırın, sertifikaları yerel saklayın ve tek temiz PDF'te birleştirin.",
+    "accountExplanation": "İş geçmişiniz, fotoğrafınız, diplomalarınız ve sertifikalarınız yalnızca telefonunuzun özel yerel depolamasında kalır. Hiçbir veri üçüncü taraf sunuculara yüklenmez.",
+    "features": [
+      {
+        "title": "6 Şablon (3 Saf ATS + 3 Modern)",
+        "description": "Harvard, Tech ve Executive tek sütunlu ATS formatları ile düzenlenebilir vurgu rengi ve isteğe bağlı fotoğraflı 3 modern tasarım."
+      },
+      {
+        "title": "Çevrimdışı ATS Puanı ve Anahtar Kelime Eşleştirici",
+        "description": "ATS uyumluluğunu kontrol edin, düz metin çıktısını inceleyin ve herhangi bir iş ilanındaki eksik anahtar kelimeleri çevrimdışı yakalayın."
+      },
+      {
+        "title": "Rehberli Ön Yazı Stüdyosu",
+        "description": "Temiz PDF dışa aktarımıyla her role uyarlanabilen 3 kanıtlanmış ön yazı çerçevesi."
+      },
+      {
+        "title": "Yerel Belge Kasası ve Tek PDF Birleştirici",
+        "description": "Diplomaları Android Paylaş ile doğrudan gönderin, sıralayın ve pdf-lib kullanarak özgeçmişinizle tek PDF'te birleştirin."
+      },
+      {
+        "title": "Kayıtlı Başvuru Paketleri ve Taşınabilir JSON Yedek",
+        "description": "Birleştirilmiş başvuru paketlerini yeniden göndermeye hazır tutun ve tüm özgeçmiş profillerinizi istediğiniz zaman yedekleyin."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Kariyer Profilinizi Doldurun",
+        "description": "Deneyim, eğitim, dil ve becerileri ekleyin; farklı roller için profilleri çoğaltın."
+      },
+      {
+        "title": "Şablon Seçin ve ATS Kontrolü Yapın",
+        "description": "Harvard/Tech/Executive veya modern bir tasarım seçin ve dışa aktarmadan önce ATS uyumluluğunu doğrulayın."
+      },
+      {
+        "title": "Sertifikaları Ekleyin ve Tek PDF Dışa Aktarın",
+        "description": "Diplomaları Özgeçmiş 4All'a paylaşın, eklenecekleri seçin ve filigransız temiz bir PDF dışa aktarın."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Dosyalar / Galeri (İsteğe bağlı)",
+        "usage": "Yalnızca seçtiğinizde isteğe bağlı profil fotoğrafı veya PDF sertifikaları içe aktarmak."
+      }
+    ]
+  },
+  "recetario-4all": {
+    "name": "Tarifler 4All",
+    "tagline": "Çoklu fotoğraf, sesli not, akıllı porsiyon ölçekleyici ve paylaşılabilir akıllı PDF kitaplarıyla çevrimdışı aile yemek kitabı.",
+    "summary": "Aile tariflerini en fazla 6 fotoğraf, gereç listesi, sesli notlar, ekranı açık tutan pişirme modu ve tek dokunuşla yeniden içe aktarılabilen akıllı PDF kitaplarla saklayın.",
+    "accountExplanation": "Tarifleriniz, optimize edilmiş fotoğraflarınız ve ses kayıtlarınız cihazınızda yerel olarak kalır. Mesajlaşma ile paylaşılan akıllı PDF'ler bulut hesabı olmadan doğrudan aktarılır.",
+    "features": [
+      {
+        "title": "Zengin Tarifler + Hızlı Gereç Seçici",
+        "description": "En fazla 6 otomatik optimize fotoğraf, hızlı çoklu gereç ve mutfak aleti seçimi (+ manuel giriş), özel bölümler ve M4A sesli notlar."
+      },
+      {
+        "title": "Akıllı Porsiyon Ölçekleyici",
+        "description": "Gerçek mutfak kesirleriyle (¼, ½, ¾, ⅓, ⅔) porsiyonları otomatik artırın veya azaltın."
+      },
+      {
+        "title": "Ekranı Açık Tutan Pişirme Modu",
+        "description": "Ekranı açık tutarken işaretlenebilir malzemeler, büyük adım adım talimatlar ve tam genişlikte dahili zamanlayıcı."
+      },
+      {
+        "title": "Yadigar PDF Yemek Kitapları (3 Stil) + Ses",
+        "description": "Kapaklı ve içindekilerli şık PDF kitapları oluşturun; tek dokunuşla yeniden içe aktarma WhatsApp'ta bile PDF + sesli notu otomatik eşleştirir."
+      },
+      {
+        "title": "WhatsApp ve Schema.org İçe Aktarıcı",
+        "description": "Sohbetlerden düz metin tarifleri veya yapılandırılmış JSON yapıştırıp anında düzenli tarif kartlarına dönüştürün."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Tarif Oluşturun veya İçe Aktarın",
+        "description": "Malzemeleri, adımları, fotoğrafları, gereçleri ve isteğe bağlı sesli notu ekleyin — veya sohbetten bir tarif yapıştırın."
+      },
+      {
+        "title": "Eller Serbest Pişirin",
+        "description": "Porsiyonları ayarlayın ve ekran açık + zamanlayıcıyla malzemeleri işaretlemek için Pişirme Modu'na geçin."
+      },
+      {
+        "title": "Akıllı PDF Kitapları Oluşturun ve Paylaşın",
+        "description": "Favori tariflerinizi seçin, akıllı PDF yemek kitabı oluşturun ve PDF + sesi birlikte paylaşın."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Mikrofon (İsteğe bağlı)",
+        "usage": "Yalnızca kaydet'e dokunduğunuzda tariflere eklenen yerel sesli notlar kaydetmek."
+      },
+      {
+        "name": "Galeri (İsteğe bağlı)",
+        "usage": "Optimize edip yerel olarak saklamak için yemek fotoğrafları seçmek."
+      }
+    ]
+  },
+  "ciclo-4all": {
+    "name": "Döngü 4All",
+    "tagline": "9 renk teması, 6 döngülük trend grafiği, gebelik modu ve 2×2 widget'lı %100 özel ay döngüsü takipçisi.",
+    "summary": "Hesapsız ve internetsiz mutlak gizlilik için tasarlandı: 6 aylık tahminle 4 adımlı kurulum, 9 tam renk teması, tek dokunuşla regl düzenleme, 25 simgeli belirti ve 6 isteğe bağlı modüllü günlük, hafif gebelik modu, biyometrik kilit + FLAG_SECURE, jinekolog PDF raporu ve AES-256-GCM şifreli yedekler.",
+    "accountExplanation": "Mahrem sağlık kayıtlarınız telefonunuzdan asla çıkmaz ve hiçbir bulut sunucusuna değmez. AES-256-GCM + PBKDF2 (120.000 yineleme) şifreli yedekler ve acil silme seçeneği içerir.",
+    "features": [
+      {
+        "title": "6 Aylık Ay Takvimi ve Tek Dokunuşla Düzenleme",
+        "description": "Hilal doğurganlık işaretleri, parlayan dolunay yumurtlama zirvesi ve döngü günleriyle 6 ayı öngörür; geçmiş veya gelecek günleri kolayca düzeltin."
+      },
+      {
+        "title": "9 Tam Yüzey Renk Teması + Gebelik Modu",
+        "description": "9 eksiksiz temayla (Açık/Koyu, Gül, Lavanta, Erik, Gökyüzü, Mercan, Adaçayı) sayfa, kart ve vurguları özelleştirin veya hafif Gebelik Modu'na geçin."
+      },
+      {
+        "title": "Görsel Günlük ve 6 Döngülük Trend Grafikleri",
+        "description": "Haftalık şerit, 25 simgeli belirti, 6 açılıp kapanabilir modül (su, servikal mukus, kilo/ateş, testler, mahremiyet, meme muayenesi) ve ortalama çizgili grafikler."
+      },
+      {
+        "title": "Gerçek Gizlilik (Biyometri + FLAG_SECURE + AES-256)",
+        "description": "Parmak izi/PIN kilidi, ekran görüntüsü engelleme, AES-256-GCM yerel yedekler ve %100 gizli 2×2 widget."
+      },
+      {
+        "title": "Klinik Jinekolog PDF Raporu",
+        "description": "Doktor randevuları için döngü uzunlukları, luteal faz, başlıca belirtiler, yaşamsal veriler ve notlarla temiz bir tıbbi özet dışa aktarın."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "4 Adımlı Rehberli Kurulum",
+        "description": "Sonraki 6 ayı anında hesaplamak için olağan regl sürenizi, döngü uzunluğunuzu ve son başlangıç tarihinizi girin."
+      },
+      {
+        "title": "Temanızı Seçin ve Gününüzü Kaydedin",
+        "description": "Ayarlar'da 9 temadan birini seçin, Bugün ekranında belirti/su/verileri kaydedin veya regl günlerini düzeltmek için Düzenle'ye dokunun."
+      },
+      {
+        "title": "Grafikleri İnceleyin veya Klinik PDF Dışa Aktarın",
+        "description": "6 döngülük çubuk grafiklere bakın, gerektiğinde Gebelik Modu'na geçin veya jinekolog PDF / AES-256 yedeği dışa aktarın."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Yerel Bildirimler (İsteğe bağlı)",
+        "usage": "Yalnızca etkinleştirirseniz tarafsız yerel AlarmManager hatırlatıcıları göstermek."
+      },
+      {
+        "name": "Biyometri (İsteğe bağlı)",
+        "usage": "Uygulamayı yerel olarak parmak izi veya PIN ile açmak."
+      }
+    ]
+  },
+  "medicinas-4all": {
+    "name": "İlaçlar 4All",
+    "tagline": "Büyükler Modu, 12s/24s saat biçimi, randevular/tahliller, tıbbi PDF kasası ve 2 kaydırılabilir widget'lı (4×2 & 5×3) aile ilaç takipçisi.",
+    "summary": "Tüm ailenizin ilaçlarını çevrimdışı yönetin: \"Şimdi Başla\" aralıklı otomatik planlayıcı, dev düğmeli Büyükler Modu, 12s AM/PM veya 24s saat, randevular ve tahliller, tıbbi PDF kasası ve 2 kaydırılabilir widget (4×2 & 5×3).",
+    "accountExplanation": "Ailenizin klinik profilleri, ilaçları, reçeteleri ve tahlil sonuçları biyometrik kilit, FLAG_SECURE ve AES-256-GCM şifreli yedeklerle kesinlikle telefonunuzda kalır.",
+    "features": [
+      {
+        "title": "Sınırsız Aile Profili + Klinik Kart",
+        "description": "İsteğe bağlı fotoğraf, kan grubu, sigorta, alerjiler, doktor, acil durum kişisi ve yazdırılabilir Acil Durum PDF Kartı."
+      },
+      {
+        "title": "\"Şimdi Başla\" Otomatik Planlayıcı + Stok Sayacı",
+        "description": "Örn. 4 saatte bir 30 hap girerek tüm saatleri, yerel AlarmManager uyarılarını ve düşük stok bildirimlerini otomatik oluşturun."
+      },
+      {
+        "title": "Büyükler Modu (A+), 12s/24s ve 2 Kaydırılabilir Widget",
+        "description": "Dev ALINDI / +15 DK düğmeleri, 12s AM/PM veya 24s seçeneği, hap görsel yardımcısı ve haftalık randevulu 2 kaydırılabilir widget (4×2 & 5×3)."
+      },
+      {
+        "title": "Uyarılı Randevular ve Laboratuvar Tahlilleri",
+        "description": "Hazırlık notları (örn. açlık) ve yerel ön hatırlatıcılarla doktor ziyaretlerini ve testleri takip edin."
+      },
+      {
+        "title": "Tıbbi Belge Kasası (PDF Paylaş)",
+        "description": "Reçeteleri ve tahlil PDF'lerini WhatsApp/Dosyalar'dan doğrudan Atanmamış'a veya hastanın özel yerel klasörüne paylaşın."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Aile Profilleri Oluşturun",
+        "description": "Hastaları ekleyin ve isteğe bağlı olarak acil durum klinik profillerini doldurun."
+      },
+      {
+        "title": "İlaçları Planlayın ve 4×2 Widget'ı Ekleyin",
+        "description": "\"Şimdi Başla\" (hap sayısı + aralık) veya sabit saatleri kullanın ve 4×2 widget'ı ana ekranınıza yerleştirin."
+      },
+      {
+        "title": "Reçete ve Tahlil PDF'lerini Saklayın",
+        "description": "Herhangi bir tıbbi PDF'i İlaçlar 4All'a paylaşın ve tek dokunuşla doğru hastaya atayın."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Yerel Alarmlar ve Bildirimler",
+        "usage": "Çevrimdışı olarak dakik yerel ilaç ve randevu uyarıları tetiklemek."
+      },
+      {
+        "name": "Biyometri (İsteğe bağlı)",
+        "usage": "Tıbbi kayıtları kilitlemek ve gizli widget modunu etkinleştirmek."
+      }
+    ]
+  },
+  "estudio-4all": {
+    "name": "Fotoğraf Stüdyosu 4All",
+    "tagline": "OpenGL ES 2.0 GPU fotoğraf düzenleyici: 92 split-tone filtre, bilateral güzellik modu, döndürülebilir çıkartma/metin ve sıfır filigran.",
+    "summary": "Her Android cihazda akıcı fotoğraf düzenleme: 92 split-tone filtreli kalıcı Kotlin/OpenGL ES 2.0 gölgelendirici motoru, 13 noktalı YCbCr bilateral güzellik modu, dokunmatik kaydırıcılar, 1:1 dışa aktarımlı sürükle/boyutlandır/döndür çıkartma ve metinler, titreşimsiz önizleme.",
+    "accountExplanation": "Tüm renk düzenleme, filtreler ve rötuşlar yalnızca cihazınızın yerel GPU'sunda çalışır. Fotoğraflarınız buluta asla dokunmaz ve Pictures/Estudio 4All klasörüne temiz biçimde aktarılır.",
+    "features": [
+      {
+        "title": "OpenGL ES 2.0 GPU Motoru (Sıfır Titreşim)",
+        "description": "Çift tamponlu 0 ms Öncesi/Sonrası geçişi ve 4096 px'e kadar tam çözünürlüklü dışa aktarım sunan kalıcı EGL bağlamı."
+      },
+      {
+        "title": "92 Split-Tone Filtre ve Kayıtlı Tarifler",
+        "description": "Gerçek split-toning, film S-eğrisi ve özel tariflerle Portre, 35mm, Sinema, Yemek, Seyahat, Siyah-Beyaz, Pastel ve Klasik koleksiyonları."
+      },
+      {
+        "title": "Bilateral Güzellik Modu + Dokunmatik Kaydırıcılar",
+        "description": "13 noktalı YCbCr cilt odaklı bilateral yumuşatma; gözleri ve saçları keskin tutarken lekeleri/gözenekleri azaltır ve cildi aydınlatır."
+      },
+      {
+        "title": "Etkileşimli SVG Çıkartmalar ve Metin (1:1 Dışa Aktarım)",
+        "description": "Doğrudan fotoğraf üzerinde sürükleyin, boyutlandırın, döndürün ve × ile tek dokunuşta silin; yerel AndroidX PathParser çıktısı önizlemeyle 1:1 eşleşir."
+      },
+      {
+        "title": "Anında Karşılaştırma ve Tam Geri Al/Yinele",
+        "description": "Titreşimsiz Öncesi/Sonrası karşılaştırma ve filtreler, ayarlar, çıkartmalar ile metinleri kapsayan tam Geri Al/Yinele geçmişi."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Galerinizden Fotoğraf Seçin",
+        "description": "Herhangi bir görseli açın; GPU motoru anında akıcı bir 1080 px canlı önizleme oluşturur."
+      },
+      {
+        "title": "Filtreler, Pro Ayarlar ve Katmanlar Uygulayın",
+        "description": "Filtrelere göz atın, Pro kaydırıcıları veya doğal rötuşu ayarlayın ve çıkartma, metin, çerçeve ya da gizlilik mozaiği ekleyin."
+      },
+      {
+        "title": "Filigransız Tam Çözünürlükte Dışa Aktarın",
+        "description": "Tamamen temiz biçimde tam kalitede (4096 px'e kadar) doğrudan Pictures/Estudio 4All klasörüne kaydedin."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Galeri (Kaydederken yalnızca yazma)",
+        "usage": "Düzenlenen fotoğrafınızı MediaStore üzerinden Pictures/Estudio 4All klasörüne kaydetmek."
+      }
+    ]
+  },
+  "videos-ligeros-4all": {
+    "name": "Hafif Videolar 4All",
+    "tagline": "3 dokunuşta videoları %80'e kadar daha hafif MP4, HEVC (-%40) veya M4A sese sıkıştırın, kırpın ve dönüştürün.",
+    "summary": "Donanım hızlandırmalı AndroidX Media3 ile netliği koruyarak video boyutunu çarpıcı biçimde küçültün. Hafif/Dengeli/Yüksek profilleri, 480p/720p/1080p/Orijinal, hızlı kırpma, M4A ses çıkarma ve doğrudan geçmiş işlemleri içerir.",
+    "accountExplanation": "Tüm sıkıştırma telefonunuzun donanım video kodlayıcısında (MediaCodec) yerel olarak çalışır. Videolarınız cihazınızdan asla çıkmaz ve doğrudan Movies/Videos Ligeros 4All klasörüne kaydedilir.",
+    "features": [
+      {
+        "title": "Donanım ile %80'e Kadar Daha Küçük",
+        "description": "Hafif, Dengeli ve Yüksek profilleri, 480p/720p/1080p/Orijinal ve canlı boyut tahmincisiyle yerel AndroidX Media3 Transformer."
+      },
+      {
+        "title": "MP4 H.264, HEVC (H.265) ve M4A Ses",
+        "description": "Evrensel uyumluluk (H.264), HEVC ile %40 ek tasarruf seçin veya saf M4A sesini Music/Videos Ligeros 4All klasörüne çıkarın."
+      },
+      {
+        "title": "Hızlı Kırpma ve Sesi Kapatma",
+        "description": "±1s / ±5s hassasiyet düğmeleriyle başlangıç ve bitişi kırpın; maksimum sıkıştırma için isteğe bağlı olarak sesi kapatın."
+      },
+      {
+        "title": "İşlemli Akıllı Geçmiş",
+        "description": "Sıkıştırılmış dosyaları doğrudan geçmişten açın veya paylaşın; dosya silindiyse ya da taşındıysa otomatik algılar."
+      },
+      {
+        "title": "Uzun Videolar İçin Güçlendirildi",
+        "description": "Kodlama sırasında ekranı açık tutar ve başlamadan önce boş disk alanını (StatFs) kontrol eder."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Videonuzu Seçin",
+        "description": "Yerel galeri seçiciyi (rahatsız edici depolama izni olmadan) açın ve boyut ile süreyi inceleyin."
+      },
+      {
+        "title": "Format, Kalite ve Kırpmayı Seçin",
+        "description": "MP4, HEVC veya M4A seçin, sıkıştırma düzeyi ile çözünürlüğü belirleyin ve isterseniz kırpın."
+      },
+      {
+        "title": "Sıkıştırın, Kaydedin ve Paylaşın",
+        "description": "Öncesi ve Sonrası tasarrufu karşılaştırın, tek dokunuşla Galeri'ye kaydedin veya doğrudan WhatsApp'ta paylaşın."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Depolama (MediaStore Yalnızca Yazma)",
+        "usage": "Geniş okuma izinleri olmadan sıkıştırılmış videoları veya M4A sesini Movies / Music klasörlerine kaydetmek."
+      }
+    ]
+  },
+  "video-4all": {
+    "name": "Video 4All",
+    "tagline": "Çok kanallı Media3 GPU sosyal video düzenleyici: 92 filtre, hız rampaları, PIP, SRT altyazı, seslendirme ve HEVC sıkıştırma.",
+    "summary": "Reels, TikTok ve Shorts videolarını %100 çevrimdışı ve filigransız düzenleyin. Canlı TextureView önizleme (döndürme, yansıtma, animasyonlu geçişler, tam ekran), sürüklenebilir Z-sıralı katman yöneticisi, 92 GPU filtresi, .srt içe aktarma, senkron seslendirme ve esnek 480p/720p/1080p, H.264, HEVC veya M4A dışa aktarımı sunar.",
+    "accountExplanation": "Tüm çok kanallı işleme, GPU gölgelendiricileri ve dışa aktarımlar AndroidX Media3 (Apache 2.0) ile cihazda çalışır. Projeleriniz atomik .bak yedekleriyle yerel kaydedilir ve telefonunuzdan asla çıkmaz.",
+    "features": [
+      {
+        "title": "Çok Kanallı GPU Düzenleme (AndroidX Media3)",
+        "description": "Filigransız olarak kırpın, bölün, çoğaltın, kare dondurun, döndürün, yansıtın, GPU geçişleri ve hız rampaları uygulayın."
+      },
+      {
+        "title": "92 Split-Tone Filtre ve Z-Sıralı Katmanlar",
+        "description": "Sürüklenebilir çok kanallı katman yöneticisinden klipleri, metni, vektör SVG çıkartmaları, PIP'i ve .srt altyazıları yönetin."
+      },
+      {
+        "title": "Seslendirme, Müzik ve Tam Ekran Önizleme",
+        "description": "Seslendirme kaydedin veya videolardan ses çıkarın, seviyeleri canlı miksleyin ve her şeyi TextureView'da tam ekran izleyin."
+      },
+      {
+        "title": "Pro Dışa Aktarım ve Dahili Sıkıştırma",
+        "description": "480p/720p/1080p, 30/60 FPS, Yüksek/Dengeli/Hafif bit hızı, MP4 H.264, HEVC (-%40) veya yalnızca M4A ses olarak dışa aktarın."
+      },
+      {
+        "title": "Uzun Projeler İçin Güçlendirildi",
+        "description": "Atomik .bak proje depolama, eksik medya algılama, katman bitmap geri dönüşümü, StatFs disk koruması ve dışa aktarımda ekranı açık tutma."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Proje ve En-Boy Oranı Oluşturun",
+        "description": "9:16, 4:5, 1:1 veya 16:9 seçin ve galeriden video kliplerinizle fotoğraflarınızı içe aktarın."
+      },
+      {
+        "title": "Klipleri, Sesi, Filtreleri ve Katmanları Düzenleyin",
+        "description": "Kırpmaları, GPU filtrelerini, metinleri, çıkartmaları, seslendirmeleri ve katman sırasını ince ayarlayın."
+      },
+      {
+        "title": "İdeal Formatınızda Dışa Aktarın",
+        "description": "Çözünürlük, FPS ve formatı (H.264, HEVC veya M4A) seçin ve doğrudan Movies/Video 4All klasörüne kaydedin."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Kamera ve Mikrofon (İsteğe bağlı)",
+        "usage": "Yalnızca istendiğinde seslendirme kaydetmek veya klip çekmek."
+      },
+      {
+        "name": "Galeri (MediaStore)",
+        "usage": "Klipleri içe aktarmak ve dışa aktarılan videoları Movies/Video 4All klasörüne kaydetmek."
+      }
+    ]
+  }
+}

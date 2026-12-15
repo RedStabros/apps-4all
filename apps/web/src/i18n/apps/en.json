@@ -1,0 +1,1058 @@
+{
+  "apuntes-4all": {
+    "name": "Notes 4All",
+    "tagline": "Fast, local notepad with encrypted private vault, Markdown preview, and interactive checklists.",
+    "summary": "Capture Markdown notes, attach local photos, create checklists, and lock confidential notes with 256-bit encryption and biometrics, 100% offline.",
+    "accountExplanation": "The app runs 100% locally and offline. Your notes, attached photos, and private folders never leave your phone, and you can export or import JSON backups anytime.",
+    "features": [
+      {
+        "title": "Encrypted Private Vault (256-bit)",
+        "description": "Protect confidential notes with local encryption and fingerprint or face unlock."
+      },
+      {
+        "title": "Markdown Preview & Local Photos",
+        "description": "Format headings, bold text, and lists, and attach images stored locally on your device."
+      },
+      {
+        "title": "Interactive Checklists",
+        "description": "Create tasks with checkboxes, dynamic strikethrough, and progress counter."
+      },
+      {
+        "title": "Global Search & Pinned Notes",
+        "description": "Find any note in milliseconds and pin priority notes at the top."
+      },
+      {
+        "title": "JSON Backup & Restore",
+        "description": "Export and import portable backups with zero external servers."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Create a Note or List",
+        "description": "Tap the \"+\" button on the home screen. Switch between editor, Markdown preview, photo attachments, or checklists."
+      },
+      {
+        "title": "Lock in Private Vault",
+        "description": "Mark any note as private to encrypt it locally behind your device biometrics."
+      },
+      {
+        "title": "Export or Restore Backup",
+        "description": "Generate a portable JSON backup from Settings or restore a previous copy on a new phone."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Biometrics (Fingerprint / Face)",
+        "usage": "Exclusive local access to unlock the private vault."
+      },
+      {
+        "name": "Gallery & Local Storage",
+        "usage": "Attach photos to notes and export/import JSON backups."
+      }
+    ]
+  },
+  "seguridad-4all": {
+    "name": "Vault 4All",
+    "tagline": "High-entropy password & passphrase generator with unlimited encrypted local vault.",
+    "summary": "Generate passwords or 128-word passphrases, measure bit entropy, auto-clear clipboard in 30s, and store credentials in an offline encrypted vault.",
+    "accountExplanation": "All generation, MAC-authenticated encryption, and vault storage happen exclusively on your device. No accounts or remote servers; create encrypted local backups anytime.",
+    "features": [
+      {
+        "title": "Password & Passphrase Generator",
+        "description": "Generate high-entropy random passwords or memorable passphrases from a 128-word dictionary."
+      },
+      {
+        "title": "Unlimited MAC-Verified Biometric Vault",
+        "description": "Store username, password, and notes with no 2 KB limit, locked via fingerprint or face unlock."
+      },
+      {
+        "title": "30-Second Clipboard Auto-Clear",
+        "description": "Automatically wipes copied passwords from your clipboard after 30 seconds."
+      },
+      {
+        "title": "Encrypted Local Backup & Expiry Alerts",
+        "description": "Export/import encrypted vault backups locally and track 30/90/180-day renewal cycles."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Choose Generator Mode",
+        "description": "Pick random password or memorable passphrase and adjust length and character sets."
+      },
+      {
+        "title": "Copy Safely",
+        "description": "Check bit entropy and copy securely with automatic 30-second clipboard clearing."
+      },
+      {
+        "title": "Save to Vault",
+        "description": "Store title, username, password, and notes under biometric lock and export encrypted backups."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Biometrics (expo-local-authentication)",
+        "usage": "Unlock the local encrypted vault on the device."
+      },
+      {
+        "name": "Secure Storage (expo-secure-store)",
+        "usage": "Protect the master key inside the hardware security chip."
+      }
+    ]
+  },
+  "pdf-4all": {
+    "name": "PDF 4All",
+    "tagline": "14-tool on-device PDF suite — sign, AES-256 protect, photos ↔ PDF, page numbers, and unlock 100% offline.",
+    "summary": "Read PDFs (including encrypted files), protect with AES-256 or unlock, hand-sign (300 DPI), convert photos ↔ PDF, add page numbers, scan, merge, split, organize, optimize, rotate 90°, and watermark 100% offline.",
+    "accountExplanation": "This app requires zero accounts. All PDF document editing happens locally in your device memory for complete privacy.",
+    "features": [
+      {
+        "title": "14 Complete PDF Tools",
+        "description": "Read, Protect AES-256, Remove Password, Hand Sign, Photos to PDF, PDF to HD Images, Page Numbers, Scan, Merge, Split, Organize, Optimize, Rotate 90°, and Watermark."
+      },
+      {
+        "title": "300 DPI Hand Signature & Page Numbers",
+        "description": "Draw and save your local signature in black or navy ink to stamp on any page, or add clean page numbering (1, 1 / N, P. 1 / N)."
+      },
+      {
+        "title": "AES-256 Encryption & Local Unlock",
+        "description": "Lock confidential PDFs with AES-256 passwords, read encrypted statements, and create unlocked copies (with your known password) 100% offline."
+      },
+      {
+        "title": "Photos to PDF & PDF to HD JPG Images",
+        "description": "Pick and reorder multiple photos into a single PDF, or export every PDF page as HD JPG straight to Pictures/PDF 4All."
+      },
+      {
+        "title": "1-Tap Save & Vector Editing",
+        "description": "Scan with camera, merge, split, reorder pages, apply diagonal watermarks, and save straight to Downloads/PDF 4All."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Select Tool",
+        "description": "Choose any of the 14 tools from the home screen (Sign, Protect AES-256, Photos to PDF, PDF to Images, Page Numbers, Merge, etc.)."
+      },
+      {
+        "title": "Pick Local Files",
+        "description": "Select PDF documents or images directly from your phone storage."
+      },
+      {
+        "title": "Process, Save & Share",
+        "description": "The file is processed on CPU and saved straight to Downloads/PDF 4All (or Pictures/PDF 4All for images) or shared immediately."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Camera & Gallery",
+        "usage": "Capture or select photos of physical documents to convert into PDF."
+      },
+      {
+        "name": "Local Storage",
+        "usage": "Read selected PDF files and save processed documents or exported images."
+      }
+    ]
+  },
+  "docs-4all": {
+    "name": "Docs 4All",
+    "tagline": "Ultralight, secure offline viewer for Word, Excel, CSV, Markdown, and plain text.",
+    "summary": "Open .docx, .xlsx, .csv, .txt, and .md files instantly with reading zoom, recent history, live search, and PDF export.",
+    "accountExplanation": "Works 100% disconnected with zero accounts. Reads your files directly in local memory with overflow protection.",
+    "features": [
+      {
+        "title": "5 Formats Without Heavy Suites",
+        "description": "Read Word (.docx), Excel (.xlsx), .csv tables, Markdown (.md), and plain text (.txt) offline."
+      },
+      {
+        "title": "Font Zoom & Recent History",
+        "description": "Adjust reading font size from 12px to 24px and reopen recent documents in one tap."
+      },
+      {
+        "title": "Excel Sheet Navigator",
+        "description": "Switch seamlessly between workbook sheets (.xlsx) with live keyword search."
+      },
+      {
+        "title": "PDF Export & 10 MB Memory Shield",
+        "description": "Export any opened document to PDF with RAM protection on oversized files."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Open Document",
+        "description": "Tap \"Open File\" and pick a .docx, .xlsx, .csv, .md, or .txt file from storage."
+      },
+      {
+        "title": "Read, Search & Zoom",
+        "description": "Use A-/A+ controls to adjust text size and search bar to jump to specific content."
+      },
+      {
+        "title": "Export to PDF",
+        "description": "Tap export to generate a clean PDF copy ready to share."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "File Storage",
+        "usage": "Pick and read documents from phone storage folders."
+      }
+    ]
+  },
+  "notas-voz-4all": {
+    "name": "Voice Notes 4All",
+    "tagline": "High-fidelity voice recorder with pause/resume, category tags, and non-destructive trim.",
+    "summary": "Record meetings with the screen off in M4A/AAC, pause and resume, organize with tags, search live, and control playback speed.",
+    "accountExplanation": "All your M4A recordings, category tags, and trims stay exclusively on your device. No accounts, no cloud, and no artificial time limits.",
+    "features": [
+      {
+        "title": "Pause/Resume & Screen-Off Recording",
+        "description": "Pause and resume on the fly and record continuous hours in the background."
+      },
+      {
+        "title": "Live Search & Category Tags",
+        "description": "Organize memos by category (Work, Personal, Ideas, Meetings) and filter instantly."
+      },
+      {
+        "title": "Variable Speed (1x / 1.5x / 2x)",
+        "description": "Speed up playback while preserving natural vocal pitch."
+      },
+      {
+        "title": "Non-Destructive Trim & Reset",
+        "description": "Set start/end playback markers without altering the original file, with 1-tap reset."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Record, Pause & Resume",
+        "description": "Tap the mic button. Pause, resume, or lock the screen without interrupting recording."
+      },
+      {
+        "title": "Tag & Search",
+        "description": "Assign a title and category tag to find any recording quickly."
+      },
+      {
+        "title": "Play, Trim & Share",
+        "description": "Change playback speed, set trim range, and share the M4A file directly."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Microphone (expo-av)",
+        "usage": "Capture ambient sound during voice recordings."
+      },
+      {
+        "name": "Background Audio Service",
+        "usage": "Keep recording active while the screen is locked."
+      }
+    ]
+  },
+  "qr-4all": {
+    "name": "QR 4All",
+    "tagline": "QR generator & scanner with custom styling, persistent logos, and local JSON backup.",
+    "summary": "Create static QR codes across 10 formats with gradients, frames, and custom logos (Level H), scan QR/barcodes, and back up locally.",
+    "accountExplanation": "Scanner, QR design studio, saved logos, and history work 100% offline. Export or restore your history as JSON whenever you switch phones.",
+    "features": [
+      {
+        "title": "10 Static QR Formats",
+        "description": "Wi-Fi, URL, WhatsApp, vCard Contacts, Phone, Email, SMS, Bitcoin, PayPal, and Text."
+      },
+      {
+        "title": "SVG Presets & Persistent Gallery Logos",
+        "description": "10 built-in vector icons or your own custom logo stored permanently on device."
+      },
+      {
+        "title": "Colors, Gradients & CTA Frames",
+        "description": "Bi-tone gradients and editable frames with automatic Level H (30%) redundancy."
+      },
+      {
+        "title": "\"QR Only\" or \"QR + Barcodes\" Scanner",
+        "description": "Toggle scan mode to avoid accidental reads, using live camera, torch, or gallery photos."
+      },
+      {
+        "title": "Local JSON Backup & Restore",
+        "description": "Export and import your saved QR collection with zero accounts."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Choose Format",
+        "description": "In \"Content\" pick the format (Wi-Fi, WhatsApp, vCard, etc.) and fill in the fields."
+      },
+      {
+        "title": "Customize Style & Logo",
+        "description": "In \"Design\" pick colors or gradients, add an SVG preset or custom logo, and a CTA frame."
+      },
+      {
+        "title": "Save, Share or Scan",
+        "description": "Export HD PNG to gallery or use the scanner in QR Only / QR + Barcodes mode."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Camera (expo-camera)",
+        "usage": "Scan live QR codes and barcodes."
+      },
+      {
+        "name": "Photo Gallery",
+        "usage": "Scan QR from photos, upload custom logos, and save generated codes."
+      }
+    ]
+  },
+  "zip-4all": {
+    "name": "ZIP 4All",
+    "tagline": "ZIP archiver and extractor with AES-256 encryption and selective file extraction.",
+    "summary": "Compress files with or without AES-256 password, inspect archive contents, and extract everything or only selected files.",
+    "accountExplanation": "Runs 100% on your device CPU and local storage. Zero accounts required and no files ever leave your phone.",
+    "features": [
+      {
+        "title": "Strong AES-256 Encryption",
+        "description": "Protect your archives with bank-grade password encryption (native zip4j)."
+      },
+      {
+        "title": "Archive Inspection & Selective Extract",
+        "description": "List ZIP contents before unzipping and pick only the exact files you need."
+      },
+      {
+        "title": "Built-in Photo & Text Preview",
+        "description": "Preview images (.jpg, .png, .webp) and text (.txt, .json, .csv, .md) locally."
+      },
+      {
+        "title": "Compression Metrics",
+        "description": "Check initial size, final archive size, and exact saved space percentage."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Compress Files",
+        "description": "Pick photos or documents from your device. Optionally secure with an AES-256 password."
+      },
+      {
+        "title": "Inspect a ZIP",
+        "description": "Open any .zip file to browse its internal contents before extracting."
+      },
+      {
+        "title": "Extract All or Selective",
+        "description": "Unzip the entire archive or select individual entries to save or share."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Local Storage",
+        "usage": "Read and write archive files in local device folders."
+      }
+    ]
+  },
+  "fotos-ligeras-4all": {
+    "name": "Lite Photos 4All",
+    "tagline": "Batch photo compressor with EXIF privacy shield and 90° rotation.",
+    "summary": "Shrink photo sizes up to 90%, automatically strip GPS/EXIF metadata, rotate 90°, and compare sharpness before/after.",
+    "accountExplanation": "Compression and EXIF metadata stripping run 100% on your device GPU/CPU. Your private photos never leave your phone.",
+    "features": [
+      {
+        "title": "EXIF Privacy Shield",
+        "description": "Automatically strips GPS coordinates and camera metadata upon re-encoding before sharing."
+      },
+      {
+        "title": "90° Rotation & Visual Slider",
+        "description": "Rotate misaligned photos before compression and verify clarity with before/after slider."
+      },
+      {
+        "title": "Smart Batch Presets",
+        "description": "One-tap presets for WhatsApp, Email (<2MB), Max Savings, and High Quality."
+      },
+      {
+        "title": "Dedicated Gallery Album",
+        "description": "Saves into \"Fotos Ligeras\" without ever overwriting your original shots."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Pick Photos",
+        "description": "Select one or multiple images from your gallery."
+      },
+      {
+        "title": "Rotate & Choose Preset",
+        "description": "Rotate 90° if needed and pick WhatsApp, Email, Max Savings, or custom quality."
+      },
+      {
+        "title": "Compare & Save",
+        "description": "Check MB savings, verify EXIF protection, and save or share."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Photo Gallery (expo-media-library)",
+        "usage": "Read original photos and save compressed copies into a dedicated album."
+      }
+    ]
+  },
+  "lupa-4all": {
+    "name": "Magnifier 4All",
+    "tagline": "Digital magnifier with 1x–4x presets, crisp freeze-frame, and medical contrast filters.",
+    "summary": "Read labels and fine print with one-hand 1x/2x/3x/4x zoom presets, crisp freeze-frame capture, low-vision filters, and torch.",
+    "accountExplanation": "Purely local assistive vision utility with zero internet usage. Gallery permission is requested on demand only when saving a frozen frame.",
+    "features": [
+      {
+        "title": "One-Hand Zoom Presets (1x–4x)",
+        "description": "Jump straight to 1x, 2x, 3x, or 4x or fine-tune with the smooth slider."
+      },
+      {
+        "title": "Real Crisp Freeze Frame",
+        "description": "Capture a steady high-clarity still frame to read comfortably and save on demand."
+      },
+      {
+        "title": "Clinical High-Contrast Filters",
+        "description": "Yellow/Black, Inverted, and B&W modes tailored for low-vision reading."
+      },
+      {
+        "title": "Built-in LED Torch",
+        "description": "Illuminate labels and dim restaurant menus with a single tap."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Aim & Zoom",
+        "description": "Point at text and tap 1x, 2x, 3x, or 4x presets and toggle torch if dim."
+      },
+      {
+        "title": "Freeze the Frame",
+        "description": "Tap \"Freeze\" to capture a steady high-clarity frame for comfortable reading."
+      },
+      {
+        "title": "Filter or Save",
+        "description": "Switch contrast filters or save the frozen capture to your gallery on demand."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Camera (expo-camera)",
+        "usage": "Live video sensor for magnification and LED flashlight control."
+      },
+      {
+        "name": "Photo Gallery (On demand)",
+        "usage": "Requested only when you tap Save on a frozen capture."
+      }
+    ]
+  },
+  "reproductor-4all": {
+    "name": "Music Player 4All",
+    "tagline": "Audiophile offline player with C++ Google Oboe engine, Android Auto, and 5-band EQ.",
+    "summary": "Ultra-low latency C++ audio with native Android Auto support, 2 Shuffle modes, anti-WhatsApp filter, 8 EQ presets, and live EQ spectrum.",
+    "accountExplanation": "Your music library, folders, playlists, and EQ profiles live 100% on your phone with zero accounts, zero subscriptions, and zero internet.",
+    "features": [
+      {
+        "title": "Native Android Auto + 4×1 Home Widget",
+        "description": "Browse queue and folders from your car head unit and control playback from a native 4×1 home-screen widget."
+      },
+      {
+        "title": "C++ Google Oboe + 5-Band EQ",
+        "description": "Power-saving stutter-free C++ audio with Biquad IIR filters, soft limiter, 8 presets, and live PCM FFT visualizer."
+      },
+      {
+        "title": "Loudness Normalizer (-14 dBFS) & Mixer Fade",
+        "description": "Level volume across tracks automatically and enable smooth 3s/5s fades with leading silence skip."
+      },
+      {
+        "title": "Recursive SAF Anti-WhatsApp Explorer",
+        "description": "Scan folders & subfolders via SAF or MediaStore filtering WhatsApp voice notes, plus 2 Shuffle modes and Sleep Timer."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Browse Folders or Tracks",
+        "description": "Automatically scans local music (FLAC, MP3, M4A, WAV) while filtering WhatsApp voice notes."
+      },
+      {
+        "title": "Pick EQ Preset & Visualizer",
+        "description": "Tune the 5 bands or pick Headphones, Speaker, or Car presets, and switch between 3 visual modes."
+      },
+      {
+        "title": "Connect Bluetooth or Android Auto",
+        "description": "Enjoy background playback with lockscreen controls and native car head-unit integration."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Local Audio Storage",
+        "usage": "Read your local music files only."
+      },
+      {
+        "name": "Foreground Service (Audio)",
+        "usage": "Keep music playing while locked and on Android Auto."
+      },
+      {
+        "name": "Bluetooth Connect",
+        "usage": "Detect connected headphones or car stereo to apply matching EQ profile."
+      }
+    ]
+  },
+  "enfoque-4all": {
+    "name": "Focus 4All",
+    "tagline": "Drift-free Pomodoro timer with task tags, ambient soundscapes, and streak tracking.",
+    "summary": "Focus in blocks with active task tags, offline ambient sounds, GitHub-style consistency grid, and JSON stats export.",
+    "accountExplanation": "Timer, ambient sounds, session logs, and streaks run 100% locally with zero accounts and zero remote push notifications.",
+    "features": [
+      {
+        "title": "Active Task Tag & Session Log",
+        "description": "Label what you are working on per block and review your recent completed sessions."
+      },
+      {
+        "title": "Drift-Free Precision (AppState)",
+        "description": "Tracks exact elapsed time even when the screen locks or you switch apps."
+      },
+      {
+        "title": "Offline Ambient Soundscapes",
+        "description": "Looping local focus audio (Rain, Waves, Cafe, White Noise) without internet."
+      },
+      {
+        "title": "Consistency Grid & JSON Export",
+        "description": "Track daily streaks in a GitHub-style matrix and share your stats locally."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Tag Task & Pick Sound",
+        "description": "Enter your current task label and choose silence or an offline ambient track."
+      },
+      {
+        "title": "Start Focus Block",
+        "description": "Tap \"Start\" and work distraction-free until the interval completes."
+      },
+      {
+        "title": "Review Streak or Export",
+        "description": "Inspect your consistency grid and export your stats as JSON anytime."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Local Audio & Haptics",
+        "usage": "Play ambient soundscapes and local completion chimes."
+      }
+    ]
+  },
+  "cuentas-4all": {
+    "name": "Calc 4All",
+    "tagline": "Tip calculator, saved diners, and shared dish splitter for restaurants.",
+    "summary": "Split checks in 1 tap with 0–20% tips, save diners, split shared dishes proportionally, and round cash totals.",
+    "accountExplanation": "Purely local instant math tool. Zero registration, zero spending telemetry, and 100% offline.",
+    "features": [
+      {
+        "title": "1-Tap Tip Pills & Stepper",
+        "description": "Quick 0%–20% tip pills and −/+ people stepper for instant calculations."
+      },
+      {
+        "title": "Saved Diners & Shared Dishes",
+        "description": "Assign individual or shared dishes across multiple friends with proportional tips."
+      },
+      {
+        "title": "Smart Cash Rounding",
+        "description": "Rounds to the nearest $10, $100, or $1,000 to simplify physical cash change."
+      },
+      {
+        "title": "Currency Switcher & Share",
+        "description": "Toggle currency symbols ($, €, £, R$, Bs) and share the split breakdown via chat."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Enter Total & Diners",
+        "description": "Type the bill total and use −/+ to set how many people are splitting."
+      },
+      {
+        "title": "Adjust Tip & Rounding",
+        "description": "Tap your tip percentage and enable cash rounding if paying in cash."
+      },
+      {
+        "title": "Individual or Shared Dishes",
+        "description": "In Detailed mode assign dishes to one or multiple diners and share the summary."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "None Required",
+        "usage": "No access requested to camera, contacts, or network."
+      }
+    ]
+  },
+  "medidas-4all": {
+    "name": "Units 4All",
+    "tagline": "Universal offline converter with 10 physical/digital categories, favorites, and search.",
+    "summary": "Convert across 10 categories (including Time, Pressure, Energy, and Data), pin favorite conversions, and search units instantly.",
+    "accountExplanation": "100% offline mathematical utility. Zero accounts, zero ads, instant conversions in milliseconds.",
+    "features": [
+      {
+        "title": "10 Complete Offline Categories",
+        "description": "Length, Mass, Temperature, Volume, Area, Speed, Data, Time, Pressure, and Energy."
+      },
+      {
+        "title": "Pinned Favorite Conversions",
+        "description": "Save your most-used pairs (e.g. °C ↔ °F or km ↔ mi) for 1-tap access."
+      },
+      {
+        "title": "Fast Unit Search",
+        "description": "Filter any unit by name or symbol right inside the picker modal."
+      },
+      {
+        "title": "Quick Swap & Haptic Copy",
+        "description": "Swap input/output units (↔️) and copy exact results to clipboard in one tap."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Pick Category or Favorite",
+        "description": "Choose from 10 categories or tap a pinned favorite pair."
+      },
+      {
+        "title": "Search Units & Type Value",
+        "description": "Use the modal search bar to find units quickly; results update as you type."
+      },
+      {
+        "title": "Pin or Copy Result",
+        "description": "Tap the star to pin as favorite or tap the result to copy."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Clipboard (expo-clipboard)",
+        "usage": "Copy calculated values."
+      }
+    ]
+  },
+  "azar-4all": {
+    "name": "Random 4All",
+    "tagline": "360° lucky wheel with saved options, dice, coin flip, and Fisher-Yates team sorter.",
+    "summary": "Make fair decisions: spin the wheel with persisted lists, roll dice, flip coins, and build balanced teams ad-free.",
+    "accountExplanation": "100% offline app with zero accounts. Your wheel lists persist locally and all draws run fairly on your device.",
+    "features": [
+      {
+        "title": "360° Wheel with Local Memory",
+        "description": "Smooth physics wheel that remembers your custom options across sessions."
+      },
+      {
+        "title": "Balanced Teams (Fisher-Yates)",
+        "description": "Shuffles names with unbiased Fisher-Yates algorithm into 2, 3, or 4 teams."
+      },
+      {
+        "title": "Polyhedral Dice & Coin Flip",
+        "description": "Smooth animations with calibrated haptic feedback on tap or shake."
+      },
+      {
+        "title": "Unique Number Draw",
+        "description": "Generate unique random numbers within custom ranges with no duplicates."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Pick Draw Mode",
+        "description": "Choose between Wheel, Dice, Coin, Numbers, or Team Sorter."
+      },
+      {
+        "title": "Configure Options",
+        "description": "Add wheel items (auto-saved locally) or pick dice faces."
+      },
+      {
+        "title": "Tap or Shake",
+        "description": "Tap the action button or shake your phone to trigger the draw."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Haptic Feedback (expo-haptics)",
+        "usage": "Physical bounce vibrations on dice throws and coin flips."
+      }
+    ]
+  },
+  "festivos-4all": {
+    "name": "Holidays 4All",
+    "tagline": "Multi-country perpetual holiday calendar with Long Weekends filter and Business Days calculator.",
+    "summary": "Check official holidays across countries, filter long weekends, calculate business days between dates, and export to your calendar offline.",
+    "accountExplanation": "Perpetual holiday, long-weekend, and business-day calculations run mathematically on device. Zero accounts and zero internet required.",
+    "features": [
+      {
+        "title": "Persistent Multi-Country Picker",
+        "description": "Switch between Colombia, Mexico, Argentina, Spain, Chile, Peru, USA, and more; remembers your selection."
+      },
+      {
+        "title": "\"Long Weekends Only\" Filter",
+        "description": "Highlight all 3-day holiday weekends in one tap to plan trips effortlessly."
+      },
+      {
+        "title": "Offline Business Days Calculator",
+        "description": "Compute exact working days between two dates excluding weekends and official holidays."
+      },
+      {
+        "title": "Live Countdown & Calendar Export",
+        "description": "See days remaining until the next holiday and export them to your native phone calendar."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Select Country & Next Holiday",
+        "description": "Tap the top flag to pick your country (saved automatically) and view the countdown."
+      },
+      {
+        "title": "Filter Long Weekends or Business Days",
+        "description": "Toggle \"Long Weekends Only\" or use the offline Business Days calculator."
+      },
+      {
+        "title": "Export to Native Calendar",
+        "description": "Tap \"Export\" to add national holidays to your Google or Apple Calendar."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Calendar (expo-calendar)",
+        "usage": "Save holiday events to your personal calendar only when you request it."
+      }
+    ]
+  },
+  "cv-4all": {
+    "name": "Resume 4All",
+    "tagline": "100% ATS-ready resume builder, cover letter studio, and PDF credential packet merger with zero watermarks.",
+    "summary": "Build multiple tailored resumes across 6 templates (3 pure ATS + 3 modern), run an offline job-description keyword matcher, store certificates locally, and merge them with your CV into one clean PDF.",
+    "accountExplanation": "Your work history, photo, diplomas, and certificates live strictly in your phone’s private local storage. Nothing is ever uploaded to third-party servers.",
+    "features": [
+      {
+        "title": "6 Templates (3 Pure ATS + 3 Modern)",
+        "description": "Harvard, Tech, and Executive single-column ATS formats plus 3 modern layouts with editable accent and optional photo."
+      },
+      {
+        "title": "Offline ATS Score & Keyword Matcher",
+        "description": "Check ATS readiness, inspect exact plain-text extraction, and match missing keywords against any job description offline."
+      },
+      {
+        "title": "Guided Cover Letter Studio",
+        "description": "3 proven cover letter frameworks tailored to any role with clean PDF export."
+      },
+      {
+        "title": "Local Supports Vault & 1-PDF Merger",
+        "description": "Send diplomas directly via Android Share, reorder them, and merge with your resume into a single PDF using pdf-lib."
+      },
+      {
+        "title": "Saved Packets & Portable JSON Backup",
+        "description": "Keep final merged application packets ready to resend and back up all resume profiles anytime."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Fill Your Career Profile",
+        "description": "Add experience, education, languages, and skills; duplicate profiles for different roles."
+      },
+      {
+        "title": "Pick a Template & Run ATS Check",
+        "description": "Choose Harvard/Tech/Executive or a modern design and verify ATS readiness before exporting."
+      },
+      {
+        "title": "Attach Certificates & Export 1 PDF",
+        "description": "Share diplomas into Resume 4All, select which to attach, and export a clean watermark-free PDF."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Files / Gallery (On-demand)",
+        "usage": "Import an optional profile photo or PDF certificates only when you choose them."
+      }
+    ]
+  },
+  "recetario-4all": {
+    "name": "Recipes 4All",
+    "tagline": "Offline family cookbook with multi-photos, voice memos, smart portion scaler, and smart shareable PDF books.",
+    "summary": "Preserve family recipes with up to 6 photos, utensils list, voice notes, keep-awake cooking mode, and smart PDF cookbooks with embedded data for 1-tap re-import.",
+    "accountExplanation": "Your recipes, optimized photos, and voice recordings stay locally on your device. Smart PDFs shared over messaging travel directly peer-to-peer with no cloud account.",
+    "features": [
+      {
+        "title": "Rich Recipes + Quick Utensils Picker",
+        "description": "Up to 6 auto-optimized photos, quick multi-select utensils & appliances list (+ manual entry), custom chapters, and M4A voice memos."
+      },
+      {
+        "title": "Smart Culinary Portion Scaler",
+        "description": "Scale servings up or down with automatic real cooking fractions (¼, ½, ¾, ⅓, ⅔)."
+      },
+      {
+        "title": "Keep-Awake Cooking Mode",
+        "description": "Checkable ingredients, large step-by-step instructions, and full-width built-in timer while keeping the screen awake."
+      },
+      {
+        "title": "Heirloom PDF Cookbooks (3 Styles) + Audio",
+        "description": "Build ornamental PDF cookbooks with cover and index; 1-tap re-import auto-pairs PDF + voice note even when shared via WhatsApp."
+      },
+      {
+        "title": "WhatsApp & Schema.org Importer",
+        "description": "Paste plain-text recipes from chats or structured JSON and turn them into clean recipe cards instantly."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Create or Import Recipes",
+        "description": "Add ingredients, steps, photos, utensils, and an optional voice note—or paste a recipe from chat."
+      },
+      {
+        "title": "Cook Hands-Free",
+        "description": "Scale servings and enter Cooking Mode to check off ingredients with keep-awake and timer."
+      },
+      {
+        "title": "Build & Share Smart PDF Books",
+        "description": "Pick your favorite recipes, generate a smart PDF cookbook, and share PDF + audio together."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Microphone (Optional)",
+        "usage": "Record local voice notes attached to recipes only when you tap record."
+      },
+      {
+        "name": "Gallery (On-demand)",
+        "usage": "Pick dish photos to optimize and store locally."
+      }
+    ]
+  },
+  "ciclo-4all": {
+    "name": "Cycle 4All",
+    "tagline": "100% private lunar period tracker with 9 immersive color themes, 6-cycle trend charts, pregnancy mode, and 2×2 widget.",
+    "summary": "Engineered for absolute privacy with zero accounts or internet: 4-step onboarding with 6-month projections, 9 full-surface color themes, 1-tap period auditing, daily log with 25 iconized symptoms and 6 optional modules, lightweight pregnancy mode, biometric lock + FLAG_SECURE, gynecologist PDF report, and AES-256-GCM encrypted backups.",
+    "accountExplanation": "Your intimate health records never leave your phone or touch any cloud server. Includes AES-256-GCM + PBKDF2 (120,000 iterations) encrypted backups and an emergency wipe option.",
+    "features": [
+      {
+        "title": "6-Month Lunar Calendar & 1-Tap Period Audit",
+        "description": "Projects 6 months with crescent fertile markers, glowing full moon ovulation peak, and cycle-day numbers; adjust past or future days effortlessly."
+      },
+      {
+        "title": "9 Full-Surface Color Themes + Pregnancy Mode",
+        "description": "Customize page background, cards, and accents across 9 complete themes (Light/Dark, Rose, Lavender, Plum, Sky, Coral, Sage) or switch to lightweight Pregnancy Mode."
+      },
+      {
+        "title": "Visual Daily Log & 6-Cycle Trend Charts",
+        "description": "Weekly strip, 25 iconized symptoms, 6 toggleable modules (water, cervical mucus, weight/temp, tests, intimacy, breast exam), and bar charts with average line."
+      },
+      {
+        "title": "True Privacy (Biometrics + FLAG_SECURE + AES-256)",
+        "description": "Fingerprint/PIN lock, screenshot blocking, AES-256-GCM encrypted local backups, and a 100% discreet 2×2 widget."
+      },
+      {
+        "title": "Clinical Gynecologist PDF Report",
+        "description": "Export a clean medical summary with cycle lengths, luteal phase, top symptoms, vitals, and notes for doctor visits."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "4-Step Guided Onboarding",
+        "description": "Set your typical period length, cycle length, and last start date to project the next 6 months immediately."
+      },
+      {
+        "title": "Pick Your Theme & Log Your Day",
+        "description": "Choose from 9 full color themes in Settings, log symptoms/water/vitals in Today, or tap Edit to adjust period days."
+      },
+      {
+        "title": "Review Charts or Export Clinical PDF",
+        "description": "Inspect 6-cycle bar charts, switch to Pregnancy Mode when needed, or export your gynecologist PDF / AES-256 backup."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Local Notifications (Optional)",
+        "usage": "Display neutral local AlarmManager reminders only if you enable them."
+      },
+      {
+        "name": "Biometrics (Optional)",
+        "usage": "Unlock the app locally with fingerprint or PIN."
+      }
+    ]
+  },
+  "medicinas-4all": {
+    "name": "Meds 4All",
+    "tagline": "Family medication tracker with Senior Mode, 12h/24h time format, appointments/exams, medical PDF vault, and 2 scrollable widgets (4×2 & 5×3).",
+    "summary": "Manage medications for your whole family offline: \"Start Now\" interval auto-scheduler, giant-button Senior Mode, 12h AM/PM or 24h clock, appointments & lab exams, medical PDF vault, and 2 scrollable widgets (4×2 & 5×3).",
+    "accountExplanation": "Your family’s clinical profiles, medications, prescriptions, and lab results stay strictly on your phone with biometric lock, FLAG_SECURE, and AES-256-GCM encrypted backups.",
+    "features": [
+      {
+        "title": "Unlimited Family Profiles + Clinical Card",
+        "description": "Optional photo, blood type, insurance, allergies, doctor, emergency contact, and printable Emergency PDF Card."
+      },
+      {
+        "title": "\"Start Now\" Auto-Scheduler + Stock Counter",
+        "description": "Enter e.g. 30 pills every 4 hours to auto-build all times, local AlarmManager alerts, and low-stock warnings."
+      },
+      {
+        "title": "Senior Mode (A+), 12h/24h & 2 Scrollable Widgets",
+        "description": "Giant TAKEN / +15 MIN buttons, 12h AM/PM or 24h toggle, pill visual aid, and 2 scrollable home widgets (4×2 & 5×3) with weekly appointments."
+      },
+      {
+        "title": "Appointments & Lab Exams with Alerts",
+        "description": "Track visits and lab tests with prep notes (e.g. fasting) and local advance reminders."
+      },
+      {
+        "title": "Medical Document Vault (Share-To PDF)",
+        "description": "Share prescriptions and lab PDFs directly from WhatsApp/Files into Unassigned or a patient’s private local folder."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Create Family Profiles",
+        "description": "Add patients and optionally fill in their emergency clinical profile."
+      },
+      {
+        "title": "Schedule Meds & Add the 4×2 Widget",
+        "description": "Use \"Start Now\" (pill count + interval) or fixed times, and place the 4×2 widget on your home screen."
+      },
+      {
+        "title": "Store Prescriptions & Lab PDFs",
+        "description": "Share any medical PDF into Meds 4All and assign it to the right patient in 1 tap."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Local Alarms & Notifications",
+        "usage": "Fire punctual local medication and appointment alerts offline."
+      },
+      {
+        "name": "Biometrics (Optional)",
+        "usage": "Lock medical records and enable discreet widget mode."
+      }
+    ]
+  },
+  "estudio-4all": {
+    "name": "Photo Studio 4All",
+    "tagline": "OpenGL ES 2.0 GPU photo editor: 92 split-tone filters, bilateral beauty mode, rotatable stickers/text, and zero watermarks.",
+    "summary": "Edit photos smoothly on any Android device: persistent Kotlin/OpenGL ES 2.0 shader engine with 92 split-tone filters, 13-tap YCbCr bilateral beauty mode, touch sliders, draggable/resizable/rotatable stickers & text with 1:1 export, and zero-flicker preview.",
+    "accountExplanation": "All color grading, filters, and retouching run strictly on your device’s local GPU. Your photos never touch the cloud and export cleanly to Pictures/Estudio 4All.",
+    "features": [
+      {
+        "title": "OpenGL ES 2.0 GPU Engine (Zero Flicker)",
+        "description": "Warm persistent EGL context with double-buffered 0 ms Before/After toggle and full-resolution export up to 4096 px."
+      },
+      {
+        "title": "92 Split-Tone Filters & Saved Recipes",
+        "description": "Portrait, 35mm, Cinema, Food, Travel, B&W, Pastel, and Classic collections with true split-toning, film S-curve, and custom recipes."
+      },
+      {
+        "title": "Bilateral Beauty Mode + Touch Sliders",
+        "description": "13-tap YCbCr skin-aware bilateral smoothing reduces blemishes/pores and brightens skin while keeping eyes and hair crisp."
+      },
+      {
+        "title": "Interactive SVG Stickers & Text (1:1 Export)",
+        "description": "Drag, resize, rotate, and 1-tap × delete directly on the photo; native AndroidX PathParser export matches preview 1:1."
+      },
+      {
+        "title": "Instant Compare & Full Undo/Redo",
+        "description": "Flicker-free Before/After compare and full Undo/Redo history covering filters, adjustments, stickers, and text."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Pick a Photo from Your Gallery",
+        "description": "Open any image; the GPU engine generates a smooth 1080 px live preview immediately."
+      },
+      {
+        "title": "Apply Filters, Pro Sliders & Overlays",
+        "description": "Browse 80 filters, dial in Pro sliders or natural retouch, and add stickers, text, frames, or privacy mosaic."
+      },
+      {
+        "title": "Export Full-Res with Zero Watermarks",
+        "description": "Save straight to Pictures/Estudio 4All at full quality (up to 4096 px) completely clean."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Gallery (Write-only on save)",
+        "usage": "Save your edited photo to Pictures/Estudio 4All via MediaStore."
+      }
+    ]
+  },
+  "videos-ligeros-4all": {
+    "name": "Lite Videos 4All",
+    "tagline": "Compress, trim, and convert videos to MP4, HEVC (-40%), or M4A audio up to 80% lighter in 3 taps.",
+    "summary": "Dramatically shrink video size while preserving clarity via hardware-accelerated AndroidX Media3. Includes Light/Balanced/High profiles, 480p/720p/1080p/Original, quick trim, M4A audio extraction, and direct history actions.",
+    "accountExplanation": "All compression runs locally on your phone’s hardware video encoder (MediaCodec). Your videos never leave your device and save straight to Movies/Videos Ligeros 4All.",
+    "features": [
+      {
+        "title": "Up to 80% Smaller via Hardware",
+        "description": "Native AndroidX Media3 Transformer with Light, Balanced, and High profiles, 480p/720p/1080p/Original, and live size estimator."
+      },
+      {
+        "title": "MP4 H.264, HEVC (H.265) & M4A Audio",
+        "description": "Choose universal compatibility (H.264), 40% extra savings with HEVC, or extract pure M4A audio into Music/Videos Ligeros 4All."
+      },
+      {
+        "title": "Quick Trim & Audio Mute",
+        "description": "Trim start and end with ±1s / ±5s precision buttons and optionally mute audio for maximum compression."
+      },
+      {
+        "title": "Smart History with Actions",
+        "description": "Open or share compressed files right from history, with automatic detection if a file was deleted or moved."
+      },
+      {
+        "title": "Hardened for Long Videos",
+        "description": "Keeps screen awake during encoding and checks free disk space (StatFs) before starting."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Pick Your Video",
+        "description": "Tap to open the native gallery picker (zero intrusive storage permissions) and inspect size and duration."
+      },
+      {
+        "title": "Choose Format, Quality & Trim",
+        "description": "Select MP4, HEVC, or M4A, pick compression level and resolution, and optionally trim."
+      },
+      {
+        "title": "Compress, Save & Share",
+        "description": "Compare Before vs After savings, save to Gallery in 1 tap, or share straight to WhatsApp."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Storage (MediaStore Write-Only)",
+        "usage": "Save compressed videos or M4A audio into Movies / Music without broad read permissions."
+      }
+    ]
+  },
+  "video-4all": {
+    "name": "Video 4All",
+    "tagline": "Multi-track Media3 GPU social video editor: 92 filters, speed ramps, PIP, SRT subtitles, voiceover, and HEVC compression.",
+    "summary": "Edit Reels, TikToks, and Shorts 100% offline with zero watermarks. Features live TextureView preview (rotate, mirror, animated transitions, fullscreen), draggable Z-order layers manager, 92 GPU filters, .srt importer, synced voiceover, and flexible 480p/720p/1080p, H.264, HEVC, or M4A export.",
+    "accountExplanation": "All multi-track rendering, GPU shaders, and exports run on-device via AndroidX Media3 (Apache 2.0). Your projects are saved locally with atomic .bak backups and never leave your phone.",
+    "features": [
+      {
+        "title": "Multi-Track GPU Editing (AndroidX Media3)",
+        "description": "Trim, split, duplicate, freeze-frame, rotate, mirror, apply GPU transitions, and dial speed ramps with zero watermarks."
+      },
+      {
+        "title": "92 Split-Tone Filters & Z-Order Layers",
+        "description": "Manage clips, text, vector SVG stickers, PIP, and .srt subtitles from a draggable multi-track layers manager."
+      },
+      {
+        "title": "Voiceover, Music & Fullscreen Preview",
+        "description": "Record voiceovers or extract audio from videos, mix levels live, and review everything fullscreen on TextureView."
+      },
+      {
+        "title": "Pro Export & Built-in Compression",
+        "description": "Export in 480p/720p/1080p at 30/60 FPS, High/Balanced/Light bitrate, MP4 H.264, HEVC (-40%), or M4A audio-only."
+      },
+      {
+        "title": "Hardened for Long Projects",
+        "description": "Atomic .bak project storage, missing-media detection, overlay bitmap recycling, StatFs disk guard, and keep-screen-on export."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Create a Project & Aspect Ratio",
+        "description": "Pick 9:16, 4:5, 1:1, or 16:9 and import your video clips and photos from gallery."
+      },
+      {
+        "title": "Edit Clips, Audio, Filters & Layers",
+        "description": "Fine-tune trims, GPU filters, text, stickers, voiceovers, and layer hierarchy."
+      },
+      {
+        "title": "Export in Your Ideal Format",
+        "description": "Pick resolution, FPS, and format (H.264, HEVC, or M4A) and save straight to Movies/Video 4All."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Camera & Microphone (Optional)",
+        "usage": "Record voiceovers or capture clips only when requested."
+      },
+      {
+        "name": "Gallery (MediaStore)",
+        "usage": "Import clips and save exported videos to Movies/Video 4All."
+      }
+    ]
+  }
+}

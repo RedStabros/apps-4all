@@ -1,0 +1,1058 @@
+{
+  "apuntes-4all": {
+    "name": "Mga Tala 4All",
+    "tagline": "Mabilis at lokal na notepad na may naka-encrypt na pribadong vault, Markdown preview, at mga interactive na checklist.",
+    "summary": "Gumawa ng mga Markdown na tala, maglakip ng lokal na larawan, gumawa ng mga checklist, at i-lock ang mga kumpidensyal na tala gamit ang 256-bit encryption at biometrics, 100% offline.",
+    "accountExplanation": "Tumatakbo ang app nang 100% lokal at offline. Ang iyong mga tala, nakalakip na larawan, at pribadong folder ay hindi kailanman umaalis sa iyong telepono, at maaari kang mag-export o mag-import ng JSON backup anumang oras.",
+    "features": [
+      {
+        "title": "Naka-encrypt na Pribadong Vault (256-bit)",
+        "description": "Protektahan ang mga kumpidensyal na tala gamit ang lokal na encryption at fingerprint o face unlock."
+      },
+      {
+        "title": "Markdown Preview at Mga Lokal na Larawan",
+        "description": "Mag-format ng mga heading, bold na teksto, at listahan, at maglakip ng mga larawang lokal na naka-save sa iyong device."
+      },
+      {
+        "title": "Mga Interactive na Checklist",
+        "description": "Gumawa ng mga gawain na may mga checkbox, dynamic na strikethrough, at progress counter."
+      },
+      {
+        "title": "Global na Paghahanap at Naka-pin na Tala",
+        "description": "Maghanap ng anumang tala sa loob ng millisecond at i-pin ang mga priyoridad na tala sa itaas."
+      },
+      {
+        "title": "JSON Backup at Restore",
+        "description": "Mag-export at mag-import ng portable backup nang walang anumang panlabas na server."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Gumawa ng Tala o Listahan",
+        "description": "I-tap ang button na \"+\" sa home screen. Lumipat sa pagitan ng editor, Markdown preview, paglakip ng larawan, o mga checklist."
+      },
+      {
+        "title": "I-lock sa Pribadong Vault",
+        "description": "Markahan ang anumang tala bilang pribado upang lokal itong ma-encrypt sa likod ng biometrics ng iyong device."
+      },
+      {
+        "title": "Mag-export o Mag-restore ng Backup",
+        "description": "Gumawa ng portable JSON backup mula sa Mga Setting o mag-restore ng nakaraang kopya sa bagong telepono."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Biometrics (Fingerprint / Mukha)",
+        "usage": "Eksklusibong lokal na access upang i-unlock ang pribadong vault."
+      },
+      {
+        "name": "Gallery at Lokal na Storage",
+        "usage": "Maglakip ng mga larawan sa mga tala at mag-export/mag-import ng JSON backup."
+      }
+    ]
+  },
+  "seguridad-4all": {
+    "name": "Vault 4All",
+    "tagline": "High-entropy na password at passphrase generator na may walang limitasyong naka-encrypt na lokal na vault.",
+    "summary": "Gumawa ng mga password o 128-salitang passphrase, sukatin ang bit entropy, awtomatikong burahin ang clipboard sa 30s, at mag-imbak ng kredensyal sa offline na naka-encrypt na vault.",
+    "accountExplanation": "Lahat ng pagbuo, MAC-authenticated encryption, at pag-imbak sa vault ay nangyayari nang eksklusibo sa iyong device. Walang account o remote server; gumawa ng naka-encrypt na lokal na backup anumang oras.",
+    "features": [
+      {
+        "title": "Password at Passphrase Generator",
+        "description": "Gumawa ng high-entropy random password o madaling tandaang passphrase mula sa 128-salitang diksyunaryo."
+      },
+      {
+        "title": "Walang Limitasyong MAC-Verified Biometric Vault",
+        "description": "Mag-imbak ng username, password, at mga tala nang walang 2 KB limit, naka-lock gamit ang fingerprint o face unlock."
+      },
+      {
+        "title": "30-Segundong Auto-Clear ng Clipboard",
+        "description": "Awtomatikong binubura ang mga kinopyang password mula sa iyong clipboard pagkalipas ng 30 segundo."
+      },
+      {
+        "title": "Naka-encrypt na Lokal na Backup at Alerto sa Pag-expire",
+        "description": "Mag-export/mag-import ng naka-encrypt na backup ng vault nang lokal at subaybayan ang 30/90/180-araw na siklo ng pagpapalit."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Pumili ng Mode ng Generator",
+        "description": "Pumili ng random password o madaling tandaang passphrase at ayusin ang haba at mga character set."
+      },
+      {
+        "title": "Kumopya nang Ligtas",
+        "description": "Suriin ang bit entropy at kumopya nang ligtas na may awtomatikong 30-segundong pagbura ng clipboard."
+      },
+      {
+        "title": "I-save sa Vault",
+        "description": "Mag-imbak ng pamagat, username, password, at mga tala sa ilalim ng biometric lock at mag-export ng naka-encrypt na backup."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Biometrics (expo-local-authentication)",
+        "usage": "I-unlock ang lokal na naka-encrypt na vault sa device."
+      },
+      {
+        "name": "Ligtas na Storage (expo-secure-store)",
+        "usage": "Protektahan ang master key sa loob ng hardware security chip."
+      }
+    ]
+  },
+  "pdf-4all": {
+    "name": "PDF 4All",
+    "tagline": "14-tool na on-device PDF suite — pumirma, proteksyong AES-256, larawan ↔ PDF, numero ng pahina, at pag-unlock nang 100% offline.",
+    "summary": "Magbasa ng PDF (kabilang ang mga naka-encrypt na file), magprotekta gamit ang AES-256 o mag-unlock, pumirma nang kamay (300 DPI), mag-convert ng larawan ↔ PDF, maglagay ng numero ng pahina, mag-scan, mag-merge, mag-split, mag-ayos, mag-optimize, umikot ng 90°, at mag-watermark nang 100% offline.",
+    "accountExplanation": "Hindi nangangailangan ng anumang account ang app na ito. Lahat ng pag-edit ng dokumentong PDF ay nangyayari nang lokal sa memorya ng iyong device para sa kumpletong privacy.",
+    "features": [
+      {
+        "title": "14 Kumpletong Tool sa PDF",
+        "description": "Magbasa, Protektahan ng AES-256, Alisin ang Password, Pirmang Kamay, Larawan sa PDF, PDF sa HD na Larawan, Numero ng Pahina, Mag-scan, Mag-merge, Mag-split, Mag-ayos, Mag-optimize, Umikot ng 90°, at Watermark."
+      },
+      {
+        "title": "300 DPI na Pirmang Kamay at Numero ng Pahina",
+        "description": "Iguhit at i-save ang iyong lokal na pirma sa itim o navy na tinta upang itatak sa anumang pahina, o magdagdag ng malinis na numero ng pahina (1, 1 / N, P. 1 / N)."
+      },
+      {
+        "title": "AES-256 Encryption at Lokal na Pag-unlock",
+        "description": "I-lock ang mga kumpidensyal na PDF gamit ang AES-256 password, magbasa ng naka-encrypt na statement, at gumawa ng naka-unlock na kopya (gamit ang alam mong password) nang 100% offline."
+      },
+      {
+        "title": "Larawan sa PDF at PDF sa HD JPG na Larawan",
+        "description": "Pumili at mag-ayos ng maraming larawan sa isang PDF, o i-export ang bawat pahina ng PDF bilang HD JPG direkta sa Pictures/PDF 4All."
+      },
+      {
+        "title": "1-Tap Save at Vector Editing",
+        "description": "Mag-scan gamit ang camera, mag-merge, mag-split, mag-ayos ng mga pahina, maglagay ng diagonal watermark, at direktang mag-save sa Downloads/PDF 4All."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Pumili ng Tool",
+        "description": "Pumili ng alinman sa 14 na tool mula sa home screen (Pirma, Proteksyong AES-256, Larawan sa PDF, PDF sa Larawan, Numero ng Pahina, Merge, atbp.)."
+      },
+      {
+        "title": "Pumili ng Lokal na File",
+        "description": "Pumili ng mga dokumentong PDF o larawan direkta mula sa storage ng iyong telepono."
+      },
+      {
+        "title": "Iproseso, I-save at Ibahagi",
+        "description": "Pinoproseso ang file sa CPU at direktang sine-save sa Downloads/PDF 4All (o Pictures/PDF 4All para sa mga larawan) o ibinabahagi agad."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Camera at Gallery",
+        "usage": "Kumuha o pumili ng larawan ng mga pisikal na dokumento upang gawing PDF."
+      },
+      {
+        "name": "Lokal na Storage",
+        "usage": "Magbasa ng mga napiling PDF file at mag-save ng naprosesong dokumento o na-export na larawan."
+      }
+    ]
+  },
+  "docs-4all": {
+    "name": "Docs 4All",
+    "tagline": "Napakagaan at ligtas na offline viewer para sa Word, Excel, CSV, Markdown, at plain text.",
+    "summary": "Buksan agad ang mga file na .docx, .xlsx, .csv, .txt, at .md na may reading zoom, kamakailang kasaysayan, live search, at PDF export.",
+    "accountExplanation": "Gumagana nang 100% offline nang walang account. Binabasa ang iyong mga file nang direkta sa lokal na memorya na may proteksyon laban sa overflow.",
+    "features": [
+      {
+        "title": "5 Format Nang Walang Mabigat na Suite",
+        "description": "Magbasa ng Word (.docx), Excel (.xlsx), mga talahanayang .csv, Markdown (.md), at plain text (.txt) offline."
+      },
+      {
+        "title": "Font Zoom at Kamakailang Kasaysayan",
+        "description": "Ayusin ang laki ng font mula 12px hanggang 24px at buksan muli ang kamakailang dokumento sa isang tap."
+      },
+      {
+        "title": "Excel Sheet Navigator",
+        "description": "Lumipat nang maayos sa pagitan ng mga workbook sheet (.xlsx) na may live keyword search."
+      },
+      {
+        "title": "PDF Export at 10 MB Memory Shield",
+        "description": "I-export ang anumang nakabukas na dokumento sa PDF na may proteksyon sa RAM para sa malalaking file."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Buksan ang Dokumento",
+        "description": "I-tap ang \"Buksan ang File\" at pumili ng .docx, .xlsx, .csv, .md, o .txt file mula sa storage."
+      },
+      {
+        "title": "Magbasa, Maghanap at Mag-zoom",
+        "description": "Gamitin ang mga kontrol na A-/A+ upang ayusin ang laki ng teksto at search bar upang tumalon sa partikular na nilalaman."
+      },
+      {
+        "title": "I-export sa PDF",
+        "description": "I-tap ang export upang makagawa ng malinis na kopyang PDF na handang ibahagi."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "File Storage",
+        "usage": "Pumili at magbasa ng mga dokumento mula sa mga folder ng storage ng telepono."
+      }
+    ]
+  },
+  "notas-voz-4all": {
+    "name": "Mga Tala ng Boses 4All",
+    "tagline": "High-fidelity na voice recorder na may pause/resume, mga tag ng kategorya, at non-destructive trim.",
+    "summary": "Mag-record ng mga pulong kahit nakapatay ang screen sa M4A/AAC, mag-pause at magpatuloy, mag-ayos gamit ang tag, maghanap nang live, at kontrolin ang bilis ng playback.",
+    "accountExplanation": "Lahat ng iyong M4A recording, tag ng kategorya, at trim ay nananatiling eksklusibo sa iyong device. Walang account, walang cloud, at walang artipisyal na limitasyon sa oras.",
+    "features": [
+      {
+        "title": "Pause/Resume at Pag-record Nang Nakapatay ang Screen",
+        "description": "Mag-pause at magpatuloy agad at mag-record nang tuloy-tuloy sa loob ng maraming oras sa background."
+      },
+      {
+        "title": "Live Search at Mga Tag ng Kategorya",
+        "description": "Ayusin ang mga memo ayon sa kategorya (Trabaho, Personal, Ideya, Pulong) at i-filter agad."
+      },
+      {
+        "title": "Nagbabagong Bilis (1x / 1.5x / 2x)",
+        "description": "Pabilisin ang playback habang pinapanatili ang natural na tono ng boses."
+      },
+      {
+        "title": "Non-Destructive Trim at Reset",
+        "description": "Magtakda ng start/end playback marker nang hindi binabago ang orihinal na file, na may 1-tap reset."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Mag-record, Mag-pause at Magpatuloy",
+        "description": "I-tap ang button ng mikropono. Mag-pause, magpatuloy, o i-lock ang screen nang hindi naaantala ang pag-record."
+      },
+      {
+        "title": "Mag-tag at Maghanap",
+        "description": "Maglagay ng pamagat at tag ng kategorya upang mabilis na mahanap ang anumang recording."
+      },
+      {
+        "title": "I-play, I-trim at Ibahagi",
+        "description": "Palitan ang bilis ng playback, itakda ang trim range, at ibahagi nang direkta ang M4A file."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Mikropono (expo-av)",
+        "usage": "Kumuha ng tunog sa paligid habang nagre-record ng boses."
+      },
+      {
+        "name": "Background Audio Service",
+        "usage": "Panatilihing aktibo ang pag-record habang naka-lock ang screen."
+      }
+    ]
+  },
+  "qr-4all": {
+    "name": "QR 4All",
+    "tagline": "QR generator at scanner na may custom na istilo, persistent logo, at lokal na JSON backup.",
+    "summary": "Gumawa ng mga static na QR code sa 10 format na may mga gradient, frame, at custom logo (Level H), mag-scan ng QR/barcode, at mag-backup nang lokal.",
+    "accountExplanation": "Ang scanner, QR design studio, mga naka-save na logo, at kasaysayan ay gumagana nang 100% offline. Mag-export o mag-restore ng kasaysayan bilang JSON tuwing magpapalit ka ng telepono.",
+    "features": [
+      {
+        "title": "10 Static na Format ng QR",
+        "description": "Wi-Fi, URL, WhatsApp, Mga Contact sa vCard, Telepono, Email, SMS, Bitcoin, PayPal, at Teksto."
+      },
+      {
+        "title": "Mga SVG Preset at Persistent Gallery Logo",
+        "description": "10 built-in na vector icon o ang sarili mong custom logo na permanenteng naka-save sa device."
+      },
+      {
+        "title": "Mga Kulay, Gradient at CTA Frame",
+        "description": "Dalawang-kulay na gradient at nae-edit na frame na may awtomatikong Level H (30%) redundancy."
+      },
+      {
+        "title": "Scanner na \"QR Lamang\" o \"QR + Barcode\"",
+        "description": "Palitan ang mode ng pag-scan upang maiwasan ang aksidenteng pagbasa, gamit ang live camera, flashlight, o larawan sa gallery."
+      },
+      {
+        "title": "Lokal na JSON Backup at Restore",
+        "description": "Mag-export at mag-import ng iyong naka-save na koleksyon ng QR nang walang account."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Pumili ng Format",
+        "description": "Sa \"Nilalaman\", piliin ang format (Wi-Fi, WhatsApp, vCard, atbp.) at punan ang mga patlang."
+      },
+      {
+        "title": "I-customize ang Istilo at Logo",
+        "description": "Sa \"Disenyo\", pumili ng kulay o gradient, magdagdag ng SVG preset o custom logo, at CTA frame."
+      },
+      {
+        "title": "I-save, Ibahagi o I-scan",
+        "description": "Mag-export ng HD PNG sa gallery o gamitin ang scanner sa mode na QR Lamang / QR + Barcode."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Camera (expo-camera)",
+        "usage": "Mag-scan ng mga live na QR code at barcode."
+      },
+      {
+        "name": "Gallery ng Larawan",
+        "usage": "Mag-scan ng QR mula sa mga larawan, mag-upload ng custom logo, at mag-save ng mga ginawang code."
+      }
+    ]
+  },
+  "zip-4all": {
+    "name": "ZIP 4All",
+    "tagline": "ZIP archiver at extractor na may AES-256 encryption at piling pag-extract ng file.",
+    "summary": "I-compress ang mga file nang mayroon o walang AES-256 password, suriin ang laman ng archive, at i-extract lahat o ang mga napiling file lamang.",
+    "accountExplanation": "Tumatakbo nang 100% sa CPU ng iyong device at lokal na storage. Walang kailangang account at walang file na umaalis sa iyong telepono.",
+    "features": [
+      {
+        "title": "Malakas na AES-256 Encryption",
+        "description": "Protektahan ang iyong mga archive gamit ang pang-bangkong encryption ng password (native zip4j)."
+      },
+      {
+        "title": "Pagsusuri ng Archive at Piling Pag-extract",
+        "description": "Tingnan ang laman ng ZIP bago i-unzip at piliin lamang ang eksaktong mga file na kailangan mo."
+      },
+      {
+        "title": "Built-in na Preview ng Larawan at Teksto",
+        "description": "Tingnan ang mga larawan (.jpg, .png, .webp) at teksto (.txt, .json, .csv, .md) nang lokal."
+      },
+      {
+        "title": "Mga Sukatan ng Compression",
+        "description": "Suriin ang unang laki, huling laki ng archive, at eksaktong porsyento ng natipid na espasyo."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "I-compress ang mga File",
+        "description": "Pumili ng mga larawan o dokumento mula sa iyong device. Opsyonal na protektahan gamit ang AES-256 password."
+      },
+      {
+        "title": "Suriin ang isang ZIP",
+        "description": "Buksan ang anumang .zip file upang tingnan ang panloob na nilalaman bago mag-extract."
+      },
+      {
+        "title": "I-extract Lahat o Pili Lamang",
+        "description": "I-unzip ang buong archive o pumili ng mga indibidwal na file upang i-save o ibahagi."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Lokal na Storage",
+        "usage": "Magbasa at magsulat ng mga archive file sa mga lokal na folder ng device."
+      }
+    ]
+  },
+  "fotos-ligeras-4all": {
+    "name": "Magaang Larawan 4All",
+    "tagline": "Batch photo compressor na may EXIF privacy shield at 90° pag-ikot.",
+    "summary": "Paliitin ang laki ng larawan hanggang 90%, awtomatikong alisin ang GPS/EXIF metadata, umikot ng 90°, at ihambing ang linaw bago/pagkatapos.",
+    "accountExplanation": "Ang compression at pag-alis ng EXIF metadata ay tumatakbo nang 100% sa GPU/CPU ng iyong device. Hindi kailanman umaalis ang iyong mga pribadong larawan sa telepono.",
+    "features": [
+      {
+        "title": "EXIF Privacy Shield",
+        "description": "Awtomatikong inaalis ang mga GPS coordinate at metadata ng camera habang muling nag-e-encode bago ibahagi."
+      },
+      {
+        "title": "90° Pag-ikot at Visual Slider",
+        "description": "I-rotate ang mga nakatagilid na larawan bago i-compress at suriin ang linaw gamit ang slider na bago/pagkatapos."
+      },
+      {
+        "title": "Matalinong Batch Preset",
+        "description": "Isang-tap na preset para sa WhatsApp, Email (<2MB), Pinakamalaking Tipid, at Mataas na Kalidad."
+      },
+      {
+        "title": "Nakalaang Album sa Gallery",
+        "description": "Nagse-save sa \"Fotos Ligeras\" nang hindi kailanman sinasapawan ang iyong mga orihinal na kuha."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Pumili ng mga Larawan",
+        "description": "Pumili ng isa o maraming larawan mula sa iyong gallery."
+      },
+      {
+        "title": "I-rotate at Pumili ng Preset",
+        "description": "I-rotate ng 90° kung kinakailangan at pumili ng WhatsApp, Email, Pinakamalaking Tipid, o custom na kalidad."
+      },
+      {
+        "title": "Ihambing at I-save",
+        "description": "Suriin ang natipid na MB, tiyakin ang proteksyon sa EXIF, at i-save o ibahagi."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Gallery ng Larawan (expo-media-library)",
+        "usage": "Magbasa ng mga orihinal na larawan at mag-save ng mga naka-compress na kopya sa nakalaang album."
+      }
+    ]
+  },
+  "lupa-4all": {
+    "name": "Magnifier 4All",
+    "tagline": "Digital na magnifier na may 1x–4x preset, malinaw na freeze-frame, at medikal na contrast filter.",
+    "summary": "Magbasa ng mga label at maliliit na letra gamit ang isang-kamay na 1x/2x/3x/4x zoom preset, malinaw na freeze-frame, low-vision filter, at flashlight.",
+    "accountExplanation": "Purong lokal na pantulong sa paningin na walang gamit na internet. Hinihingi lamang ang pahintulot sa gallery kapag nag-save ka ng naka-freeze na frame.",
+    "features": [
+      {
+        "title": "Isang-Kamay na Zoom Preset (1x–4x)",
+        "description": "Tumalon agad sa 1x, 2x, 3x, o 4x o ayusin nang pino gamit ang makinis na slider."
+      },
+      {
+        "title": "Tunay na Malinaw na Freeze Frame",
+        "description": "Kumuha ng matatag at napakalinaw na still frame upang magbasa nang komportable at i-save kung kailangan."
+      },
+      {
+        "title": "Klinikal na High-Contrast Filter",
+        "description": "Mga mode na Dilaw/Itim, Inverted, at B&W na ginawa para sa pagbabasa ng may mahinang paningin."
+      },
+      {
+        "title": "Built-in na LED Flashlight",
+        "description": "Ilawan ang mga label at madidilim na menu ng restawran sa isang tap."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Itutok at Mag-zoom",
+        "description": "Itutok sa teksto, i-tap ang preset na 1x, 2x, 3x, o 4x, at buksan ang flashlight kung madilim."
+      },
+      {
+        "title": "I-freeze ang Frame",
+        "description": "I-tap ang \"I-freeze\" upang makakuha ng matatag at malinaw na frame para sa komportableng pagbabasa."
+      },
+      {
+        "title": "Mag-filter o Mag-save",
+        "description": "Magpalit ng contrast filter o i-save ang naka-freeze na kuha sa iyong gallery kung gusto mo."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Camera (expo-camera)",
+        "usage": "Live video sensor para sa pagpapalaki at kontrol ng LED flashlight."
+      },
+      {
+        "name": "Gallery ng Larawan (Kapag hiniling)",
+        "usage": "Hinihingi lamang kapag pinindot mo ang I-save sa isang naka-freeze na kuha."
+      }
+    ]
+  },
+  "reproductor-4all": {
+    "name": "Music Player 4All",
+    "tagline": "Audiophile na offline player na may C++ Google Oboe engine, Android Auto, at 5-band EQ.",
+    "summary": "Napakababang latency na C++ audio na may native na suporta sa Android Auto, 2 Shuffle mode, anti-WhatsApp filter, 8 EQ preset, at live EQ spectrum.",
+    "accountExplanation": "Ang iyong library ng musika, mga folder, playlist, at EQ profile ay 100% nasa iyong telepono nang walang account, walang subscription, at walang internet.",
+    "features": [
+      {
+        "title": "Native na Android Auto + 4×1 Home Widget",
+        "description": "Mag-browse ng queue at mga folder mula sa head unit ng kotse at kontrolin ang playback mula sa native 4×1 home-screen widget."
+      },
+      {
+        "title": "C++ Google Oboe + 5-Band EQ",
+        "description": "Matipid sa baterya at walang putol-putol na C++ audio na may Biquad IIR filter, soft limiter, 8 preset, at live PCM FFT visualizer."
+      },
+      {
+        "title": "Loudness Normalizer (-14 dBFS) at Mixer Fade",
+        "description": "Awtomatikong pantayin ang volume sa mga kanta at paganahin ang makinis na 3s/5s fade na may paglaktaw sa unang katahimikan."
+      },
+      {
+        "title": "Recursive SAF Anti-WhatsApp Explorer",
+        "description": "Mag-scan ng mga folder at subfolder sa SAF o MediaStore habang sinasala ang mga voice note ng WhatsApp, plus 2 Shuffle mode at Sleep Timer."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Mag-browse ng Folder o Kanta",
+        "description": "Awtomatikong nag-i-scan ng lokal na musika (FLAC, MP3, M4A, WAV) habang sinasala ang mga voice note ng WhatsApp."
+      },
+      {
+        "title": "Pumili ng EQ Preset at Visualizer",
+        "description": "Ayusin ang 5 band o pumili ng preset na Headphones, Speaker, o Kotse, at lumipat sa 3 visual mode."
+      },
+      {
+        "title": "Ikonekta sa Bluetooth o Android Auto",
+        "description": "Mag-enjoy sa background playback na may kontrol sa lockscreen at native na integrasyon sa kotse."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Lokal na Audio Storage",
+        "usage": "Magbasa lamang ng iyong mga lokal na file ng musika."
+      },
+      {
+        "name": "Foreground Service (Audio)",
+        "usage": "Panatilihing tumutugtog ang musika habang naka-lock at sa Android Auto."
+      },
+      {
+        "name": "Bluetooth Connect",
+        "usage": "Tukuyin ang nakakonektang headphones o stereo ng kotse upang ilapat ang tugmang EQ profile."
+      }
+    ]
+  },
+  "enfoque-4all": {
+    "name": "Pokus 4All",
+    "tagline": "Eksaktong Pomodoro timer na may mga tag ng gawain, ambient soundscape, at pagsubaybay ng streak.",
+    "summary": "Magpokus nang baha-bahagi gamit ang mga aktibong tag ng gawain, offline ambient sound, GitHub-style consistency grid, at JSON export ng istatistika.",
+    "accountExplanation": "Ang timer, mga ambient sound, log ng sesyon, at mga streak ay tumatakbo nang 100% lokal nang walang account at walang remote push notification.",
+    "features": [
+      {
+        "title": "Aktibong Tag ng Gawain at Log ng Sesyon",
+        "description": "Lagyan ng label ang iyong ginagawa sa bawat block at suriin ang iyong mga kamakailang natapos na sesyon."
+      },
+      {
+        "title": "Eksaktong Katumpakan (AppState)",
+        "description": "Sinusubaybayan ang eksaktong lumipas na oras kahit naka-lock ang screen o lumipat ka ng app."
+      },
+      {
+        "title": "Mga Offline Ambient Soundscape",
+        "description": "Paulit-ulit na lokal na focus audio (Ulan, Alon, Kapehan, White Noise) nang walang internet."
+      },
+      {
+        "title": "Consistency Grid at JSON Export",
+        "description": "Subaybayan ang araw-araw na streak sa GitHub-style matrix at ibahagi ang iyong istatistika nang lokal."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "I-tag ang Gawain at Pumili ng Tunog",
+        "description": "Ilagay ang label ng kasalukuyang gawain at pumili ng katahimikan o offline ambient track."
+      },
+      {
+        "title": "Simulan ang Focus Block",
+        "description": "I-tap ang \"Simulan\" at magtrabaho nang walang abala hanggang matapos ang interval."
+      },
+      {
+        "title": "Suriin ang Streak o Mag-export",
+        "description": "Tingnan ang iyong consistency grid at i-export ang istatistika bilang JSON anumang oras."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Lokal na Audio at Haptics",
+        "usage": "Magpatugtog ng ambient soundscape at lokal na tunog ng pagtatapos."
+      }
+    ]
+  },
+  "cuentas-4all": {
+    "name": "Kwenta 4All",
+    "tagline": "Tip calculator, naka-save na kasama, at tagahati ng pinagsasaluhang ulam para sa mga restawran.",
+    "summary": "Hatiin ang bill sa 1 tap na may 0–20% tip, i-save ang mga kasama, hatiin ang pinagsasaluhang ulam nang proporsyonal, at i-round ang kabuuang cash.",
+    "accountExplanation": "Purong lokal na mabilisang tool sa matematika. Walang pagpaparehistro, walang telemetry ng gastos, at 100% offline.",
+    "features": [
+      {
+        "title": "1-Tap Tip Pills at Stepper",
+        "description": "Mabilis na 0%–20% tip pills at −/+ stepper ng bilang ng tao para sa agarang pagkalkula."
+      },
+      {
+        "title": "Naka-save na Kasama at Pinagsasaluhang Ulam",
+        "description": "Magtalaga ng indibidwal o pinagsasaluhang ulam sa maraming kaibigan na may proporsyonal na tip."
+      },
+      {
+        "title": "Matalinong Cash Rounding",
+        "description": "Ni-ra-round sa pinakamalapit na $10, $100, o $1,000 upang gawing mas madali ang pagsusukli ng cash."
+      },
+      {
+        "title": "Palitan ng Pera at Pagbabahagi",
+        "description": "Magpalit ng simbolo ng pera ($, €, £, R$, Bs) at ibahagi ang detalye ng hatian sa chat."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Ilagay ang Kabuuan at Bilang ng Tao",
+        "description": "I-type ang kabuuang bill at gamitin ang −/+ upang itakda kung ilang tao ang maghahati."
+      },
+      {
+        "title": "Ayusin ang Tip at Rounding",
+        "description": "I-tap ang porsyento ng tip at paganahin ang cash rounding kung magbabayad ng cash."
+      },
+      {
+        "title": "Indibidwal o Pinagsasaluhang Ulam",
+        "description": "Sa Detalyadong mode, italaga ang mga ulam sa isa o higit pang tao at ibahagi ang buod."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Walang Kailangang Pahintulot",
+        "usage": "Walang hinihinging access sa camera, mga contact, o network."
+      }
+    ]
+  },
+  "medidas-4all": {
+    "name": "Mga Yunit 4All",
+    "tagline": "Pangkalahatang offline converter na may 10 pisikal/digital na kategorya, paborito, at paghahanap.",
+    "summary": "Mag-convert sa 10 kategorya (kabilang ang Oras, Presyon, Enerhiya, at Data), mag-pin ng paboritong conversion, at maghanap agad ng mga yunit.",
+    "accountExplanation": "100% offline na utility sa matematika. Walang account, walang ad, agarang conversion sa loob ng millisecond.",
+    "features": [
+      {
+        "title": "10 Kumpletong Offline na Kategorya",
+        "description": "Haba, Masa, Temperatura, Bolyum, Lawak, Bilis, Data, Oras, Presyon, at Enerhiya."
+      },
+      {
+        "title": "Mga Naka-pin na Paboritong Conversion",
+        "description": "I-save ang iyong pinakamadalas gamiting pares (hal. °C ↔ °F o km ↔ mi) para sa 1-tap na access."
+      },
+      {
+        "title": "Mabilis na Paghahanap ng Yunit",
+        "description": "I-filter ang anumang yunit ayon sa pangalan o simbolo mismo sa loob ng picker modal."
+      },
+      {
+        "title": "Mabilisang Palit at Haptic Copy",
+        "description": "Pagpalitin ang input/output na yunit (↔️) at kopyahin ang eksaktong resulta sa clipboard sa isang tap."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Pumili ng Kategorya o Paborito",
+        "description": "Pumili mula sa 10 kategorya o i-tap ang naka-pin na paboritong pares."
+      },
+      {
+        "title": "Maghanap ng Yunit at Mag-type ng Halaga",
+        "description": "Gamitin ang search bar upang mabilis na mahanap ang yunit; awtomatikong lumalabas ang resulta habang nagta-type ka."
+      },
+      {
+        "title": "I-pin o Kopyahin ang Resulta",
+        "description": "I-tap ang bituin upang i-pin bilang paborito o i-tap ang resulta upang kopyahin."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Clipboard (expo-clipboard)",
+        "usage": "Kopyahin ang mga nakalkulang halaga."
+      }
+    ]
+  },
+  "azar-4all": {
+    "name": "Random 4All",
+    "tagline": "360° lucky wheel na may naka-save na opsyon, dice, coin flip, at Fisher-Yates team sorter.",
+    "summary": "Gumawa ng patas na desisyon: paikutin ang gulong na may naka-save na listahan, magpagulong ng dice, mag-flip ng barya, at bumuo ng balanseng team nang walang ad.",
+    "accountExplanation": "100% offline na app na walang account. Lokal na naka-save ang iyong mga listahan sa gulong at patas na tumatakbo ang lahat ng bunutan sa iyong device.",
+    "features": [
+      {
+        "title": "360° Gulong na may Lokal na Memorya",
+        "description": "Makinis na physics wheel na nakakaalala ng iyong custom na opsyon sa bawat sesyon."
+      },
+      {
+        "title": "Balanseng mga Team (Fisher-Yates)",
+        "description": "Binabalasa ang mga pangalan gamit ang patas na Fisher-Yates algorithm sa 2, 3, o 4 na team."
+      },
+      {
+        "title": "Polyhedral Dice at Coin Flip",
+        "description": "Makinis na animasyon na may naka-calibrate na haptic feedback kapag nag-tap o inalog."
+      },
+      {
+        "title": "Bunutan ng Natatanging Numero",
+        "description": "Gumawa ng natatanging random na numero sa custom na saklaw nang walang dobleng resulta."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Pumili ng Mode ng Bunutan",
+        "description": "Pumili sa pagitan ng Gulong, Dice, Barya, Numero, o Team Sorter."
+      },
+      {
+        "title": "I-configure ang mga Opsyon",
+        "description": "Magdagdag ng mga item sa gulong (awtomatikong lokal na naka-save) o pumili ng bilang ng mukha ng dice."
+      },
+      {
+        "title": "I-tap o Alugin",
+        "description": "I-tap ang action button o alugin ang iyong telepono upang simulan ang bunutan."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Haptic Feedback (expo-haptics)",
+        "usage": "Pisikal na panginginig sa paghagis ng dice at pag-flip ng barya."
+      }
+    ]
+  },
+  "festivos-4all": {
+    "name": "Mga Piyesta 4All",
+    "tagline": "Multi-bansa na pangmatagalang kalendaryo ng holiday na may filter ng Long Weekend at calculator ng Araw ng Trabaho.",
+    "summary": "Tingnan ang opisyal na holiday sa iba't ibang bansa, i-filter ang mga long weekend, kalkulahin ang araw ng trabaho sa pagitan ng mga petsa, at i-export sa kalendaryo offline.",
+    "accountExplanation": "Ang pagkalkula ng mga holiday, long weekend, at araw ng trabaho ay tumatakbo nang matematikal sa device. Walang account at walang internet na kailangan.",
+    "features": [
+      {
+        "title": "Persistent Multi-Bansa Picker",
+        "description": "Lumipat sa pagitan ng Colombia, Mexico, Argentina, Spain, Chile, Peru, USA, at iba pa; naaalala ang iyong napili."
+      },
+      {
+        "title": "Filter na \"Mga Long Weekend Lamang\"",
+        "description": "I-highlight lahat ng 3-araw na holiday weekend sa isang tap upang madaling magplano ng biyahe."
+      },
+      {
+        "title": "Offline na Calculator ng Araw ng Trabaho",
+        "description": "Kalkulahin ang eksaktong araw ng trabaho sa pagitan ng dalawang petsa maliban sa weekend at opisyal na holiday."
+      },
+      {
+        "title": "Live Countdown at Export sa Kalendaryo",
+        "description": "Tingnan ang natitirang araw hanggang sa susunod na holiday at i-export ang mga ito sa native calendar ng iyong telepono."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Pumili ng Bansa at Susunod na Holiday",
+        "description": "I-tap ang watawat sa itaas upang piliin ang iyong bansa (awtomatikong naka-save) at tingnan ang countdown."
+      },
+      {
+        "title": "I-filter ang Long Weekend o Araw ng Trabaho",
+        "description": "I-toggle ang \"Mga Long Weekend Lamang\" o gamitin ang offline na calculator ng Araw ng Trabaho."
+      },
+      {
+        "title": "I-export sa Native Calendar",
+        "description": "I-tap ang \"I-export\" upang idagdag ang mga pambansang holiday sa iyong Google o Apple Calendar."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Kalendaryo (expo-calendar)",
+        "usage": "I-save ang mga holiday event sa iyong personal na kalendaryo kapag hiniling mo lamang."
+      }
+    ]
+  },
+  "cv-4all": {
+    "name": "Resume 4All",
+    "tagline": "100% ATS-ready na tagagawa ng resume, studio ng cover letter, at tagapagsama ng PDF credential packet nang walang watermark.",
+    "summary": "Gumawa ng maraming angkop na resume sa 6 na template (3 purong ATS + 3 moderno), magpatakbo ng offline na job-description keyword matcher, mag-imbak ng sertipiko nang lokal, at pagsamahin ito sa iyong CV sa isang malinis na PDF.",
+    "accountExplanation": "Ang iyong karanasan sa trabaho, larawan, diploma, at sertipiko ay nananatili nang mahigpit sa pribadong lokal na storage ng iyong telepono. Walang ina-upload sa mga third-party server.",
+    "features": [
+      {
+        "title": "6 na Template (3 Purong ATS + 3 Moderno)",
+        "description": "Harvard, Tech, at Executive single-column ATS format plus 3 modernong layout na may nae-edit na kulay at opsyonal na larawan."
+      },
+      {
+        "title": "Offline na ATS Score at Keyword Matcher",
+        "description": "Suriin ang kahandaan sa ATS, tingnan ang eksaktong plain-text extraction, at itugma ang mga kulang na keyword sa anumang job description offline."
+      },
+      {
+        "title": "Gabay na Cover Letter Studio",
+        "description": "3 napatunayang balangkas ng cover letter na angkop sa anumang posisyon na may malinis na PDF export."
+      },
+      {
+        "title": "Lokal na Vault ng Suporta at 1-PDF Merger",
+        "description": "Ipadala ang mga diploma direkta sa pamamagitan ng Android Share, ayusin ang pagkakasunod-sunod, at isama sa iyong resume sa iisang PDF gamit ang pdf-lib."
+      },
+      {
+        "title": "Mga Naka-save na Packet at Portable JSON Backup",
+        "description": "Panatilihing handa ang mga pinagsamang application packet upang maipadala muli at i-backup lahat ng resume profile anumang oras."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Punan ang Iyong Career Profile",
+        "description": "Magdagdag ng karanasan, edukasyon, wika, at kasanayan; kopyahin ang mga profile para sa iba't ibang posisyon."
+      },
+      {
+        "title": "Pumili ng Template at Magpatakbo ng ATS Check",
+        "description": "Pumili ng Harvard/Tech/Executive o modernong disenyo at tiyakin ang kahandaan sa ATS bago mag-export."
+      },
+      {
+        "title": "Ilakip ang mga Sertipiko at Mag-export ng 1 PDF",
+        "description": "Ibahagi ang mga diploma sa Resume 4All, piliin kung alin ang ilalakip, at mag-export ng malinis at walang watermark na PDF."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Mga File / Gallery (Kapag hiniling)",
+        "usage": "Mag-import ng opsyonal na larawan sa profile o mga PDF na sertipiko kapag pinili mo lamang."
+      }
+    ]
+  },
+  "recetario-4all": {
+    "name": "Mga Resipi 4All",
+    "tagline": "Offline na pampamilyang cookbook na may maraming larawan, voice memo, matalinong portion scaler, at naibabahaging smart PDF book.",
+    "summary": "Pangalagaan ang mga pampamilyang resipi na may hanggang 6 na larawan, listahan ng kagamitan, voice note, keep-awake cooking mode, at smart PDF cookbook na may naka-embed na data para sa 1-tap re-import.",
+    "accountExplanation": "Nananatiling lokal sa iyong device ang iyong mga resipi, na-optimize na larawan, at voice recording. Ang mga smart PDF na ibinabahagi sa messaging ay direktang dumaraan nang peer-to-peer nang walang cloud account.",
+    "features": [
+      {
+        "title": "Mayamang Resipi + Mabilisang Tagapili ng Kagamitan",
+        "description": "Hanggang 6 na awtomatikong na-optimize na larawan, mabilisang multi-select na listahan ng kagamitan at kasangkapan (+ manual na paglalagay), custom na kabanata, at M4A voice memo."
+      },
+      {
+        "title": "Matalinong Culinary Portion Scaler",
+        "description": "Palakihin o paliitin ang dami ng hain na may awtomatikong tunay na sukat ng pagluluto (¼, ½, ¾, ⅓, ⅔)."
+      },
+      {
+        "title": "Keep-Awake Cooking Mode",
+        "description": "Mga sangkap na pwedeng tsekan, malalaking hakbang-hakbang na gabay, at full-width built-in timer habang nananatiling gising ang screen."
+      },
+      {
+        "title": "Heirloom PDF Cookbook (3 Istilo) + Audio",
+        "description": "Gumawa ng marangyang PDF cookbook na may pabalat at index; awtomatikong pinagpapares ng 1-tap re-import ang PDF + voice note kahit ibinahagi sa WhatsApp."
+      },
+      {
+        "title": "WhatsApp at Schema.org Importer",
+        "description": "Mag-paste ng plain-text na resipi mula sa chat o structured JSON at agad itong gawing malinis na recipe card."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Gumawa o Mag-import ng mga Resipi",
+        "description": "Magdagdag ng mga sangkap, hakbang, larawan, kagamitan, at opsyonal na voice note—o mag-paste ng resipi mula sa chat."
+      },
+      {
+        "title": "Magluto Nang Hands-Free",
+        "description": "I-scale ang dami ng hain at pumasok sa Cooking Mode upang tsekan ang mga sangkap na may keep-awake at timer."
+      },
+      {
+        "title": "Gumawa at Magbahagi ng Smart PDF Book",
+        "description": "Piliin ang iyong mga paboritong resipi, gumawa ng smart PDF cookbook, at ibahagi nang magkasama ang PDF + audio."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Mikropono (Opsyonal)",
+        "usage": "Mag-record ng lokal na voice note na nakalakip sa resipi kapag pinindot mo lamang ang record."
+      },
+      {
+        "name": "Gallery (Kapag hiniling)",
+        "usage": "Pumili ng larawan ng ulam upang ma-optimize at lokal na mai-save."
+      }
+    ]
+  },
+  "ciclo-4all": {
+    "name": "Siklo 4All",
+    "tagline": "100% pribadong lunar period tracker na may 9 na kulay na tema, 6-siklong trend chart, pregnancy mode, at 2×2 widget.",
+    "summary": "Ginawa para sa ganap na privacy nang walang account o internet: 4-hakbang na onboarding na may 6-buwang hula, 9 na buong tema ng kulay, 1-tap na pagsusuri ng regla, araw-araw na log na may 25 sintomas at 6 na opsyonal na module, magaang pregnancy mode, biometric lock + FLAG_SECURE, ulat na PDF para sa gynecologist, at AES-256-GCM naka-encrypt na backup.",
+    "accountExplanation": "Ang iyong mga pribadong rekord sa kalusugan ay hindi kailanman umaalis sa telepono o nakikipag-ugnayan sa anumang cloud server. May kasamang AES-256-GCM + PBKDF2 (120,000 iteration) na naka-encrypt na backup at opsyong emergency wipe.",
+    "features": [
+      {
+        "title": "6-Buwang Lunar Calendar at 1-Tap Period Audit",
+        "description": "Nagpapakita ng 6 na buwan na may crescent fertile marker, maliwanag na full moon ovulation peak, at mga bilang ng araw ng siklo; madaling ayusin ang nakaraan o susunod na araw."
+      },
+      {
+        "title": "9 na Buong Tema ng Kulay + Pregnancy Mode",
+        "description": "I-customize ang background, card, at accent sa 9 na kumpletong tema (Light/Dark, Rose, Lavender, Plum, Sky, Coral, Sage) o lumipat sa magaang Pregnancy Mode."
+      },
+      {
+        "title": "Visual Daily Log at 6-Siklong Trend Chart",
+        "description": "Lingguhang strip, 25 icon na sintomas, 6 na napipiling module (tubig, cervical mucus, timbang/temperatura, test, intimacy, pagsusuri sa dibdib), at bar chart na may average line."
+      },
+      {
+        "title": "Tunay na Privacy (Biometrics + FLAG_SECURE + AES-256)",
+        "description": "Fingerprint/PIN lock, pagharang ng screenshot, AES-256-GCM naka-encrypt na lokal na backup, at 100% discreet na 2×2 widget."
+      },
+      {
+        "title": "Klinikal na PDF Report para sa Gynecologist",
+        "description": "Mag-export ng malinis na medikal na buod na may haba ng siklo, luteal phase, pangunahing sintomas, vitals, at mga tala para sa pagbisita sa doktor."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "4-Hakbang na Gabay sa Onboarding",
+        "description": "Itakda ang karaniwang haba ng regla, haba ng siklo, at huling petsa ng simula upang makita agad ang hula sa susunod na 6 na buwan."
+      },
+      {
+        "title": "Pumili ng Tema at I-log ang Iyong Araw",
+        "description": "Pumili mula sa 9 na buong kulay na tema sa Mga Setting, mag-log ng sintomas/tubig/vitals sa Ngayon, o i-tap ang I-edit upang ayusin ang mga araw ng regla."
+      },
+      {
+        "title": "Suriin ang mga Chart o Mag-export ng Klinikal na PDF",
+        "description": "Tingnan ang 6-siklong bar chart, lumipat sa Pregnancy Mode kung kailangan, o i-export ang iyong gynecologist PDF / AES-256 backup."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Mga Lokal na Notification (Opsyonal)",
+        "usage": "Magpakita ng neutral na lokal na AlarmManager reminder kung pinagana mo lamang."
+      },
+      {
+        "name": "Biometrics (Opsyonal)",
+        "usage": "I-unlock ang app nang lokal gamit ang fingerprint o PIN."
+      }
+    ]
+  },
+  "medicinas-4all": {
+    "name": "Gamot 4All",
+    "tagline": "Tagasubaybay ng gamot ng pamilya na may Senior Mode, 12h/24h na oras, appointment/lab exam, medikal na PDF vault, at 2 scrollable widget (4×2 & 5×3).",
+    "summary": "Pamahalaan ang gamot ng buong pamilya offline: \"Simulan Ngayon\" auto-scheduler ng pagitan, Senior Mode na may malalaking button, 12h AM/PM o 24h na orasan, mga appointment at lab exam, medikal na PDF vault, at 2 scrollable widget (4×2 & 5×3).",
+    "accountExplanation": "Ang klinikal na profile ng pamilya, mga gamot, reseta, at resulta ng lab ay mahigpit na nananatili sa iyong telepono na may biometric lock, FLAG_SECURE, at AES-256-GCM naka-encrypt na backup.",
+    "features": [
+      {
+        "title": "Walang Limitasyong Profile ng Pamilya + Clinical Card",
+        "description": "Opsyonal na larawan, uri ng dugo, insurance, allergy, doktor, emergency contact, at napi-print na Emergency PDF Card."
+      },
+      {
+        "title": "\"Simulan Ngayon\" Auto-Scheduler + Bilang ng Stock",
+        "description": "Ilagay hal. 30 tableta bawat 4 na oras upang awtomatikong buuin lahat ng oras, lokal na AlarmManager alert, at babala sa paubos na stock."
+      },
+      {
+        "title": "Senior Mode (A+), 12h/24h at 2 Scrollable Widget",
+        "description": "Malalaking button na NAINOM NA / +15 MIN, 12h AM/PM o 24h toggle, gabay na hitsura ng tableta, at 2 scrollable home widget (4×2 & 5×3) na may lingguhang appointment."
+      },
+      {
+        "title": "Mga Appointment at Lab Exam na may Alerto",
+        "description": "Subaybayan ang mga check-up at lab test na may tala ng paghahanda (hal. pag-aayuno) at maagang lokal na paalala."
+      },
+      {
+        "title": "Vault ng Medikal na Dokumento (Share-To PDF)",
+        "description": "Ibahagi ang mga reseta at lab PDF direkta mula sa WhatsApp/Files patungo sa Hindi Pa Nakatalaga o sa pribadong lokal na folder ng pasyente."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Gumawa ng mga Profile ng Pamilya",
+        "description": "Magdagdag ng mga pasyente at opsyonal na punan ang kanilang emergency clinical profile."
+      },
+      {
+        "title": "I-iskedyul ang Gamot at Idagdag ang 4×2 Widget",
+        "description": "Gamitin ang \"Simulan Ngayon\" (bilang ng tableta + pagitan) o nakatakdang oras, at ilagay ang 4×2 widget sa home screen."
+      },
+      {
+        "title": "Mag-imbak ng mga Reseta at Lab PDF",
+        "description": "Ibahagi ang anumang medikal na PDF sa Gamot 4All at italaga sa tamang pasyente sa 1 tap."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Mga Lokal na Alarm at Notification",
+        "usage": "Magpatunog ng eksaktong lokal na alerto para sa gamot at appointment nang offline."
+      },
+      {
+        "name": "Biometrics (Opsyonal)",
+        "usage": "I-lock ang mga medikal na rekord at paganahin ang discreet widget mode."
+      }
+    ]
+  },
+  "estudio-4all": {
+    "name": "Studio ng Larawan 4All",
+    "tagline": "OpenGL ES 2.0 GPU photo editor: 92 split-tone filter, bilateral beauty mode, naikot na sticker/teksto, at walang watermark.",
+    "summary": "Mag-edit ng larawan nang swabe sa anumang Android device: persistent Kotlin/OpenGL ES 2.0 shader engine na may 92 split-tone filter, 13-tap YCbCr bilateral beauty mode, touch slider, nahahatak/nababago ang laki/naiikot na sticker at teksto na may 1:1 export, at walang kurap na preview.",
+    "accountExplanation": "Lahat ng color grading, filter, at retouching ay mahigpit na tumatakbo sa lokal na GPU ng iyong device. Hindi kailanman umaabot sa cloud ang iyong mga larawan at malinis na nae-export sa Pictures/Estudio 4All.",
+    "features": [
+      {
+        "title": "OpenGL ES 2.0 GPU Engine (Walang Kurap)",
+        "description": "Warm persistent EGL context na may double-buffered 0 ms Bago/Pagkatapos toggle at full-resolution export hanggang 4096 px."
+      },
+      {
+        "title": "92 Split-Tone Filter at Naka-save na Recipe",
+        "description": "Mga koleksyong Portrait, 35mm, Cinema, Food, Travel, B&W, Pastel, at Classic na may tunay na split-toning, film S-curve, at custom recipe."
+      },
+      {
+        "title": "Bilateral Beauty Mode + Touch Slider",
+        "description": "Ang 13-tap YCbCr skin-aware bilateral smoothing ay nagbabawas ng mantsa/pores at nagpapaliwanag ng balat habang pinapanatiling malinaw ang mata at buhok."
+      },
+      {
+        "title": "Interactive na SVG Sticker at Teksto (1:1 Export)",
+        "description": "I-drag, baguhin ang laki, i-rotate, at 1-tap × delete direkta sa larawan; ang native AndroidX PathParser export ay eksaktong 1:1 sa preview."
+      },
+      {
+        "title": "Agarang Paghahambing at Kumpletong Undo/Redo",
+        "description": "Walang kurap na paghahambing ng Bago/Pagkatapos at buong Undo/Redo history para sa mga filter, pagsasaayos, sticker, at teksto."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Pumili ng Larawan mula sa Iyong Gallery",
+        "description": "Buksan ang anumang larawan; agad na gagawa ang GPU engine ng makinis na 1080 px live preview."
+      },
+      {
+        "title": "Maglagay ng mga Filter, Pro Slider at Overlay",
+        "description": "Mag-browse ng 80 filter, ayusin ang Pro slider o natural na retouch, at magdagdag ng sticker, teksto, frame, o privacy mosaic."
+      },
+      {
+        "title": "Mag-export nang Full-Res Nang Walang Watermark",
+        "description": "Direktang i-save sa Pictures/Estudio 4All sa buong kalidad (hanggang 4096 px) nang ganap na malinis."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Gallery (Write-only kapag nag-save)",
+        "usage": "I-save ang na-edit mong larawan sa Pictures/Estudio 4All gamit ang MediaStore."
+      }
+    ]
+  },
+  "videos-ligeros-4all": {
+    "name": "Magaang Video 4All",
+    "tagline": "I-compress, i-trim, at i-convert ang mga video sa MP4, HEVC (-40%), o M4A audio hanggang 80% mas magaan sa 3 tap.",
+    "summary": "Lubhang paliitin ang laki ng video habang pinapanatili ang linaw gamit ang hardware-accelerated AndroidX Media3. May mga profile na Magaan/Balanse/Mataas, 480p/720p/1080p/Orihinal, mabilisang trim, M4A audio extraction, at direktang aksyon sa kasaysayan.",
+    "accountExplanation": "Lahat ng compression ay tumatakbo nang lokal sa hardware video encoder ng iyong telepono (MediaCodec). Hindi kailanman umaalis ang iyong mga video sa device at direktang sine-save sa Movies/Videos Ligeros 4All.",
+    "features": [
+      {
+        "title": "Hanggang 80% Mas Maliit gamit ang Hardware",
+        "description": "Native na AndroidX Media3 Transformer na may profile na Magaan, Balanse, at Mataas, 480p/720p/1080p/Orihinal, at live size estimator."
+      },
+      {
+        "title": "MP4 H.264, HEVC (H.265) at M4A Audio",
+        "description": "Pumili ng pangkalahatang compatibility (H.264), dagdag na 40% tipid sa HEVC, o kumuha ng purong M4A audio sa Music/Videos Ligeros 4All."
+      },
+      {
+        "title": "Mabilisang Trim at Pag-mute ng Audio",
+        "description": "I-trim ang simula at dulo gamit ang eksaktong ±1s / ±5s button at opsyonal na i-mute ang audio para sa pinakamalaking compression."
+      },
+      {
+        "title": "Matalinong Kasaysayan na may mga Aksyon",
+        "description": "Buksan o ibahagi ang mga naka-compress na file direkta mula sa kasaysayan, na may awtomatikong pagtukoy kung nabura o nailipat ang file."
+      },
+      {
+        "title": "Pinatibay para sa Mahahabang Video",
+        "description": "Pinapanatiling gising ang screen habang nag-e-encode at tinitingnan ang libreng espasyo sa disk (StatFs) bago magsimula."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Piliin ang Iyong Video",
+        "description": "I-tap upang buksan ang native gallery picker (walang mapanghimasok na pahintulot sa storage) at suriin ang laki at haba."
+      },
+      {
+        "title": "Pumili ng Format, Kalidad at Trim",
+        "description": "Piliin ang MP4, HEVC, o M4A, itakda ang antas ng compression at resolusyon, at opsyonal na i-trim."
+      },
+      {
+        "title": "I-compress, I-save at Ibahagi",
+        "description": "Ihambing ang natipid Bago vs Pagkatapos, i-save sa Gallery sa 1 tap, o ibahagi direkta sa WhatsApp."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Storage (MediaStore Write-Only)",
+        "usage": "Mag-save ng mga naka-compress na video o M4A audio sa Movies / Music nang walang malawak na pahintulot sa pagbasa."
+      }
+    ]
+  },
+  "video-4all": {
+    "name": "Video 4All",
+    "tagline": "Multi-track na Media3 GPU social video editor: 92 filter, speed ramp, PIP, SRT subtitle, voiceover, at HEVC compression.",
+    "summary": "Mag-edit ng Reels, TikTok, at Shorts nang 100% offline nang walang watermark. May live TextureView preview (i-rotate, i-mirror, animated transition, fullscreen), nahahatak na Z-order layers manager, 92 GPU filter, .srt importer, naka-sync na voiceover, at flexible na 480p/720p/1080p, H.264, HEVC, o M4A export.",
+    "accountExplanation": "Lahat ng multi-track rendering, GPU shader, at export ay tumatakbo sa device sa pamamagitan ng AndroidX Media3 (Apache 2.0). Lokal na sine-save ang iyong mga proyekto na may atomic .bak backup at hindi kailanman umaalis sa telepono.",
+    "features": [
+      {
+        "title": "Multi-Track GPU Editing (AndroidX Media3)",
+        "description": "Mag-trim, mag-split, mag-duplicate, freeze-frame, mag-rotate, mag-mirror, maglagay ng GPU transition, at mag-speed ramp nang walang watermark."
+      },
+      {
+        "title": "92 Split-Tone Filter at Z-Order Layers",
+        "description": "Pamahalaan ang mga clip, teksto, vector SVG sticker, PIP, at .srt subtitle mula sa nahahatak na multi-track layers manager."
+      },
+      {
+        "title": "Voiceover, Musika at Fullscreen Preview",
+        "description": "Mag-record ng voiceover o kumuha ng audio mula sa video, mag-mix ng volume nang live, at suriin lahat nang fullscreen sa TextureView."
+      },
+      {
+        "title": "Pro Export at Built-in na Compression",
+        "description": "Mag-export sa 480p/720p/1080p sa 30/60 FPS, Mataas/Balanse/Magaan na bitrate, MP4 H.264, HEVC (-40%), o M4A audio lamang."
+      },
+      {
+        "title": "Pinatibay para sa Mahahabang Proyekto",
+        "description": "Atomic .bak project storage, pagtukoy ng nawawalang media, overlay bitmap recycling, StatFs disk guard, at keep-screen-on export."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Gumawa ng Proyekto at Aspect Ratio",
+        "description": "Pumili ng 9:16, 4:5, 1:1, o 16:9 at i-import ang iyong mga video clip at larawan mula sa gallery."
+      },
+      {
+        "title": "Mag-edit ng mga Clip, Audio, Filter at Layer",
+        "description": "Pinuhin ang mga trim, GPU filter, teksto, sticker, voiceover, at pagkakasunod-sunod ng layer."
+      },
+      {
+        "title": "Mag-export sa Iyong Ideal na Format",
+        "description": "Pumili ng resolusyon, FPS, at format (H.264, HEVC, o M4A) at direktang i-save sa Movies/Video 4All."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Camera at Mikropono (Opsyonal)",
+        "usage": "Mag-record ng voiceover o kumuha ng mga clip kapag hiniling lamang."
+      },
+      {
+        "name": "Gallery (MediaStore)",
+        "usage": "Mag-import ng mga clip at mag-save ng na-export na video sa Movies/Video 4All."
+      }
+    ]
+  }
+}

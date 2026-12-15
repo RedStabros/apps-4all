@@ -1,0 +1,1058 @@
+{
+  "apuntes-4all": {
+    "name": "Ghi chú 4All",
+    "tagline": "Ứng dụng ghi chú cục bộ siêu nhanh với két riêng tư mã hóa, xem trước Markdown và danh sách kiểm tra tương tác.",
+    "summary": "Viết ghi chú Markdown, đính kèm ảnh cục bộ, tạo danh sách kiểm tra và khóa ghi chú bảo mật bằng mã hóa 256-bit cùng sinh trắc học, 100% ngoại tuyến.",
+    "accountExplanation": "Ứng dụng chạy 100% cục bộ và ngoại tuyến. Ghi chú, ảnh đính kèm và thư mục riêng tư không bao giờ rời khỏi điện thoại, và bạn có thể xuất hoặc nhập bản sao lưu JSON bất cứ lúc nào.",
+    "features": [
+      {
+        "title": "Két riêng tư mã hóa (256-bit)",
+        "description": "Bảo vệ ghi chú mật bằng mã hóa cục bộ và mở khóa bằng vân tay hoặc khuôn mặt."
+      },
+      {
+        "title": "Xem trước Markdown & Ảnh cục bộ",
+        "description": "Định dạng tiêu đề, chữ đậm, danh sách và đính kèm hình ảnh lưu cục bộ trên thiết bị."
+      },
+      {
+        "title": "Danh sách kiểm tra tương tác",
+        "description": "Tạo công việc với ô đánh dấu, gạch ngang động và bộ đếm tiến độ."
+      },
+      {
+        "title": "Tìm kiếm toàn cục & Ghim ghi chú",
+        "description": "Tìm bất kỳ ghi chú nào trong mili giây và ghim các ghi chú ưu tiên lên đầu."
+      },
+      {
+        "title": "Sao lưu & Khôi phục JSON",
+        "description": "Xuất và nhập bản sao lưu di động mà không cần máy chủ bên ngoài."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Tạo ghi chú hoặc danh sách",
+        "description": "Nhấn nút \"+\" trên màn hình chính. Chuyển đổi giữa trình soạn thảo, xem trước Markdown, đính kèm ảnh hoặc danh sách kiểm tra."
+      },
+      {
+        "title": "Khóa trong két riêng tư",
+        "description": "Đánh dấu bất kỳ ghi chú nào là riêng tư để mã hóa cục bộ sau lớp sinh trắc học của thiết bị."
+      },
+      {
+        "title": "Xuất hoặc khôi phục bản sao lưu",
+        "description": "Tạo bản sao lưu JSON di động từ Cài đặt hoặc khôi phục bản sao trước đó trên điện thoại mới."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Sinh trắc học (Vân tay / Khuôn mặt)",
+        "usage": "Quyền truy cập cục bộ độc quyền để mở khóa két riêng tư."
+      },
+      {
+        "name": "Thư viện ảnh & Bộ nhớ cục bộ",
+        "usage": "Đính kèm ảnh vào ghi chú và xuất/nhập bản sao lưu JSON."
+      }
+    ]
+  },
+  "seguridad-4all": {
+    "name": "Két bảo mật 4All",
+    "tagline": "Trình tạo mật khẩu & cụm mật khẩu entropy cao kèm két lưu trữ cục bộ mã hóa không giới hạn.",
+    "summary": "Tạo mật khẩu hoặc cụm mật khẩu 128 từ, đo độ entropy bit, tự xóa bộ nhớ tạm sau 30 giây và lưu thông tin đăng nhập trong két mã hóa ngoại tuyến.",
+    "accountExplanation": "Mọi thao tác tạo mật khẩu, mã hóa xác thực MAC và lưu trữ két đều diễn ra hoàn toàn trên thiết bị của bạn. Không tài khoản, không máy chủ từ xa; tạo bản sao lưu cục bộ mã hóa bất cứ lúc nào.",
+    "features": [
+      {
+        "title": "Trình tạo mật khẩu & cụm mật khẩu",
+        "description": "Tạo mật khẩu ngẫu nhiên entropy cao hoặc cụm mật khẩu dễ nhớ từ từ điển 128 từ."
+      },
+      {
+        "title": "Két sinh trắc học xác thực MAC không giới hạn",
+        "description": "Lưu tên người dùng, mật khẩu và ghi chú không bị giới hạn 2 KB, khóa bằng vân tay hoặc khuôn mặt."
+      },
+      {
+        "title": "Tự xóa bộ nhớ tạm sau 30 giây",
+        "description": "Tự động xóa mật khẩu đã sao chép khỏi bộ nhớ tạm sau 30 giây."
+      },
+      {
+        "title": "Sao lưu cục bộ mã hóa & Cảnh báo hết hạn",
+        "description": "Xuất/nhập bản sao lưu két mã hóa cục bộ và theo dõi chu kỳ đổi mật khẩu 30/90/180 ngày."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Chọn chế độ tạo",
+        "description": "Chọn mật khẩu ngẫu nhiên hoặc cụm mật khẩu dễ nhớ rồi điều chỉnh độ dài và bộ ký tự."
+      },
+      {
+        "title": "Sao chép an toàn",
+        "description": "Kiểm tra độ entropy bit và sao chép an toàn với tính năng tự xóa bộ nhớ tạm sau 30 giây."
+      },
+      {
+        "title": "Lưu vào két",
+        "description": "Lưu tiêu đề, tên người dùng, mật khẩu và ghi chú dưới khóa sinh trắc học rồi xuất bản sao lưu mã hóa."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Sinh trắc học (expo-local-authentication)",
+        "usage": "Mở khóa két mã hóa cục bộ trên thiết bị."
+      },
+      {
+        "name": "Bộ nhớ an toàn (expo-secure-store)",
+        "usage": "Bảo vệ khóa chính bên trong chip bảo mật phần cứng."
+      }
+    ]
+  },
+  "pdf-4all": {
+    "name": "PDF 4All",
+    "tagline": "Bộ công cụ PDF 14 tính năng trên thiết bị — ký tên, bảo vệ AES-256, ảnh ↔ PDF, đánh số trang và mở khóa 100% ngoại tuyến.",
+    "summary": "Đọc PDF (gồm cả tệp mã hóa), bảo vệ bằng AES-256 hoặc mở khóa, ký tay (300 DPI), chuyển đổi ảnh ↔ PDF, đánh số trang, quét, gộp, tách, sắp xếp, tối ưu, xoay 90° và đóng dấu mờ 100% ngoại tuyến.",
+    "accountExplanation": "Ứng dụng không yêu cầu tài khoản. Mọi thao tác chỉnh sửa tài liệu PDF đều diễn ra cục bộ trong bộ nhớ thiết bị để đảm bảo quyền riêng tư tuyệt đối.",
+    "features": [
+      {
+        "title": "14 công cụ PDF hoàn chỉnh",
+        "description": "Đọc, Bảo vệ AES-256, Gỡ mật khẩu, Ký tay, Ảnh sang PDF, PDF sang ảnh HD, Số trang, Quét, Gộp, Tách, Sắp xếp, Tối ưu, Xoay 90° và Dấu mờ."
+      },
+      {
+        "title": "Chữ ký tay 300 DPI & Số trang",
+        "description": "Vẽ và lưu chữ ký cục bộ bằng mực đen hoặc xanh đậm để đóng dấu lên bất kỳ trang nào, hoặc thêm số trang gọn gàng (1, 1 / N, P. 1 / N)."
+      },
+      {
+        "title": "Mã hóa AES-256 & Mở khóa cục bộ",
+        "description": "Khóa PDF mật bằng mật khẩu AES-256, đọc sao kê mã hóa và tạo bản sao đã mở khóa (với mật khẩu bạn biết) 100% ngoại tuyến."
+      },
+      {
+        "title": "Ảnh sang PDF & PDF sang ảnh JPG HD",
+        "description": "Chọn và sắp xếp nhiều ảnh thành một tệp PDF duy nhất, hoặc xuất từng trang PDF sang JPG HD thẳng vào Pictures/PDF 4All."
+      },
+      {
+        "title": "Lưu 1 chạm & Chỉnh sửa vector",
+        "description": "Quét bằng camera, gộp, tách, sắp xếp lại trang, thêm dấu mờ chéo và lưu thẳng vào Downloads/PDF 4All."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Chọn công cụ",
+        "description": "Chọn bất kỳ công cụ nào trong 14 công cụ từ màn hình chính (Ký tên, Bảo vệ AES-256, Ảnh sang PDF, PDF sang ảnh, Số trang, Gộp, v.v.)."
+      },
+      {
+        "title": "Chọn tệp cục bộ",
+        "description": "Chọn tài liệu PDF hoặc hình ảnh trực tiếp từ bộ nhớ điện thoại."
+      },
+      {
+        "title": "Xử lý, lưu & chia sẻ",
+        "description": "Tệp được xử lý trên CPU và lưu thẳng vào Downloads/PDF 4All (hoặc Pictures/PDF 4All cho ảnh) hoặc chia sẻ ngay lập tức."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Camera & Thư viện ảnh",
+        "usage": "Chụp hoặc chọn ảnh tài liệu giấy để chuyển đổi sang PDF."
+      },
+      {
+        "name": "Bộ nhớ cục bộ",
+        "usage": "Đọc các tệp PDF đã chọn và lưu tài liệu đã xử lý hoặc ảnh đã xuất."
+      }
+    ]
+  },
+  "docs-4all": {
+    "name": "Tài liệu 4All",
+    "tagline": "Trình xem tài liệu ngoại tuyến siêu nhẹ và bảo mật cho Word, Excel, CSV, Markdown và văn bản thuần.",
+    "summary": "Mở ngay các tệp .docx, .xlsx, .csv, .txt và .md với tính năng thu phóng chữ, lịch sử gần đây, tìm kiếm trực tiếp và xuất PDF.",
+    "accountExplanation": "Hoạt động 100% ngoại tuyến không cần tài khoản. Đọc tệp trực tiếp trong bộ nhớ cục bộ với cơ chế chống tràn bộ nhớ.",
+    "features": [
+      {
+        "title": "5 định dạng không cần bộ ứng dụng nặng",
+        "description": "Đọc Word (.docx), Excel (.xlsx), bảng .csv, Markdown (.md) và văn bản thuần (.txt) ngoại tuyến."
+      },
+      {
+        "title": "Thu phóng chữ & Lịch sử gần đây",
+        "description": "Điều chỉnh cỡ chữ đọc từ 12px đến 24px và mở lại tài liệu gần đây chỉ với một chạm."
+      },
+      {
+        "title": "Điều hướng trang tính Excel",
+        "description": "Chuyển đổi mượt mà giữa các trang tính (.xlsx) kèm tìm kiếm từ khóa trực tiếp."
+      },
+      {
+        "title": "Xuất PDF & Khiên bảo vệ bộ nhớ 10 MB",
+        "description": "Xuất bất kỳ tài liệu đang mở nào sang PDF với cơ chế bảo vệ RAM cho tệp dung lượng lớn."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Mở tài liệu",
+        "description": "Nhấn \"Mở tệp\" và chọn tệp .docx, .xlsx, .csv, .md hoặc .txt từ bộ nhớ."
+      },
+      {
+        "title": "Đọc, tìm kiếm & thu phóng",
+        "description": "Dùng nút A-/A+ để chỉnh cỡ chữ và thanh tìm kiếm để nhảy đến nội dung cần xem."
+      },
+      {
+        "title": "Xuất sang PDF",
+        "description": "Nhấn xuất để tạo bản sao PDF gọn gàng sẵn sàng chia sẻ."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Bộ nhớ tệp",
+        "usage": "Chọn và đọc tài liệu từ các thư mục lưu trữ trên điện thoại."
+      }
+    ]
+  },
+  "notas-voz-4all": {
+    "name": "Ghi âm 4All",
+    "tagline": "Máy ghi âm chất lượng cao hỗ trợ tạm dừng/tiếp tục, thẻ danh mục và cắt không phá hủy.",
+    "summary": "Ghi âm cuộc họp khi tắt màn hình ở định dạng M4A/AAC, tạm dừng và tiếp tục, phân loại bằng thẻ, tìm kiếm trực tiếp và chỉnh tốc độ phát.",
+    "accountExplanation": "Mọi bản ghi âm M4A, thẻ danh mục và đoạn cắt đều nằm hoàn toàn trên thiết bị của bạn. Không tài khoản, không đám mây và không giới hạn thời lượng nhân tạo.",
+    "features": [
+      {
+        "title": "Tạm dừng/Tiếp tục & Ghi âm khi tắt màn hình",
+        "description": "Tạm dừng và tiếp tục linh hoạt, ghi âm liên tục hàng giờ chạy nền."
+      },
+      {
+        "title": "Tìm kiếm trực tiếp & Thẻ danh mục",
+        "description": "Phân loại bản ghi theo danh mục (Công việc, Cá nhân, Ý tưởng, Cuộc họp) và lọc ngay lập tức."
+      },
+      {
+        "title": "Tốc độ phát linh hoạt (1x / 1.5x / 2x)",
+        "description": "Tăng tốc độ phát lại mà vẫn giữ nguyên cao độ giọng nói tự nhiên."
+      },
+      {
+        "title": "Cắt không phá hủy & Đặt lại",
+        "description": "Đặt điểm bắt đầu/kết thúc phát mà không làm thay đổi tệp gốc, khôi phục trong 1 chạm."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Ghi âm, tạm dừng & tiếp tục",
+        "description": "Nhấn nút micro. Tạm dừng, tiếp tục hoặc khóa màn hình mà không làm gián đoạn quá trình ghi âm."
+      },
+      {
+        "title": "Gắn thẻ & tìm kiếm",
+        "description": "Đặt tiêu đề và thẻ danh mục để tìm lại bất kỳ bản ghi âm nào thật nhanh."
+      },
+      {
+        "title": "Phát, cắt & chia sẻ",
+        "description": "Đổi tốc độ phát, chọn đoạn cắt và chia sẻ trực tiếp tệp M4A."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Micro (expo-av)",
+        "usage": "Thu âm thanh xung quanh trong quá trình ghi âm giọng nói."
+      },
+      {
+        "name": "Dịch vụ âm thanh nền",
+        "usage": "Duy trì ghi âm hoạt động ngay cả khi màn hình bị khóa."
+      }
+    ]
+  },
+  "qr-4all": {
+    "name": "QR 4All",
+    "tagline": "Trình tạo & quét mã QR với tùy biến giao diện, logo lưu sẵn và sao lưu JSON cục bộ.",
+    "summary": "Tạo mã QR tĩnh theo 10 định dạng với dải màu, khung và logo tùy chỉnh (Mức H), quét mã QR/mã vạch và sao lưu cục bộ.",
+    "accountExplanation": "Trình quét, studio thiết kế QR, logo đã lưu và lịch sử hoạt động 100% ngoại tuyến. Xuất hoặc khôi phục lịch sử dưới dạng JSON mỗi khi bạn đổi điện thoại.",
+    "features": [
+      {
+        "title": "10 định dạng QR tĩnh",
+        "description": "Wi-Fi, URL, WhatsApp, Danh bạ vCard, Điện thoại, Email, SMS, Bitcoin, PayPal và Văn bản."
+      },
+      {
+        "title": "Mẫu SVG & Logo thư viện lưu bền vững",
+        "description": "10 biểu tượng vector tích hợp sẵn hoặc logo tùy chỉnh của riêng bạn lưu lâu dài trên thiết bị."
+      },
+      {
+        "title": "Màu sắc, dải màu & Khung CTA",
+        "description": "Dải màu hai tông và khung tùy chỉnh có khả năng sửa lỗi tự động Mức H (30%)."
+      },
+      {
+        "title": "Trình quét \"Chỉ QR\" hoặc \"QR + Mã vạch\"",
+        "description": "Chuyển chế độ quét để tránh đọc nhầm, dùng camera trực tiếp, đèn pin hoặc ảnh từ thư viện."
+      },
+      {
+        "title": "Sao lưu & Khôi phục JSON cục bộ",
+        "description": "Xuất và nhập bộ sưu tập mã QR đã lưu mà không cần tài khoản."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Chọn định dạng",
+        "description": "Trong mục \"Nội dung\", chọn định dạng (Wi-Fi, WhatsApp, vCard, v.v.) và điền thông tin."
+      },
+      {
+        "title": "Tùy chỉnh kiểu dáng & logo",
+        "description": "Trong mục \"Thiết kế\", chọn màu hoặc dải màu, thêm mẫu SVG hoặc logo riêng và khung CTA."
+      },
+      {
+        "title": "Lưu, chia sẻ hoặc quét",
+        "description": "Xuất ảnh PNG HD vào thư viện hoặc dùng trình quét ở chế độ Chỉ QR / QR + Mã vạch."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Camera (expo-camera)",
+        "usage": "Quét trực tiếp mã QR và mã vạch."
+      },
+      {
+        "name": "Thư viện ảnh",
+        "usage": "Quét mã QR từ ảnh, tải lên logo tùy chỉnh và lưu mã đã tạo."
+      }
+    ]
+  },
+  "zip-4all": {
+    "name": "ZIP 4All",
+    "tagline": "Trình nén và giải nén ZIP có mã hóa AES-256 cùng khả năng giải nén chọn lọc.",
+    "summary": "Nén tệp có hoặc không có mật khẩu AES-256, xem trước nội dung kho lưu trữ và giải nén toàn bộ hoặc chỉ các tệp đã chọn.",
+    "accountExplanation": "Chạy 100% trên CPU thiết bị và bộ nhớ cục bộ của bạn. Không cần tài khoản và không có tệp nào rời khỏi điện thoại.",
+    "features": [
+      {
+        "title": "Mã hóa AES-256 mạnh mẽ",
+        "description": "Bảo vệ kho lưu trữ bằng mã hóa mật khẩu chuẩn ngân hàng (zip4j gốc)."
+      },
+      {
+        "title": "Kiểm tra kho lưu trữ & Giải nén chọn lọc",
+        "description": "Xem danh sách tệp trong ZIP trước khi giải nén và chỉ chọn đúng những tệp bạn cần."
+      },
+      {
+        "title": "Xem trước ảnh & văn bản tích hợp",
+        "description": "Xem trước hình ảnh (.jpg, .png, .webp) và văn bản (.txt, .json, .csv, .md) cục bộ."
+      },
+      {
+        "title": "Chỉ số nén chi tiết",
+        "description": "Xem dung lượng ban đầu, dung lượng nén cuối cùng và tỷ lệ phần trăm dung lượng tiết kiệm được."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Nén tệp",
+        "description": "Chọn ảnh hoặc tài liệu từ thiết bị. Có thể tùy chọn bảo mật bằng mật khẩu AES-256."
+      },
+      {
+        "title": "Kiểm tra tệp ZIP",
+        "description": "Mở bất kỳ tệp .zip nào để duyệt nội dung bên trong trước khi giải nén."
+      },
+      {
+        "title": "Giải nén tất cả hoặc chọn lọc",
+        "description": "Giải nén toàn bộ kho lưu trữ hoặc chọn từng tệp riêng lẻ để lưu hoặc chia sẻ."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Bộ nhớ cục bộ",
+        "usage": "Đọc và ghi tệp lưu trữ trong các thư mục cục bộ trên thiết bị."
+      }
+    ]
+  },
+  "fotos-ligeras-4all": {
+    "name": "Ảnh nhẹ 4All",
+    "tagline": "Trình nén ảnh hàng loạt với khiên bảo mật EXIF và xoay 90°.",
+    "summary": "Giảm dung lượng ảnh đến 90%, tự động xóa siêu dữ liệu GPS/EXIF, xoay 90° và so sánh độ nét trước/sau.",
+    "accountExplanation": "Quá trình nén và xóa siêu dữ liệu EXIF chạy 100% trên GPU/CPU của thiết bị. Ảnh cá nhân của bạn không bao giờ rời khỏi điện thoại.",
+    "features": [
+      {
+        "title": "Khiên bảo mật EXIF",
+        "description": "Tự động xóa tọa độ GPS và thông tin máy ảnh khi mã hóa lại trước khi chia sẻ."
+      },
+      {
+        "title": "Xoay 90° & Thanh trượt so sánh",
+        "description": "Xoay ảnh bị nghiêng trước khi nén và kiểm tra độ rõ nét bằng thanh trượt trước/sau."
+      },
+      {
+        "title": "Cấu hình nén hàng loạt thông minh",
+        "description": "Cấu hình 1 chạm cho WhatsApp, Email (<2MB), Tiết kiệm tối đa và Chất lượng cao."
+      },
+      {
+        "title": "Album thư viện riêng biệt",
+        "description": "Lưu vào \"Fotos Ligeras\" mà không bao giờ ghi đè lên ảnh gốc của bạn."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Chọn ảnh",
+        "description": "Chọn một hoặc nhiều hình ảnh từ thư viện của bạn."
+      },
+      {
+        "title": "Xoay & Chọn cấu hình",
+        "description": "Xoay 90° nếu cần rồi chọn WhatsApp, Email, Tiết kiệm tối đa hoặc chất lượng tùy chỉnh."
+      },
+      {
+        "title": "So sánh & Lưu",
+        "description": "Kiểm tra số MB tiết kiệm được, xác nhận đã xóa EXIF rồi lưu hoặc chia sẻ."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Thư viện ảnh (expo-media-library)",
+        "usage": "Đọc ảnh gốc và lưu bản sao đã nén vào một album riêng biệt."
+      }
+    ]
+  },
+  "lupa-4all": {
+    "name": "Kính lúp 4All",
+    "tagline": "Kính lúp kỹ thuật số với mức phóng 1x–4x, đóng băng khung hình sắc nét và bộ lọc tương phản y tế.",
+    "summary": "Đọc nhãn và chữ nhỏ dễ dàng bằng các mức thu phóng một tay 1x/2x/3x/4x, chụp đóng băng khung hình rõ nét, bộ lọc hỗ trợ thị lực kém và đèn pin.",
+    "accountExplanation": "Tiện ích hỗ trợ thị lực hoàn toàn cục bộ, không dùng internet. Quyền thư viện ảnh chỉ được yêu cầu khi bạn lưu khung hình đã đóng băng.",
+    "features": [
+      {
+        "title": "Mức phóng một tay (1x–4x)",
+        "description": "Chuyển nhanh sang 1x, 2x, 3x hoặc 4x, hay tinh chỉnh mượt mà bằng thanh trượt."
+      },
+      {
+        "title": "Đóng băng khung hình sắc nét",
+        "description": "Chụp lại khung hình tĩnh rõ nét để đọc thoải mái và lưu lại khi cần."
+      },
+      {
+        "title": "Bộ lọc tương phản cao lâm sàng",
+        "description": "Chế độ Vàng/Đen, Đảo màu và Đen trắng được thiết kế riêng cho người thị lực kém."
+      },
+      {
+        "title": "Đèn pin LED tích hợp",
+        "description": "Chiếu sáng nhãn mác và thực đơn trong quán tối chỉ với một chạm."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Hướng camera & Thu phóng",
+        "description": "Hướng vào chữ, chọn mức 1x, 2x, 3x hoặc 4x và bật đèn pin nếu thiếu sáng."
+      },
+      {
+        "title": "Đóng băng khung hình",
+        "description": "Nhấn \"Đóng băng\" để giữ lại khung hình rõ nét giúp đọc dễ dàng hơn."
+      },
+      {
+        "title": "Lọc màu hoặc Lưu",
+        "description": "Chuyển đổi bộ lọc tương phản hoặc lưu ảnh đã đóng băng vào thư viện khi cần."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Camera (expo-camera)",
+        "usage": "Cảm biến video trực tiếp để phóng đại và điều khiển đèn flash LED."
+      },
+      {
+        "name": "Thư viện ảnh (Theo yêu cầu)",
+        "usage": "Chỉ yêu cầu khi bạn nhấn Lưu trên khung hình đã đóng băng."
+      }
+    ]
+  },
+  "reproductor-4all": {
+    "name": "Trình phát nhạc 4All",
+    "tagline": "Trình phát nhạc ngoại tuyến cho audiophile với nhân C++ Google Oboe, Android Auto và EQ 5 băng tần.",
+    "summary": "Âm thanh C++ độ trễ siêu thấp hỗ trợ Android Auto gốc, 2 chế độ Phát ngẫu nhiên, bộ lọc chống ghi âm WhatsApp, 8 cấu hình EQ và phổ EQ trực tiếp.",
+    "accountExplanation": "Thư viện nhạc, thư mục, danh sách phát và cấu hình EQ của bạn nằm 100% trên điện thoại — không tài khoản, không thuê bao và không cần internet.",
+    "features": [
+      {
+        "title": "Android Auto gốc + Tiện ích màn hình chính 4×1",
+        "description": "Duyệt hàng đợi và thư mục ngay trên màn hình ô tô và điều khiển phát nhạc từ tiện ích 4×1 gốc."
+      },
+      {
+        "title": "C++ Google Oboe + EQ 5 băng tần",
+        "description": "Âm thanh C++ tiết kiệm pin không giật lag với bộ lọc Biquad IIR, bộ giới hạn mềm, 8 cấu hình và trình hiển thị PCM FFT trực tiếp."
+      },
+      {
+        "title": "Chuẩn hóa âm lượng (-14 dBFS) & Chuyển mượt Mixer",
+        "description": "Tự động cân bằng âm lượng giữa các bài hát và bật hiệu ứng mờ dần 3s/5s kèm bỏ qua khoảng lặng đầu bài."
+      },
+      {
+        "title": "Trình duyệt SAF đệ quy chống WhatsApp",
+        "description": "Quét thư mục & thư mục con qua SAF hoặc MediaStore, tự lọc ghi âm WhatsApp, kèm 2 chế độ Trộn bài và Hẹn giờ ngủ."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Duyệt thư mục hoặc bài hát",
+        "description": "Tự động quét nhạc cục bộ (FLAC, MP3, M4A, WAV) đồng thời lọc bỏ tin nhắn thoại WhatsApp."
+      },
+      {
+        "title": "Chọn cấu hình EQ & Hiệu ứng sóng nhạc",
+        "description": "Chỉnh 5 băng tần hoặc chọn cấu hình Tai nghe, Loa ngoài hay Ô tô, và đổi giữa 3 chế độ hiển thị."
+      },
+      {
+        "title": "Kết nối Bluetooth hoặc Android Auto",
+        "description": "Tận hưởng phát nhạc nền với điều khiển màn hình khóa và tích hợp màn hình ô tô nguyên bản."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Bộ nhớ âm thanh cục bộ",
+        "usage": "Chỉ đọc các tệp nhạc cục bộ của bạn."
+      },
+      {
+        "name": "Dịch vụ chạy nền trước (Âm thanh)",
+        "usage": "Duy trì phát nhạc khi khóa màn hình và trên Android Auto."
+      },
+      {
+        "name": "Kết nối Bluetooth",
+        "usage": "Nhận diện tai nghe hoặc dàn âm thanh ô tô đã kết nối để áp dụng cấu hình EQ tương ứng."
+      }
+    ]
+  },
+  "enfoque-4all": {
+    "name": "Tập trung 4All",
+    "tagline": "Đồng hồ Pomodoro chuẩn xác không lệch giờ với thẻ công việc, âm thanh môi trường và theo dõi chuỗi ngày.",
+    "summary": "Tập trung theo từng phiên với thẻ công việc đang làm, âm thanh môi trường ngoại tuyến, lưới kiên trì kiểu GitHub và xuất thống kê JSON.",
+    "accountExplanation": "Bộ hẹn giờ, âm thanh môi trường, nhật ký phiên và chuỗi ngày đều chạy 100% cục bộ không tài khoản và không thông báo đẩy từ xa.",
+    "features": [
+      {
+        "title": "Thẻ công việc hiện tại & Nhật ký phiên",
+        "description": "Gắn nhãn việc bạn đang làm cho mỗi phiên và xem lại các phiên đã hoàn thành gần đây."
+      },
+      {
+        "title": "Độ chính xác không lệch giờ (AppState)",
+        "description": "Theo dõi chính xác thời gian đã trôi qua ngay cả khi khóa màn hình hoặc chuyển ứng dụng."
+      },
+      {
+        "title": "Âm thanh môi trường ngoại tuyến",
+        "description": "Âm thanh tập trung lặp liên tục ngay trên máy (Mưa, Sóng biển, Quán cà phê, Tiếng ồn trắng) không cần mạng."
+      },
+      {
+        "title": "Lưới kiên trì & Xuất JSON",
+        "description": "Theo dõi chuỗi ngày tập trung trên ma trận kiểu GitHub và chia sẻ thống kê cục bộ."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Gắn thẻ việc & Chọn âm thanh",
+        "description": "Nhập tên công việc hiện tại và chọn im lặng hoặc một bản âm thanh môi trường ngoại tuyến."
+      },
+      {
+        "title": "Bắt đầu phiên tập trung",
+        "description": "Nhấn \"Bắt đầu\" và làm việc không xao nhãng cho đến khi hết thời gian."
+      },
+      {
+        "title": "Xem chuỗi ngày hoặc Xuất dữ liệu",
+        "description": "Kiểm tra lưới kiên trì của bạn và xuất thống kê sang JSON bất cứ lúc nào."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Âm thanh cục bộ & Rung phản hồi",
+        "usage": "Phát âm thanh môi trường và chuông báo hoàn thành cục bộ."
+      }
+    ]
+  },
+  "cuentas-4all": {
+    "name": "Chia tiền 4All",
+    "tagline": "Máy tính tiền boa, lưu danh sách người ăn và chia món dùng chung cho nhà hàng.",
+    "summary": "Chia hóa đơn trong 1 chạm với tiền boa 0–20%, lưu người tham gia, chia món dùng chung theo tỷ lệ và làm tròn tiền mặt.",
+    "accountExplanation": "Công cụ tính toán tức thì hoàn toàn cục bộ. Không đăng ký, không thu thập dữ liệu chi tiêu và 100% ngoại tuyến.",
+    "features": [
+      {
+        "title": "Nút chọn tiền boa 1 chạm & Bộ tăng giảm",
+        "description": "Nút chọn nhanh 0%–20% tiền boa và nút −/+ số người để tính ngay lập tức."
+      },
+      {
+        "title": "Lưu người ăn & Món dùng chung",
+        "description": "Gán món ăn riêng hoặc dùng chung cho nhiều người bạn kèm chia tiền boa theo tỷ lệ."
+      },
+      {
+        "title": "Làm tròn tiền mặt thông minh",
+        "description": "Làm tròn đến $10, $100 hoặc $1.000 gần nhất giúp việc thối tiền mặt dễ dàng hơn."
+      },
+      {
+        "title": "Đổi ký hiệu tiền tệ & Chia sẻ",
+        "description": "Chuyển đổi ký hiệu tiền tệ ($, €, £, R$, Bs) và chia sẻ bảng chi tiết qua tin nhắn."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Nhập tổng tiền & Số người",
+        "description": "Nhập tổng hóa đơn và dùng nút −/+ để chọn số người cùng chia."
+      },
+      {
+        "title": "Chỉnh tiền boa & Làm tròn",
+        "description": "Chọn phần trăm tiền boa và bật làm tròn tiền mặt nếu thanh toán bằng tiền mặt."
+      },
+      {
+        "title": "Món riêng hoặc dùng chung",
+        "description": "Ở chế độ Chi tiết, gán món ăn cho một hoặc nhiều người rồi chia sẻ bản tóm tắt."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Không yêu cầu quyền nào",
+        "usage": "Không yêu cầu truy cập camera, danh bạ hay mạng."
+      }
+    ]
+  },
+  "medidas-4all": {
+    "name": "Đơn vị 4All",
+    "tagline": "Trình chuyển đổi đơn vị ngoại tuyến đa năng với 10 danh mục vật lý/số học, mục yêu thích và tìm kiếm.",
+    "summary": "Chuyển đổi trong 10 danh mục (gồm Thời gian, Áp suất, Năng lượng và Dữ liệu), ghim cặp chuyển đổi yêu thích và tìm đơn vị tức thì.",
+    "accountExplanation": "Tiện ích toán học 100% ngoại tuyến. Không tài khoản, không quảng cáo, chuyển đổi tức thì trong mili giây.",
+    "features": [
+      {
+        "title": "10 danh mục ngoại tuyến đầy đủ",
+        "description": "Chiều dài, Khối lượng, Nhiệt độ, Thể tích, Diện tích, Tốc độ, Dữ liệu, Thời gian, Áp suất và Năng lượng."
+      },
+      {
+        "title": "Ghim chuyển đổi yêu thích",
+        "description": "Lưu các cặp hay dùng nhất (ví dụ °C ↔ °F hoặc km ↔ mi) để mở trong 1 chạm."
+      },
+      {
+        "title": "Tìm kiếm đơn vị nhanh",
+        "description": "Lọc bất kỳ đơn vị nào theo tên hoặc ký hiệu ngay trong hộp thoại chọn."
+      },
+      {
+        "title": "Đảo nhanh & Sao chép rung phản hồi",
+        "description": "Đảo chiều đơn vị đầu vào/đầu ra (↔️) và sao chép kết quả chính xác vào bộ nhớ tạm chỉ với một chạm."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Chọn danh mục hoặc Mục yêu thích",
+        "description": "Chọn từ 10 danh mục hoặc nhấn vào cặp yêu thích đã ghim."
+      },
+      {
+        "title": "Tìm đơn vị & Nhập giá trị",
+        "description": "Dùng thanh tìm kiếm để tìm nhanh đơn vị; kết quả cập nhật ngay khi bạn gõ."
+      },
+      {
+        "title": "Ghim hoặc Sao chép kết quả",
+        "description": "Nhấn ngôi sao để ghim yêu thích hoặc nhấn vào kết quả để sao chép."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Bộ nhớ tạm (expo-clipboard)",
+        "usage": "Sao chép các giá trị đã tính toán."
+      }
+    ]
+  },
+  "azar-4all": {
+    "name": "Ngẫu nhiên 4All",
+    "tagline": "Vòng quay may mắn 360° lưu sẵn lựa chọn, xúc xắc, tung đồng xu và chia đội Fisher-Yates.",
+    "summary": "Đưa ra quyết định công bằng: quay vòng với danh sách đã lưu, tung xúc xắc, tung đồng xu và chia đội cân bằng không quảng cáo.",
+    "accountExplanation": "Ứng dụng 100% ngoại tuyến không tài khoản. Danh sách vòng quay lưu cục bộ và mọi lượt quay đều diễn ra công bằng trên thiết bị.",
+    "features": [
+      {
+        "title": "Vòng quay 360° lưu bộ nhớ cục bộ",
+        "description": "Vòng quay vật lý mượt mà tự ghi nhớ các lựa chọn tùy chỉnh qua nhiều phiên."
+      },
+      {
+        "title": "Chia đội cân bằng (Fisher-Yates)",
+        "description": "Trộn tên bằng thuật toán Fisher-Yates không thiên vị thành 2, 3 hoặc 4 đội."
+      },
+      {
+        "title": "Xúc xắc đa diện & Tung đồng xu",
+        "description": "Hoạt ảnh mượt mà kèm rung phản hồi tinh chỉnh khi chạm hoặc lắc điện thoại."
+      },
+      {
+        "title": "Rút số không trùng lặp",
+        "description": "Tạo các số ngẫu nhiên duy nhất trong phạm vi tùy chọn mà không bị lặp."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Chọn chế độ quay",
+        "description": "Chọn giữa Vòng quay, Xúc xắc, Đồng xu, Số ngẫu nhiên hoặc Chia đội."
+      },
+      {
+        "title": "Thiết lập tùy chọn",
+        "description": "Thêm mục vào vòng quay (tự lưu cục bộ) hoặc chọn số mặt xúc xắc."
+      },
+      {
+        "title": "Chạm hoặc Lắc",
+        "description": "Nhấn nút thực hiện hoặc lắc điện thoại để bắt đầu."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Phản hồi rung (expo-haptics)",
+        "usage": "Tạo cảm giác rung nảy vật lý khi tung xúc xắc và đồng xu."
+      }
+    ]
+  },
+  "festivos-4all": {
+    "name": "Ngày lễ 4All",
+    "tagline": "Lịch ngày lễ vĩnh cửu đa quốc gia với bộ lọc Kỳ nghỉ cuối tuần dài và máy tính Ngày làm việc.",
+    "summary": "Tra cứu ngày lễ chính thức nhiều quốc gia, lọc kỳ nghỉ cuối tuần dài, tính ngày làm việc giữa hai mốc thời gian và xuất ra lịch ngoại tuyến.",
+    "accountExplanation": "Mọi phép tính ngày lễ vĩnh cửu, kỳ nghỉ dài và ngày làm việc đều chạy toán học trực tiếp trên máy. Không tài khoản, không cần internet.",
+    "features": [
+      {
+        "title": "Bộ chọn đa quốc gia ghi nhớ lựa chọn",
+        "description": "Chuyển đổi giữa Colombia, Mexico, Argentina, Tây Ban Nha, Chile, Peru, Mỹ và nhiều nước khác; tự lưu lựa chọn của bạn."
+      },
+      {
+        "title": "Bộ lọc \"Chỉ cuối tuần dài\"",
+        "description": "Làm nổi bật mọi kỳ nghỉ 3 ngày chỉ trong một chạm để dễ dàng lên kế hoạch du lịch."
+      },
+      {
+        "title": "Máy tính ngày làm việc ngoại tuyến",
+        "description": "Tính chính xác số ngày làm việc giữa hai ngày, tự trừ cuối tuần và ngày lễ chính thức."
+      },
+      {
+        "title": "Đếm ngược trực tiếp & Xuất ra lịch",
+        "description": "Xem số ngày còn lại đến kỳ nghỉ tiếp theo và xuất thẳng sang lịch mặc định trên điện thoại."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Chọn quốc gia & Xem kỳ nghỉ tới",
+        "description": "Nhấn lá cờ phía trên để chọn quốc gia (tự động lưu) và xem bộ đếm ngược."
+      },
+      {
+        "title": "Lọc cuối tuần dài hoặc tính ngày làm việc",
+        "description": "Bật \"Chỉ cuối tuần dài\" hoặc dùng máy tính Ngày làm việc ngoại tuyến."
+      },
+      {
+        "title": "Xuất ra lịch mặc định",
+        "description": "Nhấn \"Xuất\" để thêm ngày lễ quốc gia vào Google Calendar hoặc Apple Calendar."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Lịch (expo-calendar)",
+        "usage": "Chỉ lưu sự kiện ngày lễ vào lịch cá nhân khi bạn yêu cầu."
+      }
+    ]
+  },
+  "cv-4all": {
+    "name": "Hồ sơ CV 4All",
+    "tagline": "Trình tạo CV chuẩn ATS 100%, studio thư xin việc và công cụ gộp chứng chỉ PDF không dấu mờ.",
+    "summary": "Tạo nhiều CV tùy biến với 6 mẫu (3 mẫu ATS thuần + 3 mẫu hiện đại), chạy trình so khớp từ khóa mô tả công việc ngoại tuyến, lưu chứng chỉ cục bộ và gộp chung với CV thành một tệp PDF gọn gàng.",
+    "accountExplanation": "Lịch sử công việc, ảnh chân dung, bằng cấp và chứng chỉ của bạn nằm hoàn toàn trong bộ nhớ riêng tư trên điện thoại. Không gì bị tải lên máy chủ bên thứ ba.",
+    "features": [
+      {
+        "title": "6 mẫu CV (3 ATS thuần + 3 Hiện đại)",
+        "description": "Định dạng ATS một cột Harvard, Tech, Executive cùng 3 bố cục hiện đại có màu nhấn tùy chỉnh và ảnh tùy chọn."
+      },
+      {
+        "title": "Chấm điểm ATS ngoại tuyến & So khớp từ khóa",
+        "description": "Kiểm tra mức độ chuẩn ATS, xem văn bản thuần trích xuất và đối chiếu từ khóa còn thiếu với mọi mô tả công việc ngoại tuyến."
+      },
+      {
+        "title": "Studio thư xin việc có hướng dẫn",
+        "description": "3 khung thư xin việc hiệu quả phù hợp mọi vị trí kèm xuất PDF sạch đẹp."
+      },
+      {
+        "title": "Két tài liệu cục bộ & Gộp 1-PDF",
+        "description": "Gửi bằng cấp trực tiếp qua Android Share, sắp xếp thứ tự và gộp cùng CV thành một tệp PDF duy nhất bằng pdf-lib."
+      },
+      {
+        "title": "Bộ hồ sơ đã lưu & Sao lưu JSON di động",
+        "description": "Lưu sẵn các bộ hồ sơ ứng tuyển đã gộp để gửi lại ngay và sao lưu toàn bộ hồ sơ CV bất cứ lúc nào."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Điền hồ sơ sự nghiệp",
+        "description": "Thêm kinh nghiệm, học vấn, ngoại ngữ và kỹ năng; nhân bản hồ sơ cho các vị trí khác nhau."
+      },
+      {
+        "title": "Chọn mẫu & Kiểm tra ATS",
+        "description": "Chọn Harvard/Tech/Executive hoặc mẫu hiện đại và kiểm tra độ chuẩn ATS trước khi xuất."
+      },
+      {
+        "title": "Đính kèm chứng chỉ & Xuất 1 tệp PDF",
+        "description": "Chia sẻ bằng cấp vào Hồ sơ CV 4All, chọn tài liệu đính kèm và xuất tệp PDF sạch không dấu mờ."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Tệp / Thư viện ảnh (Theo yêu cầu)",
+        "usage": "Chỉ nhập ảnh đại diện tùy chọn hoặc chứng chỉ PDF khi bạn chọn."
+      }
+    ]
+  },
+  "recetario-4all": {
+    "name": "Công thức 4All",
+    "tagline": "Sổ tay nấu ăn gia đình ngoại tuyến với nhiều ảnh, ghi chú giọng nói, tự chia khẩu phần và sách PDF thông minh dễ chia sẻ.",
+    "summary": "Lưu giữ công thức gia đình với tối đa 6 ảnh, danh sách dụng cụ, ghi chú giọng nói, chế độ nấu giữ sáng màn hình và sách nấu ăn PDF thông minh tích hợp dữ liệu để nhập lại trong 1 chạm.",
+    "accountExplanation": "Công thức, ảnh đã tối ưu và bản ghi âm giọng nói của bạn nằm cục bộ trên thiết bị. Tệp PDF thông minh gửi qua ứng dụng nhắn tin truyền trực tiếp ngang hàng không cần tài khoản đám mây.",
+    "features": [
+      {
+        "title": "Công thức phong phú + Chọn nhanh dụng cụ",
+        "description": "Tối đa 6 ảnh tự tối ưu, danh sách chọn nhiều dụng cụ & thiết bị bếp (+ nhập tay), chương tùy chỉnh và ghi âm M4A."
+      },
+      {
+        "title": "Chia khẩu phần ẩm thực thông minh",
+        "description": "Tăng hoặc giảm số khẩu phần với phân số nấu ăn tự nhiên tự động (¼, ½, ¾, ⅓, ⅔)."
+      },
+      {
+        "title": "Chế độ nấu giữ sáng màn hình",
+        "description": "Nguyên liệu đánh dấu được, hướng dẫn từng bước chữ lớn và đồng hồ bấm giờ toàn chiều rộng trong khi màn hình luôn sáng."
+      },
+      {
+        "title": "Sách nấu ăn PDF gia truyền (3 phong cách) + Âm thanh",
+        "description": "Tạo sách nấu ăn PDF trang trí có bìa và mục lục; nhập lại 1 chạm tự ghép đôi PDF + ghi âm ngay cả khi gửi qua WhatsApp."
+      },
+      {
+        "title": "Trình nhập WhatsApp & Schema.org",
+        "description": "Dán công thức văn bản từ tin nhắn hoặc JSON có cấu trúc để chuyển thành thẻ công thức gọn gàng ngay lập tức."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Tạo hoặc nhập công thức",
+        "description": "Thêm nguyên liệu, các bước, ảnh, dụng cụ và ghi âm tùy chọn—hoặc dán công thức từ tin nhắn."
+      },
+      {
+        "title": "Nấu ăn rảnh tay",
+        "description": "Chỉnh khẩu phần và vào Chế độ nấu để đánh dấu nguyên liệu với màn hình luôn sáng và đồng hồ hẹn giờ."
+      },
+      {
+        "title": "Tạo & Chia sẻ sách PDF thông minh",
+        "description": "Chọn các món yêu thích, tạo sách nấu ăn PDF thông minh và chia sẻ cùng lúc PDF + âm thanh."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Micro (Tùy chọn)",
+        "usage": "Chỉ ghi âm ghi chú giọng nói đính kèm công thức khi bạn nhấn ghi âm."
+      },
+      {
+        "name": "Thư viện ảnh (Theo yêu cầu)",
+        "usage": "Chọn ảnh món ăn để tối ưu và lưu trữ cục bộ."
+      }
+    ]
+  },
+  "ciclo-4all": {
+    "name": "Chu kỳ 4All",
+    "tagline": "Ứng dụng theo dõi chu kỳ kinh nguyệt theo lịch trăng riêng tư 100% với 9 chủ đề màu, biểu đồ 6 chu kỳ, chế độ thai kỳ và tiện ích 2×2.",
+    "summary": "Thiết kế cho quyền riêng tư tuyệt đối không tài khoản hay internet: thiết lập 4 bước dự báo 6 tháng, 9 chủ đề màu toàn diện, chỉnh sửa kỳ kinh 1 chạm, nhật ký hàng ngày gồm 25 triệu chứng biểu tượng & 6 mô-đun tùy chọn, chế độ thai kỳ nhẹ, khóa sinh trắc học + FLAG_SECURE, báo cáo PDF phụ khoa và sao lưu mã hóa AES-256-GCM.",
+    "accountExplanation": "Hồ sơ sức khỏe riêng tư của bạn không bao giờ rời khỏi điện thoại hay chạm tới máy chủ đám mây. Hỗ trợ sao lưu mã hóa AES-256-GCM + PBKDF2 (120.000 vòng lặp) và tùy chọn xóa khẩn cấp.",
+    "features": [
+      {
+        "title": "Lịch trăng 6 tháng & Chỉnh kỳ kinh 1 chạm",
+        "description": "Dự báo 6 tháng với dấu trăng lưỡi liềm ngày dễ thụ thai, trăng tròn phát sáng ngày rụng trứng và số ngày chu kỳ; dễ dàng điều chỉnh ngày quá khứ hay tương lai."
+      },
+      {
+        "title": "9 chủ đề màu toàn diện + Chế độ thai kỳ",
+        "description": "Tùy biến nền trang, thẻ và màu nhấn qua 9 chủ đề trọn vẹn (Sáng/Tối, Hoa hồng, Oải hương, Mận, Bầu trời, San hô, Xô thơm) hoặc chuyển sang Chế độ thai kỳ nhẹ."
+      },
+      {
+        "title": "Nhật ký trực quan & Biểu đồ xu hướng 6 chu kỳ",
+        "description": "Thanh tuần, 25 triệu chứng biểu tượng, 6 mô-đun bật/tắt (nước, dịch cổ tử cung, cân nặng/nhiệt độ, que thử, gần gũi, tự khám ngực) và biểu đồ cột có đường trung bình."
+      },
+      {
+        "title": "Riêng tư thực sự (Sinh trắc học + FLAG_SECURE + AES-256)",
+        "description": "Khóa vân tay/PIN, chặn chụp màn hình, sao lưu cục bộ mã hóa AES-256-GCM và tiện ích 2×2 kín đáo 100%."
+      },
+      {
+        "title": "Báo cáo PDF phụ khoa lâm sàng",
+        "description": "Xuất bản tóm tắt y tế rõ ràng gồm độ dài chu kỳ, giai đoạn hoàng thể, triệu chứng nổi bật, chỉ số sinh tồn và ghi chú cho buổi khám bác sĩ."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Thiết lập hướng dẫn 4 bước",
+        "description": "Nhập số ngày hành kinh, độ dài chu kỳ và ngày bắt đầu gần nhất để dự báo ngay 6 tháng tiếp theo."
+      },
+      {
+        "title": "Chọn chủ đề & Ghi nhật ký mỗi ngày",
+        "description": "Chọn 1 trong 9 chủ đề màu trong Cài đặt, ghi triệu chứng/nước/chỉ số ở mục Hôm nay hoặc nhấn Sửa để điều chỉnh ngày hành kinh."
+      },
+      {
+        "title": "Xem biểu đồ hoặc Xuất PDF lâm sàng",
+        "description": "Xem biểu đồ cột 6 chu kỳ, bật Chế độ thai kỳ khi cần, hoặc xuất PDF phụ khoa / bản sao lưu AES-256."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Thông báo cục bộ (Tùy chọn)",
+        "usage": "Chỉ hiển thị lời nhắc cục bộ trung tính qua AlarmManager nếu bạn bật."
+      },
+      {
+        "name": "Sinh trắc học (Tùy chọn)",
+        "usage": "Mở khóa ứng dụng cục bộ bằng vân tay hoặc mã PIN."
+      }
+    ]
+  },
+  "medicinas-4all": {
+    "name": "Thuốc 4All",
+    "tagline": "Quản lý thuốc gia đình với Chế độ người cao tuổi, định dạng 12h/24h, lịch khám/xét nghiệm, két PDF y tế và 2 tiện ích cuộn (4×2 & 5×3).",
+    "summary": "Quản lý thuốc cho cả gia đình ngoại tuyến: tự lên lịch theo khoảng cách \"Bắt đầu ngay\", Chế độ người cao tuổi nút bấm lớn, đồng hồ 12h AM/PM hoặc 24h, lịch khám & xét nghiệm, két PDF y tế và 2 tiện ích cuộn (4×2 & 5×3).",
+    "accountExplanation": "Hồ sơ lâm sàng gia đình, đơn thuốc và kết quả xét nghiệm được giữ hoàn toàn trên điện thoại với khóa sinh trắc học, FLAG_SECURE và sao lưu mã hóa AES-256-GCM.",
+    "features": [
+      {
+        "title": "Hồ sơ gia đình không giới hạn + Thẻ lâm sàng",
+        "description": "Ảnh tùy chọn, nhóm máu, bảo hiểm, dị ứng, bác sĩ, liên hệ khẩn cấp và Thẻ PDF Khẩn cấp có thể in."
+      },
+      {
+        "title": "Tự lên lịch \"Bắt đầu ngay\" + Bộ đếm tồn kho",
+        "description": "Ví dụ nhập 30 viên mỗi 4 giờ để tự tạo toàn bộ khung giờ, cảnh báo AlarmManager cục bộ và nhắc khi sắp hết thuốc."
+      },
+      {
+        "title": "Chế độ người cao tuổi (A+), 12h/24h & 2 tiện ích cuộn",
+        "description": "Nút lớn ĐÃ UỐNG / +15 PHÚT, chuyển 12h AM/PM hoặc 24h, hình minh họa viên thuốc và 2 tiện ích màn hình chính cuộn (4×2 & 5×3) kèm lịch khám trong tuần."
+      },
+      {
+        "title": "Lịch khám & Xét nghiệm kèm cảnh báo",
+        "description": "Theo dõi lịch khám và xét nghiệm kèm ghi chú chuẩn bị (ví dụ nhịn ăn) và lời nhắc cục bộ báo trước."
+      },
+      {
+        "title": "Két tài liệu y tế (Chia sẻ thành PDF)",
+        "description": "Chia sẻ đơn thuốc và tệp PDF xét nghiệm trực tiếp từ WhatsApp/Tệp vào mục Chưa gán hoặc thư mục cục bộ riêng của bệnh nhân."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Tạo hồ sơ gia đình",
+        "description": "Thêm thành viên và tùy chọn điền hồ sơ lâm sàng khẩn cấp của họ."
+      },
+      {
+        "title": "Lên lịch thuốc & Thêm tiện ích 4×2",
+        "description": "Dùng \"Bắt đầu ngay\" (số viên + chu kỳ) hoặc giờ cố định, rồi đặt tiện ích 4×2 lên màn hình chính."
+      },
+      {
+        "title": "Lưu đơn thuốc & PDF xét nghiệm",
+        "description": "Chia sẻ bất kỳ tệp PDF y tế nào vào Thuốc 4All và gán cho đúng bệnh nhân trong 1 chạm."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Báo thức & Thông báo cục bộ",
+        "usage": "Phát nhắc nhở uống thuốc và lịch khám đúng giờ hoàn toàn ngoại tuyến."
+      },
+      {
+        "name": "Sinh trắc học (Tùy chọn)",
+        "usage": "Khóa hồ sơ y tế và bật chế độ tiện ích kín đáo."
+      }
+    ]
+  },
+  "estudio-4all": {
+    "name": "Studio ảnh 4All",
+    "tagline": "Trình chỉnh sửa ảnh GPU OpenGL ES 2.0: 92 bộ lọc split-tone, làm đẹp song phương, nhãn dán/chữ xoay được và không dấu mờ.",
+    "summary": "Chỉnh ảnh mượt mà trên mọi máy Android: nhân shader Kotlin/OpenGL ES 2.0 bền vững với 92 bộ lọc split-tone, làm đẹp song phương YCbCr 13-tap, thanh trượt cảm ứng, nhãn dán & chữ kéo/phóng/xoay xuất chuẩn 1:1 và xem trước không nhấp nháy.",
+    "accountExplanation": "Mọi thao tác chỉnh màu, bộ lọc và làm đẹp đều chạy hoàn toàn trên GPU cục bộ của thiết bị. Ảnh của bạn không bao giờ lên đám mây và được xuất sạch vào Pictures/Estudio 4All.",
+    "features": [
+      {
+        "title": "Nhân GPU OpenGL ES 2.0 (Không nhấp nháy)",
+        "description": "Ngữ cảnh EGL bền vững với chuyển đổi Trước/Sau bộ đệm kép 0 ms và xuất độ phân giải đầy đủ tới 4096 px."
+      },
+      {
+        "title": "92 bộ lọc Split-Tone & Công thức đã lưu",
+        "description": "Bộ sưu tập Chân dung, 35mm, Điện ảnh, Ẩm thực, Du lịch, Đen trắng, Pastel và Cổ điển với split-tone thực, đường cong S phim và công thức riêng."
+      },
+      {
+        "title": "Làm đẹp song phương + Thanh trượt cảm ứng",
+        "description": "Làm mịn song phương nhận diện da YCbCr 13-tap giúp giảm khuyết điểm/lỗ chân lông và làm sáng da mà vẫn giữ nét mắt và tóc."
+      },
+      {
+        "title": "Nhãn dán SVG & Chữ tương tác (Xuất 1:1)",
+        "description": "Kéo, đổi cỡ, xoay và xóa × 1 chạm trực tiếp trên ảnh; xuất bằng AndroidX PathParser gốc khớp 1:1 với bản xem trước."
+      },
+      {
+        "title": "So sánh tức thì & Hoàn tác/Làm lại đầy đủ",
+        "description": "So sánh Trước/Sau không nhấp nháy cùng lịch sử Hoàn tác/Làm lại đầy đủ cho bộ lọc, điều chỉnh, nhãn dán và chữ."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Chọn ảnh từ thư viện",
+        "description": "Mở bất kỳ hình ảnh nào; nhân GPU lập tức tạo bản xem trước trực tiếp 1080 px mượt mà."
+      },
+      {
+        "title": "Áp dụng bộ lọc, thanh trượt Pro & lớp phủ",
+        "description": "Duyệt 80 bộ lọc, tinh chỉnh thanh trượt Pro hoặc làm đẹp tự nhiên, rồi thêm nhãn dán, chữ, khung hoặc làm mờ bảo mật."
+      },
+      {
+        "title": "Xuất full độ phân giải không dấu mờ",
+        "description": "Lưu thẳng vào Pictures/Estudio 4All ở chất lượng tối đa (tới 4096 px) hoàn toàn sạch đẹp."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Thư viện ảnh (Chỉ ghi khi lưu)",
+        "usage": "Lưu ảnh đã chỉnh sửa vào Pictures/Estudio 4All qua MediaStore."
+      }
+    ]
+  },
+  "videos-ligeros-4all": {
+    "name": "Video nhẹ 4All",
+    "tagline": "Nén, cắt và chuyển đổi video sang MP4, HEVC (-40%) hoặc âm thanh M4A nhẹ hơn tới 80% chỉ trong 3 chạm.",
+    "summary": "Giảm mạnh dung lượng video mà vẫn giữ độ nét nhờ AndroidX Media3 tăng tốc phần cứng. Gồm cấu hình Nhẹ/Cân bằng/Cao, 480p/720p/1080p/Gốc, cắt nhanh, tách âm thanh M4A và thao tác trực tiếp trong lịch sử.",
+    "accountExplanation": "Mọi quá trình nén đều chạy cục bộ trên bộ mã hóa video phần cứng của điện thoại (MediaCodec). Video không bao giờ rời khỏi máy và được lưu thẳng vào Movies/Videos Ligeros 4All.",
+    "features": [
+      {
+        "title": "Nhỏ hơn tới 80% nhờ tăng tốc phần cứng",
+        "description": "AndroidX Media3 Transformer gốc với các mức Nhẹ, Cân bằng và Cao, 480p/720p/1080p/Gốc cùng bộ ước tính dung lượng trực tiếp."
+      },
+      {
+        "title": "MP4 H.264, HEVC (H.265) & Âm thanh M4A",
+        "description": "Chọn tương thích phổ biến (H.264), tiết kiệm thêm 40% với HEVC hoặc tách âm thanh M4A thuần vào Music/Videos Ligeros 4All."
+      },
+      {
+        "title": "Cắt nhanh & Tắt tiếng",
+        "description": "Cắt đầu và cuối bằng nút chính xác ±1s / ±5s và tùy chọn tắt âm thanh để nén tối đa."
+      },
+      {
+        "title": "Lịch sử thông minh kèm thao tác",
+        "description": "Mở hoặc chia sẻ tệp đã nén ngay từ lịch sử, tự động phát hiện nếu tệp bị xóa hoặc di chuyển."
+      },
+      {
+        "title": "Bền bỉ cho video dài",
+        "description": "Giữ sáng màn hình trong lúc mã hóa và kiểm tra dung lượng đĩa trống (StatFs) trước khi bắt đầu."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Chọn video của bạn",
+        "description": "Nhấn để mở trình chọn thư viện gốc (không xin quyền bộ nhớ xâm lấn) và kiểm tra dung lượng cùng thời lượng."
+      },
+      {
+        "title": "Chọn định dạng, chất lượng & cắt",
+        "description": "Chọn MP4, HEVC hoặc M4A, đặt mức nén và độ phân giải, rồi cắt nếu muốn."
+      },
+      {
+        "title": "Nén, lưu & chia sẻ",
+        "description": "So sánh dung lượng Trước và Sau, lưu vào Thư viện trong 1 chạm hoặc chia sẻ thẳng sang WhatsApp."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Bộ nhớ (MediaStore chỉ ghi)",
+        "usage": "Lưu video đã nén hoặc âm thanh M4A vào Movies / Music mà không cần quyền đọc rộng."
+      }
+    ]
+  },
+  "video-4all": {
+    "name": "Video 4All",
+    "tagline": "Trình chỉnh sửa video mạng xã hội GPU Media3 đa rãnh: 92 bộ lọc, speed ramp, PIP, phụ đề SRT, lồng tiếng và nén HEVC.",
+    "summary": "Chỉnh sửa Reels, TikTok và Shorts 100% ngoại tuyến không dấu mờ. Có xem trước TextureView trực tiếp (xoay, lật gương, chuyển cảnh động, toàn màn hình), trình quản lý lớp Z-order kéo thả, 92 bộ lọc GPU, nhập .srt, lồng tiếng đồng bộ và xuất linh hoạt 480p/720p/1080p, H.264, HEVC hoặc M4A.",
+    "accountExplanation": "Mọi quá trình kết xuất đa rãnh, shader GPU và xuất tệp đều chạy trên thiết bị qua AndroidX Media3 (Apache 2.0). Dự án được lưu cục bộ kèm sao lưu nguyên tử .bak và không bao giờ rời khỏi điện thoại.",
+    "features": [
+      {
+        "title": "Chỉnh sửa GPU đa rãnh (AndroidX Media3)",
+        "description": "Cắt, tách, nhân bản, đóng băng khung hình, xoay, lật gương, thêm chuyển cảnh GPU và chỉnh speed ramp không dấu mờ."
+      },
+      {
+        "title": "92 bộ lọc Split-Tone & Lớp Z-Order",
+        "description": "Quản lý clip, chữ, nhãn dán vector SVG, PIP và phụ đề .srt từ trình quản lý lớp đa rãnh kéo thả."
+      },
+      {
+        "title": "Lồng tiếng, Nhạc & Xem trước toàn màn hình",
+        "description": "Thu âm lồng tiếng hoặc tách âm từ video, trộn âm lượng trực tiếp và xem lại toàn màn hình trên TextureView."
+      },
+      {
+        "title": "Xuất Pro & Nén tích hợp sẵn",
+        "description": "Xuất 480p/720p/1080p ở 30/60 FPS, bitrate Cao/Cân bằng/Nhẹ, MP4 H.264, HEVC (-40%) hoặc chỉ âm thanh M4A."
+      },
+      {
+        "title": "Bền bỉ cho dự án dài",
+        "description": "Lưu dự án nguyên tử .bak, phát hiện tệp thiếu, tái chế bitmap lớp phủ, kiểm tra ổ đĩa StatFs và giữ sáng màn hình khi xuất."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Tạo dự án & Tỷ lệ khung hình",
+        "description": "Chọn 9:16, 4:5, 1:1 hoặc 16:9 rồi nhập video clip và ảnh từ thư viện."
+      },
+      {
+        "title": "Chỉnh sửa clip, âm thanh, bộ lọc & lớp",
+        "description": "Tinh chỉnh đoạn cắt, bộ lọc GPU, chữ, nhãn dán, lồng tiếng và thứ tự các lớp."
+      },
+      {
+        "title": "Xuất ở định dạng lý tưởng",
+        "description": "Chọn độ phân giải, FPS và định dạng (H.264, HEVC hoặc M4A) rồi lưu thẳng vào Movies/Video 4All."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Camera & Micro (Tùy chọn)",
+        "usage": "Chỉ thu âm lồng tiếng hoặc quay clip khi bạn yêu cầu."
+      },
+      {
+        "name": "Thư viện ảnh (MediaStore)",
+        "usage": "Nhập clip và lưu video đã xuất vào Movies/Video 4All."
+      }
+    ]
+  }
+}

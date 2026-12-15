@@ -1,0 +1,1058 @@
+{
+  "apuntes-4all": {
+    "name": "Madokezo 4All",
+    "tagline": "Daftari la haraka la kifaa chenye ghala la faragha lililosimbwa, hakikisho la Markdown na orodha shirikishi za ukaguzi.",
+    "summary": "Andika madokezo ya Markdown, ambatisha picha za kifaa, tengeneza orodha za ukaguzi na funga madokezo ya siri kwa usimbaji wa biti 256 na bayometriki, 100% nje ya mtandao.",
+    "accountExplanation": "Programu inafanya kazi 100% ndani ya kifaa na nje ya mtandao. Madokezo yako, picha zilizoambatishwa na folda za faragha hazitoki kamwe kwenye simu yako, na unaweza kuhamisha au kuingiza nakala rudufu za JSON wakati wowote.",
+    "features": [
+      {
+        "title": "Ghala la Faragha Lililosimbwa (biti 256)",
+        "description": "Linda madokezo ya siri kwa usimbaji wa ndani na ufunguaji kwa alama ya kidole au uso."
+      },
+      {
+        "title": "Hakikisho la Markdown na Picha za Kifaa",
+        "description": "Panga vichwa, maandishi mazito na orodha, na ambatisha picha zilizohifadhiwa ndani ya kifaa chako."
+      },
+      {
+        "title": "Orodha Shirikishi za Ukaguzi",
+        "description": "Tengeneza kazi zenye visanduku vya kuteua, mistari ya kufuta na kihesabu cha maendeleo."
+      },
+      {
+        "title": "Utafutaji wa Jumla na Madokezo Yaliyobandikwa",
+        "description": "Pata dokezo lolote kwa milisekunde na bandika madokezo muhimu juu kabisa."
+      },
+      {
+        "title": "Nakala Rudufu na Urejesho wa JSON",
+        "description": "Hamisha na ingiza nakala rudufu zinazobebeka bila seva yoyote ya nje."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Unda Dokezo au Orodha",
+        "description": "Gusa kitufe cha \"+\" kwenye skrini ya nyumbani. Badilisha kati ya kihariri, hakikisho la Markdown, viambatisho vya picha au orodha za ukaguzi."
+      },
+      {
+        "title": "Funga katika Ghala la Faragha",
+        "description": "Weka alama dokezo lolote kama la faragha ili lisimbwe ndani ya kifaa chini ya bayometriki zako."
+      },
+      {
+        "title": "Hamisha au Rejesha Nakala Rudufu",
+        "description": "Tengeneza nakala rudufu ya JSON kutoka Mipangilio au rejesha nakala ya awali kwenye simu mpya."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Bayometriki (Alama ya Kidole / Uso)",
+        "usage": "Ufikiaji wa kipekee wa ndani kufungua ghala la faragha."
+      },
+      {
+        "name": "Matunzio na Hifadhi ya Kifaa",
+        "usage": "Kuambatisha picha kwenye madokezo na kuhamisha/kuingiza nakala rudufu za JSON."
+      }
+    ]
+  },
+  "seguridad-4all": {
+    "name": "Ghala 4All",
+    "tagline": "Kizalishaji cha nenosiri na vifungu vya siri vya nguvu kubwa chenye ghala lisilo na kikomo lililosimbwa.",
+    "summary": "Zalisha manenosiri au vifungu vya siri vya maneno 128, pima nguvu ya biti, futa ubao wa kunakili kiotomatiki baada ya sekunde 30 na hifadhi vitambulisho katika ghala lililosimbwa nje ya mtandao.",
+    "accountExplanation": "Uzalishaji wote, usimbaji uliothibitishwa na MAC na uhifadhi wa ghala hufanyika kwenye kifaa chako pekee. Hakuna akaunti wala seva za mbali; tengeneza nakala rudufu zilizosimbwa wakati wowote.",
+    "features": [
+      {
+        "title": "Kizalishaji cha Nenosiri na Vifungu vya Siri",
+        "description": "Zalisha manenosiri nasibu yenye nguvu kubwa au vifungu vya siri vinavyokumbukika kutoka kamusi ya maneno 128."
+      },
+      {
+        "title": "Ghala la Bayometriki Lililothibitishwa na MAC Lisilo na Kikomo",
+        "description": "Hifadhi jina la mtumiaji, nenosiri na madokezo bila kikomo cha 2 KB, likiwa limefungwa kwa alama ya kidole au uso."
+      },
+      {
+        "title": "Ufutaji Kiotomatiki wa Ubao wa Kunakili baada ya Sekunde 30",
+        "description": "Hufuta kiotomatiki manenosiri yaliyonakiliwa kutoka kwenye ubao wako wa kunakili baada ya sekunde 30."
+      },
+      {
+        "title": "Nakala Rudufu Iliyosimbwa na Arifa za Muda wa Kuisha",
+        "description": "Hamisha/ingiza nakala rudufu za ghala zilizosimbwa ndani ya kifaa na fuatilia mizunguko ya kubadilisha ya siku 30/90/180."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Chagua Hali ya Kizalishaji",
+        "description": "Chagua nenosiri nasibu au kifungu cha siri kinachokumbukika na rekebisha urefu na seti za herufi."
+      },
+      {
+        "title": "Nakili kwa Usalama",
+        "description": "Kagua nguvu ya biti na nakili kwa usalama pamoja na ufutaji kiotomatiki wa ubao wa kunakili baada ya sekunde 30."
+      },
+      {
+        "title": "Hifadhi kwenye Ghala",
+        "description": "Hifadhi kichwa, jina la mtumiaji, nenosiri na madokezo chini ya kufuli ya bayometriki na hamisha nakala rudufu zilizosimbwa."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Bayometriki (expo-local-authentication)",
+        "usage": "Kufungua ghala la ndani lililosimbwa kwenye kifaa."
+      },
+      {
+        "name": "Hifadhi Salama (expo-secure-store)",
+        "usage": "Kulinda ufunguo mkuu ndani ya chipu ya usalama ya kifaa."
+      }
+    ]
+  },
+  "pdf-4all": {
+    "name": "PDF 4All",
+    "tagline": "Seti ya zana 14 za PDF ndani ya kifaa — saini, linda kwa AES-256, picha ↔ PDF, namba za kurasa na fungua 100% nje ya mtandao.",
+    "summary": "Soma PDF (pamoja na faili zilizosimbwa), linda kwa AES-256 au fungua, saini kwa mkono (300 DPI), badilisha picha ↔ PDF, weka namba za kurasa, skani, unganisha, gawanya, panga, boresha, zungusha 90° na weka alama ya maji 100% nje ya mtandao.",
+    "accountExplanation": "Programu hii haihitaji akaunti yoyote. Uhariri wote wa nyaraka za PDF hufanyika ndani ya kumbukumbu ya kifaa chako kwa faragha kamili.",
+    "features": [
+      {
+        "title": "Zana 14 Kamili za PDF",
+        "description": "Soma, Linda AES-256, Ondoa Nenosiri, Saini kwa Mkono, Picha kuwa PDF, PDF kuwa Picha za HD, Namba za Kurasa, Skani, Unganisha, Gawanya, Panga, Boresha, Zungusha 90° na Alama ya Maji."
+      },
+      {
+        "title": "Saini ya Mkono ya 300 DPI na Namba za Kurasa",
+        "description": "Chora na hifadhi saini yako ya ndani kwa wino mweusi au buluu ili kuibandika kwenye ukurasa wowote, au ongeza namba safi za kurasa (1, 1 / N, P. 1 / N)."
+      },
+      {
+        "title": "Usimbaji wa AES-256 na Ufunguaji wa Ndani",
+        "description": "Funga PDF za siri kwa manenosiri ya AES-256, soma taarifa zilizosimbwa na tengeneza nakala zilizofunguliwa (kwa nenosiri unalolijua) 100% nje ya mtandao."
+      },
+      {
+        "title": "Picha kuwa PDF na PDF kuwa Picha za HD JPG",
+        "description": "Chagua na panga picha nyingi kuwa PDF moja, au hamisha kila ukurasa wa PDF kama HD JPG moja kwa moja kwenda Pictures/PDF 4All."
+      },
+      {
+        "title": "Hifadhi kwa Mguso 1 na Uhariri wa Vekta",
+        "description": "Skani kwa kamera, unganisha, gawanya, panga upya kurasa, weka alama za maji za mshazari na hifadhi moja kwa moja kwenye Downloads/PDF 4All."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Chagua Zana",
+        "description": "Chagua yoyote kati ya zana 14 kutoka skrini ya nyumbani (Saini, Linda AES-256, Picha kuwa PDF, PDF kuwa Picha, Namba za Kurasa, Unganisha n.k.)."
+      },
+      {
+        "title": "Chagua Faili za Kifaa",
+        "description": "Chagua nyaraka za PDF au picha moja kwa moja kutoka hifadhi ya simu yako."
+      },
+      {
+        "title": "Chakata, Hifadhi na Shiriki",
+        "description": "Faili huchakatwa kwenye CPU na kuhifadhiwa moja kwa moja kwenye Downloads/PDF 4All (au Pictures/PDF 4All kwa picha) au kushirikiwa mara moja."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Kamera na Matunzio",
+        "usage": "Kupiga au kuchagua picha za nyaraka halisi ili kuzibadilisha kuwa PDF."
+      },
+      {
+        "name": "Hifadhi ya Kifaa",
+        "usage": "Kusoma faili za PDF zilizochaguliwa na kuhifadhi nyaraka zilizochakatwa au picha zilizohamishwa."
+      }
+    ]
+  },
+  "docs-4all": {
+    "name": "Nyaraka 4All",
+    "tagline": "Kitazamaji chepesi na salama nje ya mtandao kwa Word, Excel, CSV, Markdown na maandishi wazi.",
+    "summary": "Fungua faili za .docx, .xlsx, .csv, .txt na .md papo hapo ukiwa na ukuzaji wa kusoma, historia ya hivi karibuni, utafutaji wa moja kwa moja na uhamishaji wa PDF.",
+    "accountExplanation": "Inafanya kazi 100% nje ya mtandao bila akaunti. Husoma faili zako moja kwa moja kwenye kumbukumbu ya ndani ikiwa na ulinzi wa kujaa.",
+    "features": [
+      {
+        "title": "Miundo 5 Bila Programu Nzito",
+        "description": "Soma Word (.docx), Excel (.xlsx), majedwali ya .csv, Markdown (.md) na maandishi wazi (.txt) nje ya mtandao."
+      },
+      {
+        "title": "Ukuzaji wa Fonti na Historia ya Hivi Karibuni",
+        "description": "Rekebisha ukubwa wa fonti ya kusoma kuanzia 12px hadi 24px na fungua tena nyaraka za hivi karibuni kwa mguso mmoja."
+      },
+      {
+        "title": "Kivinjari cha Laha za Excel",
+        "description": "Badilisha kwa urahisi kati ya laha za daftari (.xlsx) ukiwa na utafutaji wa maneno wa moja kwa moja."
+      },
+      {
+        "title": "Uhamishaji wa PDF na Ngao ya Kumbukumbu ya 10 MB",
+        "description": "Hamisha waraka wowote uliofunguliwa kwenda PDF ukiwa na ulinzi wa RAM kwa faili kubwa."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Fungua Waraka",
+        "description": "Gusa \"Open File\" na chagua faili ya .docx, .xlsx, .csv, .md au .txt kutoka hifadhini."
+      },
+      {
+        "title": "Soma, Tafuta na Kuza",
+        "description": "Tumia vidhibiti vya A-/A+ kurekebisha ukubwa wa maandishi na upau wa utafutaji kuruka kwenye maudhui mahususi."
+      },
+      {
+        "title": "Hamisha kwenda PDF",
+        "description": "Gusa hamisha ili kuunda nakala safi ya PDF iliyo tayari kushirikiwa."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Hifadhi ya Faili",
+        "usage": "Kuchagua na kusoma nyaraka kutoka folda za hifadhi ya simu."
+      }
+    ]
+  },
+  "notas-voz-4all": {
+    "name": "Sauti 4All",
+    "tagline": "Kinasa sauti cha ubora wa juu chenye kusitisha/kuendelea, lebo za kategoria na ukataji usioharibu faili.",
+    "summary": "Rekodi mikutano skrini ikiwa imezimwa katika M4A/AAC, sitisha na endelea, panga kwa lebo, tafuta moja kwa moja na dhibiti kasi ya uchezaji.",
+    "accountExplanation": "Rekodi zako zote za M4A, lebo za kategoria na mikato hubaki kwenye kifaa chako pekee. Hakuna akaunti, hakuna wingu na hakuna mipaka bandia ya muda.",
+    "features": [
+      {
+        "title": "Sitisha/Endelea na Kurekodi Skrini Ikiwa Imezimwa",
+        "description": "Sitisha na endelea papo hapo na rekodi saa nyingi mfululizo chinichini."
+      },
+      {
+        "title": "Utafutaji wa Moja kwa Moja na Lebo za Kategoria",
+        "description": "Panga rekodi kwa kategoria (Kazi, Binafsi, Mawazo, Mikutano) na chuja papo hapo."
+      },
+      {
+        "title": "Kasi Inayobadilika (1x / 1.5x / 2x)",
+        "description": "Ongeza kasi ya uchezaji huku ukihifadhi sauti halisi ya kawaida."
+      },
+      {
+        "title": "Ukataji Usioharibu na Kurejesha",
+        "description": "Weka alama za kuanza/mwisho bila kubadilisha faili asili, pamoja na urejesho wa mguso 1."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Rekodi, Sitisha na Endelea",
+        "description": "Gusa kitufe cha maikrofoni. Sitisha, endelea au funga skrini bila kukatiza kurekodi."
+      },
+      {
+        "title": "Weka Lebo na Tafuta",
+        "description": "Weka kichwa na lebo ya kategoria ili kupata rekodi yoyote haraka."
+      },
+      {
+        "title": "Cheza, Kata na Shiriki",
+        "description": "Badilisha kasi ya uchezaji, weka mipaka ya kukata na shiriki faili ya M4A moja kwa moja."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Maikrofoni (expo-av)",
+        "usage": "Kunasa sauti ya mazingira wakati wa kurekodi sauti."
+      },
+      {
+        "name": "Huduma ya Sauti ya Chinichini",
+        "usage": "Kuendelea kurekodi wakati skrini imefungwa."
+      }
+    ]
+  },
+  "qr-4all": {
+    "name": "QR 4All",
+    "tagline": "Kizalishaji na kiskani cha QR chenye mitindo maalum, nembo za kudumu na nakala rudufu ya JSON.",
+    "summary": "Tengeneza misimbo tuli ya QR katika miundo 10 yenye rangi za mteremko, fremu na nembo maalum (Level H), skani QR/misimbo pau na hifadhi nakala rudufu ndani ya kifaa.",
+    "accountExplanation": "Kiskani, studio ya kubuni QR, nembo zilizohifadhiwa na historia hufanya kazi 100% nje ya mtandao. Hamisha au rejesha historia yako kama JSON unapobadilisha simu.",
+    "features": [
+      {
+        "title": "Miundo 10 Tuli ya QR",
+        "description": "Wi-Fi, URL, WhatsApp, Anwani za vCard, Simu, Barua pepe, SMS, Bitcoin, PayPal na Maandishi."
+      },
+      {
+        "title": "Aikoni za SVG na Nembo za Kudumu za Matunzio",
+        "description": "Aikoni 10 za vekta zilizojengewa ndani au nembo yako maalum iliyohifadhiwa kudumu kwenye kifaa."
+      },
+      {
+        "title": "Rangi, Miteremko na Fremu za CTA",
+        "description": "Miteremko ya rangi mbili na fremu zinazohaririwa zenye ulinzi wa kiotomatiki wa Level H (30%)."
+      },
+      {
+        "title": "Kiskani cha \"QR Pekee\" au \"QR + Misimbo Pau\"",
+        "description": "Badilisha hali ya skani ili kuepuka usomaji wa bahati mbaya, ukitumia kamera ya moja kwa moja, tochi au picha za matunzio."
+      },
+      {
+        "title": "Nakala Rudufu na Urejesho wa JSON",
+        "description": "Hamisha na ingiza mkusanyiko wako wa QR uliohifadhiwa bila akaunti yoyote."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Chagua Muundo",
+        "description": "Katika \"Content\" chagua muundo (Wi-Fi, WhatsApp, vCard n.k.) na jaza sehemu."
+      },
+      {
+        "title": "Binafsisha Mtindo na Nembo",
+        "description": "Katika \"Design\" chagua rangi au miteremko, ongeza aikoni ya SVG au nembo maalum, na fremu ya CTA."
+      },
+      {
+        "title": "Hifadhi, Shiriki au Skani",
+        "description": "Hamisha PNG ya HD kwenye matunzio au tumia kiskani katika hali ya QR Pekee / QR + Misimbo Pau."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Kamera (expo-camera)",
+        "usage": "Kuskani misimbo ya QR na misimbo pau moja kwa moja."
+      },
+      {
+        "name": "Matunzio ya Picha",
+        "usage": "Kuskani QR kutoka picha, kupakia nembo maalum na kuhifadhi misimbo iliyozalishwa."
+      }
+    ]
+  },
+  "zip-4all": {
+    "name": "ZIP 4All",
+    "tagline": "Kibani na kifunguzi cha ZIP chenye usimbaji wa AES-256 na utoaji wa faili zilizochaguliwa.",
+    "summary": "Bana faili ukiwa na au bila nenosiri la AES-256, kagua yaliyomo kwenye kumbukumbu na toa kila kitu au faili ulizochagua pekee.",
+    "accountExplanation": "Inafanya kazi 100% kwenye CPU ya kifaa chako na hifadhi ya ndani. Hakuna akaunti inayohitajika na hakuna faili inayotoka kwenye simu yako.",
+    "features": [
+      {
+        "title": "Usimbaji Imara wa AES-256",
+        "description": "Linda kumbukumbu zako kwa usimbaji wa nenosiri wa kiwango cha benki (zip4j ya asili)."
+      },
+      {
+        "title": "Ukaguzi wa Kumbukumbu na Utoaji Teule",
+        "description": "Orodhesha yaliyomo kwenye ZIP kabla ya kufungua na chagua faili halisi unazohitaji pekee."
+      },
+      {
+        "title": "Hakikisho la Picha na Maandishi Ndani ya Programu",
+        "description": "Tazama hakikisho la picha (.jpg, .png, .webp) na maandishi (.txt, .json, .csv, .md) ndani ya kifaa."
+      },
+      {
+        "title": "Vipimo vya Ubanaji",
+        "description": "Kagua ukubwa wa awali, ukubwa wa mwisho na asilimia halisi ya nafasi iliyookolewa."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Bana Faili",
+        "description": "Chagua picha au nyaraka kutoka kifaa chako. Kwa hiari linda kwa nenosiri la AES-256."
+      },
+      {
+        "title": "Kagua Faili ya ZIP",
+        "description": "Fungua faili yoyote ya .zip ili kuangalia yaliyomo kabla ya kutoa."
+      },
+      {
+        "title": "Toa Zote au Zilizochaguliwa",
+        "description": "Fungua kumbukumbu nzima au chagua faili mojamoja za kuhifadhi au kushiriki."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Hifadhi ya Kifaa",
+        "usage": "Kusoma na kuandika faili za kumbukumbu katika folda za ndani za kifaa."
+      }
+    ]
+  },
+  "fotos-ligeras-4all": {
+    "name": "Picha Nyepesi 4All",
+    "tagline": "Kibani cha picha kwa wingi chenye ngao ya faragha ya EXIF na mzunguko wa 90°.",
+    "summary": "Punguza ukubwa wa picha hadi 90%, ondoa data ya GPS/EXIF kiotomatiki, zungusha 90° na linganisha ubora kabla/baada.",
+    "accountExplanation": "Ubanaji na uondoaji wa data ya EXIF huendeshwa 100% kwenye GPU/CPU ya kifaa chako. Picha zako za faragha hazitoki kamwe kwenye simu yako.",
+    "features": [
+      {
+        "title": "Ngao ya Faragha ya EXIF",
+        "description": "Huondoa kiotomatiki viwianishi vya GPS na data ya kamera wakati wa kubana kabla ya kushiriki."
+      },
+      {
+        "title": "Mzunguko wa 90° na Kitelezi cha Kuona",
+        "description": "Zungusha picha zilizopinda kabla ya kubana na thibitisha ubora kwa kitelezi cha kabla/baada."
+      },
+      {
+        "title": "Mipangilio Mahiri ya Wingi",
+        "description": "Mipangilio ya mguso mmoja kwa WhatsApp, Barua pepe (<2MB), Okoa Zaidi na Ubora wa Juu."
+      },
+      {
+        "title": "Albamu Maalum ya Matunzio",
+        "description": "Huhifadhi katika \"Fotos Ligeras\" bila kufuta picha zako asili."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Chagua Picha",
+        "description": "Chagua picha moja au nyingi kutoka matunzio yako."
+      },
+      {
+        "title": "Zungusha na Chagua Mpangilio",
+        "description": "Zungusha 90° ikihitajika na chagua WhatsApp, Barua pepe, Okoa Zaidi au ubora maalum."
+      },
+      {
+        "title": "Linganisha na Hifadhi",
+        "description": "Kagua MB zilizookolewa, thibitisha ulinzi wa EXIF na hifadhi au shiriki."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Matunzio ya Picha (expo-media-library)",
+        "usage": "Kusoma picha asili na kuhifadhi nakala zilizobanwa katika albamu maalum."
+      }
+    ]
+  },
+  "lupa-4all": {
+    "name": "Kikuzaji 4All",
+    "tagline": "Kikuzaji cha kidijitali chenye mipangilio ya 1x–4x, kugandisha fremu safi na vichujio vya utofautishaji wa kitabibu.",
+    "summary": "Soma lebo na maandishi madogo kwa mkono mmoja ukitumia 1x/2x/3x/4x, kugandisha fremu safi, vichujio vya uoni hafifu na tochi.",
+    "accountExplanation": "Zana ya usaidizi wa kuona ya ndani kabisa bila matumizi ya intaneti. Ruhusa ya matunzio huombwa tu unapochagua kuhifadhi fremu iliyogandishwa.",
+    "features": [
+      {
+        "title": "Mipangilio ya Ukuzaji kwa Mkono Mmoja (1x–4x)",
+        "description": "Ruka moja kwa moja hadi 1x, 2x, 3x au 4x au rekebisha taratibu kwa kitelezi laini."
+      },
+      {
+        "title": "Kugandisha Fremu Safi Halisi",
+        "description": "Nasa fremu tulivu yenye uwazi wa juu ili kusoma kwa raha na hifadhi ukihitaji."
+      },
+      {
+        "title": "Vichujio vya Utofautishaji wa Juu wa Kitabibu",
+        "description": "Hali za Njano/Nyeusi, Geuza Rangi na Nyeusi/Nyeupe zilizoundwa kwa wasomaji wenye uoni hafifu."
+      },
+      {
+        "title": "Tochi ya LED Iliyojengewa Ndani",
+        "description": "Mulika lebo na menyu za migahawa yenye giza kwa mguso mmoja."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Elekeza na Kuza",
+        "description": "Elekeza kwenye maandishi na gusa 1x, 2x, 3x au 4x na washa tochi ikiwa kuna giza."
+      },
+      {
+        "title": "Gandisha Fremu",
+        "description": "Gusa \"Freeze\" ili kunasa fremu tulivu yenye uwazi wa juu kwa usomaji rahisi."
+      },
+      {
+        "title": "Chuja au Hifadhi",
+        "description": "Badilisha vichujio vya utofautishaji au hifadhi picha iliyogandishwa kwenye matunzio yako ukihitaji."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Kamera (expo-camera)",
+        "usage": "Kihisi cha video ya moja kwa moja kwa ukuzaji na udhibiti wa tochi ya LED."
+      },
+      {
+        "name": "Matunzio ya Picha (Kwa mahitaji)",
+        "usage": "Huombwa tu unapogusa Hifadhi kwenye fremu iliyogandishwa."
+      }
+    ]
+  },
+  "reproductor-4all": {
+    "name": "Kicheza Muziki 4All",
+    "tagline": "Kicheza muziki cha hali ya juu nje ya mtandao chenye injini ya C++ Google Oboe, Android Auto na EQ ya bendi 5.",
+    "summary": "Sauti ya C++ yenye ucheleweshaji mdogo sana, usaidizi wa Android Auto, hali 2 za kuchanganya, kichujio dhidi ya WhatsApp, mipangilio 8 ya EQ na wigo wa moja kwa moja.",
+    "accountExplanation": "Maktaba yako ya muziki, folda, orodha za nyimbo na wasifu wa EQ huishi 100% kwenye simu yako bila akaunti, usajili wala intaneti.",
+    "features": [
+      {
+        "title": "Android Auto Asilia + Wijeti ya Nyumbani ya 4×1",
+        "description": "Vinjari foleni na folda kutoka skrini ya gari lako na dhibiti uchezaji kutoka wijeti asilia ya 4×1."
+      },
+      {
+        "title": "C++ Google Oboe + EQ ya Bendi 5",
+        "description": "Sauti ya C++ inayookoa betri bila kukwama yenye vichujio vya Biquad IIR, kidhibiti laini, mipangilio 8 na kionyeshi cha PCM FFT."
+      },
+      {
+        "title": "Kisawazisha Sauti (-14 dBFS) na Fifisho la Mchanganyaji",
+        "description": "Sawazisha sauti kati ya nyimbo kiotomatiki na washa fifisho laini la sekunde 3/5 huku ukiruka ukimya wa mwanzo."
+      },
+      {
+        "title": "Kivinjari cha SAF Dhidi ya WhatsApp",
+        "description": "Skani folda na folda ndogo kupitia SAF au MediaStore ukichuja ujumbe wa sauti wa WhatsApp, pamoja na hali 2 za kuchanganya na kipima muda cha kulala."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Vinjari Folda au Nyimbo",
+        "description": "Huskani muziki wa ndani (FLAC, MP3, M4A, WAV) kiotomatiki huku ikichuja ujumbe wa sauti wa WhatsApp."
+      },
+      {
+        "title": "Chagua Mpangilio wa EQ na Kionyeshi",
+        "description": "Rekebisha bendi 5 au chagua Vipokea Sauti, Spika au Gari, na badilisha kati ya hali 3 za kuona."
+      },
+      {
+        "title": "Unganisha Bluetooth au Android Auto",
+        "description": "Furahia uchezaji chinichini ukiwa na vidhibiti vya skrini ya kufuli na muunganiko asilia wa gari."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Hifadhi ya Sauti ya Kifaa",
+        "usage": "Kusoma faili zako za muziki za ndani pekee."
+      },
+      {
+        "name": "Huduma ya Mbele (Sauti)",
+        "usage": "Kuendelea kucheza muziki skrini ikiwa imefungwa na kwenye Android Auto."
+      },
+      {
+        "name": "Muunganisho wa Bluetooth",
+        "usage": "Kutambua vipokea sauti au redio ya gari iliyounganishwa ili kuweka wasifu sahihi wa EQ."
+      }
+    ]
+  },
+  "enfoque-4all": {
+    "name": "Umakini 4All",
+    "tagline": "Kipima muda sahihi cha Pomodoro chenye lebo za kazi, sauti za mazingira na ufuatiliaji wa mfululizo.",
+    "summary": "Zingatia kwa vipindi ukiwa na lebo za kazi, sauti za mazingira nje ya mtandao, gridi ya uthabiti ya mtindo wa GitHub na uhamishaji wa takwimu za JSON.",
+    "accountExplanation": "Kipima muda, sauti za mazingira, kumbukumbu za vipindi na mfululizo hufanya kazi 100% ndani ya kifaa bila akaunti wala arifa za mtandaoni.",
+    "features": [
+      {
+        "title": "Lebo ya Kazi Inayofanyika na Kumbukumbu",
+        "description": "Weka lebo ya unachofanya katika kila kipindi na kagua vipindi vyako vilivyokamilika hivi karibuni."
+      },
+      {
+        "title": "Usahihi Bila Kupotea Muda (AppState)",
+        "description": "Hufuatilia muda halisi uliopita hata skrini inapofungwa au unapobadilisha programu."
+      },
+      {
+        "title": "Sauti za Mazingira Nje ya Mtandao",
+        "description": "Sauti za ndani za umakini zinazojirudia (Mvua, Mawimbi, Mgahawa, Kelele Nyeupe) bila intaneti."
+      },
+      {
+        "title": "Gridi ya Uthabiti na Uhamishaji wa JSON",
+        "description": "Fuatilia mfululizo wa kila siku kwenye jedwali la mtindo wa GitHub na shiriki takwimu zako."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Weka Lebo ya Kazi na Chagua Sauti",
+        "description": "Andika lebo ya kazi yako ya sasa na chagua ukimya au sauti ya mazingira nje ya mtandao."
+      },
+      {
+        "title": "Anza Kipindi cha Umakini",
+        "description": "Gusa \"Start\" na fanya kazi bila usumbufu hadi kipindi kikamilike."
+      },
+      {
+        "title": "Kagua Mfululizo au Hamisha",
+        "description": "Tazama gridi yako ya uthabiti na hamisha takwimu zako kama JSON wakati wowote."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Sauti ya Ndani na Mitetemo",
+        "usage": "Kucheza sauti za mazingira na kengele za kumaliza."
+      }
+    ]
+  },
+  "cuentas-4all": {
+    "name": "Hesabu 4All",
+    "tagline": "Kikokotoo cha bakshishi, wageni waliohifadhiwa na kigawanyaji cha vyakula vya pamoja kwa migahawa.",
+    "summary": "Gawanya bili kwa mguso 1 ukiwa na bakshishi ya 0–20%, hifadhi wageni, gawanya vyakula vya pamoja kwa uwiano na kamilisha jumla ya pesa taslimu.",
+    "accountExplanation": "Zana ya hisabati ya papo hapo ndani ya kifaa. Hakuna usajili, hakuna ufuatiliaji wa matumizi na 100% nje ya mtandao.",
+    "features": [
+      {
+        "title": "Vitufe vya Bakshishi vya Mguso 1 na Kiongeza Watu",
+        "description": "Vitufe vya haraka vya bakshishi ya 0%–20% na kipimo cha −/+ watu kwa mahesabu ya papo hapo."
+      },
+      {
+        "title": "Wageni Waliohifadhiwa na Vyakula vya Pamoja",
+        "description": "Panga vyakula vya mtu binafsi au vya pamoja kwa marafiki wengi ukiwa na bakshishi ya uwiano."
+      },
+      {
+        "title": "Ukamilishaji Mahiri wa Pesa Taslimu",
+        "description": "Hukamilisha hadi $10, $100 au $1,000 ya karibu ili kurahisisha chenji ya pesa taslimu."
+      },
+      {
+        "title": "Kibadilisha Sarafu na Kushiriki",
+        "description": "Badilisha alama za sarafu ($, €, £, R$, Bs) na shiriki mchanganuo wa bili kupitia ujumbe."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Weka Jumla na Wageni",
+        "description": "Andika jumla ya bili na tumia −/+ kuweka idadi ya watu wanaogawana."
+      },
+      {
+        "title": "Rekebisha Bakshishi na Ukamilishaji",
+        "description": "Gusa asilimia yako ya bakshishi na washa ukamilishaji wa pesa taslimu ikiwa mnalipa taslimu."
+      },
+      {
+        "title": "Vyakula vya Mtu Binafsi au vya Pamoja",
+        "description": "Katika hali ya Kina panga vyakula kwa mgeni mmoja au wengi na shiriki muhtasari."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Hakuna Ruhusa Inayohitajika",
+        "usage": "Hakuna ufikiaji unaoombwa kwa kamera, anwani au mtandao."
+      }
+    ]
+  },
+  "medidas-4all": {
+    "name": "Vipimo 4All",
+    "tagline": "Kibadilishi cha vipimo nje ya mtandao chenye kategoria 10 za kimwili/kidijitali, vipendwa na utafutaji.",
+    "summary": "Badilisha kati ya kategoria 10 (pamoja na Muda, Shinikizo, Nishati na Data), bandika vipimo pendwa na tafuta vipimo papo hapo.",
+    "accountExplanation": "Zana ya hisabati ya 100% nje ya mtandao. Hakuna akaunti, hakuna matangazo, mabadiliko ya papo hapo kwa milisekunde.",
+    "features": [
+      {
+        "title": "Kategoria 10 Kamili Nje ya Mtandao",
+        "description": "Urefu, Uzito, Joto, Ujazo, Eneo, Kasi, Data, Muda, Shinikizo na Nishati."
+      },
+      {
+        "title": "Mabadiliko Pendwa Yaliyobandikwa",
+        "description": "Hifadhi jozi unazotumia zaidi (mf. °C ↔ °F au km ↔ mi) kwa ufikiaji wa mguso 1."
+      },
+      {
+        "title": "Utafutaji wa Haraka wa Vipimo",
+        "description": "Chuja kipimo chochote kwa jina au alama moja kwa moja ndani ya dirisha la kuchagua."
+      },
+      {
+        "title": "Kubadilisha Haraka na Kunakili kwa Mtetemo",
+        "description": "Badilisha vipimo vya kuingiza/kutoa (↔️) na nakili matokeo sahihi kwenye ubao wa kunakili kwa mguso mmoja."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Chagua Kategoria au Kipendwa",
+        "description": "Chagua kutoka kategoria 10 au gusa jozi pendwa iliyobandikwa."
+      },
+      {
+        "title": "Tafuta Vipimo na Andika Thamani",
+        "description": "Tumia upau wa utafutaji kupata vipimo haraka; matokeo husasishwa unapoandika."
+      },
+      {
+        "title": "Bandika au Nakili Tokeo",
+        "description": "Gusa nyota kubandika kama kipendwa au gusa tokeo ili kunakili."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Ubao wa Kunakili (expo-clipboard)",
+        "usage": "Kunakili thamani zilizokokotolewa."
+      }
+    ]
+  },
+  "azar-4all": {
+    "name": "Bahati 4All",
+    "tagline": "Gurudumu la bahati la 360° lenye chaguo zilizohifadhiwa, kete, kurusha sarafu na kipanga timu cha Fisher-Yates.",
+    "summary": "Fanya maamuzi ya haki: zungusha gurudumu lenye orodha zilizohifadhiwa, rusha kete, rusha sarafu na unda timu sawia bila matangazo.",
+    "accountExplanation": "Programu ya 100% nje ya mtandao bila akaunti. Orodha zako za gurudumu huhifadhiwa ndani ya kifaa na droo zote huendeshwa kwa haki.",
+    "features": [
+      {
+        "title": "Gurudumu la 360° lenye Kumbukumbu ya Ndani",
+        "description": "Gurudumu laini linalokumbuka chaguo zako maalum katika vipindi vyote."
+      },
+      {
+        "title": "Timu Sawia (Fisher-Yates)",
+        "description": "Huchanganya majina kwa algoriti isiyo na upendeleo ya Fisher-Yates kuwa timu 2, 3 au 4."
+      },
+      {
+        "title": "Kete za Pande Nyingi na Kurusha Sarafu",
+        "description": "Uhuishaji laini wenye mitetemo sahihi unapogusa au kutikisa simu."
+      },
+      {
+        "title": "Droo ya Namba za Kipekee",
+        "description": "Zalisha namba nasibu za kipekee ndani ya mipaka maalum bila marudio."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Chagua Hali ya Droo",
+        "description": "Chagua kati ya Gurudumu, Kete, Sarafu, Namba au Kipanga Timu."
+      },
+      {
+        "title": "Sanidi Chaguo",
+        "description": "Ongeza vipengee vya gurudumu (huhifadhiwa kiotomatiki) au chagua pande za kete."
+      },
+      {
+        "title": "Gusa au Tikisa",
+        "description": "Gusa kitufe cha hatua au tikisa simu yako kuanzisha droo."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Mitetemo (expo-haptics)",
+        "usage": "Mitetemo halisi wakati wa kurusha kete na sarafu."
+      }
+    ]
+  },
+  "festivos-4all": {
+    "name": "Sikukuu 4All",
+    "tagline": "Kalenda ya kudumu ya sikukuu za nchi nyingi yenye kichujio cha Wikendi Ndefu na kikokotoo cha Siku za Kazi.",
+    "summary": "Kagua sikukuu rasmi za nchi mbalimbali, chuja wikendi ndefu, hesabu siku za kazi kati ya tarehe na hamisha kwenye kalenda yako nje ya mtandao.",
+    "accountExplanation": "Mahesabu ya sikukuu, wikendi ndefu na siku za kazi hufanyika kihisabati kwenye kifaa. Hakuna akaunti wala intaneti inayohitajika.",
+    "features": [
+      {
+        "title": "Kichagua Nchi Nyingi cha Kudumu",
+        "description": "Badilisha kati ya Kolombia, Meksiko, Ajentina, Uhispania, Chile, Peru, Marekani na nyingine; hukumbuka chaguo lako."
+      },
+      {
+        "title": "Kichujio cha \"Wikendi Ndefu Pekee\"",
+        "description": "Angazia wikendi zote za sikukuu za siku 3 kwa mguso mmoja ili kupanga safari kwa urahisi."
+      },
+      {
+        "title": "Kikokotoo cha Siku za Kazi Nje ya Mtandao",
+        "description": "Hesabu siku halisi za kazi kati ya tarehe mbili ukiondoa wikendi na sikukuu rasmi."
+      },
+      {
+        "title": "Kipima Muda cha Moja kwa Moja na Uhamishaji wa Kalenda",
+        "description": "Ona siku zilizobaki hadi sikukuu ijayo na uzihamishe kwenye kalenda asilia ya simu yako."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Chagua Nchi na Sikukuu Ijayo",
+        "description": "Gusa bendera ya juu kuchagua nchi yako (huhifadhiwa kiotomatiki) na tazama siku zilizobaki."
+      },
+      {
+        "title": "Chuja Wikendi Ndefu au Siku za Kazi",
+        "description": "Washa \"Long Weekends Only\" au tumia kikokotoo cha Siku za Kazi nje ya mtandao."
+      },
+      {
+        "title": "Hamisha kwenye Kalenda Asilia",
+        "description": "Gusa \"Export\" kuongeza sikukuu za kitaifa kwenye Google au Apple Calendar yako."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Kalenda (expo-calendar)",
+        "usage": "Kuhifadhi matukio ya sikukuu kwenye kalenda yako binafsi unapoomba tu."
+      }
+    ]
+  },
+  "cv-4all": {
+    "name": "Wasifu 4All",
+    "tagline": "Kiunda wasifu tayari kwa ATS 100%, studio ya barua ya maombi na kiunganishi cha vyeti vya PDF bila alama ya maji.",
+    "summary": "Unda wasifu mwingi ulioboreshwa katika violezo 6 (3 safi vya ATS + 3 vya kisasa), linganisha maneno muhimu ya tangazo la kazi nje ya mtandao, hifadhi vyeti ndani ya kifaa na unganisha na CV yako kuwa PDF moja safi.",
+    "accountExplanation": "Historia yako ya kazi, picha, stashahada na vyeti huishi katika hifadhi ya faragha ya simu yako pekee. Hakuna kinachopakiwa kwenye seva za nje.",
+    "features": [
+      {
+        "title": "Violezo 6 (3 Safi vya ATS + 3 vya Kisasa)",
+        "description": "Miundo ya safu moja ya ATS ya Harvard, Tech na Executive pamoja na miundo 3 ya kisasa yenye rangi zinazohaririwa na picha ya hiari."
+      },
+      {
+        "title": "Alama ya ATS Nje ya Mtandao na Kilinganisha Maneno",
+        "description": "Kagua utayari wa ATS, chunguza maandishi wazi na linganisha maneno muhimu yaliyokosekana dhidi ya tangazo lolote la kazi nje ya mtandao."
+      },
+      {
+        "title": "Studio ya Barua ya Maombi Iliyoongozwa",
+        "description": "Miundo 3 iliyothibitishwa ya barua ya maombi kwa nafasi yoyote yenye uhamishaji safi wa PDF."
+      },
+      {
+        "title": "Ghala la Vyeti na Kiunganishi cha PDF 1",
+        "description": "Tuma vyeti moja kwa moja kupitia Android Share, vipange na viunganishe na wasifu wako kuwa PDF moja kwa kutumia pdf-lib."
+      },
+      {
+        "title": "Vifurushi Vilivyohifadhiwa na Nakala Rudufu ya JSON",
+        "description": "Weka vifurushi vya maombi vilivyounganishwa tayari kutumwa tena na hifadhi nakala rudufu ya wasifu wote wakati wowote."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Jaza Wasifu Wako wa Kazi",
+        "description": "Ongeza uzoefu, elimu, lugha na ujuzi; nakili wasifu kwa nafasi tofauti."
+      },
+      {
+        "title": "Chagua Kiolezo na Kagua ATS",
+        "description": "Chagua Harvard/Tech/Executive au muundo wa kisasa na thibitisha utayari wa ATS kabla ya kuhamisha."
+      },
+      {
+        "title": "Ambatisha Vyeti na Hamisha PDF 1",
+        "description": "Shiriki vyeti kwenda Wasifu 4All, chagua vya kuambatisha na hamisha PDF safi bila alama ya maji."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Faili / Matunzio (Kwa mahitaji)",
+        "usage": "Kuingiza picha ya wasifu ya hiari au vyeti vya PDF unapovichagua tu."
+      }
+    ]
+  },
+  "recetario-4all": {
+    "name": "Mapishi 4All",
+    "tagline": "Kitabu cha mapishi ya familia nje ya mtandao chenye picha nyingi, ujumbe wa sauti, kipimo mahiri cha sahani na vitabu vya PDF vinavyoshirikiwa.",
+    "summary": "Hifadhi mapishi ya familia ukiwa na hadi picha 6, orodha ya vyombo, ujumbe wa sauti, hali ya kupika bila skrini kuzima na vitabu mahiri vya PDF vyenye data iliyopachikwa kwa uingizaji upya wa mguso 1.",
+    "accountExplanation": "Mapishi yako, picha zilizoboreshwa na rekodi za sauti hubaki ndani ya kifaa chako. PDF mahiri zinazoshirikiwa kupitia ujumbe huenda moja kwa moja bila akaunti ya wingu.",
+    "features": [
+      {
+        "title": "Mapishi Bora + Kichagua Vyombo cha Haraka",
+        "description": "Hadi picha 6 zilizoboreshwa kiotomatiki, orodha ya haraka ya vyombo na vifaa (+ kuingiza kwa mkono), sura maalum na ujumbe wa sauti wa M4A."
+      },
+      {
+        "title": "Kipimo Mahiri cha Sahani",
+        "description": "Ongeza au punguza idadi ya walaji ukiwa na sehemu halisi za upishi kiotomatiki (¼, ½, ¾, ⅓, ⅔)."
+      },
+      {
+        "title": "Hali ya Kupika Bila Skrini Kuzima",
+        "description": "Viungo vinavyoweza kuwekwa tiki, maelekezo makubwa hatua kwa hatua na kipima muda kilichojengewa ndani huku skrini ikibaki wazi."
+      },
+      {
+        "title": "Vitabu vya Mapishi vya PDF (Mitindo 3) + Sauti",
+        "description": "Unda vitabu maridadi vya mapishi vya PDF vyenye jalada na faharasa; uingizaji wa mguso 1 huoanisha PDF + sauti kiotomatiki hata ikishirikiwa kupitia WhatsApp."
+      },
+      {
+        "title": "Kiingizaji cha WhatsApp na Schema.org",
+        "description": "Bandika mapishi ya maandishi wazi kutoka gumzo au JSON na yageuke kuwa kadi safi za mapishi papo hapo."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Unda au Ingiza Mapishi",
+        "description": "Ongeza viungo, hatua, picha, vyombo na ujumbe wa sauti wa hiari—au bandika mapishi kutoka gumzo."
+      },
+      {
+        "title": "Pika Bila Kugusa Simu",
+        "description": "Rekebisha idadi ya sahani na ingia Hali ya Kupika ili kuweka tiki viungo skrini ikiwa wazi na kipima muda."
+      },
+      {
+        "title": "Unda na Shiriki Vitabu Mahiri vya PDF",
+        "description": "Chagua mapishi yako pendwa, tengeneza kitabu mahiri cha PDF na shiriki PDF + sauti pamoja."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Maikrofoni (Hiari)",
+        "usage": "Kurekodi ujumbe wa sauti wa ndani unaoambatishwa kwenye mapishi unapogusa rekodi tu."
+      },
+      {
+        "name": "Matunzio (Kwa mahitaji)",
+        "usage": "Kuchagua picha za chakula ili kuziboresha na kuzihifadhi ndani ya kifaa."
+      }
+    ]
+  },
+  "ciclo-4all": {
+    "name": "Mzunguko 4All",
+    "tagline": "Kifuatiliaji cha hedhi cha faragha 100% chenye mandhari 9 za rangi, chati za mizunguko 6, hali ya ujauzito na wijeti ya 2×2.",
+    "summary": "Imeundwa kwa faragha kamili bila akaunti wala intaneti: kuanza kwa hatua 4 na makadirio ya miezi 6, mandhari 9 za rangi kamili, marekebisho ya hedhi ya mguso 1, kumbukumbu ya kila siku yenye dalili 25 na moduli 6 za hiari, hali nyepesi ya ujauzito, kufuli ya bayometriki + FLAG_SECURE, ripoti ya PDF ya daktari wa wanawake na nakala rudufu za AES-256-GCM.",
+    "accountExplanation": "Rekodi zako za afya binafsi hazitoki kamwe kwenye simu yako wala kugusa seva ya wingu. Inajumuisha nakala rudufu za AES-256-GCM + PBKDF2 (mizunguko 120,000) na chaguo la kufuta kwa dharura.",
+    "features": [
+      {
+        "title": "Kalenda ya Mwezi ya Miezi 6 na Marekebisho ya Mguso 1",
+        "description": "Hukadiria miezi 6 yenye alama za rutuba za mwezi mwandamo, kilele cha upevushaji yai na namba za siku za mzunguko; rekebisha siku zilizopita au zijazo kwa urahisi."
+      },
+      {
+        "title": "Mandhari 9 za Rangi Kamili + Hali ya Ujauzito",
+        "description": "Binafsisha mandhari nzima katika mitindo 9 (Mwanga/Giza, Waridi, Lavenda, Plamu, Anga, Marijani, Mvuje) au badilisha kwenda Hali Nyepesi ya Ujauzito."
+      },
+      {
+        "title": "Kumbukumbu ya Kila Siku na Chati za Mizunguko 6",
+        "description": "Ukanda wa wiki, dalili 25 zenye aikoni, moduli 6 za hiari (maji, ute, uzito/joto, vipimo, ukaribu, uchunguzi wa matiti) na chati za pau zenye mstari wa wastani."
+      },
+      {
+        "title": "Faragha Halisi (Bayometriki + FLAG_SECURE + AES-256)",
+        "description": "Kufuli ya kidole/PIN, kuzuia picha za skrini, nakala rudufu za AES-256-GCM ndani ya kifaa na wijeti ya 2×2 ya siri 100%."
+      },
+      {
+        "title": "Ripoti ya Kitabibu ya PDF ya Daktari wa Wanawake",
+        "description": "Hamisha muhtasari safi wa kitabibu wenye urefu wa mizunguko, awamu ya luteali, dalili kuu, vipimo na maelezo kwa ziara za daktari."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Kuanza kwa Mwongozo wa Hatua 4",
+        "description": "Weka urefu wako wa kawaida wa hedhi, urefu wa mzunguko na tarehe ya mwisho ya kuanza ili kukadiria miezi 6 ijayo mara moja."
+      },
+      {
+        "title": "Chagua Mandhari na Rekodi Siku Yako",
+        "description": "Chagua kati ya mandhari 9 katika Mipangilio, rekodi dalili/maji/vipimo katika Leo, au gusa Hariri kurekebisha siku za hedhi."
+      },
+      {
+        "title": "Kagua Chati au Hamisha PDF ya Kitabibu",
+        "description": "Kagua chati za mizunguko 6, badilisha kwenda Hali ya Ujauzito inapohitajika au hamisha PDF ya daktari / nakala rudufu ya AES-256."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Arifa za Ndani (Hiari)",
+        "usage": "Kuonyesha vikumbusho vya kawaida vya ndani vya AlarmManager ukiwasha tu."
+      },
+      {
+        "name": "Bayometriki (Hiari)",
+        "usage": "Kufungua programu ndani ya kifaa kwa alama ya kidole au PIN."
+      }
+    ]
+  },
+  "medicinas-4all": {
+    "name": "Dawa 4All",
+    "tagline": "Kifuatiliaji cha dawa za familia chenye Hali ya Wazee, saa 12/24, miadi/vipimo, ghala la PDF za kitabibu na wijeti 2 za kusogeza (4×2 na 5×3).",
+    "summary": "Dhibiti dawa za familia yako yote nje ya mtandao: kipanga ratiba cha \"Anza Sasa\", Hali ya Wazee yenye vitufe vikubwa, saa 12 AM/PM au 24, miadi na vipimo vya maabara, ghala la PDF za kitabibu na wijeti 2 (4×2 na 5×3).",
+    "accountExplanation": "Wasifu wa kitabibu wa familia yako, dawa, maagizo ya daktari na matokeo ya maabara hubaki kwenye simu yako pekee yakiwa na kufuli ya bayometriki, FLAG_SECURE na nakala rudufu za AES-256-GCM.",
+    "features": [
+      {
+        "title": "Wasifu Usio na Kikomo wa Familia + Kadi ya Kitabibu",
+        "description": "Picha ya hiari, kundi la damu, bima, mzio, daktari, mwasiliani wa dharura na Kadi ya PDF ya Dharura inayoweza kuchapishwa."
+      },
+      {
+        "title": "Kipanga Ratiba cha \"Anza Sasa\" + Kihesabu Akiba",
+        "description": "Weka mf. vidonge 30 kila saa 4 ili kujenga nyakati zote, arifa za AlarmManager na maonyo ya akiba ndogo kiotomatiki."
+      },
+      {
+        "title": "Hali ya Wazee (A+), Saa 12/24 na Wijeti 2 za Kusogeza",
+        "description": "Vitufe vikubwa vya TAKEN / +15 MIN, saa 12 AM/PM au 24, picha ya kidonge na wijeti 2 za nyumbani (4×2 na 5×3) zenye miadi ya wiki."
+      },
+      {
+        "title": "Miadi na Vipimo vya Maabara vyenye Arifa",
+        "description": "Fuatilia ziara na vipimo vya maabara ukiwa na maelezo ya maandalizi (mf. kufunga kula) na vikumbusho vya mapema."
+      },
+      {
+        "title": "Ghala la Nyaraka za Kitabibu (Share-To PDF)",
+        "description": "Shiriki maagizo ya daktari na PDF za maabara moja kwa moja kutoka WhatsApp/Files kwenda folda ya faragha ya mgonjwa."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Unda Wasifu wa Familia",
+        "description": "Ongeza wagonjwa na kwa hiari jaza wasifu wao wa kitabibu wa dharura."
+      },
+      {
+        "title": "Panga Dawa na Ongeza Wijeti ya 4×2",
+        "description": "Tumia \"Start Now\" (idadi ya vidonge + muda) au nyakati maalum, na weka wijeti ya 4×2 kwenye skrini yako ya nyumbani."
+      },
+      {
+        "title": "Hifadhi Maagizo na PDF za Maabara",
+        "description": "Shiriki PDF yoyote ya kitabibu kwenda Dawa 4All na mpe mgonjwa husika kwa mguso 1."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Kengele na Arifa za Ndani",
+        "usage": "Kutoa arifa za dawa na miadi kwa wakati nje ya mtandao."
+      },
+      {
+        "name": "Bayometriki (Hiari)",
+        "usage": "Kufunga rekodi za kitabibu na kuwasha hali ya siri ya wijeti."
+      }
+    ]
+  },
+  "estudio-4all": {
+    "name": "Studio ya Picha 4All",
+    "tagline": "Kihariri picha cha OpenGL ES 2.0 GPU: vichujio 92 vya split-tone, hali ya urembo ya bilateral, vibandiko/maandishi yanayozunguka na bila alama ya maji.",
+    "summary": "Hariri picha kwa ulaini kwenye kifaa chochote cha Android: injini ya Kotlin/OpenGL ES 2.0 yenye vichujio 92, hali ya urembo ya YCbCr bilateral, vitelezi vya kugusa, vibandiko na maandishi yanayoburuzwa/kuzungushwa yenye uhamishaji wa 1:1 na hakikisho lisilopepesa.",
+    "accountExplanation": "Upangaji rangi, vichujio na uboreshaji wote hufanyika kwenye GPU ya kifaa chako pekee. Picha zako hazigusi wingu kamwe na huhamishwa safi kwenda Pictures/Estudio 4All.",
+    "features": [
+      {
+        "title": "Injini ya OpenGL ES 2.0 GPU (Bila Kupepesa)",
+        "description": "Muktadha endelevu wa EGL wenye ulinganishi wa Kabla/Baada wa 0 ms na uhamishaji wa ubora kamili hadi 4096 px."
+      },
+      {
+        "title": "Vichujio 92 vya Split-Tone na Mapishi Yaliyohifadhiwa",
+        "description": "Mikusanyiko ya Picha ya Uso, 35mm, Sinema, Chakula, Safari, B&W, Pastel na Klasiki yenye split-toning halisi na mapishi maalum."
+      },
+      {
+        "title": "Hali ya Urembo ya Bilateral + Vitelezi vya Kugusa",
+        "description": "Ulainishaji wa ngozi wa YCbCr bilateral wa hatua 13 hupunguza madoa na kung'arisha ngozi huku ukiacha macho na nywele vikiwa vikali."
+      },
+      {
+        "title": "Vibandiko Shirikishi vya SVG na Maandishi (Uhamishaji 1:1)",
+        "description": "Buruza, badilisha ukubwa, zungusha na futa × moja kwa moja kwenye picha; uhamishaji wa AndroidX PathParser unalingana 1:1 na hakikisho."
+      },
+      {
+        "title": "Ulinganishi wa Papo Hapo na Undo/Redo Kamili",
+        "description": "Ulinganishi wa Kabla/Baada usiopepesa na historia kamili ya Undo/Redo kwa vichujio, marekebisho, vibandiko na maandishi."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Chagua Picha kutoka Matunzio Yako",
+        "description": "Fungua picha yoyote; injini ya GPU hutengeneza hakikisho laini la 1080 px mara moja."
+      },
+      {
+        "title": "Tumia Vichujio, Vitelezi vya Pro na Mapambo",
+        "description": "Vinjari vichujio 80, rekebisha vitelezi vya Pro au urembo wa asili, na ongeza vibandiko, maandishi, fremu au mosaiki ya faragha."
+      },
+      {
+        "title": "Hamisha Ubora Kamili Bila Alama ya Maji",
+        "description": "Hifadhi moja kwa moja kwenye Pictures/Estudio 4All kwa ubora kamili (hadi 4096 px) safi kabisa."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Matunzio (Kuandika tu wakati wa kuhifadhi)",
+        "usage": "Kuhifadhi picha yako iliyohaririwa kwenye Pictures/Estudio 4All kupitia MediaStore."
+      }
+    ]
+  },
+  "videos-ligeros-4all": {
+    "name": "Video Nyepesi 4All",
+    "tagline": "Bana, kata na badilisha video kuwa MP4, HEVC (-40%) au sauti ya M4A nyepesi hadi 80% kwa miguso 3.",
+    "summary": "Punguza ukubwa wa video kwa kiasi kikubwa huku ukihifadhi uwazi kupitia AndroidX Media3 ya maunzi. Inajumuisha wasifu Mwepesi/Wastani/Juu, 480p/720p/1080p/Asili, ukataji wa haraka, utoaji wa sauti ya M4A na vitendo vya historia.",
+    "accountExplanation": "Ubanaji wote huendeshwa ndani ya kifaa kwenye kisimbaji video cha maunzi (MediaCodec). Video zako hazitoki kamwe kwenye kifaa na huhifadhiwa moja kwa moja kwenye Movies/Videos Ligeros 4All.",
+    "features": [
+      {
+        "title": "Ndogo Hadi 80% Kupitia Maunzi",
+        "description": "AndroidX Media3 Transformer asilia yenye wasifu Mwepesi, Wastani na Juu, 480p/720p/1080p/Asili na kikadiria ukubwa cha moja kwa moja."
+      },
+      {
+        "title": "MP4 H.264, HEVC (H.265) na Sauti ya M4A",
+        "description": "Chagua uoanifu wa jumla (H.264), akiba ya ziada ya 40% kwa HEVC au toa sauti safi ya M4A kwenda Music/Videos Ligeros 4All."
+      },
+      {
+        "title": "Ukataji wa Haraka na Kuzima Sauti",
+        "description": "Kata mwanzo na mwisho kwa vitufe sahihi vya ±1s / ±5s na kwa hiari zima sauti kwa ubanaji wa juu zaidi."
+      },
+      {
+        "title": "Historia Mahiri yenye Vitendo",
+        "description": "Fungua au shiriki faili zilizobanwa moja kwa moja kutoka historia, ikiwa na utambuzi wa kiotomatiki ikiwa faili ilifutwa au kuhamishwa."
+      },
+      {
+        "title": "Imara kwa Video Ndefu",
+        "description": "Huacha skrini wazi wakati wa kubana na hukagua nafasi ya diski (StatFs) kabla ya kuanza."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Chagua Video Yako",
+        "description": "Gusa kufungua kichagua matunzio asilia (bila ruhusa za hifadhi zisizo za lazima) na kagua ukubwa na urefu."
+      },
+      {
+        "title": "Chagua Muundo, Ubora na Ukataji",
+        "description": "Chagua MP4, HEVC au M4A, chagua kiwango cha ubanaji na ubora, na kata ukihitaji."
+      },
+      {
+        "title": "Bana, Hifadhi na Shiriki",
+        "description": "Linganisha akiba ya Kabla dhidi ya Baada, hifadhi kwenye Matunzio kwa mguso 1 au shiriki moja kwa moja kwenye WhatsApp."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Hifadhi (MediaStore Kuandika Tu)",
+        "usage": "Kuhifadhi video zilizobanwa au sauti ya M4A katika Movies / Music bila ruhusa pana za kusoma."
+      }
+    ]
+  },
+  "video-4all": {
+    "name": "Video 4All",
+    "tagline": "Kihariri video cha kijamii cha nyimbo nyingi cha Media3 GPU: vichujio 92, kasi za mteremko, PIP, manukuu ya SRT, sauti ya maelezo na ubanaji wa HEVC.",
+    "summary": "Hariri Reels, TikTok na Shorts 100% nje ya mtandao bila alama ya maji. Ina hakikisho la moja kwa moja la TextureView (zungusha, kioo, mabadiliko ya uhuishaji, skrini nzima), kidhibiti tabaka za Z-order zinazoburuzwa, vichujio 92 vya GPU, kiingizaji cha .srt, sauti ya maelezo na uhamishaji wa 480p/720p/1080p, H.264, HEVC au M4A.",
+    "accountExplanation": "Uwasilishaji wote wa nyimbo nyingi, vivuli vya GPU na uhamishaji hufanyika ndani ya kifaa kupitia AndroidX Media3 (Apache 2.0). Miradi yako huhifadhiwa ndani ya kifaa ikiwa na nakala rudufu za .bak na haitoki kamwe kwenye simu yako.",
+    "features": [
+      {
+        "title": "Uhariri wa Nyimbo Nyingi wa GPU (AndroidX Media3)",
+        "description": "Kata, gawanya, nakili, gandisha fremu, zungusha, kioo, weka mabadiliko ya GPU na kasi za mteremko bila alama ya maji."
+      },
+      {
+        "title": "Vichujio 92 vya Split-Tone na Tabaka za Z-Order",
+        "description": "Dhibiti klipu, maandishi, vibandiko vya SVG, PIP na manukuu ya .srt kutoka kidhibiti tabaka kinachoburuzwa."
+      },
+      {
+        "title": "Sauti ya Maelezo, Muziki na Hakikisho la Skrini Nzima",
+        "description": "Rekodi sauti za maelezo au toa sauti kutoka video, changanya viwango moja kwa moja na tazama skrini nzima kwenye TextureView."
+      },
+      {
+        "title": "Uhamishaji wa Pro na Ubanaji Uliojengewa Ndani",
+        "description": "Hamisha katika 480p/720p/1080p kwa 30/60 FPS, kiwango cha Juu/Wastani/Mwepesi, MP4 H.264, HEVC (-40%) au sauti ya M4A pekee."
+      },
+      {
+        "title": "Imara kwa Miradi Mirefu",
+        "description": "Hifadhi salama ya miradi ya .bak, utambuzi wa media iliyopotea, urejelezaji wa bitmap, ulinzi wa diski wa StatFs na uhamishaji skrini ikiwa wazi."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Unda Mradi na Uwiano wa Skrini",
+        "description": "Chagua 9:16, 4:5, 1:1 au 16:9 na ingiza klipu zako za video na picha kutoka matunzio."
+      },
+      {
+        "title": "Hariri Klipu, Sauti, Vichujio na Tabaka",
+        "description": "Rekebisha mikato, vichujio vya GPU, maandishi, vibandiko, sauti za maelezo na mpangilio wa tabaka."
+      },
+      {
+        "title": "Hamisha katika Muundo Wako Bora",
+        "description": "Chagua ubora, FPS na muundo (H.264, HEVC au M4A) na hifadhi moja kwa moja kwenye Movies/Video 4All."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Kamera na Maikrofoni (Hiari)",
+        "usage": "Kurekodi sauti za maelezo au kunasa klipu unapoomba tu."
+      },
+      {
+        "name": "Matunzio (MediaStore)",
+        "usage": "Kuingiza klipu na kuhifadhi video zilizohamishwa kwenye Movies/Video 4All."
+      }
+    ]
+  }
+}

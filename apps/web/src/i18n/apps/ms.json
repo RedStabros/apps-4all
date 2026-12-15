@@ -1,0 +1,1058 @@
+{
+  "apuntes-4all": {
+    "name": "Nota 4All",
+    "tagline": "Pad nota tempatan pantas dengan peti besi peribadi disulitkan, pratonton Markdown dan senarai semak interaktif.",
+    "summary": "Catat nota Markdown, lampirkan foto tempatan, bina senarai semak dan kunci nota sulit dengan penyulitan 256-bit serta biometrik, 100% luar talian.",
+    "accountExplanation": "Aplikasi berjalan 100% secara tempatan dan luar talian. Nota, foto lampiran dan folder peribadi anda tidak pernah meninggalkan telefon, dan anda boleh mengeksport atau mengimport sandaran JSON bila-bila masa.",
+    "features": [
+      {
+        "title": "Peti Besi Peribadi Disulitkan (256-bit)",
+        "description": "Lindungi nota sulit dengan penyulitan tempatan dan kunci cap jari atau wajah."
+      },
+      {
+        "title": "Pratonton Markdown & Foto Tempatan",
+        "description": "Format tajuk, teks tebal dan senarai, serta lampirkan imej yang disimpan secara tempatan pada peranti anda."
+      },
+      {
+        "title": "Senarai Semak Interaktif",
+        "description": "Cipta tugasan dengan kotak semak, garisan potong dinamik dan pembilang kemajuan."
+      },
+      {
+        "title": "Carian Global & Nota Disematkan",
+        "description": "Cari sebarang nota dalam milisaat dan sematkan nota keutamaan di bahagian atas."
+      },
+      {
+        "title": "Sandaran & Pemulihan JSON",
+        "description": "Eksport dan import sandaran mudah alih tanpa sebarang pelayan luaran."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Cipta Nota atau Senarai",
+        "description": "Ketik butang \"+\" di skrin utama. Tukar antara editor, pratonton Markdown, lampiran foto atau senarai semak."
+      },
+      {
+        "title": "Kunci dalam Peti Besi Peribadi",
+        "description": "Tandakan mana-mana nota sebagai peribadi untuk menyulitkannya secara tempatan di sebalik biometrik peranti anda."
+      },
+      {
+        "title": "Eksport atau Pulihkan Sandaran",
+        "description": "Jana sandaran JSON mudah alih daripada Tetapan atau pulihkan salinan terdahulu pada telefon baharu."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Biometrik (Cap Jari / Wajah)",
+        "usage": "Akses tempatan eksklusif untuk membuka kunci peti besi peribadi."
+      },
+      {
+        "name": "Galeri & Storan Tempatan",
+        "usage": "Melampirkan foto pada nota dan mengeksport/mengimport sandaran JSON."
+      }
+    ]
+  },
+  "seguridad-4all": {
+    "name": "Peti Besi 4All",
+    "tagline": "Penjana kata laluan & frasa laluan entropi tinggi dengan peti besi tempatan disulitkan tanpa had.",
+    "summary": "Jana kata laluan atau frasa laluan 128 patah perkataan, ukur entropi bit, kosongkan papan keratan automatik dalam 30 saat dan simpan kelayakan dalam peti besi disulitkan luar talian.",
+    "accountExplanation": "Semua penjanaan, penyulitan disahkan MAC dan storan peti besi berlaku secara eksklusif pada peranti anda. Tiada akaun atau pelayan jauh; cipta sandaran tempatan disulitkan bila-bila masa.",
+    "features": [
+      {
+        "title": "Penjana Kata Laluan & Frasa Laluan",
+        "description": "Jana kata laluan rawak entropi tinggi atau frasa laluan mudah diingat daripada kamus 128 patah perkataan."
+      },
+      {
+        "title": "Peti Besi Biometrik Disahkan MAC Tanpa Had",
+        "description": "Simpan nama pengguna, kata laluan dan nota tanpa had 2 KB, dikunci melalui cap jari atau wajah."
+      },
+      {
+        "title": "Padam Automatik Papan Keratan 30 Saat",
+        "description": "Memadamkan kata laluan yang disalin daripada papan keratan anda secara automatik selepas 30 saat."
+      },
+      {
+        "title": "Sandaran Tempatan Disulitkan & Amaran Tamat Tempoh",
+        "description": "Eksport/import sandaran peti besi disulitkan secara tempatan dan jejaki kitaran pembaharuan 30/90/180 hari."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Pilih Mod Penjana",
+        "description": "Pilih kata laluan rawak atau frasa laluan mudah diingat dan laraskan panjang serta set aksara."
+      },
+      {
+        "title": "Salin dengan Selamat",
+        "description": "Semak entropi bit dan salin dengan selamat berserta pemadaman papan keratan automatik 30 saat."
+      },
+      {
+        "title": "Simpan ke Peti Besi",
+        "description": "Simpan tajuk, nama pengguna, kata laluan dan nota di bawah kunci biometrik serta eksport sandaran disulitkan."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Biometrik (expo-local-authentication)",
+        "usage": "Membuka kunci peti besi disulitkan tempatan pada peranti."
+      },
+      {
+        "name": "Storan Selamat (expo-secure-store)",
+        "usage": "Melindungi kunci induk di dalam cip keselamatan perkakasan."
+      }
+    ]
+  },
+  "pdf-4all": {
+    "name": "PDF 4All",
+    "tagline": "Suit PDF 14 alat pada peranti — tandatangan, perlindungan AES-256, foto ↔ PDF, nombor halaman dan buka kunci 100% luar talian.",
+    "summary": "Baca PDF (termasuk fail disulitkan), lindungi dengan AES-256 atau buka kunci, tandatangan tangan (300 DPI), tukar foto ↔ PDF, tambah nombor halaman, imbas, gabung, pisah, susun, optimumkan, putar 90° dan tera air 100% luar talian.",
+    "accountExplanation": "Aplikasi ini tidak memerlukan akaun langsung. Semua penyuntingan dokumen PDF berlaku secara tempatan dalam memori peranti anda demi privasi penuh.",
+    "features": [
+      {
+        "title": "14 Alat PDF Lengkap",
+        "description": "Baca, Lindungi AES-256, Buang Kata Laluan, Tandatangan Tangan, Foto ke PDF, PDF ke Imej HD, Nombor Halaman, Imbas, Gabung, Pisah, Susun, Optimumkan, Putar 90° dan Tera Air."
+      },
+      {
+        "title": "Tandatangan Tangan 300 DPI & Nombor Halaman",
+        "description": "Lukis dan simpan tandatangan tempatan anda dalam dakwat hitam atau biru laut untuk dicop pada mana-mana halaman, atau tambah penomboran halaman kemas (1, 1 / N, P. 1 / N)."
+      },
+      {
+        "title": "Penyulitan AES-256 & Buka Kunci Tempatan",
+        "description": "Kunci PDF sulit dengan kata laluan AES-256, baca penyata disulitkan dan cipta salinan terbuka (dengan kata laluan anda) 100% luar talian."
+      },
+      {
+        "title": "Foto ke PDF & PDF ke Imej JPG HD",
+        "description": "Pilih dan susun semula berbilang foto ke dalam satu PDF, atau eksport setiap halaman PDF sebagai JPG HD terus ke Pictures/PDF 4All."
+      },
+      {
+        "title": "Simpan 1 Ketikan & Suntingan Vektor",
+        "description": "Imbas dengan kamera, gabung, pisah, susun semula halaman, letakkan tera air pepenjuru dan simpan terus ke Downloads/PDF 4All."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Pilih Alat",
+        "description": "Pilih mana-mana daripada 14 alat pada skrin utama (Tandatangan, Lindungi AES-256, Foto ke PDF, PDF ke Imej, Nombor Halaman, Gabung, dll.)."
+      },
+      {
+        "title": "Pilih Fail Tempatan",
+        "description": "Pilih dokumen PDF atau imej terus daripada storan telefon anda."
+      },
+      {
+        "title": "Proses, Simpan & Kongsi",
+        "description": "Fail diproses pada CPU dan disimpan terus ke Downloads/PDF 4All (atau Pictures/PDF 4All untuk imej) atau dikongsi serta-merta."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Kamera & Galeri",
+        "usage": "Merakam atau memilih foto dokumen fizikal untuk ditukar menjadi PDF."
+      },
+      {
+        "name": "Storan Tempatan",
+        "usage": "Membaca fail PDF yang dipilih dan menyimpan dokumen yang diproses atau imej dieksport."
+      }
+    ]
+  },
+  "docs-4all": {
+    "name": "Docs 4All",
+    "tagline": "Pemapar luar talian ultra ringan dan selamat untuk Word, Excel, CSV, Markdown dan teks biasa.",
+    "summary": "Buka fail .docx, .xlsx, .csv, .txt dan .md serta-merta dengan zum bacaan, sejarah terkini, carian langsung dan eksport PDF.",
+    "accountExplanation": "Berfungsi 100% luar talian tanpa akaun. Membaca fail anda terus dalam memori tempatan dengan perlindungan limpahan memori.",
+    "features": [
+      {
+        "title": "5 Format Tanpa Suit Berat",
+        "description": "Baca Word (.docx), Excel (.xlsx), jadual .csv, Markdown (.md) dan teks biasa (.txt) secara luar talian."
+      },
+      {
+        "title": "Zum Fon & Sejarah Terkini",
+        "description": "Laraskan saiz fon bacaan daripada 12px hingga 24px dan buka semula dokumen terkini dengan satu ketikan."
+      },
+      {
+        "title": "Navigator Helaian Excel",
+        "description": "Tukar dengan lancar antara helaian buku kerja (.xlsx) bersama carian kata kunci langsung."
+      },
+      {
+        "title": "Eksport PDF & Perisai Memori 10 MB",
+        "description": "Eksport sebarang dokumen yang dibuka ke PDF dengan perlindungan RAM untuk fail bersaiz besar."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Buka Dokumen",
+        "description": "Ketik \"Buka Fail\" dan pilih fail .docx, .xlsx, .csv, .md atau .txt daripada storan."
+      },
+      {
+        "title": "Baca, Cari & Zum",
+        "description": "Gunakan kawalan A-/A+ untuk melaraskan saiz teks dan bar carian untuk melompat ke kandungan tertentu."
+      },
+      {
+        "title": "Eksport ke PDF",
+        "description": "Ketik eksport untuk menjana salinan PDF bersih yang sedia dikongsi."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Storan Fail",
+        "usage": "Memilih dan membaca dokumen daripada folder storan telefon."
+      }
+    ]
+  },
+  "notas-voz-4all": {
+    "name": "Nota Suara 4All",
+    "tagline": "Perakam suara fideliti tinggi dengan jeda/sambung, tag kategori dan pemangkasan tidak merosakkan.",
+    "summary": "Rakam mesyuarat ketika skrin padam dalam M4A/AAC, jeda dan sambung, susun dengan tag, cari secara langsung dan kawal kelajuan main balik.",
+    "accountExplanation": "Semua rakaman M4A, tag kategori dan pemangkasan anda kekal secara eksklusif pada peranti anda. Tiada akaun, tiada awan dan tiada had masa buatan.",
+    "features": [
+      {
+        "title": "Jeda/Sambung & Rakaman Skrin Padam",
+        "description": "Jeda dan sambung serta-merta serta rakam berjam-jam secara berterusan di latar belakang."
+      },
+      {
+        "title": "Carian Langsung & Tag Kategori",
+        "description": "Susun memo mengikut kategori (Kerja, Peribadi, Idea, Mesyuarat) dan tapis serta-merta."
+      },
+      {
+        "title": "Kelajuan Boleh Ubah (1x / 1.5x / 2x)",
+        "description": "Percepatkan main balik sambil mengekalkan pic vokal semula jadi."
+      },
+      {
+        "title": "Pemangkasan Tidak Merosakkan & Tetap Semula",
+        "description": "Tetapkan penanda mula/tamat main balik tanpa mengubah fail asal, dengan tetap semula 1 ketikan."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Rakam, Jeda & Sambung",
+        "description": "Ketik butang mikrofon. Jeda, sambung atau kunci skrin tanpa mengganggu rakaman."
+      },
+      {
+        "title": "Tag & Cari",
+        "description": "Berikan tajuk dan tag kategori untuk mencari sebarang rakaman dengan cepat."
+      },
+      {
+        "title": "Main, Pangkas & Kongsi",
+        "description": "Tukar kelajuan main balik, tetapkan julat pangkas dan kongsi fail M4A secara terus."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Mikrofon (expo-av)",
+        "usage": "Merakam bunyi sekeliling semasa rakaman suara."
+      },
+      {
+        "name": "Perkhidmatan Audio Latar Belakang",
+        "usage": "Mengekalkan rakaman aktif semasa skrin dikunci."
+      }
+    ]
+  },
+  "qr-4all": {
+    "name": "QR 4All",
+    "tagline": "Penjana & pengimbas QR dengan penggayaan tersuai, logo kekal dan sandaran JSON tempatan.",
+    "summary": "Cipta kod QR statik dalam 10 format dengan kecerunan, bingkai dan logo tersuai (Tahap H), imbas QR/kod bar dan sandarkan secara tempatan.",
+    "accountExplanation": "Pengimbas, studio reka bentuk QR, logo tersimpan dan sejarah berfungsi 100% luar talian. Eksport atau pulihkan sejarah sebagai JSON setiap kali anda menukar telefon.",
+    "features": [
+      {
+        "title": "10 Format QR Statik",
+        "description": "Wi-Fi, URL, WhatsApp, Kenalan vCard, Telefon, E-mel, SMS, Bitcoin, PayPal dan Teks."
+      },
+      {
+        "title": "Pratetap SVG & Logo Galeri Kekal",
+        "description": "10 ikon vektor terbina dalam atau logo tersuai anda sendiri yang disimpan secara kekal pada peranti."
+      },
+      {
+        "title": "Warna, Kecerunan & Bingkai CTA",
+        "description": "Kecerunan dua tona dan bingkai boleh disunting dengan lebihan automatik Tahap H (30%)."
+      },
+      {
+        "title": "Pengimbas \"QR Sahaja\" atau \"QR + Kod Bar\"",
+        "description": "Tukar mod imbasan untuk mengelakkan bacaan tidak sengaja menggunakan kamera langsung, lampu suluh atau foto galeri."
+      },
+      {
+        "title": "Sandaran & Pemulihan JSON Tempatan",
+        "description": "Eksport dan import koleksi QR tersimpan anda tanpa sebarang akaun."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Pilih Format",
+        "description": "Dalam \"Kandungan\", pilih format (Wi-Fi, WhatsApp, vCard, dll.) dan isikan medan."
+      },
+      {
+        "title": "Sesuaikan Gaya & Logo",
+        "description": "Dalam \"Reka Bentuk\", pilih warna atau kecerunan, tambah pratetap SVG atau logo tersuai dan bingkai CTA."
+      },
+      {
+        "title": "Simpan, Kongsi atau Imbas",
+        "description": "Eksport PNG HD ke galeri atau gunakan pengimbas dalam mod QR Sahaja / QR + Kod Bar."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Kamera (expo-camera)",
+        "usage": "Mengimbas kod QR dan kod bar secara langsung."
+      },
+      {
+        "name": "Galeri Foto",
+        "usage": "Mengimbas QR daripada foto, memuat naik logo tersuai dan menyimpan kod yang dijana."
+      }
+    ]
+  },
+  "zip-4all": {
+    "name": "ZIP 4All",
+    "tagline": "Pengarkib dan pengekstrak ZIP dengan penyulitan AES-256 serta pengekstrakan fail terpilih.",
+    "summary": "Mampatkan fail dengan atau tanpa kata laluan AES-256, periksa kandungan arkib dan ekstrak semua atau hanya fail yang dipilih.",
+    "accountExplanation": "Berjalan 100% pada CPU peranti dan storan tempatan anda. Tiada akaun diperlukan dan tiada fail pernah meninggalkan telefon anda.",
+    "features": [
+      {
+        "title": "Penyulitan AES-256 Kukuh",
+        "description": "Lindungi arkib anda dengan penyulitan kata laluan bertaraf bank (zip4j natif)."
+      },
+      {
+        "title": "Pemeriksaan Arkib & Ekstrak Terpilih",
+        "description": "Senaraikan kandungan ZIP sebelum menyahzip dan pilih hanya fail tepat yang anda perlukan."
+      },
+      {
+        "title": "Pratonton Foto & Teks Terbina Dalam",
+        "description": "Pratonton imej (.jpg, .png, .webp) dan teks (.txt, .json, .csv, .md) secara tempatan."
+      },
+      {
+        "title": "Metrik Pemampatan",
+        "description": "Semak saiz awal, saiz arkib akhir dan peratusan ruang yang tepat dijimatkan."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Mampatkan Fail",
+        "description": "Pilih foto atau dokumen daripada peranti anda. Secara pilihan, lindungi dengan kata laluan AES-256."
+      },
+      {
+        "title": "Periksa Fail ZIP",
+        "description": "Buka mana-mana fail .zip untuk menyemak kandungan dalamannya sebelum mengekstrak."
+      },
+      {
+        "title": "Ekstrak Semua atau Terpilih",
+        "description": "Nyahzip keseluruhan arkib atau pilih entri individu untuk disimpan atau dikongsi."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Storan Tempatan",
+        "usage": "Membaca dan menulis fail arkib dalam folder peranti tempatan."
+      }
+    ]
+  },
+  "fotos-ligeras-4all": {
+    "name": "Foto Ringan 4All",
+    "tagline": "Pemampat foto berkelompok dengan perisai privasi EXIF dan putaran 90°.",
+    "summary": "Kecilkan saiz foto sehingga 90%, tanggalkan metadata GPS/EXIF secara automatik, putar 90° dan bandingkan ketajaman sebelum/selepas.",
+    "accountExplanation": "Pemampatan dan penanggalan metadata EXIF berjalan 100% pada GPU/CPU peranti anda. Foto peribadi anda tidak pernah meninggalkan telefon.",
+    "features": [
+      {
+        "title": "Perisai Privasi EXIF",
+        "description": "Menanggalkan koordinat GPS dan metadata kamera secara automatik semasa pengekodan semula sebelum dikongsi."
+      },
+      {
+        "title": "Putaran 90° & Gelangsar Visual",
+        "description": "Putar foto yang senget sebelum pemampatan dan sahkan kejelasan dengan gelangsar sebelum/selepas."
+      },
+      {
+        "title": "Pratetap Kelompok Pintar",
+        "description": "Pratetap satu ketikan untuk WhatsApp, E-mel (<2MB), Penjimatan Maksimum dan Kualiti Tinggi."
+      },
+      {
+        "title": "Album Galeri Khusus",
+        "description": "Menyimpan ke dalam \"Fotos Ligeras\" tanpa pernah menulis ganti gambar asal anda."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Pilih Foto",
+        "description": "Pilih satu atau berbilang imej daripada galeri anda."
+      },
+      {
+        "title": "Putar & Pilih Pratetap",
+        "description": "Putar 90° jika perlu dan pilih WhatsApp, E-mel, Penjimatan Maksimum atau kualiti tersuai."
+      },
+      {
+        "title": "Bandingkan & Simpan",
+        "description": "Semak penjimatan MB, sahkan perlindungan EXIF, dan simpan atau kongsi."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Galeri Foto (expo-media-library)",
+        "usage": "Membaca foto asal dan menyimpan salinan termampat ke dalam album khusus."
+      }
+    ]
+  },
+  "lupa-4all": {
+    "name": "Kanta Pembesar 4All",
+    "tagline": "Kanta pembesar digital dengan pratetap 1x–4x, bingkai beku jelas dan penapis kontras perubatan.",
+    "summary": "Baca label dan cetakan halus dengan pratetap zum sebelah tangan 1x/2x/3x/4x, tangkapan bingkai beku jelas, penapis penglihatan rendah dan lampu suluh.",
+    "accountExplanation": "Utiliti bantuan penglihatan tempatan sepenuhnya tanpa penggunaan internet. Kebenaran galeri hanya diminta apabila anda menyimpan bingkai beku.",
+    "features": [
+      {
+        "title": "Pratetap Zum Sebelah Tangan (1x–4x)",
+        "description": "Lompat terus ke 1x, 2x, 3x atau 4x atau laraskan halus menggunakan gelangsar lancar."
+      },
+      {
+        "title": "Bingkai Beku Jelas Sebenar",
+        "description": "Tangkap bingkai pegun berkejelasan tinggi untuk dibaca dengan selesa dan simpan mengikut keperluan."
+      },
+      {
+        "title": "Penapis Kontras Tinggi Klinikal",
+        "description": "Mod Kuning/Hitam, Songsang dan Hitam & Putih direka khas untuk bacaan penglihatan rendah."
+      },
+      {
+        "title": "Lampu Suluh LED Terbina Dalam",
+        "description": "Terangi label dan menu restoran yang malap dengan satu ketikan."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Halakan & Zum",
+        "description": "Halakan pada teks, ketik pratetap 1x, 2x, 3x atau 4x dan hidupkan lampu suluh jika malap."
+      },
+      {
+        "title": "Bekukan Bingkai",
+        "description": "Ketik \"Bekukan\" untuk merakam bingkai pegun berkejelasan tinggi bagi bacaan selesa."
+      },
+      {
+        "title": "Tapis atau Simpan",
+        "description": "Tukar penapis kontras atau simpan tangkapan beku ke galeri anda mengikut keperluan."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Kamera (expo-camera)",
+        "usage": "Penderia video langsung untuk pembesaran dan kawalan lampu suluh LED."
+      },
+      {
+        "name": "Galeri Foto (Atas permintaan)",
+        "usage": "Hanya diminta apabila anda mengetik Simpan pada tangkapan beku."
+      }
+    ]
+  },
+  "reproductor-4all": {
+    "name": "Pemain Muzik 4All",
+    "tagline": "Pemain luar talian audiofil dengan enjin C++ Google Oboe, Android Auto dan EQ 5-jalur.",
+    "summary": "Audio C++ kependaman ultra rendah dengan sokongan Android Auto natif, 2 mod Rawak, penapis anti-WhatsApp, 8 pratetap EQ dan spektrum EQ langsung.",
+    "accountExplanation": "Pustaka muzik, folder, senarai main dan profil EQ anda kekal 100% pada telefon tanpa akaun, tanpa langganan dan tanpa internet.",
+    "features": [
+      {
+        "title": "Android Auto Natif + Widget Utama 4×1",
+        "description": "Semak imbas baris gilir dan folder dari unit kepala kereta anda dan kawal main balik daripada widget skrin utama 4×1 natif."
+      },
+      {
+        "title": "C++ Google Oboe + EQ 5-Jalur",
+        "description": "Audio C++ jimat kuasa tanpa tersangkut dengan penapis Biquad IIR, pengehad lembut, 8 pratetap dan pemvisual PCM FFT langsung."
+      },
+      {
+        "title": "Penormal Kelantangan (-14 dBFS) & Pudar Pengadun",
+        "description": "Seimbangkan kelantangan merentasi trek secara automatik dan aktifkan pudar lancar 3s/5s dengan langkau senyap awal."
+      },
+      {
+        "title": "Peneroka SAF Rekursif Anti-WhatsApp",
+        "description": "Imbas folder & subfolder melalui SAF atau MediaStore sambil menapis nota suara WhatsApp, serta 2 mod Rawak dan Pemasa Tidur."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Semak Imbas Folder atau Trek",
+        "description": "Mengimbas muzik tempatan (FLAC, MP3, M4A, WAV) secara automatik sambil menapis nota suara WhatsApp."
+      },
+      {
+        "title": "Pilih Pratetap EQ & Pemvisual",
+        "description": "Laraskan 5 jalur atau pilih pratetap Fon Kepala, Pembesar Suara atau Kereta, dan tukar antara 3 mod visual."
+      },
+      {
+        "title": "Sambungkan Bluetooth atau Android Auto",
+        "description": "Nikmati main balik latar belakang dengan kawalan skrin kunci dan integrasi unit kepala kereta natif."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Storan Audio Tempatan",
+        "usage": "Membaca fail muzik tempatan anda sahaja."
+      },
+      {
+        "name": "Perkhidmatan Latar Depan (Audio)",
+        "usage": "Mengekalkan muzik dimainkan semasa dikunci dan pada Android Auto."
+      },
+      {
+        "name": "Sambungan Bluetooth",
+        "usage": "Mengesan fon kepala atau stereo kereta yang disambungkan untuk menggunakan profil EQ sepadan."
+      }
+    ]
+  },
+  "enfoque-4all": {
+    "name": "Fokus 4All",
+    "tagline": "Pemasa Pomodoro tanpa hanyutan masa dengan tag tugasan, bunyi ambien dan penjejakan rentetan.",
+    "summary": "Fokus dalam blok masa dengan tag tugasan aktif, bunyi ambien luar talian, grid ketekalan gaya GitHub dan eksport statistik JSON.",
+    "accountExplanation": "Pemasa, bunyi ambien, log sesi dan rentetan berjalan 100% secara tempatan tanpa akaun dan tanpa pemberitahuan tolak jauh.",
+    "features": [
+      {
+        "title": "Tag Tugasan Aktif & Log Sesi",
+        "description": "Labelkan tugasan yang sedang anda kerjakan bagi setiap blok dan semak sesi selesai terkini anda."
+      },
+      {
+        "title": "Ketepatan Tanpa Hanyutan (AppState)",
+        "description": "Menjejaki masa berlalu dengan tepat walaupun skrin dikunci atau anda menukar aplikasi."
+      },
+      {
+        "title": "Bunyi Ambien Luar Talian",
+        "description": "Audio fokus tempatan berulang (Hujan, Ombak, Kafe, Derau Putih) tanpa internet."
+      },
+      {
+        "title": "Grid Ketekalan & Eksport JSON",
+        "description": "Jejaki rentetan harian dalam matriks gaya GitHub dan kongsi statistik anda secara tempatan."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Tag Tugasan & Pilih Bunyi",
+        "description": "Masukkan label tugasan semasa anda dan pilih senyap atau trek ambien luar talian."
+      },
+      {
+        "title": "Mulakan Blok Fokus",
+        "description": "Ketik \"Mula\" dan bekerja tanpa gangguan sehingga selang masa tamat."
+      },
+      {
+        "title": "Semak Rentetan atau Eksport",
+        "description": "Periksa grid ketekalan anda dan eksport statistik sebagai JSON bila-bila masa."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Audio Tempatan & Haptik",
+        "usage": "Memainkan bunyi ambien dan loceng tamat tempatan."
+      }
+    ]
+  },
+  "cuentas-4all": {
+    "name": "Kira 4All",
+    "tagline": "Kalkulator tip, pengunjung tersimpan dan pembahagi hidangan berkongsi untuk restoran.",
+    "summary": "Bahagikan bil dalam 1 ketikan dengan tip 0–20%, simpan pengunjung, bahagikan hidangan berkongsi secara berkadar dan bundarkan jumlah tunai.",
+    "accountExplanation": "Alat matematik segera tempatan sepenuhnya. Tiada pendaftaran, tiada telemetri perbelanjaan dan 100% luar talian.",
+    "features": [
+      {
+        "title": "Pil Tip 1 Ketikan & Stepper",
+        "description": "Pil tip pantas 0%–20% dan stepper orang −/+ untuk pengiraan segera."
+      },
+      {
+        "title": "Pengunjung Tersimpan & Hidangan Berkongsi",
+        "description": "Tetapkan hidangan individu atau berkongsi merentasi beberapa rakan dengan tip berkadar."
+      },
+      {
+        "title": "Pembundaran Tunai Pintar",
+        "description": "Membundarkan ke $10, $100 atau $1,000 terdekat untuk memudahkan baki wang tunai fizikal."
+      },
+      {
+        "title": "Penukar Mata Wang & Kongsi",
+        "description": "Tukar simbol mata wang ($, €, £, R$, Bs) dan kongsi pecahan bil melalui sembang."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Masukkan Jumlah & Pengunjung",
+        "description": "Taip jumlah bil dan gunakan −/+ untuk menetapkan bilangan orang yang berkongsi."
+      },
+      {
+        "title": "Laraskan Tip & Pembundaran",
+        "description": "Ketik peratusan tip anda dan aktifkan pembundaran tunai jika membayar secara tunai."
+      },
+      {
+        "title": "Hidangan Individu atau Berkongsi",
+        "description": "Dalam mod Terperinci, tetapkan hidangan kepada seorang atau beberapa pengunjung dan kongsi ringkasan."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Tiada Kebenaran Diperlukan",
+        "usage": "Tiada akses diminta kepada kamera, kenalan atau rangkaian."
+      }
+    ]
+  },
+  "medidas-4all": {
+    "name": "Unit 4All",
+    "tagline": "Penukar luar talian sejagat dengan 10 kategori fizikal/digital, kegemaran dan carian.",
+    "summary": "Tukar merentasi 10 kategori (termasuk Masa, Tekanan, Tenaga dan Data), sematkan penukaran kegemaran dan cari unit serta-merta.",
+    "accountExplanation": "Utiliti matematik 100% luar talian. Tiada akaun, tiada iklan, penukaran segera dalam milisaat.",
+    "features": [
+      {
+        "title": "10 Kategori Luar Talian Lengkap",
+        "description": "Panjang, Jisim, Suhu, Isi Padu, Luas, Kelajuan, Data, Masa, Tekanan dan Tenaga."
+      },
+      {
+        "title": "Penukaran Kegemaran Disematkan",
+        "description": "Simpan pasangan paling kerap digunakan (cth. °C ↔ °F atau km ↔ mi) untuk akses 1 ketikan."
+      },
+      {
+        "title": "Carian Unit Pantas",
+        "description": "Tapis sebarang unit mengikut nama atau simbol terus di dalam modal pemilih."
+      },
+      {
+        "title": "Tukar Pantas & Salin Haptik",
+        "description": "Tukar unit input/output (↔️) dan salin keputusan tepat ke papan keratan dalam satu ketikan."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Pilih Kategori atau Kegemaran",
+        "description": "Pilih daripada 10 kategori atau ketik pasangan kegemaran yang disematkan."
+      },
+      {
+        "title": "Cari Unit & Taip Nilai",
+        "description": "Gunakan bar carian modal untuk mencari unit dengan pantas; keputusan dikemas kini semasa anda menaip."
+      },
+      {
+        "title": "Sematkan atau Salin Keputusan",
+        "description": "Ketik bintang untuk menyematkan sebagai kegemaran atau ketik keputusan untuk menyalin."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Papan Keratan (expo-clipboard)",
+        "usage": "Menyalin nilai yang dikira."
+      }
+    ]
+  },
+  "azar-4all": {
+    "name": "Rawak 4All",
+    "tagline": "Roda bertuah 360° dengan pilihan tersimpan, dadu, lambungan syiling dan penyusun pasukan Fisher-Yates.",
+    "summary": "Buat keputusan adil: putar roda dengan senarai tersimpan, baling dadu, lambung syiling dan bentuk pasukan seimbang tanpa iklan.",
+    "accountExplanation": "Aplikasi 100% luar talian tanpa akaun. Senarai roda anda disimpan secara tempatan dan semua cabutan berjalan secara adil pada peranti anda.",
+    "features": [
+      {
+        "title": "Roda 360° dengan Memori Tempatan",
+        "description": "Roda fizik lancar yang mengingati pilihan tersuai anda merentasi sesi."
+      },
+      {
+        "title": "Pasukan Seimbang (Fisher-Yates)",
+        "description": "Mengocok nama dengan algoritma Fisher-Yates tanpa berat sebelah kepada 2, 3 atau 4 pasukan."
+      },
+      {
+        "title": "Dadu Polihedral & Lambungan Syiling",
+        "description": "Animasi lancar dengan maklum balas haptik terkalibrasi apabila diketik atau digoncang."
+      },
+      {
+        "title": "Cabutan Nombor Unik",
+        "description": "Jana nombor rawak unik dalam julat tersuai tanpa pertindihan."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Pilih Mod Cabutan",
+        "description": "Pilih antara Roda, Dadu, Syiling, Nombor atau Penyusun Pasukan."
+      },
+      {
+        "title": "Konfigurasikan Pilihan",
+        "description": "Tambah item roda (disimpan automatik secara tempatan) atau pilih muka dadu."
+      },
+      {
+        "title": "Ketik atau Goncang",
+        "description": "Ketik butang tindakan atau goncang telefon anda untuk memulakan cabutan."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Maklum Balas Haptik (expo-haptics)",
+        "usage": "Getaran lantunan fizikal semasa balingan dadu dan lambungan syiling."
+      }
+    ]
+  },
+  "festivos-4all": {
+    "name": "Cuti 4All",
+    "tagline": "Kalendar cuti kekal berbilang negara dengan penapis Hujung Minggu Panjang dan kalkulator Hari Bekerja.",
+    "summary": "Semak cuti rasmi merentasi negara, tapis hujung minggu panjang, kira hari bekerja antara tarikh dan eksport ke kalendar anda secara luar talian.",
+    "accountExplanation": "Pengiraan cuti kekal, hujung minggu panjang dan hari bekerja dijalankan secara matematik pada peranti. Tiada akaun dan tiada internet diperlukan.",
+    "features": [
+      {
+        "title": "Pemilih Berbilang Negara Kekal",
+        "description": "Tukar antara Colombia, Mexico, Argentina, Sepanyol, Chile, Peru, AS dan lain-lain; mengingati pilihan anda."
+      },
+      {
+        "title": "Penapis \"Hujung Minggu Panjang Sahaja\"",
+        "description": "Serlahkan semua hujung minggu cuti 3 hari dalam satu ketikan untuk merancang perjalanan dengan mudah."
+      },
+      {
+        "title": "Kalkulator Hari Bekerja Luar Talian",
+        "description": "Kira hari bekerja tepat antara dua tarikh tidak termasuk hujung minggu dan cuti rasmi."
+      },
+      {
+        "title": "Kira Detik Langsung & Eksport Kalendar",
+        "description": "Lihat baki hari sehingga cuti seterusnya dan eksport ke kalendar telefon natif anda."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Pilih Negara & Cuti Seterusnya",
+        "description": "Ketik bendera di atas untuk memilih negara anda (disimpan automatik) dan lihat kira detik."
+      },
+      {
+        "title": "Tapis Hujung Minggu Panjang atau Hari Bekerja",
+        "description": "Togol \"Hujung Minggu Panjang Sahaja\" atau gunakan kalkulator Hari Bekerja luar talian."
+      },
+      {
+        "title": "Eksport ke Kalendar Natif",
+        "description": "Ketik \"Eksport\" untuk menambah cuti kebangsaan ke Google atau Apple Calendar anda."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Kalendar (expo-calendar)",
+        "usage": "Menyimpan acara cuti ke kalendar peribadi anda hanya apabila anda memintanya."
+      }
+    ]
+  },
+  "cv-4all": {
+    "name": "Resume 4All",
+    "tagline": "Pembina resume 100% sedia ATS, studio surat iringan dan penggabung paket kelayakan PDF tanpa tera air.",
+    "summary": "Bina pelbagai resume tersuai merentasi 6 templat (3 ATS tulen + 3 moden), jalankan pemadan kata kunci jawatan luar talian, simpan sijil secara tempatan dan gabungkan bersama CV anda ke dalam satu PDF kemas.",
+    "accountExplanation": "Sejarah kerja, foto, diploma dan sijil anda disimpan secara ketat dalam storan tempatan peribadi telefon anda. Tiada apa-apa dimuat naik ke pelayan pihak ketiga.",
+    "features": [
+      {
+        "title": "6 Templat (3 ATS Tulen + 3 Moden)",
+        "description": "Format ATS satu lajur Harvard, Tech dan Executive ditambah 3 susun atur moden dengan aksen boleh sunting dan foto pilihan."
+      },
+      {
+        "title": "Skor ATS Luar Talian & Pemadan Kata Kunci",
+        "description": "Semak kesediaan ATS, periksa pengekstrakan teks biasa tepat dan padankan kata kunci yang hilang dengan mana-mana deskripsi kerja secara luar talian."
+      },
+      {
+        "title": "Studio Surat Iringan Berpandu",
+        "description": "3 rangka kerja surat iringan terbukti yang disesuaikan untuk sebarang jawatan dengan eksport PDF kemas."
+      },
+      {
+        "title": "Peti Besi Sokongan Tempatan & Penggabung 1-PDF",
+        "description": "Hantar diploma terus melalui Android Share, susun semula dan gabungkan dengan resume anda ke dalam satu PDF menggunakan pdf-lib."
+      },
+      {
+        "title": "Paket Tersimpan & Sandaran JSON Mudah Alih",
+        "description": "Simpan paket permohonan gabungan akhir yang sedia dihantar semula dan sandarkan semua profil resume bila-bila masa."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Isi Profil Kerjaya Anda",
+        "description": "Tambah pengalaman, pendidikan, bahasa dan kemahiran; duplikat profil untuk peranan berbeza."
+      },
+      {
+        "title": "Pilih Templat & Jalankan Semakan ATS",
+        "description": "Pilih Harvard/Tech/Executive atau reka bentuk moden dan sahkan kesediaan ATS sebelum mengeksport."
+      },
+      {
+        "title": "Lampirkan Sijil & Eksport 1 PDF",
+        "description": "Kongsi diploma ke dalam Resume 4All, pilih yang hendak dilampirkan dan eksport PDF bersih tanpa tera air."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Fail / Galeri (Atas permintaan)",
+        "usage": "Mengimport foto profil pilihan atau sijil PDF hanya apabila anda memilihnya."
+      }
+    ]
+  },
+  "recetario-4all": {
+    "name": "Resipi 4All",
+    "tagline": "Buku masakan keluarga luar talian dengan berbilang foto, memo suara, penskala hidangan pintar dan buku PDF pintar boleh kongsi.",
+    "summary": "Kekalkan resipi keluarga sehingga 6 foto, senarai perkakas, nota suara, mod memasak kekal aktif dan buku masakan PDF pintar dengan data terbenam untuk import semula 1 ketikan.",
+    "accountExplanation": "Resipi, foto teroptimum dan rakaman suara anda kekal secara tempatan pada peranti anda. PDF pintar yang dikongsi melalui pemesejan dihantar terus rakan-ke-rakan tanpa akaun awan.",
+    "features": [
+      {
+        "title": "Resipi Kaya + Pemilih Perkakas Pantas",
+        "description": "Sehingga 6 foto dioptimumkan automatik, senarai pilih-banyak perkakas & peralatan (+ entri manual), bab tersuai dan memo suara M4A."
+      },
+      {
+        "title": "Penskala Hidangan Kulinari Pintar",
+        "description": "Skalakan hidangan naik atau turun dengan pecahan masakan sebenar automatik (¼, ½, ¾, ⅓, ⅔)."
+      },
+      {
+        "title": "Mod Memasak Kekal Aktif",
+        "description": "Bahan boleh tanda semak, arahan langkah demi langkah besar dan pemasa terbina dalam lebar penuh sambil memastikan skrin kekal menyala."
+      },
+      {
+        "title": "Buku Masakan PDF Pusaka (3 Gaya) + Audio",
+        "description": "Bina buku masakan PDF berhias dengan kulit dan indeks; import semula 1 ketikan memadankan PDF + nota suara secara automatik walaupun dikongsi melalui WhatsApp."
+      },
+      {
+        "title": "Pengimport WhatsApp & Schema.org",
+        "description": "Tampal resipi teks biasa daripada sembang atau JSON berstruktur dan tukarkannya menjadi kad resipi kemas serta-merta."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Cipta atau Import Resipi",
+        "description": "Tambah bahan, langkah, foto, perkakas dan nota suara pilihan—atau tampal resipi daripada sembang."
+      },
+      {
+        "title": "Masak Bebas Tangan",
+        "description": "Skalakan hidangan dan masuk ke Mod Memasak untuk menanda bahan dengan skrin kekal menyala dan pemasa."
+      },
+      {
+        "title": "Bina & Kongsi Buku PDF Pintar",
+        "description": "Pilih resipi kegemaran anda, jana buku masakan PDF pintar dan kongsi PDF + audio bersama-sama."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Mikrofon (Pilihan)",
+        "usage": "Merakam nota suara tempatan yang dilampirkan pada resipi hanya apabila anda mengetik rakam."
+      },
+      {
+        "name": "Galeri (Atas permintaan)",
+        "usage": "Memilih foto hidangan untuk dioptimumkan dan disimpan secara tempatan."
+      }
+    ]
+  },
+  "ciclo-4all": {
+    "name": "Kitaran 4All",
+    "tagline": "Penjejak haid lunar 100% peribadi dengan 9 tema warna penuh, carta aliran 6 kitaran, mod kehamilan dan widget 2×2.",
+    "summary": "Direka untuk privasi mutlak tanpa akaun atau internet: persediaan 4 langkah dengan unjuran 6 bulan, 9 tema warna permukaan penuh, audit haid 1 ketikan, log harian dengan 25 gejala berikon dan 6 modul pilihan, mod kehamilan ringan, kunci biometrik + FLAG_SECURE, laporan PDF ginekologi dan sandaran disulitkan AES-256-GCM.",
+    "accountExplanation": "Rekod kesihatan intim anda tidak pernah meninggalkan telefon atau menyentuh sebarang pelayan awan. Merangkumi sandaran disulitkan AES-256-GCM + PBKDF2 (120,000 lelaran) dan pilihan padam kecemasan.",
+    "features": [
+      {
+        "title": "Kalendar Lunar 6 Bulan & Audit Haid 1 Ketikan",
+        "description": "Mengunjurkan 6 bulan dengan penanda subur bulan sabit, puncak ovulasi bulan purnama bercahaya dan nombor hari kitaran; laraskan hari lalu atau hadapan dengan mudah."
+      },
+      {
+        "title": "9 Tema Warna Permukaan Penuh + Mod Kehamilan",
+        "description": "Sesuaikan latar belakang halaman, kad dan aksen merentasi 9 tema lengkap (Cerah/Gelap, Rose, Lavender, Plum, Sky, Coral, Sage) atau tukar ke Mod Kehamilan ringan."
+      },
+      {
+        "title": "Log Harian Visual & Carta Aliran 6 Kitaran",
+        "description": "Jalur mingguan, 25 gejala berikon, 6 modul boleh togol (air, mukus serviks, berat/suhu, ujian, keintiman, pemeriksaan payudara) dan carta bar dengan garisan purata."
+      },
+      {
+        "title": "Privasi Sebenar (Biometrik + FLAG_SECURE + AES-256)",
+        "description": "Kunci cap jari/PIN, sekatan tangkapan skrin, sandaran tempatan disulitkan AES-256-GCM dan widget 2×2 yang 100% terselindung."
+      },
+      {
+        "title": "Laporan PDF Ginekologi Klinikal",
+        "description": "Eksport ringkasan perubatan kemas dengan tempoh kitaran, fasa luteal, gejala utama, tanda vital dan nota untuk lawatan doktor."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Persediaan Berpandu 4 Langkah",
+        "description": "Tetapkan tempoh haid biasa, panjang kitaran dan tarikh mula terakhir untuk mengunjurkan 6 bulan berikutnya serta-merta."
+      },
+      {
+        "title": "Pilih Tema & Log Hari Anda",
+        "description": "Pilih daripada 9 tema warna penuh dalam Tetapan, log gejala/air/tanda vital dalam Hari Ini atau ketik Sunting untuk melaraskan hari haid."
+      },
+      {
+        "title": "Semak Carta atau Eksport PDF Klinikal",
+        "description": "Periksa carta bar 6 kitaran, tukar ke Mod Kehamilan apabila perlu atau eksport PDF ginekologi / sandaran AES-256 anda."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Pemberitahuan Tempatan (Pilihan)",
+        "usage": "Memaparkan peringatan tempatan neutral AlarmManager hanya jika anda mengaktifkannya."
+      },
+      {
+        "name": "Biometrik (Pilihan)",
+        "usage": "Membuka kunci aplikasi secara tempatan dengan cap jari atau PIN."
+      }
+    ]
+  },
+  "medicinas-4all": {
+    "name": "Ubat 4All",
+    "tagline": "Penjejak ubat keluarga dengan Mod Warga Emas, format masa 12j/24j, janji temu/ujian, peti besi PDF perubatan dan 2 widget tatal (4×2 & 5×3).",
+    "summary": "Urus ubat seluruh keluarga secara luar talian: penjadual automatik selang \"Mula Sekarang\", Mod Warga Emas berbutang gergasi, jam 12j AM/PM atau 24j, janji temu & ujian makmal, peti besi PDF perubatan serta 2 widget tatal (4×2 & 5×3).",
+    "accountExplanation": "Profil klinikal keluarga, ubat-ubatan, preskripsi dan keputusan makmal anda kekal ketat pada telefon dengan kunci biometrik, FLAG_SECURE dan sandaran disulitkan AES-256-GCM.",
+    "features": [
+      {
+        "title": "Profil Keluarga Tanpa Had + Kad Klinikal",
+        "description": "Foto pilihan, jenis darah, insurans, alahan, doktor, kenalan kecemasan dan Kad PDF Kecemasan boleh cetak."
+      },
+      {
+        "title": "Penjadual Automatik \"Mula Sekarang\" + Pembilang Stok",
+        "description": "Masukkan cth. 30 pil setiap 4 jam untuk membina semua waktu secara automatik, amaran AlarmManager tempatan dan amaran stok rendah."
+      },
+      {
+        "title": "Mod Warga Emas (A+), 12j/24j & 2 Widget Tatal",
+        "description": "Butang gergasi DIAMBIL / +15 MIN, togol 12j AM/PM atau 24j, bantuan visual pil dan 2 widget utama tatal (4×2 & 5×3) dengan janji temu mingguan."
+      },
+      {
+        "title": "Janji Temu & Ujian Makmal dengan Amaran",
+        "description": "Jejaki lawatan dan ujian makmal bersama nota persediaan (cth. berpuasa) dan peringatan awal tempatan."
+      },
+      {
+        "title": "Peti Besi Dokumen Perubatan (Kongsi-Ke PDF)",
+        "description": "Kongsi preskripsi dan PDF makmal terus daripada WhatsApp/Fail ke Belum Ditetapkan atau folder tempatan peribadi pesakit."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Cipta Profil Keluarga",
+        "description": "Tambah pesakit dan isikan profil klinikal kecemasan mereka secara pilihan."
+      },
+      {
+        "title": "Jadualkan Ubat & Tambah Widget 4×2",
+        "description": "Gunakan \"Mula Sekarang\" (bilangan pil + selang) atau waktu tetap, dan letakkan widget 4×2 di skrin utama anda."
+      },
+      {
+        "title": "Simpan Preskripsi & PDF Makmal",
+        "description": "Kongsi mana-mana PDF perubatan ke dalam Ubat 4All dan tetapkannya kepada pesakit yang betul dalam 1 ketikan."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Penggera & Pemberitahuan Tempatan",
+        "usage": "Menghidupkan amaran ubat dan janji temu tempatan tepat pada masanya secara luar talian."
+      },
+      {
+        "name": "Biometrik (Pilihan)",
+        "usage": "Mengunci rekod perubatan dan mengaktifkan mod widget terselindung."
+      }
+    ]
+  },
+  "estudio-4all": {
+    "name": "Studio Foto 4All",
+    "tagline": "Editor foto GPU OpenGL ES 2.0: 92 penapis split-tone, mod kecantikan dwisisi, pelekat/teks boleh putar dan sifar tera air.",
+    "summary": "Sunting foto dengan lancar pada mana-mana peranti Android: enjin shader Kotlin/OpenGL ES 2.0 kekal dengan 92 penapis split-tone, mod kecantikan dwisisi YCbCr 13-ketik, gelangsar sentuh, pelekat & teks boleh seret/ubah saiz/putar dengan eksport 1:1 dan pratonton bebas kelipan.",
+    "accountExplanation": "Semua penggredan warna, penapis dan sentuhan semula berjalan ketat pada GPU tempatan peranti anda. Foto anda tidak pernah menyentuh awan dan dieksport bersih ke Pictures/Estudio 4All.",
+    "features": [
+      {
+        "title": "Enjin GPU OpenGL ES 2.0 (Sifar Kelipan)",
+        "description": "Konteks EGL kekal hangat dengan togol Sebelum/Selepas penimbal berganda 0 ms dan eksport resolusi penuh sehingga 4096 px."
+      },
+      {
+        "title": "92 Penapis Split-Tone & Resipi Tersimpan",
+        "description": "Koleksi Potret, 35mm, Sinema, Makanan, Kembara, Hitam-Putih, Pastel dan Klasik dengan split-toning sebenar, lengkung-S filem dan resipi tersuai."
+      },
+      {
+        "title": "Mod Kecantikan Dwisisi + Gelangsar Sentuh",
+        "description": "Pelicinan dwisisi peka kulit YCbCr 13-ketik mengurangkan cela/liang dan mencerahkan kulit sambil mengekalkan ketajaman mata dan rambut."
+      },
+      {
+        "title": "Pelekat SVG & Teks Interaktif (Eksport 1:1)",
+        "description": "Seret, ubah saiz, putar dan padam × 1 ketikan terus pada foto; eksport AndroidX PathParser natif sepadan 1:1 dengan pratonton."
+      },
+      {
+        "title": "Banding Segera & Buat Asal/Semula Penuh",
+        "description": "Perbandingan Sebelum/Selepas tanpa kelipan dan sejarah Buat Asal/Semula penuh merangkumi penapis, pelarasan, pelekat dan teks."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Pilih Foto daripada Galeri Anda",
+        "description": "Buka mana-mana imej; enjin GPU menjana pratonton langsung 1080 px yang lancar serta-merta."
+      },
+      {
+        "title": "Gunakan Penapis, Gelangsar Pro & Tindihan",
+        "description": "Semak imbas 80 penapis, laraskan gelangsar Pro atau sentuhan semula semula jadi dan tambah pelekat, teks, bingkai atau mozek privasi."
+      },
+      {
+        "title": "Eksport Resolusi Penuh Tanpa Tera Air",
+        "description": "Simpan terus ke Pictures/Estudio 4All pada kualiti penuh (sehingga 4096 px) dengan bersih sepenuhnya."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Galeri (Tulis-sahaja semasa simpan)",
+        "usage": "Menyimpan foto suntingan anda ke Pictures/Estudio 4All melalui MediaStore."
+      }
+    ]
+  },
+  "videos-ligeros-4all": {
+    "name": "Video Ringan 4All",
+    "tagline": "Mampat, pangkas dan tukar video kepada MP4, HEVC (-40%) atau audio M4A sehingga 80% lebih ringan dalam 3 ketikan.",
+    "summary": "Kecilkan saiz video secara drastik sambil mengekalkan kejelasan melalui AndroidX Media3 dipercepatkan perkakasan. Merangkumi profil Ringan/Seimbang/Tinggi, 480p/720p/1080p/Asal, pangkas pantas, pengekstrakan audio M4A dan tindakan sejarah terus.",
+    "accountExplanation": "Semua pemampatan berjalan secara tempatan pada pengekod video perkakasan telefon anda (MediaCodec). Video anda tidak pernah meninggalkan peranti dan disimpan terus ke Movies/Videos Ligeros 4All.",
+    "features": [
+      {
+        "title": "Sehingga 80% Lebih Kecil melalui Perkakasan",
+        "description": "AndroidX Media3 Transformer natif dengan profil Ringan, Seimbang dan Tinggi, 480p/720p/1080p/Asal dan penganggar saiz langsung."
+      },
+      {
+        "title": "MP4 H.264, HEVC (H.265) & Audio M4A",
+        "description": "Pilih keserasian sejagat (H.264), penjimatan tambahan 40% dengan HEVC, atau ekstrak audio M4A tulen ke Music/Videos Ligeros 4All."
+      },
+      {
+        "title": "Pangkas Pantas & Bisu Audio",
+        "description": "Pangkas mula dan tamat dengan butang ketepatan ±1s / ±5s dan bisukan audio secara pilihan untuk pemampatan maksimum."
+      },
+      {
+        "title": "Sejarah Pintar dengan Tindakan",
+        "description": "Buka atau kongsi fail termampat terus daripada sejarah, dengan pengesanan automatik jika fail telah dipadam atau dialihkan."
+      },
+      {
+        "title": "Diperkukuh untuk Video Panjang",
+        "description": "Memastikan skrin kekal menyala semasa pengekodan dan menyemak ruang cakera kosong (StatFs) sebelum bermula."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Pilih Video Anda",
+        "description": "Ketik untuk membuka pemilih galeri natif (tiada kebenaran storan mengganggu) dan semak saiz serta tempoh."
+      },
+      {
+        "title": "Pilih Format, Kualiti & Pangkas",
+        "description": "Pilih MP4, HEVC atau M4A, tentukan tahap pemampatan serta resolusi dan pangkas secara pilihan."
+      },
+      {
+        "title": "Mampat, Simpan & Kongsi",
+        "description": "Bandingkan penjimatan Sebelum lwn Selepas, simpan ke Galeri dalam 1 ketikan atau kongsi terus ke WhatsApp."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Storan (MediaStore Tulis-Sahaja)",
+        "usage": "Menyimpan video termampat atau audio M4A ke dalam Movies / Music tanpa kebenaran bacaan menyeluruh."
+      }
+    ]
+  },
+  "video-4all": {
+    "name": "Video 4All",
+    "tagline": "Editor video sosial GPU Media3 berbilang trek: 92 penapis, speed ramp, PIP, sari kata SRT, alih suara dan pemampatan HEVC.",
+    "summary": "Sunting Reels, TikTok dan Shorts 100% luar talian tanpa tera air. Menampilkan pratonton TextureView langsung (putar, cermin, peralihan animasi, skrin penuh), pengurus lapisan susunan-Z boleh seret, 92 penapis GPU, pengimport .srt, alih suara disegerakkan dan eksport fleksibel 480p/720p/1080p, H.264, HEVC atau M4A.",
+    "accountExplanation": "Semua pemaparan berbilang trek, shader GPU dan eksport berjalan pada peranti melalui AndroidX Media3 (Apache 2.0). Projek anda disimpan secara tempatan dengan sandaran atomik .bak dan tidak pernah meninggalkan telefon.",
+    "features": [
+      {
+        "title": "Suntingan GPU Berbilang Trek (AndroidX Media3)",
+        "description": "Pangkas, pisah, duplikat, bingkai beku, putar, cermin, guna peralihan GPU dan laraskan speed ramp tanpa tera air."
+      },
+      {
+        "title": "92 Penapis Split-Tone & Lapisan Susunan-Z",
+        "description": "Urus klip, teks, pelekat SVG vektor, PIP dan sari kata .srt daripada pengurus lapisan berbilang trek boleh seret."
+      },
+      {
+        "title": "Alih Suara, Muzik & Pratonton Skrin Penuh",
+        "description": "Rakam alih suara atau ekstrak audio daripada video, adun tahap secara langsung dan semak semuanya skrin penuh pada TextureView."
+      },
+      {
+        "title": "Eksport Pro & Pemampatan Terbina Dalam",
+        "description": "Eksport dalam 480p/720p/1080p pada 30/60 FPS, kadar bit Tinggi/Seimbang/Ringan, MP4 H.264, HEVC (-40%) atau audio M4A sahaja."
+      },
+      {
+        "title": "Diperkukuh untuk Projek Panjang",
+        "description": "Storan projek atomik .bak, pengesanan media hilang, kitar semula bitmap tindihan, pengawal cakera StatFs dan eksport skrin kekal menyala."
+      }
+    ],
+    "manualSteps": [
+      {
+        "title": "Cipta Projek & Nisbah Aspek",
+        "description": "Pilih 9:16, 4:5, 1:1 atau 16:9 dan import klip video serta foto anda daripada galeri."
+      },
+      {
+        "title": "Sunting Klip, Audio, Penapis & Lapisan",
+        "description": "Perhalusi pangkasan, penapis GPU, teks, pelekat, alih suara dan hierarki lapisan."
+      },
+      {
+        "title": "Eksport dalam Format Ideal Anda",
+        "description": "Pilih resolusi, FPS dan format (H.264, HEVC atau M4A) lalu simpan terus ke Movies/Video 4All."
+      }
+    ],
+    "permissions": [
+      {
+        "name": "Kamera & Mikrofon (Pilihan)",
+        "usage": "Merakam alih suara atau merakam klip hanya apabila diminta."
+      },
+      {
+        "name": "Galeri (MediaStore)",
+        "usage": "Mengimport klip dan menyimpan video dieksport ke Movies/Video 4All."
+      }
+    ]
+  }
+}
