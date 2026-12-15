@@ -3,7 +3,7 @@
     "version":  "1.0.4",
     "releaseTag":  "v1.0.4",
     "latest_release":  "v1.0.4",
-    "updated_at":  "2026-12-11",
+    "updated_at":  "2026-12-14",
     "updatedAt":  "2026-12-11T06:02:31Z",
     "portalUrl":  "https://apps4all.mauriciosg.com",
     "releasesUrl":  "https://github.com/RedStabros/apps-4all/releases/latest",
@@ -147,6 +147,13 @@
                                       "downloadUrl":  "https://github.com/RedStabros/apps-4all/releases/download/estudio-4all-v1.0.0/estudio-4all-v1.0.0.apk",
                                       "sha256":  "afe16d849669d7d51a2f82fb68f4fb50e594953d54c06667b03782d0cdfaf6c7",
                                       "sizeMB":  48.33
-                                  }
+                                  },
+                 "videos-ligeros-4all":  {
+                                             "version":  "1.0.0",
+                                             "versionCode":  1,
+                                             "downloadUrl":  "https://github.com/RedStabros/apps-4all/releases/download/videos-ligeros-4all-v1.0.0/videos-ligeros-4all-v1.0.0.apk",
+                                             "sha256":  "b1b85653d46b9eab954ff0a8025ae62161bcdf09183c9e8b2a8efd81d7da51ea",
+                                             "sizeMB":  50.83
+                                         }
              }
 }

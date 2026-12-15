@@ -1,0 +1,59 @@
+{
+  "expo": {
+    "name": "Videos Ligeros 4All",
+    "slug": "videos-ligeros-4all",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.apps4all.videosligeros4all",
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "Accede a tu galería para seleccionar los videos que deseas comprimir localmente.",
+        "NSPhotoLibraryAddUsageDescription": "Guarda los videos comprimidos en tu galería."
+      }
+    },
+    "android": {
+      "package": "com.apps4all.videosligeros4all",
+      "adaptiveIcon": {
+        "backgroundColor": "#09090b",
+        "foregroundImage": "./assets/android-icon-foreground.png"
+      },
+      "versionCode": 1,
+      "blockedPermissions": [
+        "android.permission.INTERNET"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "./plugins/withVideoCompressor.js",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow Videos Ligeros 4All to access your videos."
+        }
+      ],
+      [
+        "../../packages/ui-components/plugins/withLocalizedAppName.js",
+        {
+          "es": "Videos Ligeros 4All",
+          "en": "Lite Videos 4All",
+          "pt": "Vídeos Leves 4All",
+          "fr": "Vidéos Lite 4All",
+          "de": "Videos Lite 4All",
+          "it": "Video Lite 4All",
+          "id": "Video Ringan 4All"
+        }
+      ]
+    ],
+    "splash": {
+      "image": "./assets/icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#09090b"
+    }
+  }
+}
+

@@ -1,4 +1,4 @@
-// appsData.ts — Fuente de verdad para las 20 aplicaciones del ecosistema 4All en la web (100% Offline)
+// appsData.ts — Fuente de verdad para las 21 aplicaciones del ecosistema 4All en la web (100% Offline)
 export interface AppFeature {
   title: string;
   description: string;
@@ -80,6 +80,7 @@ export const LOCALIZED_APP_NAMES: Record<string, Record<string, string>> = {
   'ciclo-4all':        { es: 'Ciclo 4All',         en: 'Cycle 4All',        pt: 'Ciclo 4All',        fr: 'Cycle 4All',       de: 'Zyklus 4All',      it: 'Ciclo 4All' },
   'medicinas-4all':    { es: 'Medicinas 4All',     en: 'Meds 4All',         pt: 'Remédios 4All',     fr: 'Médicaments 4All', de: 'Medizin 4All',     it: 'Medicine 4All' },
   'estudio-4all':      { es: 'Estudio 4All',       en: 'Photo Studio 4All', pt: 'Estúdio 4All',      fr: 'Studio Photo 4All',de: 'Fotostudio 4All',  it: 'Studio Foto 4All' },
+  'videos-ligeros-4all':{ es: 'Videos Ligeros 4All', en: 'Lite Videos 4All', pt: 'Vídeos Leves 4All', fr: 'Vidéos Lite 4All', de: 'Videos Lite 4All', it: 'Video Lite 4All' },
 };
 
 export function getLocalizedAppName(app: Pick<AppData, 'slug' | 'name'>, lang: string): string {
@@ -1419,6 +1420,72 @@ export const APPS_DATA: AppData[] = [
       { label: 'Catálogo', value: '92 filtros Split-Tone + Belleza 13-tap + 8 packs SVG' },
       { label: 'Exportación', value: 'MediaStore hasta 4096 px · 0 marcas de agua' },
       { label: 'Cuentas / Nube', value: 'Ninguna (100% Offline)' },
+    ],
+  },
+  {
+    slug: 'videos-ligeros-4all',
+    name: 'Videos Ligeros 4All',
+    category: 'utilities',
+    iconUrl: '/icons/videos-ligeros-4all.png',
+    apkUrl: 'https://github.com/RedStabros/apps-4all/releases/download/videos-ligeros-4all-v1.0.0/videos-ligeros-4all-v1.0.0.apk',
+    hasAccountOption: false,
+    tagline: {
+      es: 'Comprime, recorta y convierte videos a MP4, HEVC (-40%) o audio M4A hasta 80% más ligeros en 3 toques.',
+      en: 'Compress, trim, and convert videos to MP4, HEVC (-40%), or M4A audio up to 80% lighter in 3 taps.',
+    },
+    summary: {
+      es: 'Reduce drásticamente el peso de tus videos manteniendo la nitidez gracias a AndroidX Media3 por hardware. Incluye perfiles Ligero/Balanceado/Alta, 480p/720p/1080p/Original, recorte rápido, extracción de audio M4A e historial con acciones directas.',
+      en: 'Dramatically shrink video size while preserving clarity via hardware-accelerated AndroidX Media3. Includes Light/Balanced/High profiles, 480p/720p/1080p/Original, quick trim, M4A audio extraction, and direct history actions.',
+    },
+    accountBadge: {
+      es: '100% Offline • Sin Cuentas',
+      en: '100% Offline • No Accounts',
+    },
+    accountExplanation: {
+      es: 'Toda la compresión se ejecuta en el procesador de video de tu teléfono (MediaCodec). Tus videos nunca se suben a servidores externos y se guardan directo en Movies/Videos Ligeros 4All.',
+      en: 'All compression runs locally on your phone’s hardware video encoder (MediaCodec). Your videos never leave your device and save straight to Movies/Videos Ligeros 4All.',
+    },
+    features: {
+      es: [
+        { title: 'Hasta -80% de Peso por Hardware', description: 'Motor nativo AndroidX Media3 Transformer con perfiles Ligero, Balanceado y Alta, resoluciones 480p/720p/1080p/Original y estimador de tamaño en vivo.', icon: '⚡' },
+        { title: 'MP4 H.264, HEVC (H.265) y Audio M4A', description: 'Elige compatibilidad universal (H.264), ahorro extra del 40% con HEVC o extrae solo el audio en M4A hacia Music/Videos Ligeros 4All.', icon: '🎞️' },
+        { title: 'Recorte Rápido y Silenciado', description: 'Recorta el inicio o final del clip con botones de precisión (±1s / ±5s) y silencia el audio si deseas aún menos peso.', icon: '✂️' },
+        { title: 'Historial Inteligente con Acciones', description: 'Reproduce o comparte tus videos comprimidos directo desde el historial, con detección automática si fueron borrados o movidos.', icon: '📂' },
+        { title: 'Blindado para Videos Largos', description: 'Mantiene la pantalla activa al procesar y verifica espacio libre en disco (StatFs) antes de comenzar.', icon: '🛡️' },
+      ],
+      en: [
+        { title: 'Up to 80% Smaller via Hardware', description: 'Native AndroidX Media3 Transformer with Light, Balanced, and High profiles, 480p/720p/1080p/Original, and live size estimator.', icon: '⚡' },
+        { title: 'MP4 H.264, HEVC (H.265) & M4A Audio', description: 'Choose universal compatibility (H.264), 40% extra savings with HEVC, or extract pure M4A audio into Music/Videos Ligeros 4All.', icon: '🎞️' },
+        { title: 'Quick Trim & Audio Mute', description: 'Trim start and end with ±1s / ±5s precision buttons and optionally mute audio for maximum compression.', icon: '✂️' },
+        { title: 'Smart History with Actions', description: 'Open or share compressed files right from history, with automatic detection if a file was deleted or moved.', icon: '📂' },
+        { title: 'Hardened for Long Videos', description: 'Keeps screen awake during encoding and checks free disk space (StatFs) before starting.', icon: '🛡️' },
+      ],
+    },
+    manualSteps: {
+      es: [
+        { step: 1, title: 'Elige tu Video', description: 'Toca para abrir el selector nativo de galería (0 permisos invasivos) y ver peso y duración reales.' },
+        { step: 2, title: 'Ajusta Formato, Peso y Recorte', description: 'Elige MP4, HEVC o M4A, calidad y resolución, y recorta tramos si lo necesitas.' },
+        { step: 3, title: 'Comprime, Guarda y Comparte', description: 'Compara el ahorro Antes vs Después, guarda en Galería en 1 toque o comparte directo por WhatsApp.' },
+      ],
+      en: [
+        { step: 1, title: 'Pick Your Video', description: 'Tap to open the native gallery picker (zero intrusive storage permissions) and inspect size and duration.' },
+        { step: 2, title: 'Choose Format, Quality & Trim', description: 'Select MP4, HEVC, or M4A, pick compression level and resolution, and optionally trim.' },
+        { step: 3, title: 'Compress, Save & Share', description: 'Compare Before vs After savings, save to Gallery in 1 tap, or share straight to WhatsApp.' },
+      ],
+    },
+    permissions: {
+      es: [
+        { name: 'Almacenamiento (MediaStore Write-Only)', usage: 'Guardar videos comprimidos o audios M4A en Movies / Music sin permisos invasivos.' },
+      ],
+      en: [
+        { name: 'Storage (MediaStore Write-Only)', usage: 'Save compressed videos or M4A audio into Movies / Music without broad read permissions.' },
+      ],
+    },
+    technicalSpecs: [
+      { label: 'Motor Video', value: 'Kotlin + AndroidX Media3 Transformer (Hardware MediaCodec)' },
+      { label: 'Formatos', value: 'MP4 (H.264) · MP4 (HEVC/H.265) · M4A (AAC)' },
+      { label: 'Protecciones', value: 'StatFs Storage Guard + Keep-Screen-On' },
+      { label: 'Permisos de Red', value: '0 (INTERNET bloqueado en manifiesto)' },
     ],
   },
 ];
