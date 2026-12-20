@@ -1535,5 +1535,17 @@
   "vlig_hist_missing": "Đã xóa hoặc di chuyển",
   "vlig_hist_not_saved": "Chưa lưu vào thư viện",
   "vlig_err_open": "Không thể mở tệp này.",
-  "vlig_hist_open": "Mở"
+  "vlig_hist_open": "Mở",
+  "reproductor_mixer_dj": "Mixer DJ (Crossfade)",
+  "reproductor_mixer_dj_desc": "Tự động trộn 2 bài chồng lên nhau + bỏ khoảng lặng",
+  "reproductor_shuffle_order_badge": "Thứ tự ngẫu nhiên",
+  "reproductor_save_list_title": "Lưu danh sách phát",
+  "reproductor_save_list_desc": "Lưu {{count}} bài hát hiện tại để mở bất cứ lúc nào.",
+  "reproductor_search_queue_placeholder": "Tìm bài hát, nghệ sĩ hoặc thư mục...",
+  "reproductor_up_next_priority": "Tiếp theo ({{count}})",
+  "reproductor_clear_priority": "Xóa",
+  "reproductor_no_search_results": "Không tìm thấy trong hàng đợi",
+  "reproductor_play_next_btn": "Phát tiếp theo",
+  "reproductor_folder_ignored_badge": "Đã bỏ qua",
+  "reproductor_unignore_folder": "Bỏ ẩn thư mục"
 }

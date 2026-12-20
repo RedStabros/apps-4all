@@ -1535,5 +1535,17 @@
   "vlig_hist_missing": "An goge ko an matsar",
   "vlig_hist_not_saved": "Ba a adana a gallery ba",
   "vlig_err_open": "Ba a iya buɗe wannan fayil ɗin ba.",
-  "vlig_hist_open": "Buɗe"
+  "vlig_hist_open": "Buɗe",
+  "reproductor_mixer_dj": "DJ Mixer (Crossfade)",
+  "reproductor_mixer_dj_desc": "Haɗa waƙoƙi 2 kai tsaye + tsallake shiru",
+  "reproductor_shuffle_order_badge": "Jerin bazuwar",
+  "reproductor_save_list_title": "Ajiye jerin waƙoƙi",
+  "reproductor_save_list_desc": "Ajiye waƙoƙi {{count}} na yanzu don buɗewa kowane lokaci.",
+  "reproductor_search_queue_placeholder": "Nemi waƙa, mawaƙi ko babban fayil...",
+  "reproductor_up_next_priority": "Na gaba ({{count}})",
+  "reproductor_clear_priority": "Share",
+  "reproductor_no_search_results": "Babu abin da ya dace a layi",
+  "reproductor_play_next_btn": "Ƙara a matsayin na gaba",
+  "reproductor_folder_ignored_badge": "An watsar",
+  "reproductor_unignore_folder": "Dawo da babban fayil"
 }

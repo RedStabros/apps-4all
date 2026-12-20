@@ -1535,5 +1535,17 @@
   "vlig_hist_missing": "Usunięty lub przeniesiony",
   "vlig_hist_not_saved": "Nie zapisano w galerii",
   "vlig_err_open": "Nie można otworzyć tego pliku.",
-  "vlig_hist_open": "Otwórz"
+  "vlig_hist_open": "Otwórz",
+  "reproductor_mixer_dj": "Mikser DJ (Crossfade)",
+  "reproductor_mixer_dj_desc": "Prawdziwe nakładanie 2 utworów + pomijanie ciszy",
+  "reproductor_shuffle_order_badge": "Kolejność losowa",
+  "reproductor_save_list_title": "Zapisz playlistę",
+  "reproductor_save_list_desc": "Zapisz bieżące {{count}} utworów na później.",
+  "reproductor_search_queue_placeholder": "Szukaj utworu, artysty lub folderu...",
+  "reproductor_up_next_priority": "Następne ({{count}})",
+  "reproductor_clear_priority": "Wyczyść",
+  "reproductor_no_search_results": "Brak wyników w kolejce",
+  "reproductor_play_next_btn": "Dodaj jako następny",
+  "reproductor_folder_ignored_badge": "Ignorowany",
+  "reproductor_unignore_folder": "Przestań ignorować folder"
 }

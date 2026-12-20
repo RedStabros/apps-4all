@@ -11,7 +11,34 @@ export interface Track {
   durationMs: number;
   format: "FLAC" | "MP3" | "M4A" | "WAV" | "AAC";
   folder?: string;
+  folderPath?: string;
   lrcUri?: string;
+}
+
+export function normalizeFolderPath(raw: string): string {
+  return raw
+    .replace(/\\/g, "/")
+    .replace(/^\/+|\/+$/g, "")
+    .trim();
+}
+
+export function isFolderPathExcluded(
+  folderPath: string,
+  excludedFolders: string[],
+): boolean {
+  if (!excludedFolders || excludedFolders.length === 0) return false;
+  const norm = normalizeFolderPath(folderPath).toLowerCase();
+  if (!norm) return false;
+  return excludedFolders.some((ex) => {
+    const normEx = normalizeFolderPath(ex).toLowerCase();
+    if (!normEx) return false;
+    // Match exact path, recursive subfolder prefix, or leaf folder name fallback
+    return (
+      norm === normEx ||
+      norm.startsWith(`${normEx}/`) ||
+      norm.endsWith(`/${normEx}`)
+    );
+  });
 }
 
 export interface SavedPlaylist {
@@ -101,6 +128,7 @@ function syncNativeQueue(tracks: Track[]) {
 
 interface AudioPlayerState {
   playlist: Track[];
+  priorityQueue: Track[];
   savedPlaylists: SavedPlaylist[];
   currentTrackIndex: number;
   isPlaying: boolean;
@@ -128,11 +156,21 @@ interface AudioPlayerState {
   // Audiophile DSP options
   normalizationEnabled: boolean;
   mixerFadeSeconds: 0 | 3 | 5;
+  pendingCrossfadeTarget: {
+    trackId: string;
+    fromPriorityQueue: boolean;
+    nextIndex: number;
+    nextShuffleCursor?: number;
+    nextShuffleOrder?: number[];
+  } | null;
 
   // Actions
   setPlaylist: (tracks: Track[], startIndex?: number) => Promise<void>;
   addTracks: (tracks: Track[]) => void;
   addTrackAndPlay: (track: Track) => Promise<void>;
+  enqueueNext: (track: Track) => boolean;
+  removeFromPriorityQueue: (trackId: string) => void;
+  clearPriorityQueue: () => void;
   removeTrack: (id: string) => void;
   clearPlaylist: () => void;
 
@@ -147,6 +185,8 @@ interface AudioPlayerState {
   pause: () => void;
   nextTrack: (fromAutoAdvance?: boolean) => void;
   previousTrack: () => void;
+  prepareCrossfadeNext: () => Promise<void>;
+  commitCrossfadeSwap: () => void;
   seekTo: (positionMs: number) => void;
   updatePosition: (positionMs: number) => void;
 
@@ -170,6 +210,7 @@ export const useAudioPlayerStore = create<AudioPlayerState>()(
   persist(
     (set, get) => ({
       playlist: [],
+      priorityQueue: [],
       savedPlaylists: [],
       currentTrackIndex: 0,
       isPlaying: false,
@@ -192,6 +233,7 @@ export const useAudioPlayerStore = create<AudioPlayerState>()(
       excludedFolders: [],
       normalizationEnabled: false,
       mixerFadeSeconds: 0,
+      pendingCrossfadeTarget: null,
 
       setPlaylist: async (tracks, startIndex = 0) => {
         const safeIdx = Math.max(0, Math.min(startIndex, tracks.length - 1));
@@ -202,6 +244,8 @@ export const useAudioPlayerStore = create<AudioPlayerState>()(
             : [];
         set({
           playlist: tracks,
+          priorityQueue: [],
+          pendingCrossfadeTarget: null,
           currentTrackIndex: tracks.length > 0 ? safeIdx : 0,
           shuffleOrder: newOrder,
           shuffleCursor: 0,
@@ -253,12 +297,42 @@ export const useAudioPlayerStore = create<AudioPlayerState>()(
         }
       },
 
+      enqueueNext: (track) => {
+        const { priorityQueue } = get();
+        if (priorityQueue.some((t) => t.id === track.id)) {
+          return false;
+        }
+        set({ priorityQueue: [...priorityQueue, track] });
+        if (get().mixerFadeSeconds > 0 && get().isPlaying) {
+          get().prepareCrossfadeNext();
+        }
+        return true;
+      },
+
+      removeFromPriorityQueue: (trackId) => {
+        const next = get().priorityQueue.filter((t) => t.id !== trackId);
+        set({ priorityQueue: next });
+        if (get().mixerFadeSeconds > 0 && get().isPlaying) {
+          get().prepareCrossfadeNext();
+        }
+      },
+
+      clearPriorityQueue: () => {
+        set({ priorityQueue: [] });
+        if (get().mixerFadeSeconds > 0 && get().isPlaying) {
+          get().prepareCrossfadeNext();
+        }
+      },
+
       removeTrack: (id) => {
-        const { playlist, currentTrackIndex, shuffleMode } = get();
+        const { playlist, priorityQueue, currentTrackIndex, shuffleMode } = get();
         const filtered = playlist.filter((t) => t.id !== id);
+        const filteredPriority = priorityQueue.filter((t) => t.id !== id);
         if (filtered.length === 0) {
           set({
             playlist: [],
+            priorityQueue: [],
+            pendingCrossfadeTarget: null,
             currentTrackIndex: 0,
             isPlaying: false,
             positionMs: 0,
@@ -279,6 +353,7 @@ export const useAudioPlayerStore = create<AudioPlayerState>()(
               : [];
           set({
             playlist: filtered,
+            priorityQueue: filteredPriority,
             currentTrackIndex: newIdx,
             shuffleOrder: newOrder,
             shuffleCursor: 0,
@@ -292,6 +367,8 @@ export const useAudioPlayerStore = create<AudioPlayerState>()(
         syncNativeQueue([]);
         set({
           playlist: [],
+          priorityQueue: [],
+          pendingCrossfadeTarget: null,
           currentTrackIndex: 0,
           isPlaying: false,
           positionMs: 0,
@@ -345,7 +422,25 @@ export const useAudioPlayerStore = create<AudioPlayerState>()(
             res?.sampleRateHz && res.sampleRateHz > 0 ? res.sampleRateHz : 0;
           if (res?.durationMs && res.durationMs > 0) {
             finalDuration = res.durationMs;
-            set({ durationMs: finalDuration, currentSampleRateHz: nextSampleRate });
+            // Persist learned real duration into playlist item if it was 0
+            if (track.durationMs <= 0) {
+              const updatedList = [...get().playlist];
+              if (updatedList[index] && updatedList[index].id === track.id) {
+                updatedList[index] = {
+                  ...updatedList[index],
+                  durationMs: finalDuration,
+                };
+                set({
+                  playlist: updatedList,
+                  durationMs: finalDuration,
+                  currentSampleRateHz: nextSampleRate,
+                });
+              } else {
+                set({ durationMs: finalDuration, currentSampleRateHz: nextSampleRate });
+              }
+            } else {
+              set({ durationMs: finalDuration, currentSampleRateHz: nextSampleRate });
+            }
           } else {
             set({ currentSampleRateHz: nextSampleRate });
           }
@@ -371,7 +466,10 @@ export const useAudioPlayerStore = create<AudioPlayerState>()(
           0,
         );
         AudioEngine.play();
-        set({ isPlaying: true });
+        set({ isPlaying: true, pendingCrossfadeTarget: null });
+        if (get().mixerFadeSeconds > 0) {
+          get().prepareCrossfadeNext();
+        }
       },
 
       playByMediaId: async (mediaId) => {
@@ -461,6 +559,7 @@ export const useAudioPlayerStore = create<AudioPlayerState>()(
       nextTrack: (fromAutoAdvance = false) => {
         const {
           playlist,
+          priorityQueue,
           currentTrackIndex,
           shuffleMode,
           repeatMode,
@@ -473,10 +572,26 @@ export const useAudioPlayerStore = create<AudioPlayerState>()(
 
         if (playlist.length === 0) return;
 
-        // Repeat One on auto-advance
-        if (fromAutoAdvance && repeatMode === "one") {
+        // Repeat One on auto-advance (only when no priority track is queued)
+        if (fromAutoAdvance && repeatMode === "one" && priorityQueue.length === 0) {
           seekTo(0);
           get().play();
+          return;
+        }
+
+        // Priority FIFO Sub-Queue always wins regardless of shuffle/normal mode
+        if (priorityQueue.length > 0) {
+          const [nextPriority, ...restPriority] = priorityQueue;
+          set({ priorityQueue: restPriority });
+          const existingIdx = playlist.findIndex((t) => t.id === nextPriority.id);
+          if (existingIdx >= 0) {
+            loadTrack(existingIdx);
+            return;
+          }
+          // If removed from main playlist, add and play it
+          const updated = [...playlist, nextPriority];
+          set({ playlist: updated });
+          loadTrack(updated.length - 1);
           return;
         }
 
@@ -566,6 +681,162 @@ export const useAudioPlayerStore = create<AudioPlayerState>()(
         loadTrack(prevIdx);
       },
 
+      prepareCrossfadeNext: async () => {
+        const {
+          mixerFadeSeconds,
+          playlist,
+          priorityQueue,
+          currentTrackIndex,
+          shuffleMode,
+          repeatMode,
+          shuffleOrder,
+          shuffleCursor,
+        } = get();
+
+        if (mixerFadeSeconds <= 0 || playlist.length === 0) {
+          AudioEngine.clearNextTrack();
+          set({ pendingCrossfadeTarget: null });
+          return;
+        }
+
+        // Priority FIFO Sub-Queue first
+        if (priorityQueue.length > 0) {
+          const nextPriority = priorityQueue[0];
+          const existingIdx = playlist.findIndex((t) => t.id === nextPriority.id);
+          const targetIdx = existingIdx >= 0 ? existingIdx : currentTrackIndex;
+          const ok = await AudioEngine.prepareNextTrack(nextPriority.uri);
+          if (ok) {
+            set({
+              pendingCrossfadeTarget: {
+                trackId: nextPriority.id,
+                fromPriorityQueue: true,
+                nextIndex: targetIdx,
+              },
+            });
+          }
+          return;
+        }
+
+        if (repeatMode === "one") {
+          AudioEngine.clearNextTrack();
+          set({ pendingCrossfadeTarget: null });
+          return;
+        }
+
+        let nextIndex = -1;
+        let nextShuffleCursor: number | undefined;
+        let nextShuffleOrder: number[] | undefined;
+
+        if (shuffleMode === "cycle") {
+          let order = shuffleOrder;
+          let cursor = shuffleCursor;
+          if (order.length !== playlist.length) {
+            order = buildFisherYatesCycle(playlist.length, currentTrackIndex);
+            cursor = 0;
+          }
+          if (cursor + 1 < order.length) {
+            nextIndex = order[cursor + 1];
+            nextShuffleCursor = cursor + 1;
+            nextShuffleOrder = order;
+          } else if (repeatMode !== "off") {
+            const freshDeck = buildFisherYatesCycle(
+              playlist.length,
+              -1,
+              currentTrackIndex,
+            );
+            nextIndex = freshDeck[0];
+            nextShuffleCursor = 0;
+            nextShuffleOrder = freshDeck;
+          }
+        } else if (shuffleMode === "full") {
+          if (playlist.length === 1) {
+            nextIndex = 0;
+          } else {
+            let randIdx = Math.floor(Math.random() * playlist.length);
+            if (randIdx === currentTrackIndex) {
+              randIdx =
+                (randIdx + 1 + Math.floor(Math.random() * (playlist.length - 1))) %
+                playlist.length;
+            }
+            nextIndex = randIdx;
+          }
+        } else {
+          if (currentTrackIndex + 1 < playlist.length) {
+            nextIndex = currentTrackIndex + 1;
+          } else if (repeatMode !== "off") {
+            nextIndex = 0;
+          }
+        }
+
+        if (nextIndex < 0 || nextIndex >= playlist.length) {
+          AudioEngine.clearNextTrack();
+          set({ pendingCrossfadeTarget: null });
+          return;
+        }
+
+        const nextTrack = playlist[nextIndex];
+        const ok = await AudioEngine.prepareNextTrack(nextTrack.uri);
+        if (ok) {
+          set({
+            pendingCrossfadeTarget: {
+              trackId: nextTrack.id,
+              fromPriorityQueue: false,
+              nextIndex,
+              nextShuffleCursor,
+              nextShuffleOrder,
+            },
+          });
+        }
+      },
+
+      commitCrossfadeSwap: () => {
+        const { pendingCrossfadeTarget, playlist, priorityQueue } = get();
+        if (!pendingCrossfadeTarget) return;
+
+        let newPriority = priorityQueue;
+        let targetIdx = pendingCrossfadeTarget.nextIndex;
+
+        if (pendingCrossfadeTarget.fromPriorityQueue) {
+          newPriority = priorityQueue.filter(
+            (t) => t.id !== pendingCrossfadeTarget.trackId,
+          );
+          const foundIdx = playlist.findIndex(
+            (t) => t.id === pendingCrossfadeTarget.trackId,
+          );
+          if (foundIdx >= 0) targetIdx = foundIdx;
+        }
+
+        const track = playlist[targetIdx];
+        if (!track) return;
+
+        set({
+          currentTrackIndex: targetIdx,
+          priorityQueue: newPriority,
+          positionMs: 0,
+          durationMs: track.durationMs,
+          pendingCrossfadeTarget: null,
+          ...(pendingCrossfadeTarget.nextShuffleOrder
+            ? { shuffleOrder: pendingCrossfadeTarget.nextShuffleOrder }
+            : {}),
+          ...(pendingCrossfadeTarget.nextShuffleCursor !== undefined
+            ? { shuffleCursor: pendingCrossfadeTarget.nextShuffleCursor }
+            : {}),
+        });
+
+        AudioEngine.startForegroundService(
+          track.title,
+          track.artist,
+          true,
+          track.durationMs,
+          0,
+        );
+
+        // Immediately prepare the next track after this one for continuous DJ automix
+        if (get().mixerFadeSeconds > 0) {
+          get().prepareCrossfadeNext();
+        }
+      },
+
       seekTo: (positionMs) => {
         AudioEngine.seekTo(positionMs);
         set({ positionMs });
@@ -590,6 +861,9 @@ export const useAudioPlayerStore = create<AudioPlayerState>()(
           shuffleOrder: newOrder,
           shuffleCursor: 0,
         });
+        if (get().mixerFadeSeconds > 0 && get().isPlaying) {
+          get().prepareCrossfadeNext();
+        }
       },
 
       cycleRepeatMode: () => {
@@ -663,6 +937,12 @@ export const useAudioPlayerStore = create<AudioPlayerState>()(
       setMixerFadeSeconds: (seconds) => {
         set({ mixerFadeSeconds: seconds });
         AudioEngine.setMixerFadeSeconds(seconds);
+        if (seconds > 0 && get().isPlaying) {
+          get().prepareCrossfadeNext();
+        } else {
+          AudioEngine.clearNextTrack();
+          set({ pendingCrossfadeTarget: null });
+        }
       },
 
       assignBluetoothProfile: (deviceName, profileId) => {

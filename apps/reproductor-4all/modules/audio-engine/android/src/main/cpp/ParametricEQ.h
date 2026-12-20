@@ -59,4 +59,8 @@ private:
     float mSampleRate = 48000.0f;
     BiquadFilter mBands[NUM_BANDS];
     std::mutex mCoeffMutex;
+
+    // Stereo-linked transparent peak limiter state (zero waveshaping discontinuity)
+    float mLimiterGain = 1.0f;
+    float mLimiterReleaseCoeff = 0.00026f; // ~80ms at 48kHz
 };

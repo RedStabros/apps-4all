@@ -1535,5 +1535,17 @@
   "vlig_hist_missing": "Silindi veya taşındı",
   "vlig_hist_not_saved": "Galeriye kaydedilmedi",
   "vlig_err_open": "Bu dosya açılamadı.",
-  "vlig_hist_open": "Aç"
+  "vlig_hist_open": "Aç",
+  "reproductor_mixer_dj": "DJ Mikser (Crossfade)",
+  "reproductor_mixer_dj_desc": "Gerçek 2 parça üst üste geçiş + sessizlik atlama",
+  "reproductor_shuffle_order_badge": "Karışık sıra",
+  "reproductor_save_list_title": "Listeyi kaydet",
+  "reproductor_save_list_desc": "Mevcut {{count}} parçayı istediğiniz zaman açmak için kaydedin.",
+  "reproductor_search_queue_placeholder": "Şarkı, sanatçı veya klasör ara...",
+  "reproductor_up_next_priority": "Sıradakiler ({{count}})",
+  "reproductor_clear_priority": "Temizle",
+  "reproductor_no_search_results": "Kuyrukta eşleşme yok",
+  "reproductor_play_next_btn": "Sıradaki olarak ekle",
+  "reproductor_folder_ignored_badge": "Yoksayıldı",
+  "reproductor_unignore_folder": "Klasörü geri al"
 }

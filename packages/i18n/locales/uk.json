@@ -1535,5 +1535,17 @@
   "vlig_hist_missing": "Видалено або переміщено",
   "vlig_hist_not_saved": "Не збережено в галереї",
   "vlig_err_open": "Не вдалося відкрити цей файл.",
-  "vlig_hist_open": "Відкрити"
+  "vlig_hist_open": "Відкрити",
+  "reproductor_mixer_dj": "DJ-мікшер (Кросфейд)",
+  "reproductor_mixer_dj_desc": "Справжнє накладання 2 треків + пропуск тиші",
+  "reproductor_shuffle_order_badge": "Випадковий порядок",
+  "reproductor_save_list_title": "Зберегти плейлист",
+  "reproductor_save_list_desc": "Збережіть поточні {{count}} треків, щоб відкрити пізніше.",
+  "reproductor_search_queue_placeholder": "Пошук пісні, виконавця або папки...",
+  "reproductor_up_next_priority": "Далі ({{count}})",
+  "reproductor_clear_priority": "Очистити",
+  "reproductor_no_search_results": "У черзі немає збігів",
+  "reproductor_play_next_btn": "Відтворити наступним",
+  "reproductor_folder_ignored_badge": "Ігнорується",
+  "reproductor_unignore_folder": "Перестати ігнорувати папку"
 }

@@ -1535,5 +1535,17 @@
   "vlig_hist_missing": "Удалён или перемещён",
   "vlig_hist_not_saved": "Не сохранён в галерее",
   "vlig_err_open": "Не удалось открыть этот файл.",
-  "vlig_hist_open": "Открыть"
+  "vlig_hist_open": "Открыть",
+  "reproductor_mixer_dj": "DJ-микшер (Кроссфейд)",
+  "reproductor_mixer_dj_desc": "Настоящее наложение 2 треков + пропуск тишины",
+  "reproductor_shuffle_order_badge": "Случайный порядок",
+  "reproductor_save_list_title": "Сохранить плейлист",
+  "reproductor_save_list_desc": "Сохраните текущие {{count}} треков, чтобы открыть позже.",
+  "reproductor_search_queue_placeholder": "Поиск трека, исполнителя или папки...",
+  "reproductor_up_next_priority": "Далее ({{count}})",
+  "reproductor_clear_priority": "Очистить",
+  "reproductor_no_search_results": "В очереди нет совпадений",
+  "reproductor_play_next_btn": "Воспроизвести следующим",
+  "reproductor_folder_ignored_badge": "Игнорируется",
+  "reproductor_unignore_folder": "Снять игнорирование папки"
 }

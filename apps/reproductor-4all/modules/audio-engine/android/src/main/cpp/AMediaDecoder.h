@@ -24,8 +24,8 @@ public:
     int64_t getPositionMs() const { return mPositionMs.load(); }
     bool isPlaying() const { return mIsPlaying.load(); }
     bool isFinished() const { return mFinished.load(); }
-    int32_t getSampleRate() const { return mSampleRate; }
-    int32_t getChannelCount() const { return mChannelCount; }
+    int32_t getSampleRate() const { return mSampleRate.load(std::memory_order_relaxed); }
+    int32_t getChannelCount() const { return mChannelCount.load(std::memory_order_relaxed); }
 
 private:
     void decodeLoop();
@@ -45,8 +45,8 @@ private:
     std::atomic<int64_t> mDurationMs{0};
     std::atomic<int64_t> mPositionMs{0};
 
-    int32_t mSampleRate = 48000;
-    int32_t mChannelCount = 2;
+    std::atomic<int32_t> mSampleRate{48000};
+    std::atomic<int32_t> mChannelCount{2};
     int32_t mPcmEncoding = 2; // 2 = PCM_16BIT, 4 = PCM_FLOAT
     int mTrackIndex = -1;
 };

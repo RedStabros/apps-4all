@@ -4,6 +4,8 @@
 #include <string>
 #include <mutex>
 #include <array>
+#include <vector>
+#include <atomic>
 #include <oboe/Oboe.h>
 #include "LockFreeRingBuffer.h"
 #include "ParametricEQ.h"
@@ -19,6 +21,10 @@ public:
 
     bool openFile(const std::string& filePath);
     bool openFd(int fd, int64_t length);
+    bool prepareNextFile(const std::string& filePath);
+    bool prepareNextFd(int fd, int64_t length);
+    void clearNextTrack();
+
     void play();
     void pause();
     void stop();
@@ -32,6 +38,7 @@ public:
     int64_t getDurationMs() const;
     bool isPlaying() const;
     bool isTrackFinished() const;
+    bool consumeCrossfadeSwapped();
     void getVisualizerData(float* outSpectrum, int spectrumLen, float* outWaveform, int waveformLen);
 
     // Callbacks de Google Oboe
@@ -44,10 +51,27 @@ private:
 
     bool initOboeStream();
     void closeOboeStream();
+    void resetDeckResampler(int deckIdx);
+    size_t readDeckFrames(int deckIdx, float* outStereo, int32_t numFrames);
     void updateVisualizerFromPCM(const float* interleavedStereo, int32_t numFrames);
 
-    LockFreeRingBuffer mRingBuffer;
-    std::unique_ptr<AMediaDecoder> mDecoder;
+    // Dual-Deck architecture for true Equal-Power DJ Crossfade
+    LockFreeRingBuffer mRingBuffers[2];
+    std::unique_ptr<AMediaDecoder> mDecoders[2];
+    std::atomic<int> mActiveDeck{0};
+    std::atomic<int32_t> mDeckSampleRates[2];
+
+    // Per-deck fractional resampler state (only active when deck SR != Oboe stream SR)
+    double mDeckResamplePhase[2] = {0.0, 0.0};
+    float mDeckPrevL[2] = {0.0f, 0.0f};
+    float mDeckPrevR[2] = {0.0f, 0.0f};
+    float mDeckCurrL[2] = {0.0f, 0.0f};
+    float mDeckCurrR[2] = {0.0f, 0.0f};
+    bool mDeckPrimed[2] = {false, false};
+
+    // Pre-allocated scratch buffer for crossfade mixing (0 dynamic allocs on audio thread)
+    std::vector<float> mCrossfadeScratch;
+
     ParametricEQ mParametricEQ;
 
     std::mutex mEngineMutex;
@@ -60,11 +84,20 @@ private:
     std::atomic<bool> mNormalizationEnabled{false};
     std::atomic<int> mMixerFadeSeconds{0};
 
+    // Dual-Deck crossfade state (lock-free between audio thread & control thread)
+    std::atomic<bool> mNextPrepared{false};
+    std::atomic<bool> mCrossfading{false};
+    std::atomic<bool> mCrossfadeSwapped{false};
+    int64_t mCrossfadeTotalFrames = 0;
+    int64_t mCrossfadeFramePos = 0;
+    bool mNextSkippingLeadingSilence = false;
+    int mNextLeadingSilenceSkipped = 0;
+
     // Real-time slow RMS normalizer state
     float mEnvRms = 0.2f;
     float mNormGain = 1.0f;
 
-    // Mixer fade-in / smart-silence state
+    // Single-deck fade-in / smart-silence state (when starting manually)
     int64_t mFadeInFramesRemaining = 0;
     int64_t mFadeInTotalFrames = 0;
     bool mSkippingLeadingSilence = false;

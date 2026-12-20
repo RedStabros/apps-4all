@@ -1535,5 +1535,17 @@
   "vlig_hist_missing": "Imefutwa au imehamishwa",
   "vlig_hist_not_saved": "Haijahifadhiwa kwenye galari",
   "vlig_err_open": "Imeshindikana kufungua faili hii.",
-  "vlig_hist_open": "Fungua"
+  "vlig_hist_open": "Fungua",
+  "reproductor_mixer_dj": "Mchanganyiko wa DJ (Crossfade)",
+  "reproductor_mixer_dj_desc": "Mchanganyiko halisi wa nyimbo 2 + ruka ukimya",
+  "reproductor_shuffle_order_badge": "Mpangilio wa nasibu",
+  "reproductor_save_list_title": "Hifadhi orodha",
+  "reproductor_save_list_desc": "Hifadhi nyimbo {{count}} za sasa ili kuzifungua wakati wowote.",
+  "reproductor_search_queue_placeholder": "Tafuta wimbo, msanii au folda...",
+  "reproductor_up_next_priority": "Zinazofuata ({{count}})",
+  "reproductor_clear_priority": "Futa",
+  "reproductor_no_search_results": "Hakuna nyimbo zinazolingana",
+  "reproductor_play_next_btn": "Ongeza inayofuata",
+  "reproductor_folder_ignored_badge": "Imepuuzwa",
+  "reproductor_unignore_folder": "Rejesha folda"
 }

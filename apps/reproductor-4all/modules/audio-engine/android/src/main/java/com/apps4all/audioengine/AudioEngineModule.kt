@@ -115,6 +115,10 @@ class AudioEngineModule(reactContext: ReactApplicationContext) : ReactContextBas
     // JNI Native Declarations
     private external fun nativeOpenFile(path: String): Boolean
     private external fun nativeOpenFd(fd: Int, length: Long): Boolean
+    private external fun nativePrepareNextFile(path: String): Boolean
+    private external fun nativePrepareNextFd(fd: Int, length: Long): Boolean
+    private external fun nativeClearNextTrack()
+    private external fun nativeConsumeCrossfadeSwapped(): Boolean
     private external fun nativePlay()
     private external fun nativePause()
     private external fun nativeStop()
@@ -133,6 +137,15 @@ class AudioEngineModule(reactContext: ReactApplicationContext) : ReactContextBas
         if (!nativeLoaded) return false
         return try {
             nativeIsTrackFinished()
+        } catch (_: Throwable) {
+            false
+        }
+    }
+
+    fun consumeCrossfadeSwappedNative(): Boolean {
+        if (!nativeLoaded) return false
+        return try {
+            nativeConsumeCrossfadeSwapped()
         } catch (_: Throwable) {
             false
         }
@@ -197,6 +210,41 @@ class AudioEngineModule(reactContext: ReactApplicationContext) : ReactContextBas
     @ReactMethod
     fun removeListeners(count: Int) {
         // Required for React Native NativeEventEmitter
+    }
+
+    @ReactMethod
+    fun prepareNextTrack(path: String, promise: Promise) {
+        if (!nativeLoaded) {
+            promise.resolve(false)
+            return
+        }
+        ioExecutor.execute {
+            try {
+                val ok = if (path.startsWith("content://")) {
+                    reactApplicationContext.contentResolver.openFileDescriptor(Uri.parse(path), "r")?.use { pfd ->
+                        nativePrepareNextFd(pfd.fd, pfd.statSize)
+                    } ?: false
+                } else {
+                    val decodedPath = if (path.startsWith("file://")) {
+                        Uri.parse(path).path ?: Uri.decode(path.removePrefix("file://"))
+                    } else {
+                        path
+                    }
+                    nativePrepareNextFile(decodedPath)
+                }
+                promise.resolve(ok)
+            } catch (_: Throwable) {
+                promise.resolve(false)
+            }
+        }
+    }
+
+    @ReactMethod
+    fun clearNextTrack() {
+        if (!nativeLoaded) return
+        try {
+            nativeClearNextTrack()
+        } catch (_: Throwable) {}
     }
 
     @ReactMethod
@@ -368,6 +416,7 @@ class AudioEngineModule(reactContext: ReactApplicationContext) : ReactContextBas
                         val rawPath = if (pathCol >= 0) cursor.getString(pathCol) ?: "" else ""
 
                         val folder = extractFolderFromPath(rawPath)
+                        val folderPath = extractFolderPath(rawPath)
                         val artist = if (!rawArtist.isNullOrBlank() && rawArtist != "<unknown>") rawArtist else folder
                         val contentUri = ContentUris.withAppendedId(collection, id).toString()
 
@@ -379,6 +428,7 @@ class AudioEngineModule(reactContext: ReactApplicationContext) : ReactContextBas
                             putDouble("durationMs", duration.toDouble())
                             putString("format", normalizeFormat(ext))
                             putString("folder", folder)
+                            putString("folderPath", folderPath)
                             putString("pathHint", rawPath)
                         }
                         tracks.pushMap(map)
@@ -416,11 +466,52 @@ class AudioEngineModule(reactContext: ReactApplicationContext) : ReactContextBas
         }
     }
 
+    private fun buildMediaStoreMetadataLookup(): Map<String, Pair<Long, String>> {
+        val lookup = HashMap<String, Pair<Long, String>>(512)
+        try {
+            val collection = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                MediaStore.Audio.Media.getContentUri(MediaStore.VOLUME_EXTERNAL)
+            } else {
+                MediaStore.Audio.Media.EXTERNAL_CONTENT_URI
+            }
+            val projection = arrayOf(
+                MediaStore.Audio.Media.DISPLAY_NAME,
+                MediaStore.Audio.Media.DURATION,
+                MediaStore.Audio.Media.ARTIST
+            )
+            reactApplicationContext.contentResolver.query(
+                collection,
+                projection,
+                "${MediaStore.Audio.Media.DURATION} > 0",
+                null,
+                null
+            )?.use { cursor ->
+                val nameCol = cursor.getColumnIndex(MediaStore.Audio.Media.DISPLAY_NAME)
+                val durCol = cursor.getColumnIndex(MediaStore.Audio.Media.DURATION)
+                val artistCol = cursor.getColumnIndex(MediaStore.Audio.Media.ARTIST)
+                while (cursor.moveToNext()) {
+                    val name = if (nameCol >= 0) cursor.getString(nameCol) ?: "" else ""
+                    val dur = if (durCol >= 0) cursor.getLong(durCol) else 0L
+                    val artist = if (artistCol >= 0) cursor.getString(artistCol) ?: "" else ""
+                    if (name.isNotBlank() && dur > 0L) {
+                        val cleanArtist = if (artist.isNotBlank() && artist != "<unknown>") artist else ""
+                        lookup[name.lowercase()] = dur to cleanArtist
+                    }
+                }
+            }
+        } catch (_: Throwable) {
+            // Permission may not be granted when using SAF-only; gracefully fall back
+        }
+        return lookup
+    }
+
     private fun scanTreeUriRecursive(treeUri: Uri): com.facebook.react.bridge.WritableMap {
         val rootDocId = DocumentsContract.getTreeDocumentId(treeUri)
-        val rootFolderName = rootDocId.substringAfterLast(':').substringAfterLast('/').ifBlank { "Carpeta" }
+        val rootRelPath = rootDocId.substringAfterLast(':').trim('/').ifBlank { "Carpeta" }
+        val rootFolderName = rootRelPath.substringAfterLast('/').ifBlank { rootRelPath }
+        val mediaLookup = buildMediaStoreMetadataLookup()
         val tracks = Arguments.createArray()
-        walkDocumentTree(treeUri, rootDocId, rootFolderName, tracks, 0)
+        walkDocumentTree(treeUri, rootDocId, rootFolderName, rootRelPath, mediaLookup, tracks, 0)
         return Arguments.createMap().apply {
             putString("folderName", rootFolderName)
             putArray("tracks", tracks)
@@ -431,6 +522,8 @@ class AudioEngineModule(reactContext: ReactApplicationContext) : ReactContextBas
         treeUri: Uri,
         parentDocId: String,
         currentFolderName: String,
+        currentFolderPath: String,
+        mediaLookup: Map<String, Pair<Long, String>>,
         outTracks: WritableArray,
         depth: Int
     ) {
@@ -475,15 +568,19 @@ class AudioEngineModule(reactContext: ReactApplicationContext) : ReactContextBas
                 val docUri = DocumentsContract.buildDocumentUriUsingTree(treeUri, docId).toString()
                 val cleanTitle = displayName.substringBeforeLast('.').ifBlank { displayName }
                 val matchedLrc = lrcMap[cleanTitle.trim().lowercase()]
+                val meta = mediaLookup[displayName.lowercase()]
+                val durationMs = meta?.first ?: 0L
+                val artistName = meta?.second?.takeIf { it.isNotBlank() } ?: currentFolderName
                 val map = Arguments.createMap().apply {
                     putString("id", "saf-${docId.hashCode()}-${outTracks.size()}")
                     putString("title", cleanTitle)
-                    putString("artist", currentFolderName)
+                    putString("artist", artistName)
                     putString("uri", docUri)
-                    putDouble("durationMs", 0.0)
+                    putDouble("durationMs", durationMs.toDouble())
                     putString("format", normalizeFormat(ext))
                     putString("folder", currentFolderName)
-                    putString("pathHint", "$currentFolderName/$displayName")
+                    putString("folderPath", currentFolderPath)
+                    putString("pathHint", "$currentFolderPath/$displayName")
                     if (matchedLrc != null) {
                         putString("lrcUri", matchedLrc)
                     }
@@ -493,9 +590,20 @@ class AudioEngineModule(reactContext: ReactApplicationContext) : ReactContextBas
 
             for ((dirDocId, dirName) in subdirs) {
                 if (outTracks.size() >= 3000) break
-                walkDocumentTree(treeUri, dirDocId, dirName, outTracks, depth + 1)
+                val childPath = "$currentFolderPath/$dirName"
+                walkDocumentTree(treeUri, dirDocId, dirName, childPath, mediaLookup, outTracks, depth + 1)
             }
         }
+    }
+
+    private fun extractFolderPath(rawPath: String): String {
+        val cleaned = rawPath.replace('\\', '/').trim('/')
+        if (cleaned.isEmpty()) return "Music"
+        val parts = cleaned.split('/').filter { it.isNotBlank() }
+        if (parts.isEmpty()) return "Music"
+        val last = parts.last()
+        val folderParts = if (last.contains('.') && parts.size >= 2) parts.dropLast(1) else parts
+        return folderParts.joinToString("/").ifBlank { "Music" }
     }
 
     private fun extractFolderFromPath(rawPath: String): String {

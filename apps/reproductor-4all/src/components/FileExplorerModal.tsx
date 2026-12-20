@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import {
   View,
   Text,
@@ -11,6 +11,7 @@ import {
   Platform,
   PermissionsAndroid,
   KeyboardAvoidingView,
+  Pressable,
 } from "react-native";
 import { useTranslation } from "react-i18next";
 import {
@@ -23,12 +24,18 @@ import {
   RefreshCw,
   ShieldCheck,
   EyeOff,
+  Eye,
   Play,
   ListMusic,
   Plus,
   Trash2,
 } from "lucide-react-native";
-import { useAudioPlayerStore, Track } from "../store/useAudioPlayerStore";
+import {
+  useAudioPlayerStore,
+  Track,
+  isFolderPathExcluded,
+  normalizeFolderPath,
+} from "../store/useAudioPlayerStore";
 import { AudioEngine } from "../../modules/audio-engine";
 
 interface FileExplorerModalProps {
@@ -107,6 +114,24 @@ export const FileExplorerModal: React.FC<FileExplorerModalProps> = ({
   const [newPlaylistName, setNewPlaylistName] = useState("");
   const [filteredJunkCount, setFilteredJunkCount] = useState(0);
 
+  // Auto-scan silently when opening Biblioteca if audio permission is already granted
+  useEffect(() => {
+    if (!visible || rawScannedFiles.length > 0 || loading) return;
+    if (Platform.OS !== "android") return;
+    const perm =
+      typeof Platform.Version === "number" && Platform.Version >= 33
+        ? PermissionsAndroid.PERMISSIONS.READ_MEDIA_AUDIO
+        : PermissionsAndroid.PERMISSIONS.READ_EXTERNAL_STORAGE;
+    PermissionsAndroid.check(perm)
+      .then((granted) => {
+        if (granted) {
+          handleScanDevice();
+        }
+      })
+      .catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [visible]);
+
   const formatTime = (ms: number): string => {
     const totalSeconds = Math.floor(ms / 1000);
     const minutes = Math.floor(totalSeconds / 60);
@@ -146,6 +171,9 @@ export const FileExplorerModal: React.FC<FileExplorerModalProps> = ({
         durationMs: item.durationMs || 0,
         format: item.format || "MP3",
         folder: item.folder || "Music",
+        folderPath: normalizeFolderPath(
+          item.folderPath || item.pathHint || item.folder || "Music",
+        ),
       }));
 
       setRawScannedFiles(tracks);
@@ -190,8 +218,16 @@ export const FileExplorerModal: React.FC<FileExplorerModalProps> = ({
         durationMs: item.durationMs || 0,
         format: item.format || "MP3",
         folder: item.folder || picked.folderName || "Carpeta",
+        folderPath: normalizeFolderPath(
+          item.folderPath || item.folder || picked.folderName || "Carpeta",
+        ),
         lrcUri: item.lrcUri,
       }));
+
+      // Respect user's ignored folders (recursively including subfolders)
+      const activePickedTracks = tracks.filter(
+        (tr) => !isFolderPathExcluded(tr.folderPath || tr.folder || "", excludedFolders),
+      );
 
       if (tracks.length === 0) {
         Alert.alert(
@@ -216,7 +252,7 @@ export const FileExplorerModal: React.FC<FileExplorerModalProps> = ({
       Alert.alert(
         picked.folderName,
         t("reproductor_folder_loaded_prompt", {
-          count: tracks.length,
+          count: activePickedTracks.length,
           defaultValue:
             "Se encontraron {{count}} canciones (incluyendo subcarpetas). ¿Qué deseas hacer?",
         }),
@@ -228,14 +264,14 @@ export const FileExplorerModal: React.FC<FileExplorerModalProps> = ({
           {
             text: t("reproductor_add_to_queue", "Sumar a la Cola"),
             onPress: () => {
-              addTracks(tracks);
+              addTracks(activePickedTracks);
               onClose();
             },
           },
           {
             text: t("reproductor_play_folder", "Reproducir Todo"),
             onPress: async () => {
-              await setPlaylist(tracks, 0);
+              await setPlaylist(activePickedTracks, 0);
               onClose();
             },
           },
@@ -256,12 +292,12 @@ export const FileExplorerModal: React.FC<FileExplorerModalProps> = ({
     }
   };
 
-  // Apply anti-WhatsApp / anti-calls / minimum duration / manual hidden folders filter
+  // Apply anti-WhatsApp / anti-calls / minimum duration / recursive ignored folders filter
   const visibleTracks = useMemo(() => {
     let junkCounter = 0;
     const result = rawScannedFiles.filter((track) => {
-      const folder = track.folder || "Music";
-      if (excludedFolders.includes(folder)) {
+      const fPath = track.folderPath || track.folder || "Music";
+      if (isFolderPathExcluded(fPath, excludedFolders)) {
         junkCounter++;
         return false;
       }
@@ -279,19 +315,39 @@ export const FileExplorerModal: React.FC<FileExplorerModalProps> = ({
     return result;
   }, [rawScannedFiles, excludeJunkAudio, minDurationSec, excludedFolders]);
 
-  // Group filtered tracks by folder
+  // Group ALL discovered folders (active + ignored) so ignored folders stay visible with badge & unignore button
   const folderGroups = useMemo(() => {
-    const map = new Map<string, Track[]>();
-    for (const tr of visibleTracks) {
-      const key = tr.folder || "Music";
-      const list = map.get(key) || [];
-      list.push(tr);
-      map.set(key, list);
+    const map = new Map<string, { name: string; folderPath: string; tracks: Track[]; ignored: boolean }>();
+    for (const tr of rawScannedFiles) {
+      if (excludeJunkAudio && isJunkAudio(tr.uri, tr.title)) continue;
+      if (minDurationSec > 0 && tr.durationMs > 0 && tr.durationMs < minDurationSec * 1000) continue;
+      const folderPath = normalizeFolderPath(tr.folderPath || tr.folder || "Music") || "Music";
+      const leafName = tr.folder || folderPath.split("/").pop() || folderPath;
+      const ignored = isFolderPathExcluded(folderPath, excludedFolders);
+      const existing = map.get(folderPath);
+      if (existing) {
+        existing.tracks.push(tr);
+      } else {
+        map.set(folderPath, { name: leafName, folderPath, tracks: [tr], ignored });
+      }
     }
-    return Array.from(map.entries())
-      .map(([name, tracks]) => ({ name, tracks }))
-      .sort((a, b) => b.tracks.length - a.tracks.length);
-  }, [visibleTracks]);
+    // Also surface manually ignored folders even before a fresh scan
+    for (const ex of excludedFolders) {
+      const normEx = normalizeFolderPath(ex);
+      if (normEx && !map.has(normEx)) {
+        map.set(normEx, {
+          name: normEx.split("/").pop() || normEx,
+          folderPath: normEx,
+          tracks: [],
+          ignored: true,
+        });
+      }
+    }
+    return Array.from(map.values()).sort((a, b) => {
+      if (a.ignored !== b.ignored) return a.ignored ? 1 : -1;
+      return b.tracks.length - a.tracks.length;
+    });
+  }, [rawScannedFiles, excludeJunkAudio, minDurationSec, excludedFolders]);
 
   const toggleSelect = (id: string) => {
     const next = new Set(selectedIds);
@@ -338,7 +394,8 @@ export const FileExplorerModal: React.FC<FileExplorerModalProps> = ({
         behavior={Platform.OS === "ios" ? "padding" : "height"}
         className="flex-1 justify-end bg-black/75"
       >
-        <View className="bg-zinc-900 border-t border-zinc-800 rounded-t-3xl px-5 pt-5 pb-14 max-h-[88%]">
+        <Pressable onPress={onClose} className="absolute inset-0" />
+        <View className="bg-zinc-900 border-t border-zinc-800 rounded-t-3xl px-5 pt-5 pb-14 h-[85%]">
           {/* Header */}
           <View className="flex-row justify-between items-center mb-3">
             <View className="flex-row items-center flex-1 mr-2">
@@ -530,8 +587,8 @@ export const FileExplorerModal: React.FC<FileExplorerModalProps> = ({
           {activeTab === "folders" && (
             <FlatList
               data={folderGroups}
-              keyExtractor={(item) => item.name}
-              className="mb-3"
+              keyExtractor={(item) => item.folderPath}
+              className="flex-1 mb-2"
               ListEmptyComponent={
                 !loading ? (
                   <View className="py-10 items-center justify-center">
@@ -546,47 +603,83 @@ export const FileExplorerModal: React.FC<FileExplorerModalProps> = ({
                 ) : null
               }
               renderItem={({ item }) => (
-                <View className="p-3.5 rounded-2xl mb-2 bg-zinc-950 border border-zinc-800 flex-row items-center justify-between">
+                <View
+                  className={`p-3.5 rounded-2xl mb-2 border flex-row items-center justify-between ${
+                    item.ignored
+                      ? "bg-zinc-950/60 border-amber-500/35 opacity-80"
+                      : "bg-zinc-950 border-zinc-800"
+                  }`}
+                >
                   <TouchableOpacity
+                    disabled={item.ignored || item.tracks.length === 0}
                     onPress={() => handlePlayFolder(item.tracks)}
                     className="flex-row items-center flex-1 mr-2"
                   >
-                    <FolderOpen color="#2DD4BF" size={20} />
+                    {item.ignored ? (
+                      <EyeOff color="#FBBF24" size={20} />
+                    ) : (
+                      <FolderOpen color="#2DD4BF" size={20} />
+                    )}
                     <View className="ml-3 flex-1">
-                      <Text
-                        className="text-white text-sm font-bold"
-                        numberOfLines={1}
-                      >
-                        {item.name}
-                      </Text>
-                      <Text className="text-zinc-400 text-[11px] font-mono">
-                        {item.tracks.length} {t("reproductor_tracks", "pistas")}
+                      <View className="flex-row items-center gap-1.5">
+                        <Text
+                          className={`text-sm font-bold flex-shrink ${
+                            item.ignored ? "text-zinc-400 line-through" : "text-white"
+                          }`}
+                          numberOfLines={1}
+                        >
+                          {item.name}
+                        </Text>
+                        {item.ignored && (
+                          <View className="px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/40">
+                            <Text className="text-[9px] font-bold text-amber-400">
+                              {t("reproductor_folder_ignored_badge", "Ignorada")}
+                            </Text>
+                          </View>
+                        )}
+                      </View>
+                      <Text className="text-zinc-500 text-[10px] font-mono" numberOfLines={1}>
+                        {item.folderPath}
+                        {item.tracks.length > 0
+                          ? ` • ${item.tracks.length} ${t("reproductor_tracks", "pistas")}`
+                          : ""}
                       </Text>
                     </View>
                   </TouchableOpacity>
 
                   <View className="flex-row items-center gap-2">
-                    <TouchableOpacity
-                      onPress={() => handlePlayFolder(item.tracks)}
-                      className="px-3 py-2 bg-teal-500/20 border border-teal-500/40 rounded-xl flex-row items-center"
-                    >
-                      <Play color="#2DD4BF" size={13} />
-                      <Text className="text-teal-400 text-xs font-bold ml-1">
-                        {t("reproductor_play_now", "Reproducir")}
-                      </Text>
-                    </TouchableOpacity>
+                    {!item.ignored && item.tracks.length > 0 && (
+                      <TouchableOpacity
+                        onPress={() => handlePlayFolder(item.tracks)}
+                        className="px-3 py-2 bg-teal-500/20 border border-teal-500/40 rounded-xl flex-row items-center"
+                      >
+                        <Play color="#2DD4BF" size={13} />
+                        <Text className="text-teal-400 text-xs font-bold ml-1">
+                          {t("reproductor_play_now", "Reproducir")}
+                        </Text>
+                      </TouchableOpacity>
+                    )}
 
                     <TouchableOpacity
-                      onPress={() => toggleExcludedFolder(item.name)}
+                      onPress={() => toggleExcludedFolder(item.folderPath)}
                       accessible={true}
                       accessibilityRole="button"
-                      accessibilityLabel={t(
-                        "reproductor_hide_folder",
-                        "Ocultar carpeta",
-                      )}
-                      className="p-2 bg-zinc-800 rounded-xl"
+                      accessibilityLabel={
+                        item.ignored
+                          ? t("reproductor_unignore_folder", "Des-ignorar carpeta")
+                          : t("reproductor_hide_folder", "Ignorar carpeta y subcarpetas")
+                      }
+                      className={`p-2 rounded-xl border ${
+                        item.ignored
+                          ? "bg-amber-500/15 border-amber-500/40"
+                          : "bg-zinc-800 border-zinc-700"
+                      }`}
                     >
-                      <EyeOff color="#A1A1AA" size={15} />
+                      {item.ignored ? (
+                        <Eye color="#FBBF24" size={15} />
+                      ) : (
+                        <EyeOff color="#A1A1AA" size={15} />
+                      )}
                     </TouchableOpacity>
                   </View>
                 </View>
@@ -600,7 +693,7 @@ export const FileExplorerModal: React.FC<FileExplorerModalProps> = ({
               <FlatList
                 data={visibleTracks}
                 keyExtractor={(item) => item.id}
-                className="mb-3"
+                className="flex-1 mb-2"
                 ListEmptyComponent={
                   !loading ? (
                     <View className="py-10 items-center justify-center">
@@ -648,8 +741,9 @@ export const FileExplorerModal: React.FC<FileExplorerModalProps> = ({
                             className="text-zinc-500 text-[10px] font-mono"
                             numberOfLines={1}
                           >
-                            {item.folder} • {item.format} •{" "}
-                            {formatTime(item.durationMs)}
+                            {item.durationMs > 0
+                              ? `${item.folder} • ${item.format} • ${formatTime(item.durationMs)}`
+                              : `${item.folder} • ${item.format}`}
                           </Text>
                         </View>
                       </TouchableOpacity>
@@ -741,6 +835,8 @@ export const FileExplorerModal: React.FC<FileExplorerModalProps> = ({
               <FlatList
                 data={savedPlaylists}
                 keyExtractor={(item) => item.id}
+                keyboardShouldPersistTaps="handled"
+                className="flex-1"
                 ListEmptyComponent={
                   <View className="py-10 items-center justify-center">
                     <ListMusic color="#52525B" size={38} />

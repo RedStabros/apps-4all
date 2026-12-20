@@ -1535,5 +1535,17 @@
   "vlig_hist_missing": "हटाया या स्थानांतरित किया गया",
   "vlig_hist_not_saved": "गैलरी में सहेजा नहीं गया",
   "vlig_err_open": "यह फ़ाइल नहीं खुल सकी।",
-  "vlig_hist_open": "खोलें"
+  "vlig_hist_open": "खोलें",
+  "reproductor_mixer_dj": "DJ मिक्सर (क्रॉसफ़ेड)",
+  "reproductor_mixer_dj_desc": "2 ट्रैक का वास्तविक ऑटोमिक्स + साइलेंस स्किप",
+  "reproductor_shuffle_order_badge": "शफ़ल क्रम",
+  "reproductor_save_list_title": "प्लेलिस्ट सहेजें",
+  "reproductor_save_list_desc": "बाद में खोलने के लिए वर्तमान {{count}} ट्रैक सहेजें।",
+  "reproductor_search_queue_placeholder": "गाना, कलाकार या फ़ोल्डर खोजें...",
+  "reproductor_up_next_priority": "आगे चलेंगे ({{count}})",
+  "reproductor_clear_priority": "साफ़ करें",
+  "reproductor_no_search_results": "कतार में कोई मिलान नहीं",
+  "reproductor_play_next_btn": "अगले में जोड़ें",
+  "reproductor_folder_ignored_badge": "अनदेखा",
+  "reproductor_unignore_folder": "फ़ोल्डर वापस लाएँ"
 }

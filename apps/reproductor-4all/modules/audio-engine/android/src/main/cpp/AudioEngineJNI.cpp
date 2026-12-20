@@ -18,6 +18,29 @@ Java_com_apps4all_audioengine_AudioEngineModule_nativeOpenFd(JNIEnv *env, jobjec
     return static_cast<jboolean>(AudioEngine::getInstance().openFd(static_cast<int>(fd), static_cast<int64_t>(length)));
 }
 
+JNIEXPORT jboolean JNICALL
+Java_com_apps4all_audioengine_AudioEngineModule_nativePrepareNextFile(JNIEnv *env, jobject thiz, jstring path) {
+    const char *nativePath = env->GetStringUTFChars(path, nullptr);
+    std::string filePath(nativePath);
+    env->ReleaseStringUTFChars(path, nativePath);
+    return static_cast<jboolean>(AudioEngine::getInstance().prepareNextFile(filePath));
+}
+
+JNIEXPORT jboolean JNICALL
+Java_com_apps4all_audioengine_AudioEngineModule_nativePrepareNextFd(JNIEnv *env, jobject thiz, jint fd, jlong length) {
+    return static_cast<jboolean>(AudioEngine::getInstance().prepareNextFd(static_cast<int>(fd), static_cast<int64_t>(length)));
+}
+
+JNIEXPORT void JNICALL
+Java_com_apps4all_audioengine_AudioEngineModule_nativeClearNextTrack(JNIEnv *env, jobject thiz) {
+    AudioEngine::getInstance().clearNextTrack();
+}
+
+JNIEXPORT jboolean JNICALL
+Java_com_apps4all_audioengine_AudioEngineModule_nativeConsumeCrossfadeSwapped(JNIEnv *env, jobject thiz) {
+    return static_cast<jboolean>(AudioEngine::getInstance().consumeCrossfadeSwapped());
+}
+
 JNIEXPORT void JNICALL
 Java_com_apps4all_audioengine_AudioEngineModule_nativePlay(JNIEnv *env, jobject thiz) {
     AudioEngine::getInstance().play();

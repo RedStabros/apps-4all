@@ -1535,5 +1535,17 @@
   "vlig_hist_missing": "ถูกลบหรือย้ายแล้ว",
   "vlig_hist_not_saved": "ยังไม่ได้บันทึกลงแกลเลอรี",
   "vlig_err_open": "ไม่สามารถเปิดไฟล์นี้ได้",
-  "vlig_hist_open": "เปิด"
+  "vlig_hist_open": "เปิด",
+  "reproductor_mixer_dj": "มิกเซอร์ DJ (ครอสเฟด)",
+  "reproductor_mixer_dj_desc": "มิกซ์ซ้อน 2 เพลงจริง + ข้ามช่วงเงียบอัตโนมัติ",
+  "reproductor_shuffle_order_badge": "ลำดับแบบสุ่ม",
+  "reproductor_save_list_title": "บันทึกเพลย์ลิสต์",
+  "reproductor_save_list_desc": "บันทึก {{count}} เพลงปัจจุบันไว้เปิดฟังภายหลัง",
+  "reproductor_search_queue_placeholder": "ค้นหาเพลง ศิลปิน หรือโฟลเดอร์...",
+  "reproductor_up_next_priority": "เล่นถัดไป ({{count}})",
+  "reproductor_clear_priority": "ล้าง",
+  "reproductor_no_search_results": "ไม่พบเพลงที่ตรงกันในคิว",
+  "reproductor_play_next_btn": "เพิ่มเป็นเพลงถัดไป",
+  "reproductor_folder_ignored_badge": "ละเว้นแล้ว",
+  "reproductor_unignore_folder": "เลิกซ่อนโฟลเดอร์"
 }

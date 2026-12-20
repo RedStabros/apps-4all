@@ -129,6 +129,8 @@ void ParametricEQ::reset() {
         mBands[i].mZ1_R = 0.0f;
         mBands[i].mZ2_R = 0.0f;
     }
+    mLimiterGain = 1.0f;
+    mLimiterReleaseCoeff = 1.0f - std::exp(-1.0f / (0.080f * std::max(8000.0f, mSampleRate)));
 }
 
 void ParametricEQ::resetState() {
@@ -139,11 +141,14 @@ void ParametricEQ::resetState() {
         mBands[i].mZ1_R = 0.0f;
         mBands[i].mZ2_R = 0.0f;
     }
+    mLimiterGain = 1.0f;
 }
 
 void ParametricEQ::setSampleRate(float sampleRate) {
     std::lock_guard<std::mutex> lock(mCoeffMutex);
-    mSampleRate = sampleRate;
+    mSampleRate = std::max(8000.0f, sampleRate);
+    mLimiterReleaseCoeff = 1.0f - std::exp(-1.0f / (0.080f * mSampleRate));
+    mLimiterGain = 1.0f;
     for (int i = 0; i < NUM_BANDS; ++i) {
         mBands[i].updateCoeffs(mSampleRate);
         mBands[i].mZ1_L = 0.0f;
@@ -168,6 +173,10 @@ void ParametricEQ::processInterleavedStereo(float* buffer, int32_t numFrames) {
         // Never block audio thread if UI is updating coeffs right now
         return;
     }
+    constexpr float kCeiling = 0.98f; // -0.17 dBFS headroom (prevents DAC/Bluetooth inter-sample clipping)
+    constexpr float kSafetyKnee = 0.985f;
+    constexpr float kSafetyHeadroom = 1.0f - kSafetyKnee; // 0.015f
+
     for (int32_t f = 0; f < numFrames; ++f) {
         int idx = f * 2;
         float left = buffer[idx];
@@ -175,17 +184,44 @@ void ParametricEQ::processInterleavedStereo(float* buffer, int32_t numFrames) {
 
         for (int b = 0; b < NUM_BANDS; ++b) {
             mBands[b].stepSmoothing();
+            // Bit-transparent bypass when band is flat (0 dB) and settled
+            if (!mBands[b].mNeedsSmoothing && std::abs(mBands[b].mGainDb) < 0.01f) {
+                continue;
+            }
             left = mBands[b].processSample(left, mBands[b].mZ1_L, mBands[b].mZ2_L);
             right = mBands[b].processSample(right, mBands[b].mZ1_R, mBands[b].mZ2_R);
         }
 
-        // Soft limiter suave (tanh) para evitar clipping digital sin distorsión brusca
-        if (std::abs(left) > 0.92f) {
-            left = std::tanh(left);
+        // Stereo-linked peak limiter: instant attack (zero overshoot, zero discontinuity), smooth ~80ms release.
+        // Preserves waveform shape & stereo image with zero high-frequency harmonic distortion.
+        float peak = std::max(std::abs(left), std::abs(right));
+        if (peak > kCeiling) {
+            float targetGain = kCeiling / peak;
+            if (targetGain < mLimiterGain) {
+                mLimiterGain = targetGain;
+            } else {
+                mLimiterGain += (targetGain - mLimiterGain) * mLimiterReleaseCoeff;
+            }
+        } else if (mLimiterGain < 1.0f) {
+            mLimiterGain += (1.0f - mLimiterGain) * mLimiterReleaseCoeff;
+            if (mLimiterGain > 0.9999f) {
+                mLimiterGain = 1.0f;
+            }
         }
-        if (std::abs(right) > 0.92f) {
-            right = std::tanh(right);
+
+        left *= mLimiterGain;
+        right *= mLimiterGain;
+
+        // C1-continuous safety ceiling above 0.985 (exact value & slope match at knee -> never jumps)
+        float absL = std::abs(left);
+        if (absL > kSafetyKnee) {
+            left = std::copysign(kSafetyKnee + kSafetyHeadroom * std::tanh((absL - kSafetyKnee) / kSafetyHeadroom), left);
         }
+        float absR = std::abs(right);
+        if (absR > kSafetyKnee) {
+            right = std::copysign(kSafetyKnee + kSafetyHeadroom * std::tanh((absR - kSafetyKnee) / kSafetyHeadroom), right);
+        }
+
         buffer[idx] = std::clamp(left, -1.0f, 1.0f);
         buffer[idx + 1] = std::clamp(right, -1.0f, 1.0f);
     }

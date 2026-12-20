@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useMemo } from "react";
 import {
   View,
   Text,
@@ -14,6 +14,8 @@ import {
   Alert,
   AppState,
   KeyboardAvoidingView,
+  Keyboard,
+  Pressable,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useColorScheme } from "nativewind";
@@ -53,6 +55,10 @@ import {
   BarChart3,
   EyeOff,
   RotateCcw,
+  Search,
+  BookmarkPlus,
+  ListPlus,
+  Check,
 } from "lucide-react-native";
 
 const formatTime = (ms: number): string => {
@@ -71,6 +77,7 @@ export default function PlayerScreen() {
 
   const {
     playlist,
+    priorityQueue,
     currentTrackIndex,
     isPlaying,
     positionMs,
@@ -80,6 +87,8 @@ export default function PlayerScreen() {
     activeBluetoothDevice,
     currentSampleRateHz,
     shuffleMode,
+    shuffleOrder,
+    shuffleCursor,
     repeatMode,
     sleepTimerEndAt,
     togglePlayPause,
@@ -88,6 +97,7 @@ export default function PlayerScreen() {
     playByMediaId,
     nextTrack,
     previousTrack,
+    commitCrossfadeSwap,
     seekTo,
     updatePosition,
     cycleShuffleMode,
@@ -96,6 +106,9 @@ export default function PlayerScreen() {
     setBandGain,
     applyProfile,
     handleBluetoothDeviceConnected,
+    enqueueNext,
+    removeFromPriorityQueue,
+    clearPriorityQueue,
     removeTrack,
     createSavedPlaylist,
     normalizationEnabled,
@@ -107,7 +120,23 @@ export default function PlayerScreen() {
   const [settingsVisible, setSettingsVisible] = useState(false);
   const [eqModalVisible, setEqModalVisible] = useState(false);
   const [playlistModalVisible, setPlaylistModalVisible] = useState(false);
+  const [queueSearch, setQueueSearch] = useState("");
+  const [queueKeyboardHeight, setQueueKeyboardHeight] = useState(0);
+  const [saveListModalVisible, setSaveListModalVisible] = useState(false);
   const [saveListName, setSaveListName] = useState("");
+
+  useEffect(() => {
+    const showSub = Keyboard.addListener("keyboardDidShow", (e) => {
+      setQueueKeyboardHeight(e.endCoordinates?.height || 0);
+    });
+    const hideSub = Keyboard.addListener("keyboardDidHide", () => {
+      setQueueKeyboardHeight(0);
+    });
+    return () => {
+      showSub.remove();
+      hideSub.remove();
+    };
+  }, []);
   const [explorerModalVisible, setExplorerModalVisible] = useState(false);
   const [btModalVisible, setBtModalVisible] = useState(false);
   const [sleepModalVisible, setSleepModalVisible] = useState(false);
@@ -164,6 +193,7 @@ export default function PlayerScreen() {
     const mediaSub = AudioEngine.onMediaButtonAction((event) => {
       if (event.action === "NEXT") nextTrack(false);
       else if (event.action === "TRACK_ENDED") nextTrack(true);
+      else if (event.action === "CROSSFADE_SWAPPED") commitCrossfadeSwap();
       else if (event.action === "PREVIOUS") previousTrack();
       else if (event.action === "PLAY") play();
       else if (event.action === "PAUSE") pause();
@@ -178,19 +208,26 @@ export default function PlayerScreen() {
       if (isPlaying && AppState.currentState === "active") {
         try {
           const status = await AudioEngine.getPlaybackStatus();
+          const hasCrossfadeTarget =
+            useAudioPlayerStore.getState().mixerFadeSeconds > 0 &&
+            useAudioPlayerStore.getState().pendingCrossfadeTarget !== null;
           if (status?.isFinished) {
             nextTrack(true);
             return;
           }
           if (status?.positionMs !== undefined) {
             updatePosition(status.positionMs);
-            if (durationMs > 0 && status.positionMs >= durationMs - 600) {
+            if (
+              !hasCrossfadeTarget &&
+              durationMs > 0 &&
+              status.positionMs >= durationMs - 600
+            ) {
               nextTrack(true);
             }
           } else {
             const nextPos = Math.min(positionMs + 500, durationMs);
             updatePosition(nextPos);
-            if (durationMs > 0 && nextPos >= durationMs) {
+            if (!hasCrossfadeTarget && durationMs > 0 && nextPos >= durationMs) {
               nextTrack(true);
             }
           }
@@ -215,6 +252,7 @@ export default function PlayerScreen() {
     durationMs,
     nextTrack,
     previousTrack,
+    commitCrossfadeSwap,
     play,
     pause,
     cycleShuffleMode,
@@ -223,6 +261,36 @@ export default function PlayerScreen() {
     updatePosition,
     handleBluetoothDeviceConnected,
   ]);
+
+  const displayedQueue = useMemo(() => {
+    let ordered: Array<{ track: (typeof playlist)[number]; originalIndex: number; cyclePos?: number }>;
+    if (shuffleMode === "cycle" && shuffleOrder.length === playlist.length && playlist.length > 0) {
+      const rotated: typeof ordered = [];
+      for (let i = 0; i < shuffleOrder.length; i++) {
+        const deckIdx = (shuffleCursor + i) % shuffleOrder.length;
+        const origIdx = shuffleOrder[deckIdx];
+        const tr = playlist[origIdx];
+        if (tr) {
+          rotated.push({ track: tr, originalIndex: origIdx, cyclePos: deckIdx });
+        }
+      }
+      ordered = rotated;
+    } else {
+      ordered = playlist.map((track, originalIndex) => ({ track, originalIndex }));
+    }
+
+    const q = queueSearch.trim().toLowerCase();
+    if (!q) return ordered;
+    return ordered.filter(({ track }) => {
+      const hay = `${track.title} ${track.artist} ${track.folder || ""}`.toLowerCase();
+      return hay.includes(q);
+    });
+  }, [playlist, shuffleMode, shuffleOrder, shuffleCursor, queueSearch]);
+
+  const priorityIdSet = useMemo(
+    () => new Set(priorityQueue.map((t) => t.id)),
+    [priorityQueue],
+  );
 
   const currentTrack = playlist[currentTrackIndex] || {
     title: t("reproductor_empty", "Sin pistas de audio en cola"),
@@ -660,6 +728,10 @@ export default function PlayerScreen() {
         onRequestClose={() => setSleepModalVisible(false)}
       >
         <View className="flex-1 bg-black/70 items-center justify-center p-6">
+          <Pressable
+            onPress={() => setSleepModalVisible(false)}
+            className="absolute inset-0"
+          />
           <View className="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 w-full max-w-sm">
             <View className="flex-row justify-between items-center mb-4">
               <View className="flex-row items-center">
@@ -709,6 +781,10 @@ export default function PlayerScreen() {
         onRequestClose={() => setEqModalVisible(false)}
       >
         <View className="flex-1 justify-end bg-black/70">
+          <Pressable
+            onPress={() => setEqModalVisible(false)}
+            className="absolute inset-0"
+          />
           <View className="bg-zinc-900 border-t border-zinc-800 rounded-t-3xl px-6 pt-6 pb-14 max-h-[82%]">
             <View className="flex-row justify-between items-center mb-4">
               <View className="flex-1 mr-2">
@@ -902,12 +978,12 @@ export default function PlayerScreen() {
               <View className="flex-row items-center justify-between bg-zinc-950 border border-zinc-800 rounded-2xl px-4 py-3">
                 <View className="flex-1 mr-3">
                   <Text className="text-xs font-black text-white">
-                    {t("reproductor_fade_transition", "Transición Suave (Fade)")}
+                    {t("reproductor_mixer_dj", "Mixer DJ (Crossfade)")}
                   </Text>
                   <Text className="text-[10px] text-zinc-400">
                     {t(
-                      "reproductor_mixer_desc",
-                      "Fade-in/out suave y omite silencios iniciales",
+                      "reproductor_mixer_dj_desc",
+                      "Automezcla real superponiendo 2 pistas + salta silencios",
                     )}
                   </Text>
                 </View>
@@ -947,21 +1023,49 @@ export default function PlayerScreen() {
         animationType="slide"
         onRequestClose={() => setPlaylistModalVisible(false)}
       >
-        <KeyboardAvoidingView
-          behavior={Platform.OS === "ios" ? "padding" : "height"}
+        <View
+          style={{ paddingBottom: queueKeyboardHeight }}
           className="flex-1 justify-end bg-black/70"
         >
-          <View className="bg-zinc-900 border-t border-zinc-800 rounded-t-3xl px-6 pt-6 pb-14 max-h-[75%]">
-            <View className="flex-row justify-between items-center mb-4">
-              <View>
-                <Text className="text-lg font-black text-white">
+          <Pressable
+            onPress={() => setPlaylistModalVisible(false)}
+            className="absolute inset-0"
+          />
+          <View
+            className={`bg-zinc-900 border-t border-zinc-800 rounded-t-3xl px-5 pt-5 ${
+              queueKeyboardHeight > 0 ? "pb-4 flex-1 mt-12" : "pb-14 h-[85%]"
+            }`}
+          >
+            <View className="flex-row justify-between items-center mb-3">
+              <View className="flex-1 mr-2">
+                <Text className="text-lg font-black text-white" numberOfLines={1}>
                   {t("reproductor_queue", "Cola de Reproducción")}
                 </Text>
-                <Text className="text-xs text-zinc-400">
-                  {playlist.length} {t("reproductor_tracks", "pistas")}
-                </Text>
+                <View className="flex-row items-center gap-2">
+                  <Text className="text-xs text-zinc-400">
+                    {playlist.length} {t("reproductor_tracks", "pistas")}
+                  </Text>
+                  {shuffleMode === "cycle" && (
+                    <View className="px-2 py-0.5 rounded-full bg-teal-500/15 border border-teal-500/40">
+                      <Text className="text-[10px] font-bold text-teal-400">
+                        {t("reproductor_shuffle_order_badge", "Orden aleatorio")}
+                      </Text>
+                    </View>
+                  )}
+                </View>
               </View>
-              <View className="flex-row items-center gap-2">
+              <View className="flex-row items-center gap-1.5">
+                {playlist.length > 0 && (
+                  <TouchableOpacity
+                    onPress={() => setSaveListModalVisible(true)}
+                    accessible={true}
+                    accessibilityRole="button"
+                    accessibilityLabel={t("reproductor_save_list_title", "Guardar lista")}
+                    className="p-2 bg-zinc-800 border border-zinc-700 rounded-xl"
+                  >
+                    <BookmarkPlus color="#2DD4BF" size={16} />
+                  </TouchableOpacity>
+                )}
                 <TouchableOpacity
                   onPress={() => {
                     setPlaylistModalVisible(false);
@@ -983,93 +1087,271 @@ export default function PlayerScreen() {
               </View>
             </View>
 
+            {/* Buscador en vivo dentro de la cola */}
             {playlist.length > 0 && (
-              <View className="flex-row items-center gap-2 mb-3">
+              <View className="flex-row items-center bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 mb-3">
+                <Search color="#71717A" size={15} />
                 <TextInput
-                  value={saveListName}
-                  onChangeText={setSaveListName}
+                  value={queueSearch}
+                  onChangeText={setQueueSearch}
                   placeholder={t(
-                    "reproductor_save_queue_placeholder",
-                    "Nombre para guardar esta lista...",
+                    "reproductor_search_queue_placeholder",
+                    "Buscar canción, artista o carpeta...",
                   )}
                   placeholderTextColor="#71717A"
-                  className="flex-1 bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-white text-xs"
+                  className="flex-1 text-white text-xs ml-2 py-0.5"
                 />
-                <TouchableOpacity
-                  onPress={() => {
-                    const name = saveListName.trim();
-                    if (!name) return;
-                    createSavedPlaylist(name, playlist);
-                    setSaveListName("");
-                    Alert.alert(
-                      t("reproductor_list_saved", "Lista guardada"),
-                      `"${name}" (${playlist.length})`,
-                    );
-                  }}
-                  className="px-3.5 py-2.5 bg-teal-500/20 border border-teal-500/40 rounded-xl"
+                {queueSearch.length > 0 && (
+                  <TouchableOpacity
+                    onPress={() => setQueueSearch("")}
+                    className="p-1"
+                  >
+                    <X color="#A1A1AA" size={14} />
+                  </TouchableOpacity>
+                )}
+              </View>
+            )}
+
+            {/* Subcola con prioridad (A continuación - FIFO) */}
+            {priorityQueue.length > 0 && (
+              <View className="mb-3 bg-teal-950/40 border border-teal-500/30 rounded-2xl p-3">
+                <View className="flex-row justify-between items-center mb-2">
+                  <View className="flex-row items-center">
+                    <ListPlus color="#2DD4BF" size={14} />
+                    <Text className="text-xs font-black text-teal-300 ml-1.5">
+                      {t("reproductor_up_next_priority", {
+                        count: priorityQueue.length,
+                        defaultValue: "A continuación ({{count}})",
+                      })}
+                    </Text>
+                  </View>
+                  <TouchableOpacity
+                    onPress={clearPriorityQueue}
+                    className="px-2 py-0.5 rounded-lg bg-zinc-900"
+                  >
+                    <Text className="text-[10px] font-bold text-zinc-400">
+                      {t("reproductor_clear_priority", "Limpiar")}
+                    </Text>
+                  </TouchableOpacity>
+                </View>
+                <ScrollView
+                  horizontal
+                  showsHorizontalScrollIndicator={false}
                 >
-                  <Text className="text-teal-300 font-bold text-xs">
-                    {t("save", "Guardar")}
-                  </Text>
-                </TouchableOpacity>
+                  <View className="flex-row gap-2">
+                    {priorityQueue.map((pt, pIdx) => (
+                      <View
+                        key={pt.id}
+                        className="flex-row items-center bg-zinc-900 border border-teal-500/30 rounded-xl px-2.5 py-1.5 max-w-[200px]"
+                      >
+                        <Text className="text-[10px] font-mono font-black text-teal-400 mr-1.5">
+                          #{pIdx + 1}
+                        </Text>
+                        <Text
+                          className="text-xs text-white font-semibold flex-shrink"
+                          numberOfLines={1}
+                        >
+                          {pt.title}
+                        </Text>
+                        <TouchableOpacity
+                          onPress={() => removeFromPriorityQueue(pt.id)}
+                          className="ml-1.5 p-0.5"
+                        >
+                          <X color="#A1A1AA" size={12} />
+                        </TouchableOpacity>
+                      </View>
+                    ))}
+                  </View>
+                </ScrollView>
               </View>
             )}
 
             <FlatList
-              data={playlist}
-              keyExtractor={(item) => item.id}
+              data={displayedQueue}
+              keyExtractor={(item) => item.track.id}
+              keyboardShouldPersistTaps="handled"
+              className="flex-1"
               ListEmptyComponent={
                 <View className="py-12 items-center justify-center">
                   <Music color="#52525B" size={40} />
                   <Text className="text-zinc-400 text-xs mt-2">
-                    {t("reproductor_empty", "Sin pistas de audio en cola")}
+                    {queueSearch.trim()
+                      ? t("reproductor_no_search_results", "Sin coincidencias en la cola")
+                      : t("reproductor_empty", "Sin pistas de audio en cola")}
                   </Text>
                 </View>
               }
-              renderItem={({ item: track, index: idx }) => (
-                <View
-                  className={`p-3.5 rounded-2xl mb-2 flex-row justify-between items-center ${
-                    currentTrackIndex === idx
-                      ? "bg-teal-500/20 border border-teal-500/40"
-                      : "bg-zinc-950 border border-zinc-800/80"
-                  }`}
-                >
-                  <TouchableOpacity
-                    onPress={() => {
-                      useAudioPlayerStore.getState().loadTrack(idx);
-                      setPlaylistModalVisible(false);
-                    }}
-                    className="flex-1 mr-3"
+              renderItem={({ item: { track, originalIndex, cyclePos } }) => {
+                const isCurrent = currentTrackIndex === originalIndex;
+                const isQueuedNext = priorityIdSet.has(track.id);
+                return (
+                  <View
+                    className={`p-3 rounded-2xl mb-2 flex-row justify-between items-center ${
+                      isCurrent
+                        ? "bg-teal-500/20 border border-teal-500/40"
+                        : "bg-zinc-950 border border-zinc-800/80"
+                    }`}
                   >
-                    <Text
-                      className={`text-sm font-bold ${
-                        currentTrackIndex === idx
-                          ? "text-teal-400"
-                          : "text-white"
-                      }`}
-                      numberOfLines={1}
-                    >
-                      {track.title}
-                    </Text>
-                    <Text className="text-zinc-400 text-xs" numberOfLines={1}>
-                      {track.artist}
-                    </Text>
-                  </TouchableOpacity>
-
-                  <View className="flex-row items-center gap-2">
-                    <Text className="text-[10px] font-mono font-bold text-zinc-500">
-                      {track.format} • {formatTime(track.durationMs)}
-                    </Text>
                     <TouchableOpacity
-                      onPress={() => removeTrack(track.id)}
-                      className="p-2 bg-zinc-900 rounded-lg"
+                      onPress={() => {
+                        if (cyclePos !== undefined) {
+                          useAudioPlayerStore.setState({ shuffleCursor: cyclePos });
+                        }
+                        useAudioPlayerStore.getState().loadTrack(originalIndex);
+                        setPlaylistModalVisible(false);
+                      }}
+                      className="flex-1 mr-2"
                     >
-                      <Trash2 color="#71717A" size={14} />
+                      <Text
+                        className={`text-sm font-bold ${
+                          isCurrent ? "text-teal-400" : "text-white"
+                        }`}
+                        numberOfLines={1}
+                      >
+                        {track.title}
+                      </Text>
+                      <Text className="text-zinc-400 text-xs" numberOfLines={1}>
+                        {track.artist}
+                      </Text>
                     </TouchableOpacity>
+
+                    <View className="flex-row items-center gap-1.5">
+                      <Text className="text-[10px] font-mono font-bold text-zinc-500">
+                        {track.durationMs > 0
+                          ? `${track.format} • ${formatTime(track.durationMs)}`
+                          : track.format}
+                      </Text>
+                      {!isCurrent && (
+                        <TouchableOpacity
+                          onPress={() => {
+                            if (isQueuedNext) {
+                              removeFromPriorityQueue(track.id);
+                            } else {
+                              enqueueNext(track);
+                            }
+                          }}
+                          accessible={true}
+                          accessibilityRole="button"
+                          accessibilityLabel={t(
+                            "reproductor_play_next_btn",
+                            "Agregar siguiente a la cola",
+                          )}
+                          className={`p-2 rounded-lg border ${
+                            isQueuedNext
+                              ? "bg-teal-500/20 border-teal-500/50"
+                              : "bg-zinc-900 border-zinc-800"
+                          }`}
+                        >
+                          {isQueuedNext ? (
+                            <Check color="#2DD4BF" size={14} />
+                          ) : (
+                            <ListPlus color="#A1A1AA" size={14} />
+                          )}
+                        </TouchableOpacity>
+                      )}
+                      <TouchableOpacity
+                        onPress={() => removeTrack(track.id)}
+                        className="p-2 bg-zinc-900 rounded-lg"
+                      >
+                        <Trash2 color="#71717A" size={14} />
+                      </TouchableOpacity>
+                    </View>
                   </View>
-                </View>
-              )}
+                );
+              }}
             />
+          </View>
+        </View>
+      </Modal>
+
+      {/* Modal con teclado para Guardar Lista */}
+      <Modal
+        visible={saveListModalVisible}
+        transparent={true}
+        animationType="fade"
+        onRequestClose={() => setSaveListModalVisible(false)}
+      >
+        <KeyboardAvoidingView
+          behavior={Platform.OS === "ios" ? "padding" : "height"}
+          className="flex-1 justify-center items-center bg-black/75 px-6"
+        >
+          <Pressable
+            onPress={() => setSaveListModalVisible(false)}
+            className="absolute inset-0"
+          />
+          <View className="w-full max-w-sm bg-zinc-900 border border-zinc-800 rounded-3xl p-5">
+            <View className="flex-row justify-between items-center mb-3">
+              <View className="flex-row items-center">
+                <BookmarkPlus color="#2DD4BF" size={18} />
+                <Text className="text-base font-black text-white ml-2">
+                  {t("reproductor_save_list_title", "Guardar lista")}
+                </Text>
+              </View>
+              <TouchableOpacity
+                onPress={() => setSaveListModalVisible(false)}
+                className="p-1.5 bg-zinc-800 rounded-full"
+              >
+                <X color="#A1A1AA" size={16} />
+              </TouchableOpacity>
+            </View>
+            <Text className="text-xs text-zinc-400 mb-3">
+              {t("reproductor_save_list_desc", {
+                count: playlist.length,
+                defaultValue:
+                  "Guarda las {{count}} pistas actuales para abrirlas cuando quieras.",
+              })}
+            </Text>
+            <TextInput
+              value={saveListName}
+              onChangeText={setSaveListName}
+              autoFocus={true}
+              returnKeyType="done"
+              onSubmitEditing={() => {
+                const name = saveListName.trim();
+                if (!name) return;
+                createSavedPlaylist(name, playlist);
+                setSaveListName("");
+                setSaveListModalVisible(false);
+                Alert.alert(
+                  t("reproductor_list_saved", "Lista guardada"),
+                  `"${name}" (${playlist.length})`,
+                );
+              }}
+              placeholder={t(
+                "reproductor_save_queue_placeholder",
+                "Nombre para guardar esta lista...",
+              )}
+              placeholderTextColor="#71717A"
+              className="bg-zinc-950 border border-zinc-700 rounded-xl px-3.5 py-3 text-white text-sm mb-4"
+            />
+            <View className="flex-row justify-end gap-2">
+              <TouchableOpacity
+                onPress={() => setSaveListModalVisible(false)}
+                className="px-4 py-2.5 rounded-xl bg-zinc-800"
+              >
+                <Text className="text-zinc-300 font-bold text-xs">
+                  {t("cancel", "Cancelar")}
+                </Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={() => {
+                  const name = saveListName.trim();
+                  if (!name) return;
+                  createSavedPlaylist(name, playlist);
+                  setSaveListName("");
+                  setSaveListModalVisible(false);
+                  Alert.alert(
+                    t("reproductor_list_saved", "Lista guardada"),
+                    `"${name}" (${playlist.length})`,
+                  );
+                }}
+                className="px-4 py-2.5 rounded-xl bg-teal-500"
+              >
+                <Text className="text-zinc-950 font-black text-xs">
+                  {t("save", "Guardar")}
+                </Text>
+              </TouchableOpacity>
+            </View>
           </View>
         </KeyboardAvoidingView>
       </Modal>

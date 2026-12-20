@@ -73,8 +73,14 @@ bool AMediaDecoder::openFd(int fd, int64_t length) {
             if (strncmp(mime, "audio/", 6) == 0) {
                 mimeStr = mime;
                 mTrackIndex = static_cast<int>(i);
-                AMediaFormat_getInt32(format, AMEDIAFORMAT_KEY_SAMPLE_RATE, &mSampleRate);
-                AMediaFormat_getInt32(format, AMEDIAFORMAT_KEY_CHANNEL_COUNT, &mChannelCount);
+                int32_t sr = 48000;
+                int32_t ch = 2;
+                if (AMediaFormat_getInt32(format, AMEDIAFORMAT_KEY_SAMPLE_RATE, &sr) && sr > 0) {
+                    mSampleRate.store(sr, std::memory_order_relaxed);
+                }
+                if (AMediaFormat_getInt32(format, AMEDIAFORMAT_KEY_CHANNEL_COUNT, &ch) && ch > 0) {
+                    mChannelCount.store(ch, std::memory_order_relaxed);
+                }
                 if (!AMediaFormat_getInt32(format, "pcm-encoding", &mPcmEncoding)) {
                     mPcmEncoding = 2; // Default a PCM_16BIT
                 }
@@ -97,7 +103,7 @@ bool AMediaDecoder::openFd(int fd, int64_t length) {
     }
 
     LOGI("Pista de audio localizada: MIME=%s, SampleRate=%d, Channels=%d, Duración=%lld ms",
-         mimeStr.c_str(), mSampleRate, mChannelCount, (long long)mDurationMs.load());
+         mimeStr.c_str(), mSampleRate.load(), mChannelCount.load(), (long long)mDurationMs.load());
 
     mCodec = AMediaCodec_createDecoderByType(mimeStr.c_str());
     if (!mCodec) {
@@ -237,11 +243,12 @@ void AMediaDecoder::decodeLoop() {
 
                 convertedSamples.clear();
 
+                int32_t curChannels = mChannelCount.load(std::memory_order_relaxed);
                 if (mPcmEncoding == 4) { // AudioFormat.ENCODING_PCM_FLOAT
                     size_t numSamples = info.size / sizeof(float);
                     const float* pcmFloat = reinterpret_cast<const float*>(outputBuffer + info.offset);
 
-                    if (mChannelCount == 1) {
+                    if (curChannels == 1) {
                         for (size_t s = 0; s < numSamples; ++s) {
                             float sample = std::clamp(pcmFloat[s], -1.0f, 1.0f);
                             convertedSamples.push_back(sample);
@@ -256,7 +263,7 @@ void AMediaDecoder::decodeLoop() {
                     size_t numSamples = info.size / sizeof(int16_t);
                     const int16_t* pcm16 = reinterpret_cast<const int16_t*>(outputBuffer + info.offset);
 
-                    if (mChannelCount == 1) {
+                    if (curChannels == 1) {
                         for (size_t s = 0; s < numSamples; ++s) {
                             float sample = static_cast<float>(pcm16[s]) / 32768.0f;
                             convertedSamples.push_back(sample);
@@ -287,10 +294,18 @@ void AMediaDecoder::decodeLoop() {
             AMediaCodec_releaseOutputBuffer(mCodec, outputIndex, false);
         } else if (outputIndex == AMEDIACODEC_INFO_OUTPUT_FORMAT_CHANGED) {
             AMediaFormat* newFormat = AMediaCodec_getOutputFormat(mCodec);
-            AMediaFormat_getInt32(newFormat, AMEDIAFORMAT_KEY_SAMPLE_RATE, &mSampleRate);
-            AMediaFormat_getInt32(newFormat, AMEDIAFORMAT_KEY_CHANNEL_COUNT, &mChannelCount);
+            int32_t newSr = 0;
+            int32_t newCh = 0;
+            if (AMediaFormat_getInt32(newFormat, AMEDIAFORMAT_KEY_SAMPLE_RATE, &newSr) && newSr > 0) {
+                mSampleRate.store(newSr, std::memory_order_relaxed);
+            }
+            if (AMediaFormat_getInt32(newFormat, AMEDIAFORMAT_KEY_CHANNEL_COUNT, &newCh) && newCh > 0) {
+                mChannelCount.store(newCh, std::memory_order_relaxed);
+            }
             AMediaFormat_getInt32(newFormat, "pcm-encoding", &mPcmEncoding);
             AMediaFormat_delete(newFormat);
+            LOGI("Formato de salida actualizado: SampleRate=%d, Channels=%d, PcmEncoding=%d",
+                 mSampleRate.load(), mChannelCount.load(), mPcmEncoding);
         }
     }
 

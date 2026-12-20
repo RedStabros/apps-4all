@@ -1535,5 +1535,17 @@
   "vlig_hist_missing": "Borrado o movido",
   "vlig_hist_not_saved": "No guardado en galería",
   "vlig_err_open": "No se pudo abrir este archivo.",
-  "vlig_hist_open": "Ver"
+  "vlig_hist_open": "Ver",
+  "reproductor_mixer_dj": "Mixer DJ (Crossfade)",
+  "reproductor_mixer_dj_desc": "Automezcla real superponiendo 2 pistas + salta silencios",
+  "reproductor_shuffle_order_badge": "Orden aleatorio",
+  "reproductor_save_list_title": "Guardar lista",
+  "reproductor_save_list_desc": "Guarda las {{count}} pistas actuales para abrirlas cuando quieras.",
+  "reproductor_search_queue_placeholder": "Buscar canción, artista o carpeta...",
+  "reproductor_up_next_priority": "A continuación ({{count}})",
+  "reproductor_clear_priority": "Limpiar",
+  "reproductor_no_search_results": "Sin coincidencias en la cola",
+  "reproductor_play_next_btn": "Agregar siguiente a la cola",
+  "reproductor_folder_ignored_badge": "Ignorada",
+  "reproductor_unignore_folder": "Des-ignorar carpeta"
 }

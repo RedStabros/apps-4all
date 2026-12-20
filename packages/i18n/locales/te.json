@@ -1535,5 +1535,17 @@
   "vlig_hist_missing": "తొలగించబడింది లేదా తరలించబడింది",
   "vlig_hist_not_saved": "గ్యాలరీలో సేవ్ కాలేదు",
   "vlig_err_open": "ఈ ఫైల్‌ను తెరవలేకపోయాము.",
-  "vlig_hist_open": "తెరువు"
+  "vlig_hist_open": "తెరువు",
+  "reproductor_mixer_dj": "DJ Mixer (Crossfade)",
+  "reproductor_mixer_dj_desc": "True 2-track overlap automix + smart silence skip",
+  "reproductor_shuffle_order_badge": "Shuffled order",
+  "reproductor_save_list_title": "Save playlist",
+  "reproductor_save_list_desc": "Save the current {{count}} tracks to open anytime.",
+  "reproductor_search_queue_placeholder": "Search song, artist or folder...",
+  "reproductor_up_next_priority": "Up next ({{count}})",
+  "reproductor_clear_priority": "Clear",
+  "reproductor_no_search_results": "No matching tracks in queue",
+  "reproductor_play_next_btn": "Add next to queue",
+  "reproductor_folder_ignored_badge": "Ignored",
+  "reproductor_unignore_folder": "Unignore folder"
 }

@@ -157,12 +157,18 @@ class AudioPlaybackService : MediaBrowserServiceCompat() {
     private val endWatcher = object : Runnable {
         override fun run() {
             if (serviceIsPlaying) {
-                val finished = AudioEngineModule.instance?.isTrackFinishedNative() == true
-                if (finished && !trackEndDispatched) {
-                    trackEndDispatched = true
-                    AudioEngineModule.instance?.emitMediaButtonAction("TRACK_ENDED", null)
+                val swapped = AudioEngineModule.instance?.consumeCrossfadeSwappedNative() == true
+                if (swapped) {
+                    trackEndDispatched = false
+                    AudioEngineModule.instance?.emitMediaButtonAction("CROSSFADE_SWAPPED", null)
+                } else {
+                    val finished = AudioEngineModule.instance?.isTrackFinishedNative() == true
+                    if (finished && !trackEndDispatched) {
+                        trackEndDispatched = true
+                        AudioEngineModule.instance?.emitMediaButtonAction("TRACK_ENDED", null)
+                    }
                 }
-                mainHandler.postDelayed(this, 450L)
+                mainHandler.postDelayed(this, 400L)
             }
         }
     }

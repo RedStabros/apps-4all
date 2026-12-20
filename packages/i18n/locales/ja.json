@@ -1535,5 +1535,17 @@
   "vlig_hist_missing": "削除または移動済み",
   "vlig_hist_not_saved": "ギャラリー未保存",
   "vlig_err_open": "このファイルを開けませんでした。",
-  "vlig_hist_open": "開く"
+  "vlig_hist_open": "開く",
+  "reproductor_mixer_dj": "DJミキサー（クロスフェード）",
+  "reproductor_mixer_dj_desc": "2曲のリアル重ね合わせミックス＋無音スキップ",
+  "reproductor_shuffle_order_badge": "シャッフル順",
+  "reproductor_save_list_title": "プレイリストを保存",
+  "reproductor_save_list_desc": "現在の{{count}}曲をいつでも開けるように保存します。",
+  "reproductor_search_queue_placeholder": "曲名・アーティスト・フォルダを検索...",
+  "reproductor_up_next_priority": "次に再生 ({{count}})",
+  "reproductor_clear_priority": "クリア",
+  "reproductor_no_search_results": "キューに一致する曲がありません",
+  "reproductor_play_next_btn": "次に再生へ追加",
+  "reproductor_folder_ignored_badge": "除外中",
+  "reproductor_unignore_folder": "フォルダの除外を解除"
 }

@@ -1535,5 +1535,17 @@
   "vlig_hist_missing": "삭제되거나 이동됨",
   "vlig_hist_not_saved": "갤러리에 저장 안 됨",
   "vlig_err_open": "이 파일을 열 수 없습니다.",
-  "vlig_hist_open": "열기"
+  "vlig_hist_open": "열기",
+  "reproductor_mixer_dj": "DJ 믹서 (크로스페이드)",
+  "reproductor_mixer_dj_desc": "실제 2트랙 겹침 오토믹스 + 무음 건너뛰기",
+  "reproductor_shuffle_order_badge": "셔플 순서",
+  "reproductor_save_list_title": "재생목록 저장",
+  "reproductor_save_list_desc": "현재 {{count}}곡을 언제든 열 수 있도록 저장합니다.",
+  "reproductor_search_queue_placeholder": "곡, 아티스트 또는 폴더 검색...",
+  "reproductor_up_next_priority": "다음 재생 ({{count}})",
+  "reproductor_clear_priority": "비우기",
+  "reproductor_no_search_results": "대기열에 일치하는 곡이 없습니다",
+  "reproductor_play_next_btn": "다음 곡으로 추가",
+  "reproductor_folder_ignored_badge": "제외됨",
+  "reproductor_unignore_folder": "폴더 제외 해제"
 }

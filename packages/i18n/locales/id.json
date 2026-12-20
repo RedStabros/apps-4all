@@ -1535,5 +1535,17 @@
   "vlig_hist_missing": "Dihapus atau dipindahkan",
   "vlig_hist_not_saved": "Belum disimpan ke galeri",
   "vlig_err_open": "Tidak dapat membuka file ini.",
-  "vlig_hist_open": "Buka"
+  "vlig_hist_open": "Buka",
+  "reproductor_mixer_dj": "Mixer DJ (Crossfade)",
+  "reproductor_mixer_dj_desc": "Automix tumpang tindih 2 lagu + lewati hening",
+  "reproductor_shuffle_order_badge": "Urutan acak",
+  "reproductor_save_list_title": "Simpan daftar putar",
+  "reproductor_save_list_desc": "Simpan {{count}} lagu saat ini untuk dibuka kapan saja.",
+  "reproductor_search_queue_placeholder": "Cari lagu, artis, atau folder...",
+  "reproductor_up_next_priority": "Berikutnya ({{count}})",
+  "reproductor_clear_priority": "Bersihkan",
+  "reproductor_no_search_results": "Tidak ada lagu yang cocok",
+  "reproductor_play_next_btn": "Putar berikutnya",
+  "reproductor_folder_ignored_badge": "Diabaikan",
+  "reproductor_unignore_folder": "Pulihkan folder"
 }

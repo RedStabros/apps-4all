@@ -1535,5 +1535,17 @@
   "vlig_hist_missing": "Supprimé ou déplacé",
   "vlig_hist_not_saved": "Non enregistré en galerie",
   "vlig_err_open": "Impossible d'ouvrir ce fichier.",
-  "vlig_hist_open": "Ouvrir"
+  "vlig_hist_open": "Ouvrir",
+  "reproductor_mixer_dj": "Mixeur DJ (Fondu enchaîné)",
+  "reproductor_mixer_dj_desc": "Mixage réel de 2 pistes superposées + saut des silences",
+  "reproductor_shuffle_order_badge": "Ordre aléatoire",
+  "reproductor_save_list_title": "Enregistrer la liste",
+  "reproductor_save_list_desc": "Enregistrez les {{count}} pistes actuelles pour les rouvrir plus tard.",
+  "reproductor_search_queue_placeholder": "Rechercher titre, artiste ou dossier...",
+  "reproductor_up_next_priority": "À suivre ({{count}})",
+  "reproductor_clear_priority": "Effacer",
+  "reproductor_no_search_results": "Aucun résultat dans la file",
+  "reproductor_play_next_btn": "Lire ensuite",
+  "reproductor_folder_ignored_badge": "Ignoré",
+  "reproductor_unignore_folder": "Ne plus ignorer le dossier"
 }

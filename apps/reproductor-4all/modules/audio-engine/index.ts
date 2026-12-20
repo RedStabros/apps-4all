@@ -8,14 +8,14 @@ import {
 const NativeAudioEngine = NativeModules.AudioEngine
   ? NativeModules.AudioEngine
   : new Proxy(
-      {},
-      {
-        get() {
-          // Graceful fallback on iOS / Expo Go / Web without crash
-          return () => Promise.resolve();
-        },
+    {},
+    {
+      get() {
+        // Graceful fallback on iOS / Expo Go / Web without crash
+        return () => Promise.resolve();
       },
-    );
+    },
+  );
 
 const eventEmitter =
   Platform.OS === "android" && NativeModules.AudioEngine
@@ -36,14 +36,15 @@ export interface BluetoothDeviceEvent {
 
 export interface MediaButtonEvent {
   action:
-    | "NEXT"
-    | "PREVIOUS"
-    | "PLAY"
-    | "PAUSE"
-    | "PLAY_ID"
-    | "TRACK_ENDED"
-    | "SHUFFLE"
-    | "REPEAT";
+  | "NEXT"
+  | "PREVIOUS"
+  | "PLAY"
+  | "PAUSE"
+  | "PLAY_ID"
+  | "TRACK_ENDED"
+  | "CROSSFADE_SWAPPED"
+  | "SHUFFLE"
+  | "REPEAT";
   mediaId?: string;
 }
 
@@ -55,6 +56,7 @@ export interface ScannedTrack {
   durationMs: number;
   format: "FLAC" | "MP3" | "M4A" | "WAV" | "AAC";
   folder: string;
+  folderPath?: string;
   pathHint?: string;
   lrcUri?: string;
 }
@@ -67,6 +69,22 @@ export interface PickedFolderResult {
 export const AudioEngine = {
   async openFile(path: string): Promise<{ durationMs: number; sampleRateHz?: number }> {
     return NativeAudioEngine.openFile(path);
+  },
+
+  async prepareNextTrack(path: string): Promise<boolean> {
+    if (Platform.OS !== "android" || !NativeAudioEngine.prepareNextTrack) return false;
+    try {
+      return await NativeAudioEngine.prepareNextTrack(path);
+    } catch {
+      return false;
+    }
+  },
+
+  clearNextTrack(): void {
+    if (Platform.OS !== "android" || !NativeAudioEngine.clearNextTrack) return;
+    try {
+      NativeAudioEngine.clearNextTrack();
+    } catch { }
   },
 
   async readTextUri(uri: string): Promise<string> {
@@ -118,21 +136,21 @@ export const AudioEngine = {
     if (Platform.OS !== "android") return;
     try {
       NativeAudioEngine.setVisualizerEnabled(enabled);
-    } catch {}
+    } catch { }
   },
 
   setNormalizationEnabled(enabled: boolean): void {
     if (Platform.OS !== "android") return;
     try {
       NativeAudioEngine.setNormalizationEnabled(enabled);
-    } catch {}
+    } catch { }
   },
 
   setMixerFadeSeconds(seconds: number): void {
     if (Platform.OS !== "android") return;
     try {
       NativeAudioEngine.setMixerFadeSeconds(seconds);
-    } catch {}
+    } catch { }
   },
 
   async getPlaybackStatus(): Promise<PlaybackStatus> {

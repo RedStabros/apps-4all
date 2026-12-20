@@ -8,6 +8,7 @@ import {
   TextInput,
   KeyboardAvoidingView,
   Platform,
+  Pressable,
 } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as FileSystem from "expo-file-system/legacy";
@@ -222,6 +223,7 @@ export const LyricsModal: React.FC<LyricsModalProps> = ({
         behavior={Platform.OS === "ios" ? "padding" : "height"}
         className="flex-1 bg-black/75 justify-end"
       >
+        <Pressable onPress={onClose} className="absolute inset-0" />
         <View className="bg-zinc-900 rounded-t-3xl px-5 pt-5 pb-12 max-h-[82%] border-t border-zinc-800">
           <View className="flex-row items-center justify-between mb-3 pb-3 border-b border-zinc-800">
             <View className="flex-row items-center flex-1 mr-2">
