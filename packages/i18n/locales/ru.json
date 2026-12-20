@@ -1547,5 +1547,11 @@
   "reproductor_no_search_results": "В очереди нет совпадений",
   "reproductor_play_next_btn": "Воспроизвести следующим",
   "reproductor_folder_ignored_badge": "Игнорируется",
-  "reproductor_unignore_folder": "Снять игнорирование папки"
+  "reproductor_unignore_folder": "Снять игнорирование папки",
+  "reproductor_aurora_short": "Aurora",
+  "reproductor_eq_custom": "Свой",
+  "reproductor_explore_short": "Обзор",
+  "reproductor_eq_short": "Эквалайзер",
+  "reproductor_eq_friendly_subtitle": "Настройте бас, вокал и высокие частоты",
+  "reproductor_normalize_friendly_desc": "Выравнивает громкость между треками"
 }

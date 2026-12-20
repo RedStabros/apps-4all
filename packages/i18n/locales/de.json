@@ -1547,5 +1547,11 @@
   "reproductor_no_search_results": "Keine Treffer in der Warteschlange",
   "reproductor_play_next_btn": "Als Nächstes einreihen",
   "reproductor_folder_ignored_badge": "Ignoriert",
-  "reproductor_unignore_folder": "Ordner nicht mehr ignorieren"
+  "reproductor_unignore_folder": "Ordner nicht mehr ignorieren",
+  "reproductor_aurora_short": "Aurora",
+  "reproductor_eq_custom": "Eigene",
+  "reproductor_explore_short": "Erkunden",
+  "reproductor_eq_short": "Equalizer",
+  "reproductor_eq_friendly_subtitle": "Passe Bass, Stimmen und Höhen nach Wunsch an",
+  "reproductor_normalize_friendly_desc": "Hält die Lautstärke zwischen Songs konstant"
 }

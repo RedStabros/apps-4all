@@ -1547,5 +1547,11 @@
   "reproductor_no_search_results": "No matching tracks in queue",
   "reproductor_play_next_btn": "Add next to queue",
   "reproductor_folder_ignored_badge": "Ignored",
-  "reproductor_unignore_folder": "Unignore folder"
+  "reproductor_unignore_folder": "Unignore folder",
+  "reproductor_aurora_short": "Aurora",
+  "reproductor_eq_custom": "కస్టమ్",
+  "reproductor_explore_short": "అన్వేషించు",
+  "reproductor_eq_short": "ఈక్వలైజర్",
+  "reproductor_eq_friendly_subtitle": "బేస్, వాయిస్ మరియు ట్రెబుల్‌ను మీకు నచ్చినట్లు సర్దుబాటు చేయండి",
+  "reproductor_normalize_friendly_desc": "పాటల మధ్య వాల్యూమ్ సమానంగా ఉంచుతుంది"
 }

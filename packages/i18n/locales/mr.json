@@ -1547,5 +1547,11 @@
   "reproductor_no_search_results": "No matching tracks in queue",
   "reproductor_play_next_btn": "Add next to queue",
   "reproductor_folder_ignored_badge": "Ignored",
-  "reproductor_unignore_folder": "Unignore folder"
+  "reproductor_unignore_folder": "Unignore folder",
+  "reproductor_aurora_short": "Aurora",
+  "reproductor_eq_custom": "कस्टम",
+  "reproductor_explore_short": "एक्सप्लोर",
+  "reproductor_eq_short": "इक्वलायझर",
+  "reproductor_eq_friendly_subtitle": "बेस, आवाज आणि ट्रेबल आवडीनुसार सेट करा",
+  "reproductor_normalize_friendly_desc": "गाण्यांमधील आवाज समतोल ठेवतो"
 }

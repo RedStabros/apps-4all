@@ -1547,5 +1547,11 @@
   "reproductor_no_search_results": "У черзі немає збігів",
   "reproductor_play_next_btn": "Відтворити наступним",
   "reproductor_folder_ignored_badge": "Ігнорується",
-  "reproductor_unignore_folder": "Перестати ігнорувати папку"
+  "reproductor_unignore_folder": "Перестати ігнорувати папку",
+  "reproductor_aurora_short": "Aurora",
+  "reproductor_eq_custom": "Свій",
+  "reproductor_explore_short": "Огляд",
+  "reproductor_eq_short": "Еквалайзер",
+  "reproductor_eq_friendly_subtitle": "Налаштуйте бас, вокал і високі частоти",
+  "reproductor_normalize_friendly_desc": "Вирівнює гучність між треками"
 }

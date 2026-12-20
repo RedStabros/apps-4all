@@ -61,6 +61,10 @@ import {
   Check,
 } from "lucide-react-native";
 
+const AnimatedBox = Animated.View as unknown as React.ComponentType<{
+  style?: object;
+}>;
+
 const formatTime = (ms: number): string => {
   const totalSeconds = Math.max(0, Math.floor(ms / 1000));
   const minutes = Math.floor(totalSeconds / 60);
@@ -142,8 +146,8 @@ export default function PlayerScreen() {
   const [sleepModalVisible, setSleepModalVisible] = useState(false);
   const [lyricsModalVisible, setLyricsModalVisible] = useState(false);
   const [displayMode, setDisplayMode] = useState<
-    "waveform" | "spectrum" | "vinyl" | "off"
-  >("spectrum");
+    "aurora" | "spectrum" | "waveform" | "vinyl" | "off"
+  >("aurora");
   const [timelineWidth, setTimelineWidth] = useState(300);
   const [sleepRemainingMin, setSleepRemainingMin] = useState<number | null>(
     null,
@@ -307,10 +311,16 @@ export default function PlayerScreen() {
         ? t("reproductor_shuffle_full", "Aleatorio total")
         : t("reproductor_shuffle_off", "Ordenado");
 
+  const activePresetName = useMemo(() => {
+    if (currentProfileId === "flat") return null;
+    const found = DEFAULT_EQ_PRESETS.find((p) => p.id === currentProfileId);
+    return found ? found.name : t("reproductor_eq_custom", "Personalizado");
+  }, [currentProfileId, t]);
+
   return (
     <SafeAreaView
       edges={["top", "bottom"]}
-      className="flex-1 bg-zinc-50 dark:bg-zinc-950"
+      className="flex-1 bg-zinc-50 dark:bg-zinc-950 overflow-hidden"
     >
       {/* Header */}
       <View className="py-3 px-4 flex-row justify-between items-center bg-white dark:bg-zinc-900/80 border-b border-zinc-200 dark:border-zinc-800/80">
@@ -427,153 +437,127 @@ export default function PlayerScreen() {
         </TouchableOpacity>
       )}
 
-      {/* 4 Visualizer Modes: Waveform | Spectrum | Vinyl | Off */}
-      <View className="flex-row justify-center mt-3 mb-1 px-4">
-        <View className="flex-row bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-1 rounded-xl">
-          <TouchableOpacity
-            onPress={() => setDisplayMode("waveform")}
-            className={`flex-row items-center px-2.5 py-1.5 rounded-lg ${
-              displayMode === "waveform"
-                ? "bg-teal-500/20 border border-teal-500/40"
-                : ""
-            }`}
-          >
-            <Activity
-              color={displayMode === "waveform" ? accentHex : mutedHex}
-              size={13}
-            />
-            <Text
-              className={`text-[11px] font-bold ml-1 ${
-                displayMode === "waveform"
-                  ? "text-teal-700 dark:text-teal-400"
-                  : "text-zinc-500"
-              }`}
-            >
-              {t("reproductor_waveform_short", "Onda")}
-            </Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            onPress={() => setDisplayMode("spectrum")}
-            className={`flex-row items-center px-2.5 py-1.5 rounded-lg ${
-              displayMode === "spectrum"
-                ? "bg-teal-500/20 border border-teal-500/40"
-                : ""
-            }`}
-          >
-            <BarChart3
-              color={displayMode === "spectrum" ? accentHex : mutedHex}
-              size={13}
-            />
-            <Text
-              className={`text-[11px] font-bold ml-1 ${
-                displayMode === "spectrum"
-                  ? "text-teal-700 dark:text-teal-400"
-                  : "text-zinc-500"
-              }`}
-            >
-              {t("reproductor_spectrum_short", "Espectro")}
-            </Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            onPress={() => setDisplayMode("vinyl")}
-            className={`flex-row items-center px-2.5 py-1.5 rounded-lg ${
-              displayMode === "vinyl"
-                ? "bg-teal-500/20 border border-teal-500/40"
-                : ""
-            }`}
-          >
-            <Disc
-              color={displayMode === "vinyl" ? accentHex : mutedHex}
-              size={13}
-            />
-            <Text
-              className={`text-[11px] font-bold ml-1 ${
-                displayMode === "vinyl"
-                  ? "text-teal-700 dark:text-teal-400"
-                  : "text-zinc-500"
-              }`}
-            >
-              {t("reproductor_vinyl", "Vinilo")}
-            </Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            onPress={() => setDisplayMode("off")}
-            className={`flex-row items-center px-2.5 py-1.5 rounded-lg ${
-              displayMode === "off"
-                ? "bg-teal-500/20 border border-teal-500/40"
-                : ""
-            }`}
-          >
-            <EyeOff
-              color={displayMode === "off" ? accentHex : mutedHex}
-              size={13}
-            />
-            <Text
-              className={`text-[11px] font-bold ml-1 ${
-                displayMode === "off"
-                  ? "text-teal-700 dark:text-teal-400"
-                  : "text-zinc-500"
-              }`}
-            >
-              {t("reproductor_vis_off", "Off")}
-            </Text>
-          </TouchableOpacity>
+      {/* 5 Visualizer Modes: Aurora | Spectrum | Waveform | Vinyl | Off */}
+      <View className="mt-3 mb-1 px-4">
+        <View className="flex-row bg-zinc-100/90 dark:bg-zinc-900/85 border border-zinc-200 dark:border-zinc-800 p-1 rounded-2xl">
+          {(
+            [
+              { id: "aurora", label: t("reproductor_aurora_short", "Aurora"), icon: Sparkles },
+              { id: "spectrum", label: t("reproductor_spectrum_short", "Espectro"), icon: BarChart3 },
+              { id: "waveform", label: t("reproductor_waveform_short", "Onda"), icon: Activity },
+              { id: "vinyl", label: t("reproductor_vinyl", "Vinilo"), icon: Disc },
+              { id: "off", label: t("reproductor_vis_off", "Off"), icon: EyeOff },
+            ] as const
+          ).map((item) => {
+            const active = displayMode === item.id;
+            const IconComp = item.icon;
+            return (
+              <TouchableOpacity
+                key={item.id}
+                onPress={() => setDisplayMode(item.id)}
+                className={`flex-1 flex-row items-center justify-center py-2 px-1 rounded-xl ${
+                  active
+                    ? "bg-teal-500/18 border border-teal-500/40"
+                    : "border border-transparent"
+                }`}
+              >
+                <IconComp color={active ? accentHex : mutedHex} size={12} />
+                <Text
+                  className={`text-[10px] font-bold ml-1 ${
+                    active
+                      ? "text-teal-700 dark:text-teal-400"
+                      : "text-zinc-500"
+                  }`}
+                  numberOfLines={1}
+                >
+                  {item.label}
+                </Text>
+              </TouchableOpacity>
+            );
+          })}
         </View>
       </View>
 
       {/* Main Display */}
       <View className="flex-1 items-center justify-center px-5">
-        {displayMode === "waveform" ||
-        displayMode === "spectrum" ||
-        displayMode === "vinyl" ? (
+        {displayMode !== "off" ? (
           <WaveformVisualizer
             mode={displayMode}
             isPlaying={isPlaying}
             positionMs={positionMs}
             durationMs={durationMs}
+            trackUri={"uri" in currentTrack ? currentTrack.uri : undefined}
             onSeek={seekTo}
           />
         ) : (
-          <View className="w-24 h-24 rounded-3xl bg-zinc-200/70 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800 items-center justify-center">
-            <Music color={accentHex} size={38} />
+          <View className="w-28 h-28 rounded-3xl bg-zinc-200/70 dark:bg-zinc-900/90 border border-zinc-300 dark:border-zinc-800 items-center justify-center">
+            <Music color={accentHex} size={42} />
           </View>
         )}
 
-        {/* Track Info */}
-        <View className="items-center mt-5 px-4 w-full">
-          <Text
-            className="text-xl font-black text-zinc-900 dark:text-white text-center tracking-tight"
-            numberOfLines={1}
-          >
-            {currentTrack.title}
-          </Text>
-          <Text
-            className="text-zinc-500 dark:text-zinc-400 text-xs font-medium mt-1 text-center"
-            numberOfLines={1}
-          >
-            {currentTrack.artist}
-          </Text>
-
-          {/* Active Shuffle Mode Status Pill */}
-          {shuffleMode !== "off" && (
-            <View className="mt-2 px-2.5 py-0.5 rounded-full bg-teal-500/10 border border-teal-500/30">
-              <Text className="text-[10px] font-bold text-teal-700 dark:text-teal-400">
-                {shuffleLabel}
+        {/* Track Info (OLED Studio Left-Aligned Row + Active DSP Badges) */}
+        <View className="mt-4 w-full">
+          <View className="flex-row items-center">
+            <View className="w-12 h-12 rounded-2xl bg-teal-500/15 border border-teal-500/35 items-center justify-center mr-3">
+              <Music color={accentHex} size={22} />
+            </View>
+            <View className="flex-1">
+              <Text
+                className="text-lg font-black text-zinc-900 dark:text-white tracking-tight"
+                numberOfLines={1}
+              >
+                {currentTrack.title}
               </Text>
+              <Text
+                className="text-zinc-500 dark:text-zinc-400 text-xs font-medium mt-0.5"
+                numberOfLines={1}
+              >
+                {currentTrack.artist}
+              </Text>
+            </View>
+          </View>
+
+          {/* Active DSP & Mode Status Badges */}
+          {(mixerFadeSeconds > 0 || activePresetName || shuffleMode !== "off") && (
+            <View className="flex-row flex-wrap gap-1.5 mt-2.5">
+              {mixerFadeSeconds > 0 && (
+                <TouchableOpacity
+                  onPress={() => setEqModalVisible(true)}
+                  className="px-2.5 py-0.5 rounded-full bg-teal-500/15 border border-teal-500/35"
+                >
+                  <Text className="text-[10px] font-bold text-teal-700 dark:text-teal-400">
+                    DJ Crossfade {mixerFadeSeconds}s
+                  </Text>
+                </TouchableOpacity>
+              )}
+              {activePresetName && (
+                <TouchableOpacity
+                  onPress={() => setEqModalVisible(true)}
+                  className="px-2.5 py-0.5 rounded-full bg-zinc-200/80 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800"
+                >
+                  <Text className="text-[10px] font-bold text-zinc-700 dark:text-zinc-300">
+                    EQ: {activePresetName}
+                  </Text>
+                </TouchableOpacity>
+              )}
+              {shuffleMode !== "off" && (
+                <View className="px-2.5 py-0.5 rounded-full bg-teal-500/10 border border-teal-500/30">
+                  <Text className="text-[10px] font-bold text-teal-700 dark:text-teal-400">
+                    {shuffleLabel}
+                  </Text>
+                </View>
+              )}
             </View>
           )}
         </View>
       </View>
 
       {/* Playback Controls & Progress Bar */}
-      <View className="px-6 pb-9">
-        {/* Timeline Bar */}
-        <View className="mb-5">
+      <View className="px-6 pb-8">
+        {/* Tactile Timeline Bar with Scrubbing Thumb */}
+        <View className="mb-4">
           <TouchableOpacity
-            activeOpacity={0.8}
+            activeOpacity={0.9}
             onLayout={(e) => {
               const w = e.nativeEvent.layout.width;
               if (w > 0) setTimelineWidth(w);
@@ -584,15 +568,24 @@ export default function PlayerScreen() {
               const targetMs = (touchX / Math.max(1, timelineWidth)) * durationMs;
               seekTo(Math.max(0, Math.min(targetMs, durationMs)));
             }}
-            className="h-2.5 bg-zinc-200 dark:bg-zinc-800 rounded-full overflow-hidden relative"
+            className="h-6 justify-center relative"
           >
+            <View className="h-1.5 bg-zinc-200 dark:bg-zinc-800 rounded-full overflow-hidden">
+              <View
+                style={{ width: `${progressPercent}%` }}
+                className="h-full bg-teal-500 rounded-full"
+              />
+            </View>
             <View
-              style={{ width: `${progressPercent}%` }}
-              className="h-full bg-teal-500 rounded-full"
+              style={{
+                left: `${Math.max(0, Math.min(100, progressPercent))}%`,
+                marginLeft: -7,
+              }}
+              className="absolute w-3.5 h-3.5 rounded-full bg-teal-400 border-2 border-zinc-50 dark:border-zinc-950"
             />
           </TouchableOpacity>
 
-          <View className="flex-row justify-between items-center mt-2">
+          <View className="flex-row justify-between items-center -mt-0.5">
             <Text className="text-[11px] font-mono font-bold text-zinc-500 dark:text-zinc-400">
               {formatTime(positionMs)}
             </Text>
@@ -645,7 +638,14 @@ export default function PlayerScreen() {
                 ? t("voz_pause", "Pausar")
                 : t("reproductor_play_now", "Reproducir")
             }
-            className="w-16 h-16 rounded-3xl bg-teal-600 dark:bg-teal-500 items-center justify-center shadow-lg"
+            style={{
+              elevation: 10,
+              shadowColor: "#2DD4BF",
+              shadowOpacity: 0.38,
+              shadowRadius: 14,
+              shadowOffset: { width: 0, height: 6 },
+            }}
+            className="w-[68px] h-[68px] rounded-full bg-teal-600 dark:bg-teal-400 items-center justify-center"
           >
             {isPlaying ? (
               <Pause color="#09090b" size={28} />
@@ -686,35 +686,44 @@ export default function PlayerScreen() {
           </TouchableOpacity>
         </View>
 
-        {/* Quick Drawer Toggles */}
-        <View className="flex-row justify-center gap-2.5 mt-6">
+        {/* Quick Drawer Toggles (clean, responsive 3-button dock — zero overflow) */}
+        <View className="flex-row gap-2 mt-5">
           <TouchableOpacity
             onPress={() => setExplorerModalVisible(true)}
-            className="flex-row items-center px-3.5 py-2.5 bg-zinc-900/90 border border-zinc-800 rounded-xl"
+            className="flex-1 flex-row items-center justify-center px-2.5 py-2.5 bg-white dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 rounded-xl"
           >
-            <FolderOpen color="#2DD4BF" size={14} />
-            <Text className="text-zinc-200 font-bold text-xs ml-1.5">
-              {t("reproductor_scan_music", "Explorar Audio")}
+            <FolderOpen color={accentHex} size={14} />
+            <Text
+              className="text-zinc-800 dark:text-zinc-200 font-bold text-xs ml-1.5"
+              numberOfLines={1}
+            >
+              {t("reproductor_explore_short", "Explorar")}
             </Text>
           </TouchableOpacity>
 
           <TouchableOpacity
             onPress={() => setPlaylistModalVisible(true)}
-            className="flex-row items-center px-3.5 py-2.5 bg-zinc-900/90 border border-zinc-800 rounded-xl"
+            className="flex-1 flex-row items-center justify-center px-2.5 py-2.5 bg-white dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 rounded-xl"
           >
-            <Music color="#A1A1AA" size={14} />
-            <Text className="text-zinc-200 font-bold text-xs ml-1.5">
+            <Music color={mutedHex} size={14} />
+            <Text
+              className="text-zinc-800 dark:text-zinc-200 font-bold text-xs ml-1.5"
+              numberOfLines={1}
+            >
               {t("reproductor_playlist", "Lista")} ({playlist.length})
             </Text>
           </TouchableOpacity>
 
           <TouchableOpacity
             onPress={() => setEqModalVisible(true)}
-            className="flex-row items-center px-3.5 py-2.5 bg-teal-500/10 border border-teal-500/30 rounded-xl"
+            className="flex-1 flex-row items-center justify-center px-2.5 py-2.5 bg-teal-500/10 border border-teal-500/35 rounded-xl"
           >
-            <Sparkles color={accentHex} size={14} />
-            <Text className="text-teal-700 dark:text-teal-400 font-bold text-xs uppercase ml-1.5">
-              {t("reproductor_dsp_eq", "DSP EQ (5 Bandas)")}
+            <Sliders color={accentHex} size={14} />
+            <Text
+              className="text-teal-700 dark:text-teal-400 font-bold text-xs ml-1.5"
+              numberOfLines={1}
+            >
+              {t("reproductor_eq_short", "Ecualizador")}
             </Text>
           </TouchableOpacity>
         </View>
@@ -789,12 +798,12 @@ export default function PlayerScreen() {
             <View className="flex-row justify-between items-center mb-4">
               <View className="flex-1 mr-2">
                 <Text className="text-lg font-black text-white">
-                  {t("reproductor_eq", "Ecualizador Paramétrico")}
+                  {t("reproductor_eq_short", "Ecualizador")}
                 </Text>
                 <Text className="text-xs text-zinc-400">
                   {t(
-                    "reproductor_biquad_subtitle",
-                    "Filtros Biquad C++ • Tiempo Real • Sin Pérdida",
+                    "reproductor_eq_friendly_subtitle",
+                    "Ajusta graves, voces y brillos a tu gusto",
                   )}
                 </Text>
               </View>
@@ -952,8 +961,8 @@ export default function PlayerScreen() {
                   </Text>
                   <Text className="text-[10px] text-zinc-400">
                     {t(
-                      "reproductor_normalize_desc",
-                      "Nivela el volumen entre canciones (-14 dBFS)",
+                      "reproductor_normalize_friendly_desc",
+                      "Mantiene un volumen parejo entre canciones",
                     )}
                   </Text>
                 </View>

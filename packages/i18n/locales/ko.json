@@ -1547,5 +1547,11 @@
   "reproductor_no_search_results": "대기열에 일치하는 곡이 없습니다",
   "reproductor_play_next_btn": "다음 곡으로 추가",
   "reproductor_folder_ignored_badge": "제외됨",
-  "reproductor_unignore_folder": "폴더 제외 해제"
+  "reproductor_unignore_folder": "폴더 제외 해제",
+  "reproductor_aurora_short": "Aurora",
+  "reproductor_eq_custom": "사용자 지정",
+  "reproductor_explore_short": "탐색",
+  "reproductor_eq_short": "이퀄라이저",
+  "reproductor_eq_friendly_subtitle": "저음, 보컬, 고음을 취향에 맞게 조절",
+  "reproductor_normalize_friendly_desc": "곡마다 일정한 음량을 유지합니다"
 }

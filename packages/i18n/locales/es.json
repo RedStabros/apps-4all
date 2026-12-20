@@ -1547,5 +1547,11 @@
   "reproductor_no_search_results": "Sin coincidencias en la cola",
   "reproductor_play_next_btn": "Agregar siguiente a la cola",
   "reproductor_folder_ignored_badge": "Ignorada",
-  "reproductor_unignore_folder": "Des-ignorar carpeta"
+  "reproductor_unignore_folder": "Des-ignorar carpeta",
+  "reproductor_aurora_short": "Aurora",
+  "reproductor_eq_custom": "Personalizado",
+  "reproductor_explore_short": "Explorar",
+  "reproductor_eq_short": "Ecualizador",
+  "reproductor_eq_friendly_subtitle": "Ajusta graves, voces y brillos a tu gusto",
+  "reproductor_normalize_friendly_desc": "Mantiene un volumen parejo entre canciones"
 }

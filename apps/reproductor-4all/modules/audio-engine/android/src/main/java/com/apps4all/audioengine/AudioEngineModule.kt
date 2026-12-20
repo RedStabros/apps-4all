@@ -10,6 +10,11 @@ import android.net.Uri
 import android.os.Build
 import android.provider.DocumentsContract
 import android.provider.MediaStore
+import android.media.MediaCodec
+import android.media.MediaExtractor
+import android.media.MediaFormat
+import android.os.Process
+import android.util.LruCache
 import com.facebook.react.bridge.ActivityEventListener
 import com.facebook.react.bridge.Arguments
 import com.facebook.react.bridge.BaseActivityEventListener
@@ -43,6 +48,8 @@ class AudioEngineModule(reactContext: ReactApplicationContext) : ReactContextBas
     }
 
     private val ioExecutor = Executors.newSingleThreadExecutor()
+    private val waveformExecutor = Executors.newSingleThreadExecutor()
+    private val waveformCache = LruCache<String, FloatArray>(256)
     private var pendingFolderPromise: Promise? = null
     private var pendingTextFilePromise: Promise? = null
 
@@ -235,6 +242,205 @@ class AudioEngineModule(reactContext: ReactApplicationContext) : ReactContextBas
                 promise.resolve(ok)
             } catch (_: Throwable) {
                 promise.resolve(false)
+            }
+        }
+    }
+
+    @ReactMethod
+    fun extractTrackWaveform(path: String, numBars: Int, promise: Promise) {
+        val bars = numBars.coerceIn(24, 96)
+        val cacheKey = "$path#$bars"
+        synchronized(waveformCache) {
+            waveformCache.get(cacheKey)?.let { cached ->
+                val arr = Arguments.createArray()
+                for (v in cached) arr.pushDouble(v.toDouble())
+                promise.resolve(arr)
+                return
+            }
+        }
+
+        waveformExecutor.execute {
+            try {
+                Process.setThreadPriority(Process.THREAD_PRIORITY_MORE_FAVORABLE)
+            } catch (_: Throwable) {}
+
+            var extractor: MediaExtractor? = null
+            var codec: MediaCodec? = null
+            try {
+                extractor = MediaExtractor()
+                if (path.startsWith("content://")) {
+                    extractor.setDataSource(reactApplicationContext, Uri.parse(path), null)
+                } else {
+                    val decoded = if (path.startsWith("file://")) {
+                        Uri.parse(path).path ?: Uri.decode(path.removePrefix("file://"))
+                    } else path
+                    extractor.setDataSource(decoded)
+                }
+
+                var audioTrackIdx = -1
+                var format: MediaFormat? = null
+                var mime = ""
+                for (i in 0 until extractor.trackCount) {
+                    val fmt = extractor.getTrackFormat(i)
+                    val m = fmt.getString(MediaFormat.KEY_MIME) ?: ""
+                    if (m.startsWith("audio/")) {
+                        audioTrackIdx = i
+                        format = fmt
+                        mime = m
+                        break
+                    }
+                }
+
+                if (audioTrackIdx < 0 || format == null) {
+                    promise.resolve(Arguments.createArray())
+                    return@execute
+                }
+
+                extractor.selectTrack(audioTrackIdx)
+                val durationUs = if (format.containsKey(MediaFormat.KEY_DURATION)) {
+                    format.getLong(MediaFormat.KEY_DURATION)
+                } else 0L
+
+                if (durationUs <= 0L) {
+                    promise.resolve(Arguments.createArray())
+                    return@execute
+                }
+
+                codec = MediaCodec.createDecoderByType(mime)
+                codec.configure(format, null, null, 0)
+                codec.start()
+
+                var isPcmFloat = false
+                if (format.containsKey("pcm-encoding")) {
+                    isPcmFloat = format.getInteger("pcm-encoding") == 4
+                }
+
+                // 24 real sparse seek points across the song (~200-350ms total), smoothly interpolated to `bars`
+                val samplePoints = 24
+                val rawPoints = FloatArray(samplePoints)
+                val info = MediaCodec.BufferInfo()
+                var maxRms = 0.0001f
+                var minRms = Float.MAX_VALUE
+                var validPoints = 0
+
+                for (p in 0 until samplePoints) {
+                    val targetUs = ((durationUs.toDouble() * (p + 0.5)) / samplePoints.toDouble()).toLong()
+                    extractor.seekTo(targetUs, MediaExtractor.SEEK_TO_CLOSEST_SYNC)
+                    codec.flush()
+
+                    var sumSq = 0.0
+                    var sampleCount = 0
+                    var queued = 0
+                    var attempts = 0
+
+                    // Feed up to 5 compressed frames and stop immediately once we decode our first PCM chunk
+                    while (sampleCount == 0 && attempts < 14) {
+                        attempts++
+                        if (queued < 5) {
+                            val inIdx = codec.dequeueInputBuffer(4_000L)
+                            if (inIdx >= 0) {
+                                val inBuf = codec.getInputBuffer(inIdx)
+                                if (inBuf != null) {
+                                    inBuf.clear()
+                                    val sz = extractor.readSampleData(inBuf, 0)
+                                    if (sz > 0) {
+                                        codec.queueInputBuffer(inIdx, 0, sz, extractor.sampleTime, 0)
+                                        extractor.advance()
+                                        queued++
+                                    } else {
+                                        codec.queueInputBuffer(inIdx, 0, 0, 0L, MediaCodec.BUFFER_FLAG_END_OF_STREAM)
+                                        queued = 5
+                                    }
+                                }
+                            }
+                        }
+
+                        val outIdx = codec.dequeueOutputBuffer(info, 6_000L)
+                        if (outIdx >= 0) {
+                            if (info.size > 0) {
+                                val outBuf = codec.getOutputBuffer(outIdx)
+                                if (outBuf != null) {
+                                    outBuf.position(info.offset)
+                                    outBuf.limit(info.offset + info.size)
+                                    if (isPcmFloat) {
+                                        val fb = outBuf.order(java.nio.ByteOrder.LITTLE_ENDIAN).asFloatBuffer()
+                                        val n = fb.remaining()
+                                        var k = 0
+                                        while (k < n) {
+                                            val s = fb.get(k).toDouble()
+                                            sumSq += s * s
+                                            sampleCount++
+                                            k += 4
+                                        }
+                                    } else {
+                                        val sb = outBuf.order(java.nio.ByteOrder.LITTLE_ENDIAN).asShortBuffer()
+                                        val n = sb.remaining()
+                                        var k = 0
+                                        while (k < n) {
+                                            val s = sb.get(k).toDouble() / 32768.0
+                                            sumSq += s * s
+                                            sampleCount++
+                                            k += 4
+                                        }
+                                    }
+                                }
+                            }
+                            codec.releaseOutputBuffer(outIdx, false)
+                            if ((info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM) != 0) break
+                        } else if (outIdx == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
+                            val outFmt = codec.outputFormat
+                            if (outFmt.containsKey("pcm-encoding")) {
+                                isPcmFloat = outFmt.getInteger("pcm-encoding") == 4
+                            }
+                        }
+                    }
+
+                    val rms = if (sampleCount > 0) {
+                        validPoints++
+                        kotlin.math.sqrt(sumSq / sampleCount).toFloat()
+                    } else {
+                        0.0f
+                    }
+                    rawPoints[p] = rms
+                    if (rms > maxRms) maxRms = rms
+                    if (rms > 0f && rms < minRms) minRms = rms
+                }
+
+                if (validPoints == 0) {
+                    promise.resolve(Arguments.createArray())
+                    return@execute
+                }
+
+                // Min-Max contrast stretch so even loudly mastered tracks show clear intros, verses, choruses & outros
+                val effectiveMin = if (minRms < maxRms * 0.85f) minRms * 0.80f else maxRms * 0.25f
+                val span = (maxRms - effectiveMin).coerceAtLeast(0.001f)
+
+                val normalized = FloatArray(bars)
+                for (b in 0 until bars) {
+                    val pos = (b.toFloat() / (bars - 1)) * (samplePoints - 1)
+                    val lo = pos.toInt().coerceIn(0, samplePoints - 1)
+                    val hi = (lo + 1).coerceIn(0, samplePoints - 1)
+                    val frac = pos - lo
+                    val interp = rawPoints[lo] * (1f - frac) + rawPoints[hi] * frac
+                    val ratio = ((interp - effectiveMin) / span).coerceIn(0f, 1f)
+                    val curved = Math.pow(ratio.toDouble(), 0.85).toFloat()
+                    val micro = 0.90f + 0.18f * ((Math.sin(b * 2.9 + lo * 1.7) * 0.5 + 0.5).toFloat())
+                    normalized[b] = (0.12f + 0.86f * curved * micro).coerceIn(0.12f, 0.98f)
+                }
+
+                synchronized(waveformCache) {
+                    waveformCache.put(cacheKey, normalized)
+                }
+
+                val result = Arguments.createArray()
+                for (v in normalized) result.pushDouble(v.toDouble())
+                promise.resolve(result)
+            } catch (_: Throwable) {
+                promise.resolve(Arguments.createArray())
+            } finally {
+                try { codec?.stop() } catch (_: Throwable) {}
+                try { codec?.release() } catch (_: Throwable) {}
+                try { extractor?.release() } catch (_: Throwable) {}
             }
         }
     }

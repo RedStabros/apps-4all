@@ -87,6 +87,16 @@ export const AudioEngine = {
     } catch { }
   },
 
+  async extractTrackWaveform(path: string, numBars: number = 64): Promise<number[]> {
+    if (Platform.OS !== "android" || !NativeAudioEngine.extractTrackWaveform) return [];
+    try {
+      const res = await NativeAudioEngine.extractTrackWaveform(path, numBars);
+      return Array.isArray(res) ? res : [];
+    } catch {
+      return [];
+    }
+  },
+
   async readTextUri(uri: string): Promise<string> {
     if (Platform.OS !== "android" || !NativeAudioEngine.readTextUri) return "";
     return NativeAudioEngine.readTextUri(uri);

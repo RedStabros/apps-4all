@@ -1547,5 +1547,11 @@
   "reproductor_no_search_results": "No matching tracks in queue",
   "reproductor_play_next_btn": "Add next to queue",
   "reproductor_folder_ignored_badge": "Ignored",
-  "reproductor_unignore_folder": "Unignore folder"
+  "reproductor_unignore_folder": "Unignore folder",
+  "reproductor_aurora_short": "Aurora",
+  "reproductor_eq_custom": "தனிப்பயன்",
+  "reproductor_explore_short": "ஆராய்",
+  "reproductor_eq_short": "ஈக்வலைசர்",
+  "reproductor_eq_friendly_subtitle": "பேஸ், குரல் மற்றும் ட்ரெபிளை விருப்பப்படி அமை",
+  "reproductor_normalize_friendly_desc": "பாடல்களுக்கிடையே ஒலியளவை சமமாக வைக்கும்"
 }

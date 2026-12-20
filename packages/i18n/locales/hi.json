@@ -1547,5 +1547,11 @@
   "reproductor_no_search_results": "कतार में कोई मिलान नहीं",
   "reproductor_play_next_btn": "अगले में जोड़ें",
   "reproductor_folder_ignored_badge": "अनदेखा",
-  "reproductor_unignore_folder": "फ़ोल्डर वापस लाएँ"
+  "reproductor_unignore_folder": "फ़ोल्डर वापस लाएँ",
+  "reproductor_aurora_short": "Aurora",
+  "reproductor_eq_custom": "कस्टम",
+  "reproductor_explore_short": "खोजें",
+  "reproductor_eq_short": "इक्वलाइज़र",
+  "reproductor_eq_friendly_subtitle": "बेस, आवाज़ और ट्रेबल अपनी पसंद से सेट करें",
+  "reproductor_normalize_friendly_desc": "गानों के बीच आवाज़ को बराबर रखता है"
 }

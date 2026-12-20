@@ -4,7 +4,7 @@
     "releaseTag":  "v1.0.4",
     "latest_release":  "v1.0.4",
     "updated_at":  "2026-12-14",
-    "updatedAt":  "2026-12-11T06:02:31Z",
+    "updatedAt":  "2026-12-20T15:09:22Z",
     "portalUrl":  "https://apps4all.mauriciosg.com",
     "releasesUrl":  "https://github.com/RedStabros/apps-4all/releases/latest",
     "apps":  {
@@ -93,11 +93,11 @@
                                  "sizeMB":  64.7
                              },
                  "reproductor-4all":  {
-                                          "version":  "1.0.4",
-                                          "versionCode":  5,
-                                          "downloadUrl":  "https://github.com/RedStabros/apps-4all/releases/download/v1.0.4/reproductor-4all-v1.0.4.apk",
-                                          "sha256":  "fd7a9b70bef637319e42aa803a3a6ba943e3d815aff4f93d2d64c9ff089bfcef",
-                                          "sizeMB":  52.2
+                                          "version":  "1.1.0",
+                                          "versionCode":  7,
+                                          "downloadUrl":  "https://github.com/RedStabros/apps-4all/releases/download/reproductor-4all-v1.1.0/reproductor-4all-v1.1.0.apk",
+                                          "sha256":  "532810cb211fec8f2ad44c9fafacdf52786eed0ff244a9f28d811d8d2500ca75",
+                                          "sizeMB":  52.94
                                       },
                  "seguridad-4all":  {
                                         "version":  "1.0.4",

@@ -1547,5 +1547,11 @@
   "reproductor_no_search_results": "Nessun risultato in coda",
   "reproductor_play_next_btn": "Riproduci dopo",
   "reproductor_folder_ignored_badge": "Ignorata",
-  "reproductor_unignore_folder": "Ripristina cartella"
+  "reproductor_unignore_folder": "Ripristina cartella",
+  "reproductor_aurora_short": "Aurora",
+  "reproductor_eq_custom": "Personalizzato",
+  "reproductor_explore_short": "Esplora",
+  "reproductor_eq_short": "Equalizzatore",
+  "reproductor_eq_friendly_subtitle": "Regola bassi, voci e alti a tuo piacimento",
+  "reproductor_normalize_friendly_desc": "Mantiene un volume uniforme tra i brani"
 }

@@ -1547,5 +1547,11 @@
   "reproductor_no_search_results": "Tidak ada lagu yang cocok",
   "reproductor_play_next_btn": "Putar berikutnya",
   "reproductor_folder_ignored_badge": "Diabaikan",
-  "reproductor_unignore_folder": "Pulihkan folder"
+  "reproductor_unignore_folder": "Pulihkan folder",
+  "reproductor_aurora_short": "Aurora",
+  "reproductor_eq_custom": "Kustom",
+  "reproductor_explore_short": "Jelajah",
+  "reproductor_eq_short": "Ekualiser",
+  "reproductor_eq_friendly_subtitle": "Atur bass, vokal, dan treble sesuai selera",
+  "reproductor_normalize_friendly_desc": "Menjaga volume tetap seimbang antar lagu"
 }

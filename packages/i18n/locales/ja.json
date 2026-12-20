@@ -1547,5 +1547,11 @@
   "reproductor_no_search_results": "キューに一致する曲がありません",
   "reproductor_play_next_btn": "次に再生へ追加",
   "reproductor_folder_ignored_badge": "除外中",
-  "reproductor_unignore_folder": "フォルダの除外を解除"
+  "reproductor_unignore_folder": "フォルダの除外を解除",
+  "reproductor_aurora_short": "Aurora",
+  "reproductor_eq_custom": "カスタム",
+  "reproductor_explore_short": "探す",
+  "reproductor_eq_short": "イコライザー",
+  "reproductor_eq_friendly_subtitle": "低音・ボーカル・高音を好みに調整",
+  "reproductor_normalize_friendly_desc": "曲ごとの音量を均一に保ちます"
 }

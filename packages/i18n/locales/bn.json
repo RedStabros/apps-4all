@@ -1547,5 +1547,11 @@
   "reproductor_no_search_results": "তালিকায় কোনো মিল নেই",
   "reproductor_play_next_btn": "পরবর্তী হিসেবে যোগ করুন",
   "reproductor_folder_ignored_badge": "উপেক্ষিত",
-  "reproductor_unignore_folder": "ফোল্ডার পুনরুদ্ধার করুন"
+  "reproductor_unignore_folder": "ফোল্ডার পুনরুদ্ধার করুন",
+  "reproductor_aurora_short": "Aurora",
+  "reproductor_eq_custom": "কাস্টম",
+  "reproductor_explore_short": "খুঁজুন",
+  "reproductor_eq_short": "ইকুয়ালাইজার",
+  "reproductor_eq_friendly_subtitle": "পছন্দমতো বেস, ভোকাল এবং ট্রেবল সাজান",
+  "reproductor_normalize_friendly_desc": "গানের মধ্যে ভলিউম সমান রাখে"
 }

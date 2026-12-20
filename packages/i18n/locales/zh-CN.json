@@ -1547,5 +1547,11 @@
   "reproductor_no_search_results": "No matching tracks in queue",
   "reproductor_play_next_btn": "Add next to queue",
   "reproductor_folder_ignored_badge": "Ignored",
-  "reproductor_unignore_folder": "Unignore folder"
+  "reproductor_unignore_folder": "Unignore folder",
+  "reproductor_aurora_short": "Aurora",
+  "reproductor_eq_custom": "自定义",
+  "reproductor_explore_short": "浏览",
+  "reproductor_eq_short": "均衡器",
+  "reproductor_eq_friendly_subtitle": "按喜好调节低音、人声和高音",
+  "reproductor_normalize_friendly_desc": "保持不同歌曲之间的音量均衡"
 }

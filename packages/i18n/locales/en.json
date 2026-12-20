@@ -1547,5 +1547,11 @@
   "reproductor_no_search_results": "No matching tracks in queue",
   "reproductor_play_next_btn": "Add next to queue",
   "reproductor_folder_ignored_badge": "Ignored",
-  "reproductor_unignore_folder": "Unignore folder"
+  "reproductor_unignore_folder": "Unignore folder",
+  "reproductor_aurora_short": "Aurora",
+  "reproductor_eq_custom": "Custom",
+  "reproductor_explore_short": "Explore",
+  "reproductor_eq_short": "Equalizer",
+  "reproductor_eq_friendly_subtitle": "Tune bass, vocals, and treble to your taste",
+  "reproductor_normalize_friendly_desc": "Keeps volume consistent across songs"
 }

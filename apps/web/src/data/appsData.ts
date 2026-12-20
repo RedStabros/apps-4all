@@ -697,15 +697,15 @@ export const APPS_DATA: AppData[] = [
     name: 'Reproductor 4All',
     category: 'utilities',
     iconUrl: '/icons/reproductor-4all.png',
-    apkUrl: 'https://github.com/RedStabros/apps-4all/releases/download/v1.0.4/reproductor-4all-v1.0.4.apk',
+    apkUrl: 'https://github.com/RedStabros/apps-4all/releases/download/reproductor-4all-v1.1.0/reproductor-4all-v1.1.0.apk',
     hasAccountOption: false,
     tagline: {
-      es: 'Reproductor audiófilo offline con motor C++ Oboe, Android Auto y EQ de 5 bandas.',
-      en: 'Audiophile offline player with C++ Google Oboe engine, Android Auto, and 5-band EQ.',
+      es: 'Reproductor audiófilo offline con motor C++ Oboe, Mixer DJ Crossfade, visualizador Aurora, onda real y Android Auto.',
+      en: 'Audiophile offline player with C++ Google Oboe engine, DJ Crossfade Mixer, Aurora visualizer, real per-track waveform, and Android Auto.',
     },
     summary: {
-      es: 'Audio C++ de ultra-baja latencia con soporte nativo para Android Auto, 2 modos Shuffle, filtro anti-WhatsApp, 8 presets de EQ y espectro visual.',
-      en: 'Ultra-low latency C++ audio with native Android Auto support, 2 Shuffle modes, anti-WhatsApp filter, 8 EQ presets, and live EQ spectrum.',
+      es: 'Audio C++ de estudio con limitador estéreo transparente, Mixer DJ Dual-Deck (3s/5s), 5 visualizadores nativos 60–120 FPS (Aurora, Espectro, Onda real interactiva, Vinilo, Off), subcola prioritaria, buscador, carpetas ignoradas recursivas y Android Auto.',
+      en: 'Studio-grade C++ audio with transparent stereo peak limiter, Dual-Deck DJ Crossfade (3s/5s), 5 native 60–120 FPS visualizers (Aurora, Spectrum, real interactive per-track waveform, Vinyl, Off), FIFO Play Next queue, live search, recursive ignored folders, and Android Auto.',
     },
     accountBadge: {
       es: '100% Offline • Sin Cuentas',
@@ -717,16 +717,16 @@ export const APPS_DATA: AppData[] = [
     },
     features: {
       es: [
-        { title: 'Android Auto Nativo + Widget 4×1', description: 'Explora tu cola y carpetas desde la pantalla del vehículo y controla tu música desde un widget nativo en pantalla de inicio.', icon: '🚗' },
-        { title: 'Motor C++ Google Oboe + EQ 5 Bandas', description: 'Audio de bajo consumo y cero cortes con filtros Biquad IIR, limitador suave, 8 presets y visualizador PCM FFT.', icon: '🎚️' },
-        { title: 'Normalizador (-14 dBFS) y Mixer Fade', description: 'Nivela el volumen entre canciones automáticamente y activa transiciones suaves (3s/5s) con salto de silencios iniciales.', icon: '✨' },
-        { title: 'Explorador SAF Recursivo Anti-WhatsApp', description: 'Escanea carpetas y subcarpetas por SAF o MediaStore filtrando notas de voz de WhatsApp + 2 modos Shuffle y Sleep Timer.', icon: '📁' },
+        { title: 'Motor C++ Oboe + Mixer DJ Crossfade Real', description: 'Limitador estéreo transparente sin distorsión en voces/brillos, EQ paramétrico de 5 bandas, normalizador y automezcla Dual-Deck (3s/5s) superponiendo 2 pistas.', icon: '🎚️' },
+        { title: '5 Visualizadores 60–120 FPS (Aurora + Onda Real)', description: 'Anillo espectral circular Aurora con brillo difuminado GPU, Onda real única por canción con arrastre fluido, Espectro OLED, Vinilo y modo Off (0% CPU).', icon: '✨' },
+        { title: 'Cola Inteligente + Subcola Prioritaria', description: 'Buscador instantáneo, orden visible en Aleatorio sin repetir, subcola "A continuación" (FIFO), guardar listas y carpetas ignoradas recursivas.', icon: '📁' },
+        { title: 'Android Auto Nativo + Widgets 4×1 / 4×2', description: 'Explora tu cola y carpetas desde la pantalla del vehículo y controla tu música desde widgets nativos en pantalla de inicio.', icon: '🚗' },
       ],
       en: [
-        { title: 'Native Android Auto + 4×1 Home Widget', description: 'Browse queue and folders from your car head unit and control playback from a native 4×1 home-screen widget.', icon: '🚗' },
-        { title: 'C++ Google Oboe + 5-Band EQ', description: 'Power-saving stutter-free C++ audio with Biquad IIR filters, soft limiter, 8 presets, and live PCM FFT visualizer.', icon: '🎚️' },
-        { title: 'Loudness Normalizer (-14 dBFS) & Mixer Fade', description: 'Level volume across tracks automatically and enable smooth 3s/5s fades with leading silence skip.', icon: '✨' },
-        { title: 'Recursive SAF Anti-WhatsApp Explorer', description: 'Scan folders & subfolders via SAF or MediaStore filtering WhatsApp voice notes, plus 2 Shuffle modes and Sleep Timer.', icon: '📁' },
+        { title: 'C++ Oboe Engine + True Dual-Deck DJ Crossfade', description: 'Transparent stereo peak limiter with crystal-clear highs, 5-band parametric EQ, loudness normalizer, and real 2-track overlapping Equal-Power automix (3s/5s).', icon: '🎚️' },
+        { title: '5 Native 60–120 FPS Visualizers (Aurora + Real Waveform)', description: '64-ray radial Aurora FFT visualizer with GPU radial glow, unique real per-track interactive waveform with fluid drag seek, OLED Spectrum, Vinyl, and Off (0% CPU).', icon: '✨' },
+        { title: 'Smart Queue + FIFO Play Next & Ignored Folders', description: 'Instant live search, visible shuffled order in Cycle mode, FIFO "Play Next" priority queue, saved playlists, and recursive ignored folders.', icon: '📁' },
+        { title: 'Native Android Auto + Home Widgets', description: 'Browse queue and folders from your car head unit and control playback from native home-screen widgets.', icon: '🚗' },
       ],
     },
     manualSteps: {

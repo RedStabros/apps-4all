@@ -1547,5 +1547,11 @@
   "reproductor_no_search_results": "Babu abin da ya dace a layi",
   "reproductor_play_next_btn": "Ƙara a matsayin na gaba",
   "reproductor_folder_ignored_badge": "An watsar",
-  "reproductor_unignore_folder": "Dawo da babban fayil"
+  "reproductor_unignore_folder": "Dawo da babban fayil",
+  "reproductor_aurora_short": "Aurora",
+  "reproductor_eq_custom": "Na musamman",
+  "reproductor_explore_short": "Bincika",
+  "reproductor_eq_short": "Equalizer",
+  "reproductor_eq_friendly_subtitle": "Daidaita bass, murya da sauti yadda kake so",
+  "reproductor_normalize_friendly_desc": "Yana daidaita ƙarar sauti tsakanin waƙoƙi"
 }

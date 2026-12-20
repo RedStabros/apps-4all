@@ -1547,5 +1547,11 @@
   "reproductor_no_search_results": "Brak wyników w kolejce",
   "reproductor_play_next_btn": "Dodaj jako następny",
   "reproductor_folder_ignored_badge": "Ignorowany",
-  "reproductor_unignore_folder": "Przestań ignorować folder"
+  "reproductor_unignore_folder": "Przestań ignorować folder",
+  "reproductor_aurora_short": "Aurora",
+  "reproductor_eq_custom": "Własny",
+  "reproductor_explore_short": "Przeglądaj",
+  "reproductor_eq_short": "Korektor",
+  "reproductor_eq_friendly_subtitle": "Dostosuj bas, wokal i wysokie tony",
+  "reproductor_normalize_friendly_desc": "Utrzymuje równą głośność między utworami"
 }

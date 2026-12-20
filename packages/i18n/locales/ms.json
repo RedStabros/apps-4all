@@ -1547,5 +1547,11 @@
   "reproductor_no_search_results": "Tiada padanan dalam giliran",
   "reproductor_play_next_btn": "Main seterusnya",
   "reproductor_folder_ignored_badge": "Diabaikan",
-  "reproductor_unignore_folder": "Pulihkan folder"
+  "reproductor_unignore_folder": "Pulihkan folder",
+  "reproductor_aurora_short": "Aurora",
+  "reproductor_eq_custom": "Tersuai",
+  "reproductor_explore_short": "Teroka",
+  "reproductor_eq_short": "Penyama",
+  "reproductor_eq_friendly_subtitle": "Laraskan bass, vokal dan treble mengikut cita rasa",
+  "reproductor_normalize_friendly_desc": "Mengekalkan kelantangan sekata antara lagu"
 }

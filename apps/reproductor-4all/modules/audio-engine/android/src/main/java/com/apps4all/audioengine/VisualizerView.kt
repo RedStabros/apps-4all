@@ -52,8 +52,13 @@ class VisualizerView(context: Context) : View(context), Choreographer.FrameCallb
     private var smoothTreble = 0f
     private var wavePhase = 0f
     private var vinylAngleDeg = 0f
+    private var auroraAngleDeg = 0f
+    private var glowPhase = 0f
 
     // Reusable Paints & Paths (zero allocations inside onDraw)
+    private val ambientGlowPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
+    private var ambientShaderA: Shader? = null
+    private var ambientShaderB: Shader? = null
     private val barPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val reflectionPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val peakPaint = Paint(Paint.ANTI_ALIAS_FLAG)
@@ -85,6 +90,29 @@ class VisualizerView(context: Context) : View(context), Choreographer.FrameCallb
         strokeWidth = dp(5f)
         strokeCap = Paint.Cap.ROUND
     }
+    private val auroraRayPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeCap = Paint.Cap.ROUND
+        strokeWidth = dp(3.2f)
+    }
+    private val editorialPlayedPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.FILL
+    }
+    private val editorialUnplayedPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.FILL
+    }
+
+    // Real per-track waveform peaks (populated asynchronously by extractTrackWaveform, fallback flat subtle bars)
+    private var editorialBars: FloatArray = FloatArray(64) { 0.22f }
+
+    fun setTrackPeaks(peaks: FloatArray?) {
+        if (peaks != null && peaks.isNotEmpty()) {
+            editorialBars = peaks
+        } else {
+            editorialBars = FloatArray(64) { 0.22f }
+        }
+        invalidate()
+    }
 
     private val barRect = RectF()
     private val waveTopPath = Path()
@@ -98,8 +126,8 @@ class VisualizerView(context: Context) : View(context), Choreographer.FrameCallb
 
     fun setMode(newMode: String?) {
         val normalized = when (newMode) {
-            "waveform", "spectrum", "vinyl" -> newMode
-            else -> "spectrum"
+            "aurora", "waveform", "spectrum", "vinyl" -> newMode
+            else -> "aurora"
         }
         if (mode != normalized) {
             mode = normalized
@@ -217,6 +245,30 @@ class VisualizerView(context: Context) : View(context), Choreographer.FrameCallb
         waveGlowPaint.color = if (darkTheme) Color.argb(64, 45, 212, 191) else Color.argb(52, 15, 118, 110)
         waveStrokePaint.color = if (darkTheme) Color.parseColor("#2DD4BF") else Color.parseColor("#0F766E")
         playheadPaint.color = if (darkTheme) Color.parseColor("#99F6E4") else Color.parseColor("#0F766E")
+        editorialPlayedPaint.color = if (darkTheme) Color.parseColor("#2DD4BF") else Color.parseColor("#0F766E")
+        editorialUnplayedPaint.color = if (darkTheme) Color.argb(48, 255, 255, 255) else Color.argb(42, 9, 9, 11)
+
+        val glowR = max(w, h) * 0.52f
+        ambientShaderA = android.graphics.RadialGradient(
+            0f, 0f, glowR,
+            intArrayOf(
+                Color.argb(if (darkTheme) 72 else 40, 45, 212, 191),
+                Color.argb(if (darkTheme) 26 else 14, 15, 118, 110),
+                Color.TRANSPARENT
+            ),
+            floatArrayOf(0f, 0.48f, 1f),
+            Shader.TileMode.CLAMP
+        )
+        ambientShaderB = android.graphics.RadialGradient(
+            0f, 0f, glowR * 0.92f,
+            intArrayOf(
+                Color.argb(if (darkTheme) 56 else 32, 56, 189, 248),
+                Color.argb(if (darkTheme) 18 else 10, 14, 165, 233),
+                Color.TRANSPARENT
+            ),
+            floatArrayOf(0f, 0.5f, 1f),
+            Shader.TileMode.CLAMP
+        )
     }
 
     override fun doFrame(frameTimeNanos: Long) {
@@ -307,9 +359,11 @@ class VisualizerView(context: Context) : View(context), Choreographer.FrameCallb
             if (next > 0.055f) anyEnergy = true
         }
 
-        // 3. Spin vinyl smoothly at 33.3 RPM (200 deg/sec)
+        // 3. Spin vinyl & Aurora independently (modulo 360 cleanly -> zero jump glitch!)
         if (playing) {
-            vinylAngleDeg = (vinylAngleDeg + 120f * dt) % 360f
+            vinylAngleDeg = (vinylAngleDeg + 110f * dt) % 360f
+            auroraAngleDeg = (auroraAngleDeg + 52f * dt) % 360f
+            glowPhase = (glowPhase + dt * 0.45f) % (2f * PI.toFloat())
         }
 
         invalidate()
@@ -331,10 +385,112 @@ class VisualizerView(context: Context) : View(context), Choreographer.FrameCallb
         }
 
         when (mode) {
+            "aurora" -> drawAurora(canvas, w, h)
             "waveform" -> drawWaveform(canvas, w, h)
             "vinyl" -> drawVinyl(canvas, w, h)
             else -> drawSpectrum(canvas, w, h)
         }
+    }
+
+    private fun drawAurora(canvas: Canvas, w: Float, h: Float) {
+        val cx = w * 0.5f
+        val cy = h * 0.5f
+        val minDim = min(w, h)
+        val discRadius = minDim * 0.195f
+        val ringRadius = discRadius + dp(6f)
+        val maxRayLen = minDim * 0.275f
+
+        // Smooth GPU RadialGradient ambient halos (true soft blur, zero hard circle edges!)
+        val glowR = max(w, h) * 0.52f
+        val driftX = cos(glowPhase) * dp(26f)
+        val driftY = sin(glowPhase * 0.85f) * dp(18f)
+        val bassScale = 0.92f + smoothBass * 0.20f
+
+        ambientShaderA?.let { shader ->
+            canvas.save()
+            canvas.translate(cx - dp(38f) + driftX, cy - dp(22f) + driftY)
+            canvas.scale(bassScale, bassScale)
+            ambientGlowPaint.shader = shader
+            canvas.drawCircle(0f, 0f, glowR, ambientGlowPaint)
+            canvas.restore()
+        }
+        ambientShaderB?.let { shader ->
+            canvas.save()
+            canvas.translate(cx + dp(40f) - driftX, cy + dp(24f) - driftY)
+            canvas.scale(bassScale, bassScale)
+            ambientGlowPaint.shader = shader
+            canvas.drawCircle(0f, 0f, glowR * 0.92f, ambientGlowPaint)
+            canvas.restore()
+        }
+
+        // 64 mirrored radial FFT rays driven directly by real C++ 20-band spectrum (perceptual sqrt boost -> longer, livelier bars)
+        val totalRays = 64
+        val halfRays = totalRays / 2
+        val tealR = if (darkTheme) 45 else 15
+        val tealG = if (darkTheme) 212 else 118
+        val tealB = if (darkTheme) 191 else 110
+        val cyanR = if (darkTheme) 56 else 2
+        val cyanG = if (darkTheme) 189 else 132
+        val cyanB = if (darkTheme) 248 else 199
+
+        for (i in 0 until totalRays) {
+            val m = if (i < halfRays) i else (totalRays - 1 - i)
+            val specIdx = ((m.toFloat() / (halfRays - 1)) * (NUM_SPEC_BARS - 1)).toInt().coerceIn(0, NUM_SPEC_BARS - 1)
+            val rawMag = smoothSpec[specIdx].coerceIn(0.03f, 1f)
+            val mag = kotlin.math.sqrt(rawMag)
+            val angle = (i.toFloat() / totalRays) * 2f * PI.toFloat() - (PI.toFloat() * 0.5f)
+            val cosA = cos(angle)
+            val sinA = sin(angle)
+            val rayLen = dp(6f) + mag * maxRayLen
+
+            val frac = m.toFloat() / (halfRays - 1)
+            val r = (tealR + (cyanR - tealR) * frac).toInt()
+            val g = (tealG + (cyanG - tealG) * frac).toInt()
+            val b = (tealB + (cyanB - tealB) * frac).toInt()
+            val alpha = (165 + mag * 90).toInt().coerceIn(155, 255)
+            auroraRayPaint.color = Color.argb(alpha, r, g, b)
+
+            val x1 = cx + cosA * ringRadius
+            val y1 = cy + sinA * ringRadius
+            val x2 = cx + cosA * (ringRadius + rayLen)
+            val y2 = cy + sinA * (ringRadius + rayLen)
+            canvas.drawLine(x1, y1, x2, y2, auroraRayPaint)
+        }
+
+        // Center spinning Aurora metallic disc (smooth 0..360 continuous rotation, zero jump!)
+        canvas.save()
+        canvas.rotate(auroraAngleDeg, cx, cy)
+
+        vinylPaint.style = Paint.Style.FILL
+        vinylPaint.color = if (darkTheme) Color.parseColor("#111318") else Color.parseColor("#18181B")
+        canvas.drawCircle(cx, cy, discRadius, vinylPaint)
+
+        // Inner Teal-Cyan accent ring
+        vinylPaint.style = Paint.Style.STROKE
+        vinylPaint.strokeWidth = dp(2.2f)
+        vinylPaint.color = if (darkTheme) Color.argb(180, 45, 212, 191) else Color.argb(190, 15, 118, 110)
+        canvas.drawCircle(cx, cy, discRadius - dp(1.5f), vinylPaint)
+
+        // Specular sheen diagonal
+        val rad = (45.0 * PI / 180.0)
+        val dx = (cos(rad) * discRadius * 0.78f).toFloat()
+        val dy = (sin(rad) * discRadius * 0.78f).toFloat()
+        canvas.drawLine(cx - dx, cy - dy, cx + dx, cy + dy, vinylSheenPaint)
+
+        // Subtle inner groove + core spindle
+        vinylGroovePaint.color = Color.argb(55, 45, 212, 191)
+        canvas.drawCircle(cx, cy, discRadius * 0.56f, vinylGroovePaint)
+
+        vinylPaint.style = Paint.Style.FILL
+        vinylPaint.color = if (darkTheme) Color.parseColor("#09090B") else Color.parseColor("#FAFAFA")
+        canvas.drawCircle(cx, cy, discRadius * 0.24f, vinylPaint)
+
+        vinylPaint.style = Paint.Style.STROKE
+        vinylPaint.strokeWidth = dp(2f)
+        vinylPaint.color = Color.argb(140, 255, 255, 255)
+        canvas.drawCircle(cx, cy, discRadius * 0.24f, vinylPaint)
+
+        canvas.restore()
     }
 
     private fun drawSpectrum(canvas: Canvas, w: Float, h: Float) {
@@ -384,78 +540,35 @@ class VisualizerView(context: Context) : View(context), Choreographer.FrameCallb
     }
 
     private fun drawWaveform(canvas: Canvas, w: Float, h: Float) {
-        val padX = dp(10f)
+        // Editorial Dense Symmetric Waveform (clean static bars that illuminate smoothly with progress)
+        val padX = dp(12f)
         val midY = h * 0.5f
-        val maxAmp = h * 0.42f
+        val maxBarH = h * 0.80f
         val usableW = w - padX * 2f
+        val count = editorialBars.size
+        val gap = dp(1.8f)
+        val barW = max(dp(1.8f), (usableW - gap * (count - 1)) / count)
+        val corner = barW * 0.5f
 
-        // Subtle oscilloscope grid
-        canvas.drawLine(padX, midY, w - padX, midY, gridPaint)
-        canvas.drawLine(padX, h * 0.25f, w - padX, h * 0.25f, gridPaint)
-        canvas.drawLine(padX, h * 0.75f, w - padX, h * 0.75f, gridPaint)
+        for (i in 0 until count) {
+            val frac = i.toFloat() / count
+            val played = frac <= progress
+            val bh = max(dp(5f), editorialBars[i] * maxBarH)
+            val left = padX + i * (barW + gap)
+            val top = midY - bh * 0.5f
 
-        val points = 72
-        val stepX = usableW / (points - 1)
-
-        waveTopPath.reset()
-        waveBottomPath.reset()
-
-        var prevX = padX
-        var prevY1 = midY
-        var prevY2 = midY
-
-        for (i in 0 until points) {
-            val t = i.toFloat() / (points - 1)
-            val x = padX + i * stepX
-
-            // Hann window taper so wave starts & ends cleanly on the center axis
-            val window = sin(t * PI).toFloat()
-
-            // Interpolate real PCM energy envelope at position t
-            val wPos = t * (NUM_WAVE_POINTS - 1)
-            val wLo = wPos.toInt().coerceIn(0, NUM_WAVE_POINTS - 1)
-            val wHi = (wLo + 1).coerceIn(0, NUM_WAVE_POINTS - 1)
-            val wFrac = wPos - wLo
-            val env = (smoothWave[wLo] * (1f - wFrac) + smoothWave[wHi] * wFrac).coerceIn(0f, 1f)
-
-            // Bipolar multi-harmonic audio oscilloscope wave driven directly by real audio dynamics
-            val dynamicEnergy = (env * 1.15f + smoothBass * 0.55f).coerceIn(0f, 1.45f)
-            val activeGain = if (playing) (0.06f + dynamicEnergy * dynamicEnergy * 0.85f) else (env * 0.12f)
-            val h1 = sin(t * 2f * PI.toFloat() * 2.2f - wavePhase) * (0.20f + smoothBass * 1.15f)
-            val h2 = sin(t * 2f * PI.toFloat() * 5.8f + wavePhase * 1.55f) * (0.10f + smoothMid * 0.85f)
-            val h3 = sin(t * 2f * PI.toFloat() * 12.5f - wavePhase * 2.4f) * (0.05f + smoothTreble * 0.65f)
-
-            val y1 = midY - ((h1 + h2 + h3) * 0.72f * window * activeGain * maxAmp).coerceIn(-maxAmp, maxAmp)
-
-            // Secondary stereo echo wave (slightly phase-shifted for Poweramp depth)
-            val s1 = sin(t * 2f * PI.toFloat() * 2.2f - wavePhase + 0.65f) * (0.16f + smoothBass * 0.95f)
-            val s2 = cos(t * 2f * PI.toFloat() * 5.4f + wavePhase * 1.3f) * (0.08f + smoothMid * 0.65f)
-            val y2 = midY - ((s1 + s2) * 0.58f * window * activeGain * maxAmp).coerceIn(-maxAmp, maxAmp)
-
-            if (i == 0) {
-                waveTopPath.moveTo(x, y1)
-                waveBottomPath.moveTo(x, y2)
-            } else {
-                val ctrlX = (prevX + x) * 0.5f
-                waveTopPath.quadTo(prevX, prevY1, ctrlX, (prevY1 + y1) * 0.5f)
-                waveBottomPath.quadTo(prevX, prevY2, ctrlX, (prevY2 + y2) * 0.5f)
-            }
-            prevX = x
-            prevY1 = y1
-            prevY2 = y2
+            barRect.set(left, top, left + barW, top + bh)
+            canvas.drawRoundRect(
+                barRect,
+                corner,
+                corner,
+                if (played) editorialPlayedPaint else editorialUnplayedPaint
+            )
         }
 
-        waveTopPath.lineTo(prevX, prevY1)
-        waveBottomPath.lineTo(prevX, prevY2)
-
-        // Draw stereo echo wave (soft glow) + primary oscilloscope wave (glow + crisp stroke)
-        canvas.drawPath(waveBottomPath, waveGlowPaint)
-        canvas.drawPath(waveTopPath, waveGlowPaint)
-        canvas.drawPath(waveTopPath, waveStrokePaint)
-
-        // Progress Playhead
+        // Crisp vertical playhead
         val playX = padX + progress * usableW
-        canvas.drawLine(playX, dp(10f), playX, h - dp(10f), playheadPaint)
+        canvas.drawLine(playX, dp(8f), playX, h - dp(8f), playheadPaint)
     }
 
     private fun drawVinyl(canvas: Canvas, w: Float, h: Float) {

@@ -1547,5 +1547,11 @@
   "reproductor_no_search_results": "ไม่พบเพลงที่ตรงกันในคิว",
   "reproductor_play_next_btn": "เพิ่มเป็นเพลงถัดไป",
   "reproductor_folder_ignored_badge": "ละเว้นแล้ว",
-  "reproductor_unignore_folder": "เลิกซ่อนโฟลเดอร์"
+  "reproductor_unignore_folder": "เลิกซ่อนโฟลเดอร์",
+  "reproductor_aurora_short": "Aurora",
+  "reproductor_eq_custom": "กำหนดเอง",
+  "reproductor_explore_short": "สำรวจ",
+  "reproductor_eq_short": "อีควอไลเซอร์",
+  "reproductor_eq_friendly_subtitle": "ปรับเบส เสียงร้อง และเสียงแหลมตามใจชอบ",
+  "reproductor_normalize_friendly_desc": "รักษาระดับเสียงให้สม่ำเสมอระหว่างเพลง"
 }

@@ -1547,5 +1547,11 @@
   "reproductor_no_search_results": "Kuyrukta eşleşme yok",
   "reproductor_play_next_btn": "Sıradaki olarak ekle",
   "reproductor_folder_ignored_badge": "Yoksayıldı",
-  "reproductor_unignore_folder": "Klasörü geri al"
+  "reproductor_unignore_folder": "Klasörü geri al",
+  "reproductor_aurora_short": "Aurora",
+  "reproductor_eq_custom": "Özel",
+  "reproductor_explore_short": "Keşfet",
+  "reproductor_eq_short": "Ekolayzer",
+  "reproductor_eq_friendly_subtitle": "Bas, vokal ve tizleri zevkinize göre ayarlayın",
+  "reproductor_normalize_friendly_desc": "Şarkılar arasında ses seviyesini dengeler"
 }

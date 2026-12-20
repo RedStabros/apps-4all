@@ -1547,5 +1547,11 @@
   "reproductor_no_search_results": "Hakuna nyimbo zinazolingana",
   "reproductor_play_next_btn": "Ongeza inayofuata",
   "reproductor_folder_ignored_badge": "Imepuuzwa",
-  "reproductor_unignore_folder": "Rejesha folda"
+  "reproductor_unignore_folder": "Rejesha folda",
+  "reproductor_aurora_short": "Aurora",
+  "reproductor_eq_custom": "Maalum",
+  "reproductor_explore_short": "Chunguza",
+  "reproductor_eq_short": "Kisawazishi",
+  "reproductor_eq_friendly_subtitle": "Rekebisha besi, sauti na milio ya juu unavyopenda",
+  "reproductor_normalize_friendly_desc": "Huweka sauti sawa kati ya nyimbo"
 }

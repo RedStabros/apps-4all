@@ -1547,5 +1547,11 @@
   "reproductor_no_search_results": "Không tìm thấy trong hàng đợi",
   "reproductor_play_next_btn": "Phát tiếp theo",
   "reproductor_folder_ignored_badge": "Đã bỏ qua",
-  "reproductor_unignore_folder": "Bỏ ẩn thư mục"
+  "reproductor_unignore_folder": "Bỏ ẩn thư mục",
+  "reproductor_aurora_short": "Aurora",
+  "reproductor_eq_custom": "Tùy chỉnh",
+  "reproductor_explore_short": "Khám phá",
+  "reproductor_eq_short": "Bộ chỉnh âm",
+  "reproductor_eq_friendly_subtitle": "Tùy chỉnh âm trầm, giọng hát và âm bổng",
+  "reproductor_normalize_friendly_desc": "Giữ âm lượng đồng đều giữa các bài hát"
 }
