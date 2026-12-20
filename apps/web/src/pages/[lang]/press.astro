@@ -71,6 +71,7 @@ const copy = isEs
       factsTitle: 'Ficha Rápida (Fact Sheet)',
       facts: [
         ['Autor / Arquitecto', 'Mauricio Saldarriaga García (@RedStabros)'],
+        ['Portafolio / CV', 'https://mauriciosg.com'],
         ['Contacto de prensa', 'contact@mauriciosg.com'],
         ['Catálogo Actual', `${APPS_DATA.length} aplicaciones Android firmadas`],
         ['Widgets Nativos Android', '15 widgets Kotlin 0-KB en 10 apps (Reproductor, Festivos, Apuntes, Enfoque, Lupa, Notas de Voz, QR, Azar, Medicinas 4×2 y 5×3, Ciclo)'],
@@ -79,8 +80,12 @@ const copy = isEs
         ['Licencia', 'PolyForm Noncommercial 1.0.0 — source-available (no open source OSI), código público verificable'],
         ['Localización', '26 idiomas integrados + nombres localizados en Android'],
         ['Privacidad técnica', '0 permisos de red (android.permission.INTERNET bloqueado 22/22)'],
-        ['Distribución oficial', 'APKs firmados RSA-4096 vía GitHub Releases + Obtainium + SHA-256'],
+        ['Distribución oficial', 'APKs firmados con 22 llaves RSA-4096 aisladas (una por app) vía GitHub Releases + Obtainium + SHA-256'],
       ],
+      heroMediaTitle: 'Portada Oficial de Prensa (16:9 · 1600×900)',
+      heroMediaSubtitle: 'Imagen horizontal lista para artículos, reseñas, publicaciones y miniaturas de YouTube (Reproductor 4All, PDF 4All, Seguridad 4All y Videos Ligeros 4All).',
+      downloadHeroPng: 'Descargar PNG (Alta Res)',
+      downloadHeroWebp: 'Descargar WebP (Ligero)',
       brandTitle: 'Identidad Visual y Paleta Oficial',
       brandSubtitle: 'El ecosistema utiliza la escala Zinc para modo claro/oscuro dinámico y 3 acentos semánticos estrictos según la categoría de cada app.',
       iconsTitle: 'Íconos Oficiales Descargables (22 Apps + Logo)',
@@ -99,7 +104,7 @@ const copy = isEs
       lightModeBtn: 'Modo Claro',
       downloadShot: 'Descargar captura',
       verifyTitle: 'Verificación Independiente de Privacidad (1 comando)',
-      verifySubtitle: 'Cualquier periodista o auditor puede comprobar en segundos que los APKs no declaran permiso de internet y están firmados con la misma llave RSA-4096.',
+      verifySubtitle: 'Cualquier periodista o auditor puede comprobar en segundos que los APKs no declaran permiso de internet y que cada app está firmada con su propia llave RSA-4096 aislada.',
       storyTitle: 'Historia del Proyecto',
       story1: 'El proyecto 4All nació al observar cómo un teléfono móvil de gama media quedaba completamente trabado por publicidad intrusiva y solicitudes de registro al intentar realizar tareas tan sencillas como abrir una factura en PDF o consultar una nota.',
       story2: 'Mauricio Saldarriaga García (@RedStabros) concibió 4All como una respuesta técnica de Privacidad por Diseño (Privacy-by-Design) y Local-First, construyendo herramientas cotidianas que operan al 100% en el dispositivo sin enviar un solo byte a servidores remotos.',
@@ -127,6 +132,7 @@ const copy = isEs
       factsTitle: 'Fact Sheet',
       facts: [
         ['Author / Architect', 'Mauricio Saldarriaga Garcia (@RedStabros)'],
+        ['Portfolio / CV', 'https://mauriciosg.com'],
         ['Press Contact', 'contact@mauriciosg.com'],
         ['Current Catalog', `${APPS_DATA.length} signed Android apps`],
         ['Native Android Widgets', '15 zero-KB Kotlin widgets across 10 apps (Player, Holidays, Notes, Focus, Magnifier, Voice Notes, QR, Random, Meds 4×2 & 5×3, Cycle)'],
@@ -135,8 +141,12 @@ const copy = isEs
         ['License', 'PolyForm Noncommercial 1.0.0 — source-available (not OSI open source), publicly verifiable code'],
         ['Localization', '26 built-in languages + localized Android launcher names'],
         ['Technical Privacy', '0 network permissions (android.permission.INTERNET blocked 22/22)'],
-        ['Official Distribution', 'RSA-4096 signed APKs via GitHub Releases + Obtainium + SHA-256'],
+        ['Official Distribution', 'APKs signed with 22 isolated RSA-4096 keys (one per app) via GitHub Releases + Obtainium + SHA-256'],
       ],
+      heroMediaTitle: 'Official Press Hero Collage (16:9 · 1600×900)',
+      heroMediaSubtitle: 'Ready-to-use widescreen hero image for articles, blog reviews, community posts, and YouTube thumbnails (Reproductor 4All, PDF 4All, Seguridad 4All, and Videos Ligeros 4All).',
+      downloadHeroPng: 'Download PNG (High-Res)',
+      downloadHeroWebp: 'Download WebP (Lightweight)',
       brandTitle: 'Visual Identity & Brand Palette',
       brandSubtitle: 'The ecosystem uses the Zinc scale for dynamic Light/Dark mode paired with 3 strict semantic accents by app category.',
       iconsTitle: 'Downloadable Official Icons (22 Apps + Logo)',
@@ -155,7 +165,7 @@ const copy = isEs
       lightModeBtn: 'Light Mode',
       downloadShot: 'Download screenshot',
       verifyTitle: 'Independent Privacy Verification (1 Command)',
-      verifySubtitle: 'Any journalist or security auditor can verify in seconds that all APKs declare zero internet permission and are signed with the same RSA-4096 key.',
+      verifySubtitle: 'Any journalist or security auditor can verify in seconds that all APKs declare zero internet permission and that each app is signed with its own isolated RSA-4096 key.',
       storyTitle: 'Project Story',
       story1: 'The 4All project was born after watching a mid-range smartphone freeze under intrusive ads and mandatory account sign-ups just to view a PDF invoice or write a simple note.',
       story2: 'Mauricio Saldarriaga Garcia (@RedStabros) engineered 4All under a strict Privacy-by-Design and Local-First philosophy, building high-performance everyday utilities that execute entirely on-device without sending a single byte over the network.',
@@ -172,11 +182,11 @@ const copy = isEs
     };
 
 const verifyCmd = `# 1. Verify 0 INTERNET permission (must return empty)
-aapt2 dump permissions apuntes-4all-v1.0.4.apk | grep INTERNET
+aapt2 dump permissions reproductor-4all-v1.1.0.apk | grep INTERNET
 
-# 2. Verify RSA-4096 signature & SHA-256 checksum
-apksigner verify --print-certs apuntes-4all-v1.0.4.apk
-sha256sum -c SHA256SUMS.txt`;
+# 2. Verify isolated RSA-4096 signature & SHA-256 checksum
+apksigner verify --print-certs reproductor-4all-v1.1.0.apk
+sha256sum reproductor-4all-v1.1.0.apk`;
 ---
 
 <Layout
@@ -233,10 +243,54 @@ sha256sum -c SHA256SUMS.txt`;
         {copy.facts.map(([k, v]) => (
           <div class="py-3 flex flex-col sm:flex-row sm:justify-between gap-1 text-sm">
             <dt class="font-semibold text-zinc-500 dark:text-zinc-400">{k}</dt>
-            <dd class="font-medium text-zinc-900 dark:text-zinc-100 sm:text-right">{v}</dd>
+            <dd class="font-medium text-zinc-900 dark:text-zinc-100 sm:text-right">
+              {v.startsWith('https://') ? (
+                <a href={v} target="_blank" rel="noopener noreferrer" class="text-primary dark:text-primary-dark hover:underline">
+                  {v.replace('https://', '')}
+                </a>
+              ) : (
+                v
+              )}
+            </dd>
           </div>
         ))}
       </dl>
+    </section>
+
+    <!-- Official Press Hero Collage -->
+    <section class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 mb-8 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-5">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white mb-1">{copy.heroMediaTitle}</h2>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400">{copy.heroMediaSubtitle}</p>
+        </div>
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <a
+            href="/press/4all-press-collage.png"
+            download="4all-press-collage-1600x900.png"
+            class="inline-flex items-center justify-center px-3.5 py-2 rounded-xl text-xs font-bold bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 hover:opacity-90 transition-opacity"
+          >
+            {copy.downloadHeroPng}
+          </a>
+          <a
+            href="/press/4all-press-collage.webp"
+            download="4all-press-collage-1600x900.webp"
+            class="inline-flex items-center justify-center px-3.5 py-2 rounded-xl text-xs font-bold bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors"
+          >
+            {copy.downloadHeroWebp}
+          </a>
+        </div>
+      </div>
+      <div class="rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-950">
+        <img
+          src="/press/4all-press-collage.webp"
+          alt="4All Offline Android Ecosystem — Reproductor 4All, PDF 4All, Seguridad 4All, Videos Ligeros 4All"
+          width="1600"
+          height="900"
+          loading="lazy"
+          class="w-full h-auto block"
+        />
+      </div>
     </section>
 
     <!-- Brand Identity & Palette -->
@@ -359,7 +413,7 @@ sha256sum -c SHA256SUMS.txt`;
       </div>
     </section>
 
-    <!-- Complete 15-App Catalog & Feature List -->
+    <!-- Complete 22-App Catalog & Feature List -->
     <section class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 mb-8 shadow-sm">
       <h2 class="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white mb-2">{copy.catalogTitle}</h2>
       <p class="text-sm text-zinc-600 dark:text-zinc-400 mb-6">{copy.catalogSubtitle}</p>
@@ -491,8 +545,8 @@ sha256sum -c SHA256SUMS.txt`;
       <p class="text-sm text-zinc-600 dark:text-zinc-400 mb-4">{copy.verifySubtitle}</p>
       <pre class="p-4 rounded-2xl bg-zinc-950 text-zinc-100 text-xs font-mono overflow-x-auto border border-zinc-800 leading-relaxed"><code>{verifyCmd}</code></pre>
       <div class="mt-3 flex flex-wrap gap-3 text-xs font-semibold">
-        <a href="https://github.com/RedStabros/apps-4all/releases/download/v1.0.4/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer" class="text-primary dark:text-primary-dark hover:underline">
-          {isEs ? 'Descargar SHA256SUMS.txt (v1.0.4) →' : 'Download SHA256SUMS.txt (v1.0.4) →'}
+        <a href="https://github.com/RedStabros/apps-4all/releases" target="_blank" rel="noopener noreferrer" class="text-primary dark:text-primary-dark hover:underline">
+          {isEs ? 'Ver Releases Oficiales (APKs + SHA-256) →' : 'View Official Releases (APKs + SHA-256) →'}
         </a>
         <a href={`${SITE_URL}/versions.json`} target="_blank" rel="noopener noreferrer" class="text-primary dark:text-primary-dark hover:underline">
           {isEs ? 'Ver manifiesto completo (versions.json) →' : 'View full manifest (versions.json) →'}
@@ -517,11 +571,17 @@ sha256sum -c SHA256SUMS.txt`;
         <a href="https://github.com/RedStabros/apps-4all" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors">
           GitHub Monorepo
         </a>
+        <a href="https://github.com/RedStabros/video-4all" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors">
+          Video 4All Repo
+        </a>
         <a href="https://github.com/RedStabros/apps-4all/releases" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors">
           GitHub Releases (APKs)
         </a>
         <a href={`${SITE_URL}/versions.json`} target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors">
           SHA-256 Manifest (versions.json)
+        </a>
+        <a href="https://mauriciosg.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors">
+          {isEs ? 'Portafolio y CV (mauriciosg.com)' : 'Portfolio & CV (mauriciosg.com)'}
         </a>
       </div>
     </section>
